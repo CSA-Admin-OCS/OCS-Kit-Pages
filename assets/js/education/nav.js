@@ -36,7 +36,7 @@ export function initNav(root) {
     const setDrawer = (open) => {
         drawer.classList.toggle('is-open', open);
         burger.setAttribute('aria-expanded', String(open));
-        document.documentElement.style.overflow = open ? 'hidden' : '';
+        document.documentElement.classList.toggle('edu-drawer-open', open);
         if (open) close.focus(); else burger.focus({ preventScroll: true });
     };
     burger.addEventListener('click', () => setDrawer(true));

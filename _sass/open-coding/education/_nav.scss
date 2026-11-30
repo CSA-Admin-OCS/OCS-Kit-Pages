@@ -71,3 +71,6 @@
   .edu-drawer__list > li.is-open .edu-drawer__sub { display: block; }
   .edu-drawer__actions { display: flex; gap: 12px; margin-top: auto; padding-top: 32px; .edu-btn { flex: 1; padding: 16px 12px; font-size: 17px; } .edu-btn--slate { background: #3b3b4e; } }
 }
+
+// while the phone menu is open, the page behind it must not scroll (nav.js toggles this class on <html>)
+html.edu-drawer-open { overflow: hidden; }

@@ -30,7 +30,9 @@
   .edu-chart__plot { position: relative; height: 150px; margin-top: 14px; background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px); background-size: 14px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.28); }
   .edu-chart__max { position: absolute; top: 0; left: 0; font-size: 12px; color: $edu-muted; }
   .edu-chart__bars { position: absolute; inset: 18px 4px 0 40px; display: flex; align-items: flex-end; gap: 14px;
-    i { flex: 1; height: var(--h); border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #8d7bff, rgba(141, 123, 255, 0)); } }
+    i { flex: 1; height: var(--h); border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #8d7bff, rgba(141, 123, 255, 0)); }
+    // the demo's data: the height of each bar
+    i:nth-child(1) { --h: 38%; } i:nth-child(2) { --h: 52%; } i:nth-child(3) { --h: 44%; } i:nth-child(4) { --h: 78%; } i:nth-child(5) { --h: 100%; } }
   .edu-chart__avg { position: absolute; left: 0; bottom: 36%; padding: 1px 6px; border-radius: 4px; background: #9fd3ff; color: #0e1a2a; font-size: 11px; }
 
   .edu-list ul { display: grid; gap: 4px; }
@@ -40,7 +42,7 @@
   .edu-pass__head { display: flex; align-items: center; justify-content: space-between; b { font-weight: 500; } }
   .edu-pass__num { margin: 14px 0; font-size: 16px; letter-spacing: 0.12em; }
   .edu-pass__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; small { display: block; font-size: 11px; letter-spacing: 0.12em; color: $edu-muted; } b { font-weight: 400; letter-spacing: 0.1em; } }
-  .edu-pass__bar { margin-top: 16px; font-size: 13px; i { display: block; height: 4px; margin-top: 8px; padding: 0; border-radius: 4px; background: rgba(255, 255, 255, 0.12); u { display: block; height: 100%; border-radius: inherit; background: $edu-accent; } } }
+  .edu-pass__bar { margin-top: 16px; font-size: 13px; i { display: block; height: 4px; margin-top: 8px; padding: 0; border-radius: 4px; background: rgba(255, 255, 255, 0.12); u { display: block; width: 60%; height: 100%; border-radius: inherit; background: $edu-accent; } } }
   .edu-pass__foot { display: flex; gap: 10px; margin-top: 16px; }
 
   .edu-review__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; b { font-weight: 500; } }

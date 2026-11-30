@@ -19,12 +19,16 @@ component), styles in `_sass/open-coding/education/` (one partial per component,
 
 ## Scrolling
 
-Smooth scrolling is [Lenis](https://github.com/darkroomengineering/lenis) (`lerp: 0.09`, wheel and touch), driven by `gsap.ticker`
+Smooth scrolling is [Lenis](https://github.com/darkroomengineering/lenis) (wheel and touch), driven by `gsap.ticker`
 and feeding `ScrollTrigger.update`, so every scroll-linked animation follows the smoothed position. The pinned scene, the
 cloud and its parallax are scrubbed ScrollTriggers (`scrub: 1`) and play backwards when you scroll back up; there are no one-shot
 triggers inside the pinned scene. Text reveals (`reveal.js`) start when an element crosses 85% of the screen height, stagger by
 0.08s, and run back when it is scrolled back below that line, so nothing stays half-faded. `ScrollTrigger.refresh()` runs once
 the fonts and then the images have loaded.
+
+**To tune how the scroll feels, change `GLIDE` at the top of `motion.js`** (the share of the remaining distance covered each
+frame). 0.11 stops about 0.85s after the wheel does; 0.09 takes about 1.1s and feels floaty, 0.14 about 0.65s. Raise it if it
+still drifts too long, lower it toward 0.09 if it feels twitchy.
 
 With reduced motion (or if the vendor file fails to load) none of this starts: the page scrolls natively, the scene is a plain
 stacked section, the carousel is a swipeable row, and nothing is left hidden.
@@ -36,7 +40,7 @@ one after another. `LEN` and `PH` at the top of `scene.js` are the numbers to ch
 
 | Part | Length | What happens |
 | --- | --- | --- |
-| Ring and words | 450% | ONE master timeline, 0 to 1. **0 to .25** the ring turns and tilts, its dots spreading a little. **.25 to .40** the ring dissolves and the centre phrase fades out. **.40 to .85** four giant dot-filled phrases slide across one after another, each easing in and out. **.85 to 1** the headline fades up to bright white. |
+| Ring and words | 450% | ONE master timeline, 0 to 1. **0 to .25** the ring turns and tilts, its dots spreading a little. **.25 to .40** the ring dissolves and the centre phrase fades out. **.40 to .85** four giant dot-filled phrases slide across one after another, each easing in and out. **.85 to 1** the last phrase's dots drift into the shapes of the headline's letters, hold a beat as dotted text, then cross-fade into the headline's solid white text. |
 | Settle | 40% | The headline moves to the top and the carousel arrives under it. |
 | Cards | 250% | Vertical scroll becomes horizontal travel across the cards, snapping to each one (`snap: 1 / (cards - 1)`, 0.4s, `power2.inOut`). The active card is full size and opaque, the others are 94% size and 50% opaque. The "1 / 3" counter and the arrows follow the same position, and the arrows scroll the page to the matching spot. |
 
@@ -47,6 +51,12 @@ more than 2 device pixels per pixel. The other canvases (stars, cylinder) stop w
 The words are `PHRASES`. They sit in one row a `GAP` apart; the row moves one phrase further in each phrase's own window of the
 timeline, so the phrases follow one another at an even pace. Dots condense into letters as they enter on the right and
 break up into dust as they leave on the left.
+
+The last phrase stops with its tail on screen, and those dots become the headline. Where each letter of the headline sits is read
+from the page itself (a hidden copy of the headline, letter by letter, in `headlinePoints()`), so the dots land exactly on the
+text that fades in over them, on one line or wrapped on a phone. `HEAD` at the top of `scene.js` sets the timing inside the last
+phase (drift, hold, cross-fade). If the headline can't be read, it comes into focus instead (a fade with a slight blur) and the
+last phrase slides out.
 
 To make the whole section longer or shorter, change `LEN`. Changing `PH` moves the four stages inside the master timeline.
 

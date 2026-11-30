@@ -1,11 +1,11 @@
-// The carousel of Student / Teacher / Admin views. Its stage is pinned (GSAP ScrollTrigger, on the page's native scroll) for 250% of
-// a screen height while vertical scroll becomes horizontal travel across the cards, snapping to each one. The active card is full
+// The carousel of Student / Teacher / Admin views. Its stage is pinned (GSAP ScrollTrigger, on the page's native scroll) for a short
+// stretch (LEN, in % of a screen height) while vertical scroll becomes horizontal travel across the cards, snapping to each one. The active card is full
 // size and opaque, the others 94% and 50%; the "1 / 3" counter and the arrows follow the same position, and the arrows scroll the
 // page to the matching spot. Without the script (or with reduced motion) it is a plain section with a swipeable row.
 import { motion, scrollToY } from './motion.js';
 import { clamp, lerp } from './util.js';
 
-const LEN = 250;                                              // how long the stage stays pinned, in % of a screen height
+const LEN = 20;                                               // how long the stage stays pinned, in % of a screen height (short: the page is meant to be quick to scroll)
 
 export function initShowcase(root) {
     const scene = root.querySelector('[data-scene]');

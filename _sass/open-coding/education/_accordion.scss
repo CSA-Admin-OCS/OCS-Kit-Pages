@@ -1,21 +1,21 @@
 .edu {
-  .edu-acc__grid { margin-top: 56px; @include edu-desktop { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; } }
+  .edu-acc__grid { margin-top: 36px; @include edu-desktop { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; } }
   .edu-acc__item { border-top: 1px solid $edu-line; &:last-child { border-bottom: 1px solid $edu-line; } }
   .edu-acc__h { margin: 0; font-weight: 400; }
-  .edu-acc__btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 22px 0; border: 0; background: none; color: #fff; font-size: 18px; text-align: left; cursor: pointer; }
+  .edu-acc__btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px 0; border: 0; background: none; color: #fff; font-size: 18px; text-align: left; cursor: pointer; }
   .edu-acc__btn .edu-i { transition: transform 0.35s $edu-ease; }
   .edu-acc__item.is-open .edu-acc__btn .edu-i { transform: rotate(180deg); }
   .edu-acc__reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s $edu-ease; }
   .edu-acc__item.is-open .edu-acc__reveal { grid-template-rows: 1fr; }
   .edu-acc__inner { min-height: 0; overflow: hidden; }
-  .edu-acc__desc { padding-bottom: 22px; font-size: 16px; color: $edu-muted; }
+  .edu-acc__desc { padding-bottom: 16px; font-size: 16px; color: $edu-muted; }
   .edu-acc__mobile { padding-bottom: 28px; @include edu-desktop { display: none; } }
   .edu-acc__stage { display: none; @include edu-desktop { display: block; position: sticky; top: 120px; } }
   .edu-acc__panel { display: none; &.is-open { display: block; animation: edu-fade 0.5s both; } }
 
   // a demo window: a chat line and the result card it produced
   .edu-demo {
-    position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; height: 450px; padding: 24px; overflow: hidden;
+    position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; height: 400px; padding: 24px; overflow: hidden;
     border: 1px solid $edu-line; border-radius: $edu-radius;
     background: radial-gradient(70% 55% at 0% 100%, rgba(90, 100, 235, 0.3), transparent 70%), linear-gradient(160deg, #1e1d2e, #14131f);
     @include edu-phone { height: auto; min-height: 380px; padding: 20px; }

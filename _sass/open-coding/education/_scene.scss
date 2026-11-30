@@ -11,7 +11,7 @@
 
   // live: the stage is pinned; the cards and the email row sit centred in it
   .edu-scene.is-live {
-    .edu-scene__pin { display: flex; align-items: center; height: 100vh; height: 100svh; padding: 72px 0 0; overflow: hidden; }
+    .edu-scene__pin { display: flex; align-items: center; height: #{"min(100svh, 760px)"}; padding: 72px 0 0; overflow: hidden; }
     .edu-carousel { width: 100%; }
     .edu-carousel__track { overflow: visible; scroll-snap-type: none; padding: 0; padding-left: #{"calc(50vw - var(--cw) / 2)"}; will-change: transform; }
     .edu-card { scroll-snap-align: none; will-change: transform, opacity; }

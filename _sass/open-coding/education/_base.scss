@@ -35,7 +35,7 @@ html[data-edu-home] {
 
   // layout
   .edu-wrap { width: 100%; max-width: 1072px; margin: 0 auto; padding: 0 28px; &--center { text-align: center; } }
-  .edu-section { position: relative; background: $edu-bg; padding: 120px 0 0; @include edu-desktop { padding-top: 168px; } }
+  .edu-section { position: relative; background: $edu-bg; padding: 64px 0 0; @include edu-desktop { padding-top: 80px; } }
   .edu-h2 { font-size: 28px; line-height: 1.18; text-wrap: balance; @include edu-desktop { font-size: 40px; } }
   .edu-h3 { font-size: 22px; line-height: 1.2; }
   .edu-lead { margin-top: 16px; max-width: 42rem; font-size: 16px; line-height: 1.5; color: $edu-muted; @include edu-desktop { font-size: 20px; }

@@ -1,4 +1,4 @@
-// The intro's shaders. One Points system: every dot has five resting places (attributes A to E) and the vertex shader moves it
+// The intro's shaders. One Points system: every dot has four resting places (attributes A, B, C and E) and the vertex shader moves it
 // between them as the progress uniform passes through the timeline's windows. Each dot starts and ends its moves a little earlier or
 // later than the others (its own random number), curls a little off its straight path while it travels, and takes its size and
 // brightness from the same mix. Dots are small, soft and additive; only a few percent are bright.
@@ -13,9 +13,8 @@ precision highp float;
 layout(location = 0) in vec3 aA;   // starfield: x, y (-1..1 of what the camera sees at that depth), depth (0 near .. 1 far)
 layout(location = 1) in vec3 aB;   // galaxy: radius (0..1), angle round the disc, height off it
 layout(location = 2) in vec3 aC;   // ring: angle round the cylinder, height up its axis (-0.5..0.5), kind (0 row, 1 connector, 2 floor)
-layout(location = 3) in vec3 aD;   // giant letters: x along the strip, y (px, up)
-layout(location = 4) in vec3 aE;   // headline: x, y (px from the stage's centre, up), z = 1 if this dot becomes part of it
-layout(location = 5) in vec4 aR;   // four random numbers
+layout(location = 3) in vec3 aE;   // headline: x, y (px from the stage's centre, up), z = 1 if this dot becomes part of it
+layout(location = 4) in vec4 aR;   // four random numbers
 
 uniform mat4 uProj;
 uniform mat4 uView;
@@ -34,22 +33,18 @@ uniform float uBand;       // height of the ring's cylinder, px
 uniform float uSpin;       // how far the ring has turned
 uniform float uTilt;       // ring tilt about x
 uniform float uLift;       // how far the ring is raised, px
-uniform float uSlide;      // how far the letter strip has slid, px
 uniform float uSwirl;      // how far a dot curls off its path while it travels, px
-uniform float uLetGain;    // keeps the letters' brightness even when several dots share a place
-uniform float uHeadGain;   // the same for the headline
+uniform float uHeadGain;   // keeps the headline's brightness even when several dots share a place
 
 out float vAlpha;
 
 const vec2 W1 = ${v2(T.galaxy)};
 const vec2 W2 = ${v2(T.ring)};
-const vec2 W3 = ${v2(T.letters)};
-const vec2 W4 = ${v2(T.head)};
+const vec2 W3 = ${v2(T.head)};
 const vec2 DOTS_OUT = ${v2(T.dotsOut)};
 const float S1 = ${f(STAGGER.galaxy)};
 const float S2 = ${f(STAGGER.ring)};
-const float S3 = ${f(STAGGER.letters)};
-const float S4 = ${f(STAGGER.head)};
+const float S3 = ${f(STAGGER.head)};
 const float ZNEAR = 0.45;
 const float ZFAR = -2.4;
 
@@ -70,7 +65,6 @@ void main() {
   float t1 = win(W1, S1, rnd);
   float t2 = win(W2, S2, rnd);
   float t3 = win(W3, S3, rnd);
-  float t4 = win(W4, S4, rnd);
 
   // A: the starfield, spread over everything the hero's camera sees
   float zA = mix(ZNEAR, ZFAR, aA.z) * uFlat;
@@ -90,23 +84,16 @@ void main() {
   float yC = mix(aC.y * uBand, -0.5 * uBand - 0.14 * uRing, isFloor);
   vec3 pC = rotX(vec3(cos(angC) * radC, yC, sin(angC) * radC), uTilt) + vec3(0.0, uLift, 0.0);
 
-  // D: giant letters on a strip that slides past. A dot whose letter is off screen waits as dust, and condenses as its letter arrives
-  float xD = aD.x - uSlide;
-  float form = 1.0 - smoothstep(0.95 * uHalf.x, 1.55 * uHalf.x, abs(xD));
-  float formS = clamp((form - 0.25 * rnd) / 0.75, 0.0, 1.0);
-  vec3 pD = mix(pA, vec3(xD, aD.y, 0.0), formS);
-
-  // E: the headline: the dots that are letters at the end of the slide become it; the others stay dust
+  // E: the headline: a few thousand of the ring's dots become it; the rest of the ring dissolves into the stars
   float keep = step(0.5, aE.z);
   vec3 pE = mix(pA, vec3(aE.xy, 0.0), keep);
 
   vec3 p = mix(pA, pB, t1);
   p = mix(p, pC, t2);
-  p = mix(p, pD, t3);
-  p = mix(p, pE, t4);
+  p = mix(p, pE, t3);
 
   // a little curl off the straight path while a dot is travelling
-  float moving = bump(t1) + bump(t2) + bump(t3) + bump(t4);
+  float moving = bump(t1) + bump(t2) + bump(t3);
   p += flow(p * 0.0028 + vec3(0.0, 0.0, uP * 1.7)) * (uSwirl * moving);
 
   // brightness
@@ -115,20 +102,16 @@ void main() {
   float aGal = (0.16 + 0.50 * aR.y) * (1.0 + 1.8 * exp(-aB.x * 8.0));
   float aRing = mix(0.14 + 0.78 * depthC * depthC, 0.55, isLine);
   aRing = mix(aRing, 0.30, isFloor);
-  float fx = xD / (1.24 * uHalf.x);
-  float focus = 0.74 + 0.26 * exp(-fx * fx);
-  float aLet = mix(0.20, (0.92 + 0.08 * aR.y) * focus * uLetGain, formS);
   float aHead = mix(0.14, 0.95 * uHeadGain * (1.0 - smoothstep(DOTS_OUT.x, DOTS_OUT.y, uP)), keep);
-  float a = mix(mix(mix(mix(aStar, aGal, t1), aRing, t2), aLet, t3), aHead, t4);
+  float a = mix(mix(mix(aStar, aGal, t1), aRing, t2), aHead, t3);
 
-  // size: dust and ring dots are tiny; the letters' dots are larger so the letters read as dotted shapes; the headline's are finer
+  // size: dust and ring dots are tiny; the headline's dots are a little larger so the dotted letters read
   float sz = 1.0 + 1.0 * aR.w;
   float szRing = sz * 1.15;
-  float szLet = mix(sz, 2.3 + 0.8 * aR.w, formS);
   float szHead = mix(sz, 1.9 + 0.6 * aR.w, keep);
-  float size = mix(mix(mix(mix(sz, sz, t1), szRing, t2), szLet, t3), szHead, t4);
+  float size = mix(mix(mix(sz, sz, t1), szRing, t2), szHead, t3);
   float bright = step(0.96, aR.z);                       // a few percent are brighter and larger
-  size *= 1.0 + 0.9 * bright * (1.0 - 0.6 * max(t3 * formS, t4 * keep));
+  size *= 1.0 + 0.9 * bright * (1.0 - 0.6 * t3 * keep);
   a = min(1.0, a * (1.0 + 0.9 * bright));
 
   vec4 vp = uView * vec4(p, 1.0);

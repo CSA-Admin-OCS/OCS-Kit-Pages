@@ -1,5 +1,5 @@
 // The resting places of the intro's dots. A to C (starfield, galaxy, ring) are the same at any screen size, so they are made once.
-// D (giant letters) and E (the headline) are read from real text, so they are made again when the window or the fonts change.
+// E (the headline) is read from real text, so it is made again when the window or the fonts change.
 import { clamp, gauss, seeded } from '../util.js';
 
 const TAU = Math.PI * 2;
@@ -47,71 +47,6 @@ export function buildBase(n) {
         R[i * 4 + 3] = rnd();
     }
     return { A, B, C, R };
-}
-
-/**
- * D: the giant letters. The words are written in a heavy font into a hidden canvas, laid in one row with a gap between them, and
- * sampled on a staggered grid of dots; every dot of the scene is given one of those places. Returns where each word starts, how
- * wide it is, and the dots' places (x along the row, y up, in px).
- */
-export function buildLetters({ words, family, weight, W, H, n }) {
-    const rnd = seeded(13);
-    const fontPx = Math.round(Math.min(0.52 * W, 0.8 * H));            // huge: two or three letters fill the screen
-    const font = `${weight} ${fontPx}px ${family}`;
-    const sc = 0.5;                                                    // sampled at half size: plenty for a dot grid, and fast
-    const canvas = document.createElement('canvas');
-    let x = canvas.getContext('2d', { willReadFrequently: true });
-    x.font = font;
-    const widths = words.map((w) => x.measureText(w).width);
-    const capH = x.measureText('H').actualBoundingBoxAscent || fontPx * 0.72;
-    const gap = 0.25 * W;
-    const pad = fontPx * 0.12;
-    const lefts = [];
-    let cursor = pad;
-    widths.forEach((w) => { lefts.push(cursor); cursor += w + gap; });
-    const totalW = cursor - gap + pad;
-    const heightPx = Math.ceil(fontPx * 1.35);
-    canvas.width = Math.max(1, Math.ceil(totalW * sc));
-    canvas.height = Math.max(1, Math.ceil(heightPx * sc));
-    x = canvas.getContext('2d', { willReadFrequently: true });
-    x.setTransform(sc, 0, 0, sc, 0, 0);
-    x.font = font;
-    x.fillStyle = '#fff';
-    x.strokeStyle = '#fff';
-    x.lineJoin = 'round';
-    x.lineWidth = fontPx * 0.03;                                       // a touch heavier than the font itself
-    const baseline = fontPx;
-    words.forEach((w, i) => { x.fillText(w, lefts[i], baseline); x.strokeText(w, lefts[i], baseline); });
-    const data = x.getImageData(0, 0, canvas.width, canvas.height).data;
-    const aw = canvas.width, ah = canvas.height;
-    let ink = 0;
-    for (let k = 3; k < data.length; k += 4) if (data[k] > 128) ink++;
-    const area = ink / (sc * sc);
-    const pitch = clamp(Math.sqrt(area / (1.15 * n)), 3, 14);         // a grid with a few more places than there are dots, where the letters are big enough
-    const xs = [], ys = [];
-    for (let gx = 0, col = 0; gx < totalW; gx += pitch, col++) {
-        const shift = (col & 1) ? pitch / 2 : 0;
-        const px = Math.min(aw - 1, (gx * sc) | 0);
-        for (let gy = shift; gy < heightPx; gy += pitch) {
-            const py = (gy * sc) | 0;
-            if (py >= ah) break;
-            if (data[(py * aw + px) * 4 + 3] > 128) { xs.push(gx); ys.push(gy); }
-        }
-    }
-    const count = xs.length;
-    if (!count) return null;
-    const order = new Uint32Array(count);
-    for (let i = 0; i < count; i++) order[i] = i;
-    for (let i = count - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; const t = order[i]; order[i] = order[j]; order[j] = t; }
-    const D = new Float32Array(n * 3);
-    const startX = -0.42 * W;                                          // the first word starts at the left of the screen
-    const jitter = Math.min(0.5, pitch * 0.12);
-    for (let i = 0; i < n; i++) {
-        const k = order[i % count];                                    // (shuffled, so with spare places some are simply left empty, evenly)
-        D[i * 3] = xs[k] - lefts[0] + startX + (rnd() - 0.5) * 2 * jitter;
-        D[i * 3 + 1] = baseline - capH / 2 - ys[k] + (rnd() - 0.5) * 2 * jitter;
-    }
-    return { D, lefts: lefts.map((l) => l - lefts[0]), widths, gap, fontPx, startX, gain: clamp((1.1 * count) / n, 0.2, 1), count };
 }
 
 /**
@@ -172,28 +107,27 @@ export function headlineLattice(title, stage) {
 }
 
 /**
- * E: the dots that are on-screen letters when the slide ends (about a third of them, at random) become the headline; the rest
- * stay dust. Returns the places (x, y in px from the centre, z = 1 for the dots that take part) and how bright each should be.
+ * E: a few thousand of the dots, picked at random, become the headline; the rest stay dust. Returns the places (x, y in px from the
+ * centre, z = 1 for the dots that take part) and how bright each should be.
  */
-export function buildHeadline({ title, stage, D, sEnd, n, W }) {
+export function buildHeadline({ title, stage, n }) {
     const rnd = seeded(29);
     const E = new Float32Array(n * 3);
     const lattice = headlineLattice(title, stage);
     if (!lattice) return { E, count: 0, gain: 1 };
     const M = lattice.xs.length;
-    const candidates = [];
-    for (let i = 0; i < n; i++) if (Math.abs(D[i * 3] - sEnd) < 0.45 * W) candidates.push(i);
-    const want = Math.min(candidates.length, Math.max(M * 3, 2400));
-    for (let i = 0; i < want; i++) { const j = i + ((rnd() * (candidates.length - i)) | 0); const t = candidates[i]; candidates[i] = candidates[j]; candidates[j] = t; }
+    const want = Math.min(Math.floor(n * 0.2), Math.max(M * 3, 2400));
     const order = new Uint32Array(M);
     for (let i = 0; i < M; i++) order[i] = i;
     for (let i = M - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; const t = order[i]; order[i] = order[j]; order[j] = t; }
-    for (let k = 0; k < want; k++) {
-        const i = candidates[k];
-        const m = order[k % M];
+    let count = 0;
+    for (let i = 0; i < n && count < want; i++) {
+        if (rnd() * n >= want * 1.04) continue;                  // each dot has the same chance of being picked
+        const m = order[count % M];
         E[i * 3] = lattice.xs[m] + (rnd() - 0.5) * 0.7;
         E[i * 3 + 1] = lattice.ys[m] + (rnd() - 0.5) * 0.7;
         E[i * 3 + 2] = 1;
+        count++;
     }
-    return { E, count: want, gain: want ? clamp((M * 1.5) / want, 0.2, 1) : 1 };
+    return { E, count, gain: count ? clamp((M * 1.5) / count, 0.2, 1) : 1 };
 }

@@ -1,11 +1,11 @@
 .edu {
   .edu-rows .edu-lead { max-width: 40rem; }
-  .edu-row { display: grid; gap: 32px; align-items: center; margin-top: 80px;
+  .edu-row { display: grid; gap: 32px; align-items: center; margin-top: 48px;
     @media (min-width: 600px) { grid-template-columns: 1fr 1fr; gap: 32px; }
-    @include edu-desktop { gap: 96px; margin-top: 104px; } }
+    @include edu-desktop { gap: 72px; margin-top: 32px; } }
   .edu-row__text { p { margin-top: 16px; max-width: 30rem; font-size: 16px; line-height: 1.55; color: $edu-muted; } }
   .edu-glass {
-    position: relative; display: flex; flex-direction: column; width: 100%; max-width: 496px; aspect-ratio: 1 / 1; padding: 28px; overflow: hidden;
+    position: relative; display: flex; flex-direction: column; width: 100%; max-width: 370px; aspect-ratio: 1 / 1; padding: 22px; overflow: hidden;
     border: 1px solid $edu-line; border-radius: $edu-radius;
     background: radial-gradient(80% 60% at 0% 0%, rgba(120, 90, 220, 0.26), transparent 60%), linear-gradient(160deg, rgba(40, 38, 62, 0.72), rgba(16, 16, 28, 0.94));
     @include edu-phone { max-width: 340px; padding: 22px; }

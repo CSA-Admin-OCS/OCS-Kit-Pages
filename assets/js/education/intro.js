@@ -1,31 +1,30 @@
-// The intro: the hero, a dotted ring with words in it, giant dotted letters and the headline are ONE continuous WebGL scene.
+// The intro: the hero, a dotted ring with words in it and the headline are ONE continuous WebGL scene.
 //
-// A wrapper about six screens tall holds a sticky, full-screen stage. In the stage: one canvas of about 64,000 particles (a single
+// A wrapper two and a half screens tall holds a sticky, full-screen stage. In the stage: one canvas of about 64,000 particles (a single
 // Points system), and HTML for the hero, the word in the middle of the ring and the final headline. The page scrolls natively; how
 // far through the wrapper it has scrolled is the progress p (0 to 1), which is damped each frame and passed to the shaders as one
 // uniform. Every particle's position, size and brightness, the camera, the background and the HTML layers are functions of that
 // number alone, so scrolling back up plays everything in reverse. The parts of the story are in intro/timeline.js.
 //
-//   starfield (the hero)  ->  galaxy vortex  ->  tilted ring  ->  giant letters  ->  the headline  ->  solid HTML text
+//   starfield (the hero)  ->  galaxy vortex  ->  tilted ring (with words in it)  ->  the headline  ->  solid HTML text
 //
 // Off screen the loop stops. With reduced motion, or without WebGL2, the stage is a static hero over a still picture.
 import { clamp, ease, isPhone, lerp, reducedMotion, seg } from './util.js';
 import { T } from './intro/timeline.js';
 import { fragmentSource, gradFragmentSource, gradVertexSource, vertexSource } from './intro/shaders.js';
-import { buildBase, buildHeadline, buildLetters } from './intro/targets.js';
+import { buildBase, buildHeadline } from './intro/targets.js';
 import { drawFallbackRing } from './intro/fallback.js';
 import { scrollToY } from './motion.js';
 
 const DAMPING = 0.1;                                          // the share of the gap between the scroll and the scene closed each frame (at 60fps)
 const FOV = (22 * Math.PI) / 180;                              // a long lens: the ring keeps its shape instead of ballooning toward the camera
-const GIANT = ['Learn.', 'Code.', 'Submit.', 'Grow.'];        // the giant letters: one sentence, one word after another
 const STILL_P = 0.42;                                         // the frame shown when the scene is still: the ring
-const TOUR_P = 0.31;                                          // "Take the tour" scrolls here: the ring, with its first word
+const TOUR_P = 0.30;                                          // "Take the tour" scrolls here: the ring, with its first word
 
 // the camera over the whole scroll: how far away, how much it tilts up, how much it turns; [progress, value] pairs, eased between
-const CAM = [[0, 0.88], [0.10, 1.0], [0.20, 1.40], [0.30, 1.32], [0.60, 1.22], [0.69, 1.0], [1, 1.0]];
-const PITCH = [[0, 0], [0.10, 0], [0.30, 0.20], [0.52, 0.10], [0.69, 0], [1, 0]];
-const YAW = [[0, 0], [0.10, 0], [0.20, -0.16], [0.40, 0.12], [0.60, -0.05], [0.69, 0], [1, 0]];
+const CAM = [[0, 0.88], [0.07, 1.0], [0.17, 1.40], [0.27, 1.32], [0.73, 1.22], [0.83, 1.0], [1, 1.0]];
+const PITCH = [[0, 0], [0.07, 0], [0.27, 0.20], [0.55, 0.10], [0.83, 0], [1, 0]];
+const YAW = [[0, 0], [0.07, 0], [0.17, -0.16], [0.40, 0.12], [0.70, -0.05], [0.83, 0], [1, 0]];
 const HERO_TOP = [28, 26, 46];                                // the hero's indigo gradient...
 const HERO_BOT = [42, 37, 64];
 const PAGE = [14, 14, 23];                                    // ...fades to the page's near-black
@@ -58,7 +57,7 @@ function createScene(gl, n) {
     const dots = link(vertexSource, fragmentSource);
     const back = link(gradVertexSource, gradFragmentSource);
     const u = {};
-    ['uProj', 'uView', 'uP', 'uTime', 'uDpr', 'uFlat', 'uHeroCam', 'uHalf', 'uTan', 'uGalR', 'uGal', 'uTiltG', 'uRing', 'uBand', 'uSpin', 'uTilt', 'uLift', 'uSlide', 'uSwirl', 'uLetGain', 'uHeadGain']
+    ['uProj', 'uView', 'uP', 'uTime', 'uDpr', 'uFlat', 'uHeroCam', 'uHalf', 'uTan', 'uGalR', 'uGal', 'uTiltG', 'uRing', 'uBand', 'uSpin', 'uTilt', 'uLift', 'uSwirl', 'uHeadGain']
         .forEach((name) => { u[name] = gl.getUniformLocation(dots, name); });
     const ub = { top: gl.getUniformLocation(back, 'uTop'), bot: gl.getUniformLocation(back, 'uBot'), res: gl.getUniformLocation(back, 'uRes') };
 
@@ -76,16 +75,15 @@ function createScene(gl, n) {
     attribute(0, base.A, 3);
     attribute(1, base.B, 3);
     attribute(2, base.C, 3);
-    const bufferD = attribute(3, new Float32Array(n * 3), 3);
-    const bufferE = attribute(4, new Float32Array(n * 3), 3);
-    attribute(5, base.R, 4);
+    const bufferE = attribute(3, new Float32Array(n * 3), 3);
+    attribute(4, base.R, 4);
     gl.bindVertexArray(null);
     const emptyVao = gl.createVertexArray();
 
     const proj = new Float32Array(16);
     const view = new Float32Array(16);
     const size = { w: 1, h: 1, dpr: 1, flat: 1 };
-    const state = { slide: 0, letGain: 1, headGain: 1 };
+    const state = { headGain: 1 };
 
     return {
         state,
@@ -100,9 +98,7 @@ function createScene(gl, n) {
             proj[11] = -1;
             proj[14] = (2 * far * near) / (near - far);
         },
-        setTargets(D, E) {
-            gl.bindBuffer(gl.ARRAY_BUFFER, bufferD);
-            gl.bufferData(gl.ARRAY_BUFFER, D, gl.STATIC_DRAW);
+        setTargets(E) {
             gl.bindBuffer(gl.ARRAY_BUFFER, bufferE);
             gl.bufferData(gl.ARRAY_BUFFER, E, gl.STATIC_DRAW);
         },
@@ -146,12 +142,10 @@ function createScene(gl, n) {
             gl.uniform1f(u.uTiltG, 0.62);
             gl.uniform1f(u.uRing, 0.60 * w);
             gl.uniform1f(u.uBand, 0.22 * 0.60 * w);
-            gl.uniform1f(u.uSpin, 0.5 + (p - 0.2) * 4);
+            gl.uniform1f(u.uSpin, 0.5 + (p - 0.17) * 4);
             gl.uniform1f(u.uTilt, 0.40);
             gl.uniform1f(u.uLift, 0.07 * h);
-            gl.uniform1f(u.uSlide, state.slide);
             gl.uniform1f(u.uSwirl, 0.14 * Math.min(w, h));
-            gl.uniform1f(u.uLetGain, state.letGain);
             gl.uniform1f(u.uHeadGain, state.headGain);
             gl.drawArrays(gl.POINTS, 0, n);
         },
@@ -188,15 +182,9 @@ export function initIntro(root) {
     // ---------------------------------------------------------------- sizes and the scroll range
     let W = 0, H = 0, dpr = 1;
     let top = 0, range = 1;                                     // where the wrapper starts, and how far the page scrolls while the stage is held
-    let slideWin = new Float32Array(0), slideDist = new Float32Array(0);
     const measure = () => {
         top = wrap.getBoundingClientRect().top + window.scrollY;
         range = Math.max(1, wrap.offsetHeight - stage.offsetHeight);
-    };
-    const slideAt = (p) => {
-        let s = 0;
-        for (let i = 0; i < slideDist.length; i++) s += slideDist[i] * ease(seg(p, slideWin[i * 2], slideWin[i * 2 + 1]));
-        return s;
     };
     const size = () => {
         W = canvas.clientWidth; H = canvas.clientHeight;
@@ -205,29 +193,10 @@ export function initIntro(root) {
         canvas.height = Math.round(H * dpr);
         scene.resize(W, H, dpr);
     };
-    // the giant letters and the headline are read from real text, so they are made again when the window or the fonts change
+    // the headline is read from real text, so it is made again when the window or the fonts change
     const readText = () => {
-        const letters = buildLetters({ words: GIANT, family, weight: 800, W, H, n });
-        if (!letters) return;
-        const count = letters.lefts.length;
-        slideDist = new Float32Array(count);
-        slideWin = new Float32Array(count * 2);
-        let total = 0;
-        for (let i = 0; i < count; i++) {
-            // each word's window moves the row up to the next word; the last stops with its tail still on screen
-            slideDist[i] = i < count - 1 ? letters.lefts[i + 1] - letters.lefts[i] : Math.max(0.2 * W, letters.widths[i] - 0.54 * W);
-            total += slideDist[i];
-        }
-        let t = T.slide[0];
-        for (let i = 0; i < count; i++) {
-            const span = (T.slide[1] - T.slide[0]) * slideDist[i] / total;
-            slideWin[i * 2] = t;
-            slideWin[i * 2 + 1] = t + span;
-            t += span;
-        }
-        const head = buildHeadline({ title, stage, D: letters.D, sEnd: total, n, W });
-        scene.setTargets(letters.D, head.E);
-        scene.state.letGain = letters.gain;
+        const head = buildHeadline({ title, stage, n });
+        scene.setTargets(head.E);
         scene.state.headGain = head.gain;
     };
 
@@ -243,10 +212,11 @@ export function initIntro(root) {
     };
     [hero, title, ...words].forEach((el) => { el._o = -1; el._y = 0; });
     const overlay = (p) => {
-        const h = 1 - ease(seg(p, 0.012, 0.085));                // the hero fades up and out
+        const h = 1 - ease(seg(p, 0.008, 0.065));                // the hero fades up and out
         layer(hero, h, -70 * (1 - h), false);
-        for (let i = 0; i < words.length; i++) {                 // one word at a time in the ring, each crossfading with a slight rise
-            const start = T.words[0] - 0.03 + i * 0.085, end = start + 0.115;
+        const turn = (T.words[1] - T.words[0]) / words.length;    // one word at a time in the ring, each crossfading with a slight rise
+        for (let i = 0; i < words.length; i++) {
+            const start = T.words[0] - 0.025 + i * turn, end = start + turn + 0.05;
             const o = ease(seg(p, start, start + 0.03)) * (1 - ease(seg(p, end - 0.03, end)));
             layer(words[i], o, lerp(18, -18, seg(p, start, end)), true);
         }
@@ -257,7 +227,6 @@ export function initIntro(root) {
     let smoothed = 0, last = 0, raf = 0, visible = true;
     const target = () => clamp((window.scrollY - top) / range, 0, 1);
     const render = (p, now) => {
-        scene.state.slide = slideAt(p);
         scene.draw(p, p, now / 1000);
         overlay(p);
     };

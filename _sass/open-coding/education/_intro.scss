@@ -1,6 +1,6 @@
-// The intro: the hero, a dotted ring with words in it and the headline are ONE scene. A single WebGL canvas
-// of particles sits in a sticky stage; the wrapper around it is two and a half screens tall, and how far you have scrolled through
-// the wrapper drives every particle (see intro.js). Without WebGL, or with reduced motion, it is a static hero over a still frame.
+// The intro: the hero and the dotted ring it turns into are ONE scene. A single WebGL canvas of particles sits in a sticky stage; the
+// wrapper around it is about two screens tall, and how far you have scrolled through the wrapper drives every particle (see
+// intro.js). Without WebGL, or with reduced motion, it is a static hero over a still frame.
 .edu {
   .edu-intro { position: relative; background: $edu-bg; }
   .edu-intro__stage { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(165deg, $edu-hero-a 0%, $edu-hero-b 100%); }
@@ -9,24 +9,13 @@
     position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
     min-height: 100vh; min-height: 100svh; padding: 120px 24px 150px; text-align: center;
   }
-  .edu-intro__words { display: none; }
-  .edu-intro__title { margin: 0; padding: 96px 24px 40px; text-align: center; background: $edu-bg; }
 
   // a still frame of the scene behind the hero (reduced motion, or a browser that cannot run the scene)
-  .edu-intro.is-still .edu-intro__gl { display: block; height: 100vh; height: 100svh; }
+  .edu-intro.is-still .edu-intro__gl { display: block; }
 
   // live: the stage is held in place for the whole wrapper
-  .edu-intro.is-live { height: 260vh; height: 260lvh; }
+  .edu-intro.is-live { height: 220vh; height: 220lvh; }
   .edu-intro.is-live .edu-intro__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; }
   .edu-intro.is-live .edu-intro__gl { display: block; }
   .edu-intro.is-live .edu-intro__hero { position: absolute; top: 0; left: 0; right: 0; bottom: 0; min-height: 0; will-change: transform, opacity; }
-  .edu-intro.is-live .edu-intro__words { display: block; position: absolute; left: 0; right: 0; top: 50%; height: 0; margin: 0; pointer-events: none; }
-  .edu-intro.is-live .edu-intro__words span {
-    position: absolute; left: 0; right: 0; top: 0; padding: 0 24px; text-align: center; color: #fff; opacity: 0; visibility: hidden;
-    font-size: #{"clamp(30px, 4vw, 60px)"}; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; transform: translate3d(0, -50%, 0); will-change: transform, opacity;
-  }
-  .edu-intro.is-live .edu-intro__title {
-    position: absolute; left: 0; right: 0; top: 50%; padding: 0 24px; background: none; opacity: 0; transform: translateY(-50%);
-    font-size: #{"clamp(30px, 4.6vw, 64px)"}; line-height: 1.12; will-change: opacity;
-  }
 }

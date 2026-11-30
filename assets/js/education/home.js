@@ -3,8 +3,8 @@ import { initMotion, motion } from './motion.js';
 import { initNav } from './nav.js';
 import { initReveal } from './reveal.js';
 import { initRole } from './role.js';
-import { initStars } from './starfield.js';
-import { initScene } from './scene.js';
+import { initIntro } from './intro.js';
+import { initShowcase } from './showcase.js';
 import { initAccordion } from './accordion.js';
 import { initCloud } from './cloud.js';
 import { initCylinder } from './cylinder.js';
@@ -24,13 +24,13 @@ function align() {
 if (root) {
     root.classList.add('is-js');
     align();
-    await initMotion();                                           // smooth scroll + scroll-linked animation (not for reduced motion)
+    await initMotion();                                           // GSAP + ScrollTrigger for the carousel, reveals and cloud (not for reduced motion)
     if (motion.ready) root.classList.add('is-gsap');
     let timer = 0;
     window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(align, 150); });
     initNav(root);
-    initStars(root);
-    initScene(root);                                              // the pin comes before everything below it, so it is created first
+    initIntro(root);                                              // the WebGL scene: hero, ring, words and headline
+    initShowcase(root);                                           // the pinned carousel comes right after it
     initAccordion(root);
     initCloud(root);
     initCylinder(root);

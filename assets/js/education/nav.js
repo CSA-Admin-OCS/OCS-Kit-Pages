@@ -1,7 +1,5 @@
 // Navigation: the bar turns solid once you scroll, the desktop mega-menus open on hover or click, and on phones the
 // hamburger opens a full-screen panel.
-import { motion, scrollTo } from './motion.js';
-
 export function initNav(root) {
     const nav = root.querySelector('[data-edu-nav]');
     if (!nav) return;
@@ -39,7 +37,6 @@ export function initNav(root) {
         drawer.classList.toggle('is-open', open);
         burger.setAttribute('aria-expanded', String(open));
         document.documentElement.style.overflow = open ? 'hidden' : '';
-        if (motion.lenis) { if (open) motion.lenis.stop(); else motion.lenis.start(); }     // the page behind the menu must not scroll
         if (open) close.focus(); else burger.focus({ preventScroll: true });
     };
     burger.addEventListener('click', () => setDrawer(true));
@@ -59,14 +56,4 @@ export function initNav(root) {
         if (drawer.classList.contains('is-open')) setDrawer(false);
     });
     window.matchMedia('(min-width: 1100px)').addEventListener('change', () => { if (drawer.classList.contains('is-open')) setDrawer(false); });
-
-    // "Take the tour" scrolls to the pinned scene
-    root.querySelectorAll('a[href="#tour"]').forEach((link) => {
-        link.addEventListener('click', (event) => {
-            const target = document.getElementById('tour');
-            if (!target) return;
-            event.preventDefault();
-            scrollTo(target, { duration: 1.6 });
-        });
-    });
 }

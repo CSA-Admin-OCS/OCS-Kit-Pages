@@ -6,68 +6,60 @@ component), styles in `_sass/open-coding/education/` (one partial per component,
 
 | Module | What it does |
 | --- | --- |
+| `intro.js` + `intro/` | The intro: the hero, a dotted ring, giant dotted letters and the headline as ONE WebGL2 scene (see below). |
+| `showcase.js` | The Student / Teacher / Admin carousel: its stage is pinned and vertical scroll becomes horizontal travel, snapping to each card. |
+| `motion.js` | Loads GSAP and ScrollTrigger (for the carousel, the reveals and the cloud). Does nothing for reduced motion. |
 | `nav.js` | The bar turns solid on scroll, desktop mega-menus open on hover or click, the full-screen menu on phones and tablets. |
 | `role.js` | Asks the backend who is signed in (`GET /api/id`). Greets them, points the main button at their toolkit (student `/student`, teacher `/teacher`, admin `/admin/`) and marks the carousel card that shows their view. Signed out, it changes nothing. |
-| `motion.js` | The motion engine: Lenis (smooth scrolling) driven by GSAP's ticker, plus GSAP and ScrollTrigger. Every module that scrubs or pins something reads it from here. Does nothing for reduced motion. |
-| `starfield.js` | The hero's stars: three depths, a drift of denser stars, a slow twinkle, a little parallax. |
-| `scene.js` | The pinned scene: ring, giant words, headline, carousel (see below). |
 | `accordion.js` | One open row at a time; the demo window is shown beside the list on desktop and inside the row on phones. |
 | `cloud.js`, `cylinder.js` | The dotted swirl (turns a quarter turn by scroll progress and drifts slower than the text) and the rotating stack of dotted rings. |
 | `sound.js` | A soft ambient pad from the Web Audio API. Off until you press the button. |
 | `reveal.js` | Scroll-linked fade-up (24px, 0.08s stagger) for anything marked `data-reveal`. |
-| `util.js` | Small helpers (easing, canvas sizing, run-only-while-visible). |
+| `util.js` | Small helpers (easing, seeded random numbers, canvas sizing, run-only-while-visible). |
 
-## Scrolling
+## The intro (`intro.js`, `intro/`)
 
-Smooth scrolling is [Lenis](https://github.com/darkroomengineering/lenis) (wheel and touch), driven by `gsap.ticker`
-and feeding `ScrollTrigger.update`, so every scroll-linked animation follows the smoothed position. The pinned scene, the
-cloud and its parallax are scrubbed ScrollTriggers (`scrub: 1`) and play backwards when you scroll back up; there are no one-shot
-triggers inside the pinned scene. Text reveals (`reveal.js`) start when an element crosses 85% of the screen height, stagger by
-0.08s, and run back when it is scrolled back below that line, so nothing stays half-faded. `ScrollTrigger.refresh()` runs once
-the fonts and then the images have loaded.
+One continuous particle scene, not separate sections. A wrapper about 650vh tall (`.edu-intro.is-live`) holds a `position: sticky; top: 0; height: 100lvh`
+stage. In the stage: one full-viewport WebGL2 canvas of about 64,000 particles (40,000 on phones) drawn as a single `Points` system, plus HTML for the
+hero (headline and email form), the word in the middle of the ring, and the final headline. The page scrolls natively. How far through the wrapper it
+has scrolled is the progress `p` (0 to 1); each frame it is damped (`smoothed += (p - smoothed) * 0.1`, `DAMPING` at the top of `intro.js`) and passed
+to the shaders as one uniform. The particles, the camera, the background gradient and the HTML layers are all functions of that one number, so scrolling
+back up plays everything in reverse.
 
-**To tune how the scroll feels, change `GLIDE` at the top of `motion.js`** (the share of the remaining distance covered each
-frame). 0.11 stops about 0.85s after the wheel does; 0.09 takes about 1.1s and feels floaty, 0.14 about 0.65s. Raise it if it
-still drifts too long, lower it toward 0.09 if it feels twitchy.
-
-With reduced motion (or if the vendor file fails to load) none of this starts: the page scrolls natively, the scene is a plain
-stacked section, the carousel is a swipeable row, and nothing is left hidden.
-
-## The pinned scene
-
-One stage is pinned (`pin: true`, `pinSpacing: true`) for **740%** of a screen height, and three scrubbed triggers share it,
-one after another. `LEN` and `PH` at the top of `scene.js` are the numbers to change.
-
-| Part | Length | What happens |
+| Progress | What you see | Where it is set |
 | --- | --- | --- |
-| Ring and words | 450% | ONE master timeline, 0 to 1. **0 to .25** the ring turns and tilts, its dots spreading a little. **.25 to .40** the ring dissolves and the centre phrase fades out. **.40 to .85** four giant dot-filled phrases slide across one after another, each easing in and out. **.85 to 1** the last phrase's dots drift into the shapes of the headline's letters, hold a beat as dotted text, then cross-fade into the headline's solid white text. |
-| Settle | 40% | The headline moves to the top and the carousel arrives under it. |
-| Cards | 250% | Vertical scroll becomes horizontal travel across the cards, snapping to each one (`snap: 1 / (cards - 1)`, 0.4s, `power2.inOut`). The active card is full size and opaque, the others are 94% size and 50% opaque. The "1 / 3" counter and the arrows follow the same position, and the arrows scroll the page to the matching spot. |
+| 0 to .10 | Dense starfield (the same particles); the hero text fades up and out | `overlay()` in `intro.js` |
+| .10 to .30 | The stars swirl into a galaxy vortex, then settle into a tilted ring (stacked rows on a wide cylinder, sparse vertical connector lines, an outline on the floor), with a slow camera dolly and tilt | `CAM`, `PITCH`, `YAW` in `intro.js` |
+| .30 to .60 | The ring turns slowly; a word in the middle (HTML, bright white) cycles through four, each crossfading with a slight rise | `overlay()` |
+| .60 to .69 | The ring's dots morph into giant letters | `T.letters` |
+| .68 to .85 | The letters slide across, one word after another (only two or three letters on screen, cropped at the edges); dots condense into letters as they come in and break into dust as they leave | `T.slide`, `slideAt()` |
+| .85 to 1 | The dots condense into the headline, then give way to its solid white HTML text as the stage is released into the page | `T.head`, `T.text`, `T.dotsOut` |
 
-The canvas draws as a pure function of the master timeline's progress (`ringTl.progress()`), once per tick and only while the
-stage is near the screen and the progress has changed, so it has no clock of its own and reverses exactly. It never renders
-more than 2 device pixels per pixel. The other canvases (stars, cylinder) stop while they are off screen.
+Every part of that story is a number in `intro/timeline.js`. The five resting places of every dot are the shader's attributes: A starfield, B galaxy,
+C ring (made once, `buildBase()`), D giant letters and E headline (read from real text, so remade when the window or the fonts change: `buildLetters()`,
+`buildHeadline()` in `intro/targets.js`). D is the words in `GIANT` written in a heavy font into a hidden canvas and sampled on a staggered dot grid.
+E is read from the page's own headline, letter by letter, so the dots land exactly on the text that fades in over them. The vertex shader
+(`intro/shaders.js`) mixes between the places with a smoothstep per transition, staggered per dot, adds a little curl while a dot travels, and sets size
+(about 1 to 3px, larger when near) and brightness from the same mix; the fragment shader draws a soft round dot, additively. A few percent are bright.
 
-The words are `PHRASES`. They sit in one row a `GAP` apart; the row moves one phrase further in each phrase's own window of the
-timeline, so the phrases follow one another at an even pace. Dots condense into letters as they enter on the right and
-break up into dust as they leave on the left.
+Quality: the canvas never renders more than 2 device pixels per pixel; the loop stops while the wrapper is off screen or the tab is hidden; nothing is
+allocated per frame (typed arrays are reused). With reduced motion the stage is a static hero over a still frame of the scene; without WebGL2 (or if
+the context is lost) it is the same over a still dotted ring drawn with the 2D canvas (`intro/fallback.js`).
 
-The last phrase stops with its tail on screen, and those dots become the headline. Where each letter of the headline sits is read
-from the page itself (a hidden copy of the headline, letter by letter, in `headlinePoints()`), so the dots land exactly on the
-text that fades in over them, on one line or wrapped on a phone. `HEAD` at the top of `scene.js` sets the timing inside the last
-phase (drift, hold, cross-fade). If the headline can't be read, it comes into focus instead (a fade with a slight blur) and the
-last phrase slides out.
+## The carousel (`showcase.js`)
 
-To make the whole section longer or shorter, change `LEN`. Changing `PH` moves the four stages inside the master timeline.
+Its stage is pinned (GSAP ScrollTrigger on the native scroll) for 250% of a screen height; vertical scroll becomes horizontal travel with
+`snap: 1 / (cards - 1)`, 0.4s, `power2.inOut`. The active card is full size and opaque, the others 94% and 50%. The "1 / 3" counter and the arrows follow the
+same position, and the arrows scroll the page to the matching spot.
 
 ## Rebuilding the motion bundle
 
-`../vendor/education-motion.js` is GSAP 3.15.1, ScrollTrigger and Lenis 1.3.29 bundled into one file (entry: `vendor.src.js`),
-so the site needs no CDN. GSAP is under its [standard no-charge licence](https://gsap.com/standard-license) (its notice is kept
-in the bundle); Lenis is MIT. To rebuild, run this in a scratch folder (not inside the site) so `node_modules` stays out of the repo:
+`../vendor/education-motion.js` is GSAP 3.15.1 with ScrollTrigger in one file (entry: `vendor.src.js`), so the site needs no CDN. GSAP is under its
+[standard no-charge licence](https://gsap.com/standard-license) (its notice is kept in the bundle). The intro itself uses no library: it is raw WebGL2.
+To rebuild, run this in a scratch folder (not inside the site) so `node_modules` stays out of the repo:
 
 ```bash
-npm install gsap@3.15.1 lenis@1.3.29 esbuild
+npm install gsap@3.15.1 esbuild
 NODE_PATH=$PWD/node_modules ./node_modules/.bin/esbuild /path/to/assets/js/education/vendor.src.js \
   --bundle --format=esm --minify --target=es2020 --outfile=/path/to/assets/js/vendor/education-motion.js
 ```

@@ -30,7 +30,7 @@ search_exclude: true
 <div role="tabpanel" id="biz-panel-signup" aria-labelledby="biz-tab-signup" data-login-panel="signup" hidden>
 <form class="ocs__biz-form" data-login-form="signup" novalidate>
 <label class="ocs__biz-field">Your name<input type="text" name="name" autocomplete="name" required minlength="2"></label>
-<label class="ocs__biz-field">Username<input type="text" name="uid" autocomplete="username" required minlength="2"><span class="ocs__biz-hint">This server checks it against GitHub, so use your GitHub username.</span></label>
+<label class="ocs__biz-field">Username<input type="text" name="uid" autocomplete="username" required minlength="2" maxlength="39" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{1,38}"><span class="ocs__biz-hint">Any username: letters, digits, dots, dashes or underscores.</span></label>
 <label class="ocs__biz-field">Work email<input type="email" name="email" autocomplete="email" required></label>
 <label class="ocs__biz-field">Password<input type="password" name="password" autocomplete="new-password" required></label>
 <label class="ocs__biz-field">Confirm password<input type="password" name="confirm" autocomplete="new-password" required></label>

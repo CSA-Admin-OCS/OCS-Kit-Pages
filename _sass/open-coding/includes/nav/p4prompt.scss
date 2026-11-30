@@ -1,0 +1,28 @@
+// Converted from the <style> block in _includes/nav/p4prompt.html, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// _includes/nav/p4prompt.html now links /assets/css/includes/nav/p4prompt.css (compiled from this partial by assets/css/includes/nav/p4prompt.scss) at the spot the <style> block was.
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  justify-items: center;
+  align-items: center;
+}
+
+.grid-button {
+  padding: 15px 20px;
+  font-size: 16px;
+  background-color: #29AAFA;
+  color: white !important;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  width: 100%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    background-color: #1E90FF;
+    transform: translateY(-5px);
+  }
+}

@@ -1,0 +1,8 @@
+// Converted from the identical <style> blocks in assets/js/GameEnginev1.1/builder/GameBuilder.md, assets/js/GameEnginev1/builder/GameBuilder.md, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// Each of those files now links /assets/css/pages/game-builder.css (compiled from this partial by assets/css/pages/game-builder.scss) at the spot the <style> block was.
+
+/* Remove default page wrapper constraints for full-width layout */
+.page-content .wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}

@@ -5,56 +5,7 @@ permalink: /login
 search_exclude: true
 show_reading_time: false
 ---
-<style>
-    .submit-button {
-        width: 100%;
-        transition: all 0.3s ease;
-        position: relative;
-    }
-    .login-container {
-        display: flex;
-        /* Use flexbox for side-by-side layout */
-        justify-content: space-between;
-        /* Add space between the cards */
-        align-items: flex-start;
-        /* Align items to the top */
-        gap: 20px;
-        /* Add spacing between the cards */
-        flex-wrap: nowrap;
-        /* Prevent wrapping of the cards */
-    }
-
-    .login-card,
-    .signup-card {
-        flex: 1 1 calc(50% - 20px);
-        max-width: 45%;
-        box-sizing: border-box;
-        background: #1e1e1e;
-        border-radius: 15px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        padding: 20px;
-        color: white;
-        overflow: hidden;
-    }
-
-    .login-card h1 {
-        margin-bottom: 20px;
-    }
-
-    .signup-card h1 {
-        margin-bottom: 20px;
-    }
-
-    .form-group {
-        position: relative;
-        margin-bottom: 1.5rem;
-    }
-
-    input {
-        width: 100%;
-        box-sizing: border-box;
-    }
-</style>
+<link rel="stylesheet" href="{{ '/assets/css/pages/navigation/authentication/login.css' | relative_url }}">
 <br>
 <div class="login-container">
     <!-- Python Login Form -->

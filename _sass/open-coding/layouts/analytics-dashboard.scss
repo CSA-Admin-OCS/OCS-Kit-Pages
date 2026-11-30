@@ -1,0 +1,13 @@
+// Converted from the <style> block in _layouts/analytics-dashboard.html, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// _layouts/analytics-dashboard.html now links /assets/css/layouts/analytics-dashboard.css (compiled from this partial by assets/css/layouts/analytics-dashboard.scss) at the spot the <style> block was.
+
+.info-icon {
+  font-size: 0.875rem;
+  color: #60a5fa;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #3b82f6;
+  }
+}

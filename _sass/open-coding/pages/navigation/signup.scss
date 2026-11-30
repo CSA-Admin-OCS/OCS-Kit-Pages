@@ -1,0 +1,27 @@
+// Converted from the <style> block in navigation/signup.md, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// navigation/signup.md now links /assets/css/pages/navigation/signup.css (compiled from this partial by assets/css/pages/navigation/signup.scss) at the spot the <style> block was.
+
+.login-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  /* allows the cards to wrap onto the next line if the screen is too small */
+}
+
+.signup-card {
+  margin: auto;
+  margin-top: 0;
+  /* remove the top margin */
+  width: 45%;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 20px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  margin-bottom: 20px;
+  overflow-x: auto;
+  /* Enable horizontal scrolling */
+
+  h1 {
+    margin-bottom: 20px;
+  }
+}

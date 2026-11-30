@@ -1,0 +1,52 @@
+// Converted from the <style> block in navigation/authentication/login.md, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// navigation/authentication/login.md now links /assets/css/pages/navigation/authentication/login.css (compiled from this partial by assets/css/pages/navigation/authentication/login.scss) at the spot the <style> block was.
+
+.submit-button {
+  width: 100%;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.login-container {
+  display: flex;
+  /* Use flexbox for side-by-side layout */
+  justify-content: space-between;
+  /* Add space between the cards */
+  align-items: flex-start;
+  /* Align items to the top */
+  gap: 20px;
+  /* Add spacing between the cards */
+  flex-wrap: nowrap;
+  /* Prevent wrapping of the cards */
+}
+
+.login-card,
+.signup-card {
+  flex: 1 1 calc(50% - 20px);
+  max-width: 45%;
+  box-sizing: border-box;
+  background: #1e1e1e;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  color: white;
+  overflow: hidden;
+}
+
+.login-card h1 {
+  margin-bottom: 20px;
+}
+
+.signup-card h1 {
+  margin-bottom: 20px;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+}

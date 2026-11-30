@@ -1,0 +1,23 @@
+// Converted from the <style> block in _layouts/toolkit.html, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// _layouts/toolkit.html now links /assets/css/layouts/toolkit.css (compiled from this partial by assets/css/layouts/toolkit.scss) at the spot the <style> block was.
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+main.page-content > div.wrapper {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+
+main.page-content {
+  margin: 0;
+  padding: 0;
+}
+
+[x-cloak] {
+  /* basically it just hides the element until alpine loads bc alpine does the showing/hiding logic */
+  display: none !important;
+}

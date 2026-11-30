@@ -208,6 +208,32 @@ These shared classes are used by the RFID and Jarvis capstone documents:
 
 See [`elements/capstone`](elements/capstone).
 
+## Page and layout stylesheets
+
+CSS that used to be written inline in a `<style>` block, or in a standalone `.css` file, now lives in
+Sass partials. The page links the compiled file at the exact spot its `<style>` block used to be, so the
+cascade, the scope and the look are unchanged.
+
+| Partial folder | Holds the CSS of |
+| --- | --- |
+| `layouts/` | `_layouts/<name>.html` |
+| `includes/` | `_includes/<name>.html` |
+| `pages/` | a page (`.html` or `.md`) at the same path, e.g. `pages/navigation/signup.scss` for `navigation/signup.md` |
+| `stylesheets/` | the old standalone `.css` files, e.g. `stylesheets/login.scss` for `/assets/css/login.css` |
+
+Every partial has a tiny entry file at `assets/css/<same path>.scss` (front matter plus one `@import`).
+Jekyll compiles it to `assets/css/<same path>.css`, and the page links that:
+
+```html
+<link rel="stylesheet" href="{{ '/assets/css/layouts/toolkit.css' | relative_url }}">
+```
+
+- Edit the partial, not the entry file. A page that has several `<style>` blocks has one partial per block (`-1`, `-2`, ...).
+- Layouts that carried identical blocks share one partial (`layouts/fortunefinders`, `layouts/lessonbase`, `pages/game-builder`).
+- Values were kept exactly as they were written. When a page is restyled on purpose, move its colors onto the `--pref-*` tokens below.
+- Liquid does not run inside `_sass`, so a style that needs a Liquid value belongs in the entry file, which has front matter.
+- If a kit feature removes one of these stylesheets, list its entry file and its partial together in `kits/catalog.json` (as `marketEvents` does). Removing only one of them breaks the build with a dangling `@import`.
+
 ## Theme file reference
 
 `user-preferences.scss` defines the current user-selectable theme contract.

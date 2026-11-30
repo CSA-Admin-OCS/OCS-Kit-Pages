@@ -1,0 +1,132 @@
+// Converted from the identical <style> blocks in _layouts/fortunefinders.html, _layouts/fortunefindersBank.html, _layouts/fortunefindersCasino.html, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// Each of those files now links /assets/css/layouts/fortunefinders.css (compiled from this partial by assets/css/layouts/fortunefinders.scss) at the spot the <style> block was.
+
+.dropdown-item.locked {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+  color: #cccccc !important;
+
+  &::before {
+    content: "\f023";
+    font-family: "bootstrap-icons";
+    margin-right: 6px;
+    color: #cccccc;
+  }
+}
+
+.custom-navbar {
+  background-color: #1c1c1c;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  padding: 10px 20px;
+  margin-bottom: 20px;
+}
+
+.custom-navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+
+  &:hover {
+    color: #ff9800;
+  }
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-toggle {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 5px;
+
+  &:hover {
+    color: #ff9800;
+  }
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 5px;
+  padding: 10px 0;
+  min-width: 150px;
+  z-index: 9999;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-item {
+  display: block;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 20px;
+  font-size: 14px;
+
+  &:hover {
+    background-color: #ff9800;
+    color: #1c1c1c;
+  }
+}
+
+.ff-game-bar {
+  margin: 20px 0;
+  background-color: #1c1c1c;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.ff-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+.ff-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ff-title {
+  color: #ffffff;
+}
+
+.nav-balance {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  font-size: 16px;
+  gap: 6px;
+
+  i {
+    font-size: 20px;
+    color: #ff9800;
+  }
+}

@@ -569,7 +569,8 @@
         "_layouts/finance.html",
         "_layouts/fortunefindersBank.html",
         "_layouts/fortunefindersCasino.html",
-        "assets/css/marketEvents.css"
+        "assets/css/marketEvents.scss",
+        "_sass/open-coding/stylesheets/market-events.scss"
       ]
     },
     "resume": {

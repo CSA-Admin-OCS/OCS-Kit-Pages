@@ -1,0 +1,60 @@
+// Converted from assets/css/Aesthetihawk/tabs.css, a plain CSS file. The rules and their order are unchanged, so the page looks exactly as before.
+// assets/css/Aesthetihawk/tabs.scss compiles this partial to /assets/css/Aesthetihawk/tabs.css, the URL the .css file had.
+
+/* add underline on hover for non-active tabs */
+.tab-btn:not(.active):hover {
+  border-bottom-color: #d1d5db !important;
+}
+
+.tab-content {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  opacity: 1;
+  z-index: 0;
+
+  &.hidden {
+    display: none;
+  }
+
+  &.animating {
+    pointer-events: none;
+  }
+
+  &.slide-out-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  &.slide-out-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  &.slide-in-left {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  &.slide-in-right {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  &.active {
+    display: block;
+    opacity: 1;
+    transform: translateX(0);
+    z-index: 1;
+  }
+}
+
+/* sliding underline styles */
+#tab-underline {
+  will-change: left, width;
+  z-index: 2;
+}

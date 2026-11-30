@@ -38,7 +38,7 @@ html[data-edu-home] {
     margin-bottom: 24px;
     border: 1px solid $edu-line;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba($edu-ink, 0.03);
     button {
       padding: 10px 12px;
       border: 0;
@@ -49,7 +49,7 @@ html[data-edu-home] {
       cursor: pointer;
       transition: background 0.25s $edu-ease, color 0.25s;
       &:hover { color: $edu-ink; }
-      &[aria-selected="true"] { background: $edu-accent; color: #fff; }
+      &[aria-selected="true"] { background: $edu-accent; color: $edu-ink; }
     }
   }
 
@@ -63,15 +63,15 @@ html[data-edu-home] {
     input, select, textarea {
       width: 100%;
       padding: 12px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba($edu-ink, 0.2);
       border-radius: 14px;
-      background: rgba(52, 52, 70, 0.55);
+      background: rgba($edu-field, 0.55);
       color: $edu-ink;
       font: inherit;
       font-size: 16px;
       transition: border-color 0.25s;
       filter: none;                                     // the OCS text-input grammar adds a drop shadow to every input
-      &:focus-visible { outline: 0; border-color: rgba(255, 255, 255, 0.6); }
+      &:focus-visible { outline: 0; border-color: rgba($edu-ink, 0.6); }
       &:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus {
         -webkit-background-clip: border-box;
         -webkit-text-fill-color: $edu-ink;
@@ -85,9 +85,9 @@ html[data-edu-home] {
     border: 1px solid $edu-line;
     border-radius: 14px;
     font-size: 15px;
-    &[data-kind="bad"] { border-color: rgba(255, 120, 140, 0.6); background: rgba(255, 120, 140, 0.12); }
-    &[data-kind="good"] { border-color: rgba(120, 220, 180, 0.6); background: rgba(120, 220, 180, 0.12); }
-    &[data-kind="warn"] { border-color: rgba(255, 200, 110, 0.6); background: rgba(255, 200, 110, 0.12); }
+    &[data-kind="bad"] { border-color: rgba($edu-bad, 0.6); background: rgba($edu-bad, 0.12); }
+    &[data-kind="good"] { border-color: rgba($edu-good, 0.6); background: rgba($edu-good, 0.12); }
+    &[data-kind="warn"] { border-color: rgba($edu-warn, 0.6); background: rgba($edu-warn, 0.12); }
     a { text-decoration: underline; text-underline-offset: 3px; }
   }
   .edu-auth {

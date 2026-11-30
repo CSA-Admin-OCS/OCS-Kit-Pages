@@ -9,6 +9,10 @@ $edu-muted: rgba(237, 237, 243, 0.6);
 $edu-line: rgba(255, 255, 255, 0.12);
 $edu-accent: #5266eb;
 $edu-slate: #272735;
+$edu-field: #343446;          // form fields (inner pages: education/_page.scss)
+$edu-good: #78dcb4;           // result messages: done, warning, error
+$edu-warn: #ffc86e;
+$edu-bad: #ff788c;
 $edu-radius: 28px;
 $edu-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 $edu-font: "Inter", "Figtree", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -1,7 +1,6 @@
 {%- comment -%}
   The kit chooser on the OCS Vanilla home page: pick a kit and go to that kit's own website UI.
-  Business lives at /business/. Education and Vanilla get their own UI pages from the rest of the team;
-  until a page exists, its card says so. Styles: _sass/open-coding/kit-chooser.scss.
+  Business lives at /business/. Education lives at /education/. Vanilla is this page. Styles: _sass/open-coding/kit-chooser.scss.
 {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/assets/css/kit-chooser.css' | relative_url }}">
 <section class="ocs__kits" id="home-kits" aria-labelledby="ocs-kits-title">
@@ -20,10 +19,11 @@
 <p>For organizations: chat and posts, calendar, analytics, an AI assistant and resumes, under your own brand.</p>
 <span class="ocs__kits-go" aria-hidden="true">View the Business site &rarr;</span>
 </a>
-<article class="ocs__kits-card is-soon">
-<p class="ocs__kits-tag">In progress</p>
+<a class="ocs__kits-card is-link" href="{{ site.baseurl }}/education/">
+<p class="ocs__kits-tag">Open</p>
 <h3>Education</h3>
-<p>For classrooms: lessons, code runners, assignments and games. Its website is being designed.</p>
-</article>
+<p>For classrooms: lessons, code runners, assignments, games and a tutor, with a view for each of students, teachers and admins.</p>
+<span class="ocs__kits-go" aria-hidden="true">View the Education site &rarr;</span>
+</a>
 </div>
 </section>

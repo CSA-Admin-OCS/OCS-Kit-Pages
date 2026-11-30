@@ -1,0 +1,73 @@
+{%- capture edu_p1 -%}
+<div class="edu-demo" aria-hidden="true"><p class="edu-demo__bubble">How am I doing this week?</p>
+<div class="edu-demo__card edu-chart"><div class="edu-chart__head"><b>Lessons finished</b><span class="edu-chip">View in Analytics<svg class="edu-i"><use href="#edu-i-chev-r"/></svg></span></div>
+<div class="edu-chart__plot"><span class="edu-chart__max">12</span><div class="edu-chart__bars"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:78%"></i><i style="--h:100%"></i></div><span class="edu-chart__avg">avg.</span></div></div></div>
+{%- endcapture -%}
+{%- capture edu_p2 -%}
+<div class="edu-demo" aria-hidden="true"><p class="edu-demo__bubble">What is due next?</p>
+<div class="edu-demo__card edu-list"><ul>
+<li><div><b>Loops practice</b><small>Due Friday &middot; Period 3</small></div><svg class="edu-i"><use href="#edu-i-chev-r"/></svg></li>
+<li><div><b>Lab: build a game</b><small>Due Monday &middot; Period 3</small></div><svg class="edu-i"><use href="#edu-i-chev-r"/></svg></li>
+<li><div><b>Reading quiz</b><small>Due Wednesday &middot; Period 3</small></div><svg class="edu-i"><use href="#edu-i-chev-r"/></svg></li>
+</ul><div class="edu-list__foot"><i>Cancel</i><i class="is-blue">Open assignment</i></div></div></div>
+{%- endcapture -%}
+{%- capture edu_p3 -%}
+<div class="edu-demo" aria-hidden="true"><p class="edu-demo__bubble">Can I get a hall pass?</p>
+<div class="edu-demo__card edu-pass"><div class="edu-pass__head"><b>Hall pass</b><span class="edu-badge">Active</span></div>
+<p class="edu-pass__num">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4821</p>
+<div class="edu-pass__fields"><div><small>ROOM</small><b>&bull;&bull;&bull;</b></div><div><small>BACK BY</small><b>&bull;&bull;:&bull;&bull;</b></div></div>
+<div class="edu-pass__bar"><span>6 / 10 min</span><i><u style="width:60%"></u></i></div>
+<div class="edu-pass__foot"><i>Return now</i><i>Extend</i></div></div></div>
+{%- endcapture -%}
+{%- capture edu_p4 -%}
+<div class="edu-demo" aria-hidden="true"><p class="edu-demo__bubble">Hand in my sprint review</p>
+<div class="edu-demo__card edu-review"><div class="edu-review__head"><b>Sprint review</b><span class="edu-badge edu-badge--soft">Ready to submit</span></div>
+<p class="edu-review__n">92<sup>.5</sup></p>
+<dl><div><dt>Class</dt><dd>Period 3</dd></div><div><dt>Format</dt><dd>Code and notes</dd></div></dl>
+<div class="edu-review__foot"><i><svg class="edu-i"><use href="#edu-i-pencil"/></svg>Edit</i><i>Cancel</i><i class="is-blue">Submit<svg class="edu-i"><use href="#edu-i-chev-r"/></svg></i></div></div></div>
+{%- endcapture -%}
+{%- capture edu_p5 -%}
+<div class="edu-demo" aria-hidden="true"><p class="edu-demo__bubble">Remind me before things are due</p>
+<div class="edu-demo__card edu-rule"><span class="edu-badge edu-badge--soft">Every Friday</span>
+<p class="edu-rule__text">Remind me about unfinished assignments the day before they are due.</p>
+<div class="edu-rule__foot"><i>Cancel</i><i class="is-blue">Create reminder</i></div></div></div>
+{%- endcapture -%}
+<section class="edu-section edu-acc" id="help" data-acc>
+<div class="edu-wrap">
+<div class="edu-acc__head">
+<h2 class="edu-h2" data-reveal>Ask for what you need, and class gets easier</h2>
+<p class="edu-lead" data-reveal>Plain-language help across your whole classroom workspace.<sup><a href="#edu-notes" aria-label="Footnote 1">1</a></sup></p>
+</div>
+<div class="edu-acc__grid">
+<div class="edu-acc__list">
+<div class="edu-acc__item is-open" data-acc-item="1">
+<h3 class="edu-acc__h"><button type="button" class="edu-acc__btn" aria-expanded="true" aria-controls="edu-acc-1"><span>See how you are doing</span><span class="edu-round edu-round--sm" aria-hidden="true"><svg class="edu-i"><use href="#edu-i-chev"/></svg></span></button></h3>
+<div class="edu-acc__reveal" id="edu-acc-1" role="region"><div class="edu-acc__inner"><p class="edu-acc__desc">Check your progress across every lesson.</p><div class="edu-acc__mobile">{{ edu_p1 }}</div></div></div>
+</div>
+<div class="edu-acc__item" data-acc-item="2">
+<h3 class="edu-acc__h"><button type="button" class="edu-acc__btn" aria-expanded="false" aria-controls="edu-acc-2"><span>Find what is due next</span><span class="edu-round edu-round--sm" aria-hidden="true"><svg class="edu-i"><use href="#edu-i-chev"/></svg></span></button></h3>
+<div class="edu-acc__reveal" id="edu-acc-2" role="region"><div class="edu-acc__inner"><p class="edu-acc__desc">Open the next assignment in one step.</p><div class="edu-acc__mobile">{{ edu_p2 }}</div></div></div>
+</div>
+<div class="edu-acc__item" data-acc-item="3">
+<h3 class="edu-acc__h"><button type="button" class="edu-acc__btn" aria-expanded="false" aria-controls="edu-acc-3"><span>Get a hall pass</span><span class="edu-round edu-round--sm" aria-hidden="true"><svg class="edu-i"><use href="#edu-i-chev"/></svg></span></button></h3>
+<div class="edu-acc__reveal" id="edu-acc-3" role="region"><div class="edu-acc__inner"><p class="edu-acc__desc">Ask for a pass without leaving your seat.</p><div class="edu-acc__mobile">{{ edu_p3 }}</div></div></div>
+</div>
+<div class="edu-acc__item" data-acc-item="4">
+<h3 class="edu-acc__h"><button type="button" class="edu-acc__btn" aria-expanded="false" aria-controls="edu-acc-4"><span>Hand in your work</span><span class="edu-round edu-round--sm" aria-hidden="true"><svg class="edu-i"><use href="#edu-i-chev"/></svg></span></button></h3>
+<div class="edu-acc__reveal" id="edu-acc-4" role="region"><div class="edu-acc__inner"><p class="edu-acc__desc">Review it once, then submit with confidence.</p><div class="edu-acc__mobile">{{ edu_p4 }}</div></div></div>
+</div>
+<div class="edu-acc__item" data-acc-item="5">
+<h3 class="edu-acc__h"><button type="button" class="edu-acc__btn" aria-expanded="false" aria-controls="edu-acc-5"><span>Set a reminder</span><span class="edu-round edu-round--sm" aria-hidden="true"><svg class="edu-i"><use href="#edu-i-chev"/></svg></span></button></h3>
+<div class="edu-acc__reveal" id="edu-acc-5" role="region"><div class="edu-acc__inner"><p class="edu-acc__desc">Let the platform nudge you before deadlines.</p><div class="edu-acc__mobile">{{ edu_p5 }}</div></div></div>
+</div>
+</div>
+<div class="edu-acc__stage" aria-hidden="true">
+<div class="edu-acc__panel is-open" data-acc-panel="1">{{ edu_p1 }}</div>
+<div class="edu-acc__panel" data-acc-panel="2">{{ edu_p2 }}</div>
+<div class="edu-acc__panel" data-acc-panel="3">{{ edu_p3 }}</div>
+<div class="edu-acc__panel" data-acc-panel="4">{{ edu_p4 }}</div>
+<div class="edu-acc__panel" data-acc-panel="5">{{ edu_p5 }}</div>
+</div>
+</div>
+</div>
+</section>

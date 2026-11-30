@@ -1,0 +1,64 @@
+<section class="edu-scene" id="tour" data-scene aria-labelledby="edu-scene-title">
+<div class="edu-scene__pin" data-pin>
+<canvas class="edu-scene__canvas" aria-hidden="true" data-ring></canvas>
+<p class="edu-scene__phrase" data-phrase aria-hidden="true">Start a lesson</p>
+<p class="edu-sr">Start a lesson. Run your code. Hand in your work. Check your grade.</p>
+<div class="edu-scene__head" data-head>
+<h2 class="edu-h2" id="edu-scene-title">All of class, in one place.</h2>
+</div>
+<div class="edu-carousel" data-carousel>
+<ul class="edu-carousel__track" data-track>
+<li class="edu-card" data-card data-role="member" aria-label="Student view">
+<div class="edu-card__shot">
+<div class="edu-panel edu-chat">
+<div class="edu-chat__head"><span class="edu-chat__icon" aria-hidden="true">&gt;_</span><div><b>Tutor</b><small>Your class assistant</small></div></div>
+<p class="edu-chat__bubble">Can you explain recursion with a small example?</p>
+<p class="edu-chat__status">Writing an example&hellip;</p>
+<div class="edu-chat__input"><span>Ask anything</span><i aria-hidden="true"><svg class="edu-i"><use href="#edu-i-send"/></svg></i></div>
+</div>
+</div>
+<div class="edu-card__cap"><span class="edu-card__tag"><span>Student</span><em class="edu-card__you" data-you hidden>Your view</em></span><p>Get unstuck fast with a tutor that knows your lesson.</p></div>
+</li>
+<li class="edu-card" data-card data-role="staff" aria-label="Teacher view">
+<div class="edu-card__shot edu-card__shot--low">
+<div class="edu-panel edu-pick">
+<p class="edu-pick__q">Which assignment do you want to grade?</p>
+<ol class="edu-pick__list">
+<li class="is-on"><b>1</b><svg class="edu-i" aria-hidden="true"><use href="#edu-i-code"/></svg><span>Loops practice</span><em>24 in</em></li>
+<li><b>2</b><svg class="edu-i" aria-hidden="true"><use href="#edu-i-game"/></svg><span>Lab: build a game</span><em>19 in</em></li>
+<li><b>3</b><svg class="edu-i" aria-hidden="true"><use href="#edu-i-book"/></svg><span>Reading quiz</span><em>26 in</em></li>
+<li><b>4</b><svg class="edu-i" aria-hidden="true"><use href="#edu-i-layers"/></svg><span>Sprint review</span><em>12 in</em></li>
+</ol>
+<div class="edu-pick__foot"><span>Select an assignment</span><i>Cancel</i><i>Next</i></div>
+</div>
+</div>
+<div class="edu-card__cap"><span class="edu-card__tag"><span>Teacher</span><em class="edu-card__you" data-you hidden>Your view</em></span><p>Pick an assignment and grade it in seconds.</p></div>
+</li>
+<li class="edu-card" data-card data-role="admin" aria-label="Admin view">
+<div class="edu-card__shot edu-card__shot--low">
+<div class="edu-toast"><svg class="edu-i" aria-hidden="true"><use href="#edu-i-check"/></svg>Calendar is now on for everyone</div>
+<div class="edu-panel edu-stat">
+<div class="edu-stat__grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="edu-stat__who"><span class="edu-avatar" aria-hidden="true">S</span><span>Whole school</span></div>
+<p class="edu-stat__n">128<small>active students</small></p>
+<span class="edu-stat__btn">Manage users<svg class="edu-i" aria-hidden="true"><use href="#edu-i-chev-r"/></svg></span>
+</div>
+</div>
+<div class="edu-card__cap"><span class="edu-card__tag"><span>Admin</span><em class="edu-card__you" data-you hidden>Your view</em></span><p>Turn features on for the whole school with one switch.</p></div>
+</li>
+</ul>
+<div class="edu-carousel__foot">
+<form class="edu-pill edu-pill--sm" action="{{ site.baseurl }}/signup" method="get" data-signup>
+<label class="edu-sr" for="edu-email-tour">Your school email</label>
+<input id="edu-email-tour" type="email" name="email" placeholder="Your school email" autocomplete="email" required>
+<button type="submit" class="edu-btn edu-btn--primary">Create account</button>
+</form>
+<div class="edu-pager" role="group" aria-label="Choose a view">
+<span class="edu-pager__n" data-pager aria-live="polite">1 / 3</span>
+<button type="button" class="edu-round" data-prev aria-label="Previous view" disabled><svg class="edu-i" aria-hidden="true"><use href="#edu-i-arrow-l"/></svg></button>
+<button type="button" class="edu-round" data-next aria-label="Next view"><svg class="edu-i" aria-hidden="true"><use href="#edu-i-arrow"/></svg></button>
+</div>
+</div>
+</div>
+</div>
+</section>

@@ -1,0 +1,10 @@
+{%- capture edu_marquee -%}
+<li>Start a lesson</li><li>Run your code</li><li>Open an assignment</li><li>Hand in your work</li><li>Check a grade</li><li>Ask the tutor</li><li>Add an event</li><li>Play a game</li><li>Request a hall pass</li><li>Update your profile</li>
+{%- endcapture -%}
+<section class="edu-section edu-cloud" aria-label="Things you can do">
+<canvas class="edu-cloud__canvas" aria-hidden="true" data-cloud></canvas>
+<div class="edu-wrap"><p class="edu-cloud__text" data-reveal>Every part of class is<br>one plain request away.</p></div>
+<div class="edu-marquee" data-marquee aria-hidden="true">
+<ul class="edu-marquee__track">{{ edu_marquee }}{{ edu_marquee }}</ul>
+</div>
+</section>

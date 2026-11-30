@@ -1,0 +1,16 @@
+.edu {
+  .edu-cloud { padding-top: 96px; overflow: hidden; @include edu-desktop { padding-top: 120px; } }
+  .edu-cloud__canvas { position: absolute; top: 40px; left: 0; width: 100%; height: 520px; pointer-events: none; }
+  .edu-cloud .edu-wrap { position: relative; z-index: 1; display: flex; align-items: center; min-height: 500px; }
+  .edu-cloud__text { max-width: 22rem; font-size: 16px; line-height: 1.45; color: #fff; @include edu-desktop { font-size: 20px; } }
+  .edu-marquee {
+    position: relative; margin-top: 24px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .edu-marquee__track { display: flex; width: max-content; gap: 56px; padding-right: 56px; animation: edu-marquee 70s linear infinite;
+    li { white-space: nowrap; font-size: 16px; color: rgba(237, 237, 243, 0.75); } }
+  .edu-marquee:hover .edu-marquee__track { animation-play-state: paused; }
+}
+@keyframes edu-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .edu .edu-marquee__track { animation: none; } }

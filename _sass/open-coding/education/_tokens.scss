@@ -1,0 +1,22 @@
+// Education home: design tokens. A dark, premium look: a deep indigo hero, near-black sections, off-white text and one
+// accent colour (periwinkle) used for primary buttons only.
+$edu-hero-a: #1c1a2e;
+$edu-hero-b: #2a2540;
+$edu-bg: #0e0e17;
+$edu-bg-2: #141521;
+$edu-ink: #ededf3;
+$edu-muted: rgba(237, 237, 243, 0.6);
+$edu-line: rgba(255, 255, 255, 0.12);
+$edu-accent: #5266eb;
+$edu-slate: #272735;
+$edu-radius: 28px;
+$edu-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+$edu-font: "Inter", "Figtree", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif;
+$edu-mobile: 760px;
+$edu-desktop: 1100px;
+
+@mixin edu-mobile { @media (max-width: #{$edu-mobile}) { @content; } }
+@mixin edu-tablet-up { @media (min-width: #{$edu-mobile + 1}) { @content; } }
+@mixin edu-desktop { @media (min-width: #{$edu-desktop}) { @content; } }
+@mixin edu-phone { @media (max-width: 599px) { @content; } }
+@mixin edu-motion-ok { @media (prefers-reduced-motion: no-preference) { @content; } }

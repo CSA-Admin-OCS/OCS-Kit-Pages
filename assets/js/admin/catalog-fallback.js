@@ -56,7 +56,8 @@ export default {
       "name": "OCS Vanilla",
       "description": "Baseline site that can be handed to students: accounts, profile, blog and notebooks. Admins can add features later.",
       "features": [
-        "core"
+        "core",
+        "business-site"
       ],
       "roles": {
         "admin": {
@@ -116,7 +117,8 @@ export default {
         "social",
         "calendar",
         "analytics",
-        "resume"
+        "resume",
+        "business-site"
       ],
       "roles": {
         "admin": {
@@ -619,6 +621,23 @@ export default {
         "settings": [],
         "steps": [],
         "verify": "Open the examples pages."
+      }
+    },
+    "business-site": {
+      "name": "Public site and events",
+      "category": "general",
+      "labels": [
+        "user-content"
+      ],
+      "description": "Custom public site with scheduled event announcements and a recent-event photo gallery.",
+      "setup": {
+        "summary": "Uses the Flask backend for publishing and the Pages website for visitors.",
+        "settings": [],
+        "steps": [
+          "Sign in as a Flask Admin and open /admin/business-site/ on your website.",
+          "Set your site name and accent, then publish or schedule an event. Add public HTTPS photo URLs and image descriptions to show a finished event in the gallery."
+        ],
+        "verify": "Open /business-site/ while signed out and check the event stream."
       }
     }
   }

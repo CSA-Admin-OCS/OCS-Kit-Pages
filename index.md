@@ -12,6 +12,8 @@ Hi! My name is [Your Full Name]
 
 <!-- markdownlint-disable MD033 MD046 -->
 
+{% include kit/link.html url="/business-site/" text="Public site and events" class="ocs__btn" %}
+
 {% include sass-nav.html %}
 
 Hi! My name is [Your Full Name]

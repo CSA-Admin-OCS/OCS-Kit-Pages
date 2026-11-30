@@ -24,6 +24,7 @@ search_exclude: true
   </section>
 
   <div id="admin-gate-content" hidden>
+    <p>{% include kit/link.html url="/admin/business-site/" text="Edit public site and events" %}</p>
     <div class="ocs__admin-cards">
       <section class="ocs__card" aria-labelledby="kit-title">
         <h2 class="ocs__section-title" id="kit-title">Kit</h2>

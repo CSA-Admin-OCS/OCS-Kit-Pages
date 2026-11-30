@@ -5,6 +5,7 @@
 // Branding), and drives the side indicators and the gentle mouse parallax.
 // Anything not set yet keeps its placeholder. Styling is all in _sass/open-coding/business-home.scss.
 import { pythonURI } from '{{ site.baseurl }}/assets/js/api/config.js';
+import { track } from '{{ site.baseurl }}/assets/js/business/app.js';
 
 const KIT = 'business';
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -15,12 +16,21 @@ function currentKit() {
     return (window.OCS_KIT && window.OCS_KIT.state && window.OCS_KIT.state.kit) || null;
 }
 
+let counted = false;
+/** Tell Analytics this page was opened, once per page load. */
+function visited() {
+    if (counted) return;
+    counted = true;
+    track();
+}
+
 /** Show the Business home for the Business kit, the standard home for any other. */
 function chooseHome() {
     const home = $('#home-business');
     if (home && home.hasAttribute('data-forced')) {         // the page at /business/ always shows the Business site
         home.hidden = false;
         document.documentElement.setAttribute('data-brand-home', '');
+        visited();
         return;
     }
     const kit = currentKit();
@@ -31,6 +41,7 @@ function chooseHome() {
     if (home) home.hidden = !business;
     if (standard) standard.hidden = business;
     if (chooser) chooser.hidden = business;
+    if (business) visited();
     document.documentElement.toggleAttribute('data-brand-home', business);
 }
 

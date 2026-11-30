@@ -1,7 +1,7 @@
 {%- comment -%}
   Opens an inner page of the Business site: the pearl background, the same navigation as the home page,
   and a heading. Close it with business-page-foot.html. Parameters: title, eyebrow, lead, active
-  (home | profile | assistant | posts), script (a file in assets/js/business/ to run on the page).
+  (home | calendar | analytics | assistant | posts | resume | profile), wide (true for pages that need more room), script (a file in assets/js/business/ to run on the page).
   Styles: _sass/open-coding/business-inner.scss.
 {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/assets/css/business-inner.css' | relative_url }}">
@@ -15,8 +15,11 @@
 </a>
 <div class="ocs__pearl-links">
 <a href="{{ site.baseurl }}/business/"{% if include.active == "home" %} aria-current="page"{% endif %}>Home</a>
-<a href="{{ site.baseurl }}/business/assistant/"{% if include.active == "assistant" %} aria-current="page"{% endif %}>Assistant</a>
-<a href="{{ site.baseurl }}/business/posts/"{% if include.active == "posts" %} aria-current="page"{% endif %}>Posts</a>
+<a href="{{ site.baseurl }}/business/calendar/" data-feature="calendar"{% if include.active == "calendar" %} aria-current="page"{% endif %}>Calendar</a>
+<a href="{{ site.baseurl }}/business/analytics/" data-feature="analytics"{% if include.active == "analytics" %} aria-current="page"{% endif %}>Analytics</a>
+<a href="{{ site.baseurl }}/business/assistant/" data-feature="ai-chatbot"{% if include.active == "assistant" %} aria-current="page"{% endif %}>Assistant</a>
+<a href="{{ site.baseurl }}/business/posts/" data-feature="social"{% if include.active == "posts" %} aria-current="page"{% endif %}>Posts</a>
+<a href="{{ site.baseurl }}/business/resume/" data-feature="resume"{% if include.active == "resume" %} aria-current="page"{% endif %}>Resumes</a>
 <a href="{{ site.baseurl }}/business/profile/"{% if include.active == "profile" %} aria-current="page"{% endif %}>Profile</a>
 </div>
 <div class="ocs__pearl-actions">
@@ -24,7 +27,7 @@
 <a class="ocs__pearl-outline" href="{{ site.baseurl }}/signup" data-biz-action>Get started</a>
 </div>
 </header>
-<main class="ocs__biz-main">
+<main class="ocs__biz-main{% if include.wide %} is-wide{% endif %}">
 <div class="ocs__biz-head">
 <p class="ocs__pearl-eyebrow">{{ include.eyebrow }}</p>
 <h1 class="ocs__pearl-title">{{ include.title }}</h1>

@@ -328,7 +328,9 @@
         "_layouts/base_chatog.html",
         "assets/js/chatbot.js",
         "assets/api/gemini.js",
-        "assets/api/gemini-examples.js"
+        "assets/api/gemini-examples.js",
+        "navigation/business/assistant.md",
+        "assets/js/business/assistant.js"
       ]
     },
     "ai-grading": {
@@ -397,7 +399,9 @@
         "_includes/microblog_foundation.html",
         "_includes/inbox_foundation.html",
         "_includes/feedback_foundation.html",
-        "assets/api/microblog.js"
+        "assets/api/microblog.js",
+        "navigation/business/posts.md",
+        "assets/js/business/posts.js"
       ],
       "notes": "base.html only includes the microblog/inbox/feedback widgets when social is on; post comments (utterances) too."
     },
@@ -436,7 +440,9 @@
         "navigation/toolkit/calendar.md",
         "_layouts/calendar.html",
         "_includes/calendar.html",
-        "assets/js/pages/calendar/"
+        "assets/js/pages/calendar/",
+        "navigation/business/calendar.md",
+        "assets/js/business/calendar.js"
       ]
     },
     "analytics": {
@@ -494,7 +500,9 @@
         "_layouts/analytics-dashboard.html",
         "assets/js/ocs-analytics-dashboard.js",
         "assets/js/ocs-analytics-enhanced.js",
-        "assets/js/ocs-analytics-tracker.js"
+        "assets/js/ocs-analytics-tracker.js",
+        "navigation/business/analytics.md",
+        "assets/js/business/analytics.js"
       ],
       "notes": "head-custom.html only loads the analytics tracker when analytics is on."
     },
@@ -579,7 +587,10 @@
         ],
         "verify": "Create a resume from your profile."
       },
-      "pages": [],
+      "pages": [
+        "navigation/business/resume.md",
+        "assets/js/business/resume.js"
+      ],
       "notes": "Resume pages are served by the backends; the website has no resume pages yet."
     },
     "kasm": {

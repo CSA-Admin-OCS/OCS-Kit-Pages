@@ -68,6 +68,18 @@ async function showSession() {
     }
 }
 
-document.documentElement.setAttribute('data-brand-home', '');
-loadBrand();
-showSession();
+/** Record that the signed-in user opened this page (the Analytics usage view). Quiet when signed out or offline. */
+export async function track() {
+    if (!(await currentUser())) return;
+    let path = location.pathname;
+    if (BASE && path.startsWith(BASE)) path = path.slice(BASE.length);
+    api('/api/usage/track', { method: 'POST', body: JSON.stringify({ path: path || '/' }) });
+}
+
+/** Called once by each inner page: the page chrome, the brand, who is signed in, and the usage ping. */
+export function initShell() {
+    document.documentElement.setAttribute('data-brand-home', '');
+    loadBrand();
+    showSession();
+    track();
+}

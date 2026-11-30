@@ -1,0 +1,34 @@
+{%- comment -%}
+  Opens an inner page of the Business site: the pearl background, the same navigation as the home page,
+  and a heading. Close it with business-page-foot.html. Parameters: title, eyebrow, lead, active
+  (home | profile | assistant | posts), script (a file in assets/js/business/ to run on the page).
+  Styles: _sass/open-coding/business-inner.scss.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/css/business-inner.css' | relative_url }}">
+<script>document.documentElement.setAttribute('data-brand-home', '');</script>
+<div class="ocs__pearl ocs__pearl--inner" id="business-app">
+<header class="ocs__pearl-nav ocs__biz-nav">
+<a class="ocs__pearl-brand" href="{{ site.baseurl }}/business/">
+<img class="ocs__pearl-logo" data-brand="logo" alt="" hidden>
+<span data-brand-placeholder="logo" class="ocs__pearl-mark" aria-hidden="true"></span>
+<span data-brand="name">Your Organization</span>
+</a>
+<div class="ocs__pearl-links">
+<a href="{{ site.baseurl }}/business/"{% if include.active == "home" %} aria-current="page"{% endif %}>Home</a>
+<a href="{{ site.baseurl }}/business/assistant/"{% if include.active == "assistant" %} aria-current="page"{% endif %}>Assistant</a>
+<a href="{{ site.baseurl }}/business/posts/"{% if include.active == "posts" %} aria-current="page"{% endif %}>Posts</a>
+<a href="{{ site.baseurl }}/business/profile/"{% if include.active == "profile" %} aria-current="page"{% endif %}>Profile</a>
+</div>
+<div class="ocs__pearl-actions">
+<a class="ocs__pearl-textlink" href="{{ site.baseurl }}/login" data-biz-signin>Sign in</a>
+<a class="ocs__pearl-outline" href="{{ site.baseurl }}/signup" data-biz-action>Get started</a>
+</div>
+</header>
+<main class="ocs__biz-main">
+<div class="ocs__biz-head">
+<p class="ocs__pearl-eyebrow">{{ include.eyebrow }}</p>
+<h1 class="ocs__pearl-title">{{ include.title }}</h1>
+{%- if include.lead %}
+<p class="ocs__pearl-body">{{ include.lead }}</p>
+{%- endif %}
+</div>

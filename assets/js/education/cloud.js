@@ -1,12 +1,15 @@
-// A sparse swirl of white dots, taller than it is wide: dense in the middle, fading to the edges. It turns slowly and
-// drifts a little as the page scrolls.
-import { clamp, fitCanvas, gauss, isPhone, onResize, reducedMotion, seeded, whileVisible } from './util.js';
+// A sparse swirl of white dots, taller than it is wide: dense in the middle, fading to the edges. It turns by scroll progress
+// (a quarter turn, about 90 degrees, over the whole section) and drifts more slowly than the text beside it. It has no clock of
+// its own: it is redrawn only when the scroll-linked animation moves, so it costs nothing while you are not scrolling.
+import { motion } from './motion.js';
+import { fitCanvas, gauss, isPhone, onResize, seeded } from './util.js';
 
 export function initCloud(root) {
     const canvas = root.querySelector('[data-cloud]');
     if (!canvas) return;
     const section = canvas.closest('section');
     const rnd = seeded(23);
+    const state = { turn: 0 };                                    // radians, set from the scroll progress
     let ctx, W, H, dots = [];
 
     const build = () => {
@@ -20,28 +23,30 @@ export function initCloud(root) {
         });
     };
 
-    const draw = (time) => {
+    const draw = () => {
         ctx.clearRect(0, 0, W, H);
-        const rect = section.getBoundingClientRect();
-        const scroll = clamp((window.innerHeight - rect.top) / (window.innerHeight + rect.height));
         const radius = Math.min(H * 0.5, W * 0.46);
         const cx = W * (isPhone() ? 0.6 : 0.58);
         const cy = H * 0.5;
-        const turn = time * 0.05 + scroll * 1.2;
         ctx.fillStyle = '#fff';
         for (const d of dots) {
-            const a = d.theta + turn * (1.15 - d.r * 0.6);        // the middle turns faster than the edge
+            const a = d.theta + state.turn * (1 - 0.3 * d.r);      // the middle turns a little further than the edge
             const x = Math.cos(a) * d.r * 0.62;                    // 0.62: squeezed sideways, so the cloud is taller than wide
             const y = Math.sin(a) * d.r + d.lift;
             const fade = Math.pow(1 - d.r, 0.55);
             ctx.globalAlpha = d.alpha * (0.18 + 0.82 * fade);
             const s = d.size * (0.7 + 0.5 * fade);
-            ctx.fillRect(cx + x * radius - s / 2, cy + y * radius - s / 2 - scroll * 30, s, s);
+            ctx.fillRect(cx + x * radius - s / 2, cy + y * radius - s / 2, s, s);
         }
         ctx.globalAlpha = 1;
     };
 
-    const loop = whileVisible(section, draw);
-    onResize(canvas, () => { ({ ctx, w: W, h: H } = fitCanvas(canvas, 2)); build(); loop.redraw(); });
-    if (reducedMotion()) loop.redraw();
+    onResize(canvas, () => { ({ ctx, w: W, h: H } = fitCanvas(canvas, 2)); build(); draw(); });
+
+    if (!motion.ready) return;
+    const { gsap } = motion;
+    const scrub = { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1 };
+    gsap.to(state, { turn: Math.PI / 2, ease: 'none', onUpdate: draw, scrollTrigger: scrub });
+    // the canvas slides down a little while the page scrolls up, so it seems to move more slowly than the text: a parallax
+    gsap.fromTo(canvas, { y: -90 }, { y: 90, ease: 'none', scrollTrigger: scrub });
 }

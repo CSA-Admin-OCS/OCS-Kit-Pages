@@ -1,4 +1,5 @@
 // Entry point for the Education home page (/education/). Each component has its own module; all of them start here.
+import { initMotion, motion } from './motion.js';
 import { initNav } from './nav.js';
 import { initReveal } from './reveal.js';
 import { initRole } from './role.js';
@@ -23,15 +24,24 @@ function align() {
 if (root) {
     root.classList.add('is-js');
     align();
+    await initMotion();                                           // smooth scroll + scroll-linked animation (not for reduced motion)
+    if (motion.ready) root.classList.add('is-gsap');
     let timer = 0;
     window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(align, 150); });
     initNav(root);
-    initReveal(root);
-    initRole(root);
     initStars(root);
-    initScene(root);
+    initScene(root);                                              // the pin comes before everything below it, so it is created first
     initAccordion(root);
     initCloud(root);
     initCylinder(root);
+    initReveal(root);
+    initRole(root);
     initSound(root);
+    if (motion.ready) {
+        motion.ScrollTrigger.sort();                              // triggers in page order, then measure them all with the pin in place
+        motion.ScrollTrigger.refresh();
+        // the page's height depends on fonts, so measure every pin and trigger again once they are in, and once everything has loaded
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => motion.ScrollTrigger.refresh());
+        window.addEventListener('load', () => motion.ScrollTrigger.refresh());
+    }
 }

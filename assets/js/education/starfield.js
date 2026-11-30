@@ -1,5 +1,6 @@
 // Hero background: a fine starfield with three depths, a denser drift of stars toward the lower right, a slow twinkle and a
 // little parallax from the pointer and the scroll.
+import { motion } from './motion.js';
 import { clamp, fitCanvas, gauss, onResize, reducedMotion, seeded, whileVisible } from './util.js';
 
 export function initStars(root) {
@@ -28,7 +29,7 @@ export function initStars(root) {
         ctx.clearRect(0, 0, W, H);
         pointer.x += (pointer.tx - pointer.x) * 0.05;
         pointer.y += (pointer.ty - pointer.y) * 0.05;
-        const scroll = window.scrollY;
+        const scroll = motion.lenis ? motion.lenis.scroll : window.scrollY;
         ctx.fillStyle = '#fff';
         for (const s of stars) {
             const depth = 0.4 + s.layer * 0.8;

@@ -1,27 +1,43 @@
-// The pinned scene. One sticky stage plays four things in order while the page scrolls:
-//   1. a tilted ring of glowing dots with a short phrase in its middle,
-//   2. the ring dissolves into dots that gather into giant words, which slide across the screen,
-//   3. the words resolve into a normal headline,
-//   4. the headline moves up and a carousel of three views slides in; scrolling moves it from card to card.
-// Everything is driven by how far the page has scrolled through the scene, so you stay in control of the pace.
-// Without the script, or with reduced motion, the same content is a plain stacked section with a swipeable carousel.
-import { clamp, ease, easeOut, fitCanvas, isPhone, lerp, onResize, reducedMotion, seeded, seg, whileVisible } from './util.js';
+// The pinned scene, scrubbed by scroll with GSAP ScrollTrigger and smoothed by Lenis (see motion.js).
+//
+// One stage stays pinned for 740% of a screen height. Three ScrollTriggers share it, each scrubbed (scrub: 1, so the animation
+// catches up with the scroll over about a second) and each fully reversible, so scrolling back up plays everything backwards:
+//
+//   ring   (450%)  ONE master timeline, 0 to 1:
+//                    0    to .25  the ring turns and tilts, its dots spreading a little
+//                    .25  to .40  the ring dissolves and the centre phrase fades out
+//                    .40  to .85  giant dot-filled words slide across, one after another, each easing in and out
+//                    .85  to 1    the words resolve into the headline, which fades up to bright white
+//   settle (40%)   the headline moves to the top and the carousel arrives under it
+//   cards  (250%)  vertical scroll becomes horizontal travel across the cards, snapping to each one
+//
+// The canvas draws from the ring timeline's progress every frame; it has no clock of its own.
+// Without the motion engine (or with reduced motion) the same content is a plain stacked section with a swipeable carousel.
+import { motion, scrollTo } from './motion.js';
+import { clamp, fitCanvas, lerp, seeded, seg } from './util.js';
 
-const SENTENCE = 'Start a lesson.   Run your code.   Hand in your work.   Check your grade.';
-// where each part of the scene starts and ends, as a share of the scene's scroll distance
-const T = { phraseOut: [0.07, 0.14], dissolve: [0.1, 0.22], ringFade: [0.14, 0.22], wordsIn: [0.14, 0.24], wordsMove: [0.16, 0.52], wordsOut: [0.5, 0.57], headIn: [0.5, 0.57], headMove: [0.58, 0.64], cardsIn: [0.585, 0.65], cards: [0.65, 1] };
+const PHRASES = ['Start a lesson.', 'Run your code.', 'Hand in your work.', 'Check your grade.'];
+const LEN = { ring: 450, settle: 40, cards: 250 };            // how long each part stays pinned, in % of a screen height
+const GAP = 0.2;                                              // the space between one phrase and the next, in screen widths
+const PH = { spin: [0, 0.25], dissolve: [0.25, 0.4], words: [0.4, 0.85], headline: [0.85, 1] };   // the ring timeline's phases
+
+const smooth = (t) => t * t * (3 - 2 * t);
+const sine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
 
 export function initScene(root) {
     const scene = root.querySelector('[data-scene]');
     if (!scene) return;
-    const pin = scene.querySelector('[data-pin]');
+    const stage = scene.querySelector('[data-pin]');
     const canvas = scene.querySelector('[data-ring]');
+    const phrase = scene.querySelector('[data-phrase]');
     const head = scene.querySelector('[data-head]');
+    const carousel = scene.querySelector('[data-carousel]');
     const track = scene.querySelector('[data-track]');
     const cards = Array.from(scene.querySelectorAll('[data-card]'));
     const pager = scene.querySelector('[data-pager]');
     const prev = scene.querySelector('[data-prev]');
     const next = scene.querySelector('[data-next]');
+    const foot = scene.querySelector('.edu-carousel__foot');
     const last = cards.length - 1;
 
     const setPager = (index) => {
@@ -30,8 +46,8 @@ export function initScene(root) {
         next.disabled = index >= last;
     };
 
-    // ---------------------------------------------------------------- the simple version
-    if (reducedMotion() || !canvas.getContext) {
+    // ---------------------------------------------------------------- the plain version
+    if (!motion.ready || !canvas.getContext) {
         const step = () => (cards[0].offsetWidth || 300) + parseFloat(getComputedStyle(track).columnGap || 24);
         const current = () => clamp(Math.round(track.scrollLeft / step()), 0, last);
         prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'auto' }));
@@ -41,21 +57,21 @@ export function initScene(root) {
         return;
     }
 
-    // ---------------------------------------------------------------- the pinned version
+    // ---------------------------------------------------------------- the pinned, scrubbed version
+    const { gsap, ScrollTrigger, lenis } = motion;
     scene.classList.add('is-live');
     const rnd = seeded(11);
     const family = getComputedStyle(root).fontFamily;
-    let ctx, W = 0, H = 0, ring = null, words = null, metrics = { total: 1, headH: 40, cardStep: 400, centerY: 0, finalY: 0 };
-    let applied = {};
+    let ctx, W = 0, H = 0;
+    let ring = null, phrases = [], strip = null;
+    let metrics = { centerY: 0, finalY: 0, step: 0 };
+    let pinTrigger, ringTl, settleTl, cardsTl;
+    let lastProgress = -1;
+    let dirty = true;
 
-    const setVar = (name, value, digits = 3) => {                // only touch the page when a value really changed
-        const text = typeof value === 'number' ? value.toFixed(digits) : value;
-        if (applied[name] !== text) { applied[name] = text; scene.style.setProperty(name, text); }
-    };
-
-    // the ring: rows of dots round a cylinder, tilted so we look down on it, plus vertical dotted lines and faint floor rings
+    // the ring: rows of dots round a cylinder, plus vertical dotted lines. Everything here is placed from the progress alone.
     const buildRing = () => {
-        const compact = W < 1100;                                // tablets and phones: the ring spans edge to edge
+        const compact = W < 1100;                                 // tablets and phones: the ring spans edge to edge
         const R = compact ? W * 0.43 : Math.min(W * 0.26, 380);
         const rows = 9;
         const bandH = R * (compact ? 0.26 : 0.22);
@@ -72,26 +88,24 @@ export function initScene(root) {
             const a = (k / lines) * 6.2832;
             for (let j = 0; j < 12; j++) dots.push({ a, y: (-0.5 + j / 11) * bandH, s: 0.7, node: false, vx: rnd() - 0.5, vy: rnd() - 0.5, big: rnd(), faint: true });
         }
-        ring = { R, squash: 0.4, dots, bandH };
+        ring = { R, dots };
     };
 
-    // the giant words: the sentence is written once into a hidden canvas, then sampled into a grid of dots
-    const buildWords = () => {
-        const fontPx = Math.round(Math.min(H * 0.42, W * (W < 1100 ? 0.62 : 0.3)));
+    // one set of dots per phrase: the text is written into a hidden canvas, then sampled into a staggered grid
+    const sample = (text, fontPx, step) => {
         const off = document.createElement('canvas');
         let octx = off.getContext('2d', { willReadFrequently: true });
         octx.font = `500 ${fontPx}px ${family}`;
-        const textW = Math.ceil(octx.measureText(SENTENCE).width);
+        const textW = Math.ceil(octx.measureText(text).width);
         off.width = textW + 40;
         off.height = Math.ceil(fontPx * 1.3);
         octx = off.getContext('2d', { willReadFrequently: true });
         octx.font = `500 ${fontPx}px ${family}`;
         octx.fillStyle = '#fff';
-        octx.fillText(SENTENCE, 20, fontPx * 0.98);
+        octx.fillText(text, 20, fontPx * 0.98);
         const data = octx.getImageData(0, 0, off.width, off.height).data;
-        const step = Math.max(5, Math.round(fontPx / 50));
-        const xs = [], ys = [], edge = [], rx = [], ry = [];
         const alphaAt = (x, y) => (x < 0 || y < 0 || x >= off.width || y >= off.height) ? 0 : data[((y | 0) * off.width + (x | 0)) * 4 + 3];
+        const xs = [], ys = [], edge = [], rx = [], ry = [];
         for (let x = 0; x < off.width; x += step) {
             const shift = ((x / step) & 1) ? step / 2 : 0;
             for (let y = shift; y < off.height; y += step) {
@@ -101,23 +115,38 @@ export function initScene(root) {
                 rx.push(rnd() - 0.5); ry.push(rnd() - 0.5);
             }
         }
-        words = { xs: Float32Array.from(xs), ys: Float32Array.from(ys), edge: Uint8Array.from(edge), rx: Float32Array.from(rx), ry: Float32Array.from(ry), width: off.width, height: off.height, fontPx, step };
+        return { xs: Float32Array.from(xs), ys: Float32Array.from(ys), edge: Uint8Array.from(edge), rx: Float32Array.from(rx), ry: Float32Array.from(ry), width: off.width, fontPx };
+    };
+    const buildPhrases = () => {
+        const fontPx = Math.round(Math.min(H * 0.42, W * (W < 1100 ? 0.62 : 0.3)));
+        const step = Math.max(5, Math.round(fontPx / 50));
+        phrases = PHRASES.map((text) => sample(text, fontPx, step));
+        // The phrases sit in one row, a gap apart, and the row slides left across the screen. Each phrase gets its own window of the
+        // timeline, in proportion to its length, and the row moves one phrase further in that window, easing in and out: so the
+        // phrases follow one another at the same pace, and the screen is never left empty. The last one carries on until it has left.
+        const gap = W * GAP;
+        const first = W * 0.85;                                   // where the first phrase starts: just inside the right edge
+        const dist = phrases.map((ph, i) => ph.width + (i < phrases.length - 1 ? gap : first - W * 0.04));   // the last one slides until it is dust at the left edge
+        const total = dist.reduce((a, b) => a + b, 0);
+        let t = PH.words[0], left = first;
+        strip = { windows: [], lefts: [], dist };
+        phrases.forEach((ph, i) => {
+            const span = (PH.words[1] - PH.words[0]) * dist[i] / total;
+            strip.windows.push([t, t + span]);
+            strip.lefts.push(left);
+            t += span;
+            left += ph.width + gap;
+        });
     };
 
-    const measure = () => {
-        const total = Math.max(1, scene.offsetHeight - pin.offsetHeight);
-        const headH = head.offsetHeight;
-        const cardW = cards[0].offsetWidth;
-        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || 24);
-        // the headline, the cards and the email row sit together; centre that group in the window (below the bar)
-        const foot = scene.querySelector('.edu-carousel__foot');
-        const below = 48;                                       // between the headline and the cards
-        const group = headH + below + cards[0].offsetHeight + 36 + (foot ? foot.offsetHeight : 48);
-        const top = Math.max(72 + 16, (H - group) / 2);
-        scene.style.setProperty('--ct', `${Math.round(top + headH + below)}px`);
-        metrics = { total, headH, cardStep: cardW + gap, centerY: H / 2 - headH / 2, finalY: top };
+    const resizeCanvas = () => {
+        ({ ctx, w: W, h: H } = fitCanvas(canvas, 2));             // never more than 2 device pixels per pixel
+        buildRing();
+        buildPhrases();
+        dirty = true;
     };
 
+    // ---------------------------------------------------------------- drawing (a pure function of the timeline's progress)
     const backdrop = (p) => {                                    // the stage starts a little purple and settles to the page's near-black
         const t = seg(p, 0, 0.35);
         const top = [lerp(40, 14, t), lerp(37, 14, t), lerp(62, 23, t)].map(Math.round);
@@ -129,33 +158,36 @@ export function initScene(root) {
         ctx.fillRect(0, 0, W, H);
     };
 
-    const drawRing = (time, p) => {
-        const fade = 1 - ease(seg(p, T.ringFade[0], T.ringFade[1]));
+    const drawRing = (p) => {
+        const fade = 1 - smooth(seg(p, 0.28, PH.dissolve[1]));
         if (fade <= 0.003) return;
-        const d = ease(seg(p, T.dissolve[0], T.dissolve[1]));
-        const { R, squash, dots } = ring;
+        const spin = smooth(seg(p, PH.spin[0], PH.spin[1]));
+        const d = smooth(seg(p, PH.dissolve[0], PH.dissolve[1]));
+        const rotation = -0.6 + 2.6 * spin + 1.1 * seg(p, PH.dissolve[0], PH.dissolve[1]);   // turns through the first phase, keeps turning as it dissolves
+        const squash = lerp(0.38, 0.6, spin);                     // tilts toward the viewer
+        const spread = 0.1 * spin;                                // the dots drift slightly apart
+        const { R, dots } = ring;
         const cx = W / 2, cy = H * 0.5;
-        const spin = time * 0.12 + p * 5;
         ctx.globalCompositeOperation = 'lighter';
         ctx.fillStyle = '#fff';
-        // faint dotted rings on the floor
-        ctx.globalAlpha = 0.09 * fade * (1 - d);
+        ctx.strokeStyle = '#fff';
+        ctx.globalAlpha = 0.09 * fade * (1 - d);                   // faint dotted rings on the floor
+        ctx.setLineDash([1.5, 7]);
         for (const k of [1.3, 1.7, 2.2, 2.8]) {
             ctx.beginPath();
-            ctx.setLineDash([1.5, 7]);
-            ctx.strokeStyle = '#fff';
             ctx.ellipse(cx, cy + R * 0.18, R * k, R * k * squash, 0, 0, 6.2832);
             ctx.stroke();
         }
         ctx.setLineDash([]);
+        const push = Math.pow(d, 1.25);
         for (const dot of dots) {
-            const a = dot.a + spin;
-            const x = Math.cos(a) * R;
-            const z = Math.sin(a) * R;
-            const depth = (z + R) / (2 * R);                      // 0 at the back, 1 at the front
-            const push = Math.pow(d, 1.25);
+            const a = dot.a + rotation;
+            const radius = R * (1 + spread * (0.4 + dot.big));
+            const x = Math.cos(a) * radius;
+            const z = Math.sin(a) * radius;
+            const depth = (z / radius + 1) / 2;                   // 0 at the back, 1 at the front
             const sx = cx + x + dot.vx * push * R * 1.5;
-            const sy = cy + z * squash + dot.y + dot.vy * push * R * 1.1 - push * R * 0.25;
+            const sy = cy + z * squash + dot.y * (1 + spread * 4) + dot.vy * push * R * 1.1 - push * R * 0.25;
             const alpha = (dot.faint ? 0.16 : 0.3 + 0.7 * depth) * fade * (1 - d * 0.85);
             if (alpha < 0.01) continue;
             const s = dot.s * (0.75 + 0.6 * depth);
@@ -163,8 +195,9 @@ export function initScene(root) {
             if (dot.node) {
                 ctx.beginPath(); ctx.arc(sx, sy, s, 0, 6.2832); ctx.fill();
                 ctx.globalAlpha = alpha * 0.14; ctx.beginPath(); ctx.arc(sx, sy, s * 3.2, 0, 6.2832); ctx.fill();   // a soft glow
+            } else {
+                ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
             }
-            else ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
         }
         ctx.globalAlpha = 1;
         ctx.globalCompositeOperation = 'source-over';
@@ -173,79 +206,130 @@ export function initScene(root) {
     const lowerBound = (arr, value) => { let lo = 0, hi = arr.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid] < value) lo = mid + 1; else hi = mid; } return lo; };
 
     const drawWords = (p) => {
-        const a = ease(seg(p, T.wordsIn[0], T.wordsIn[1]));
-        const b = ease(seg(p, T.wordsOut[0], T.wordsOut[1]));
-        const vis = a * (1 - b);
-        if (vis <= 0.004) return;
-        const travel = seg(p, T.wordsMove[0], T.wordsMove[1]);
-        const ox = lerp(W * 0.72, -(words.width - W * 0.3), travel);
-        const oy = H * 0.5 - words.fontPx * 0.58;
-        const from = lowerBound(words.xs, -ox - 60);
-        const unit = words.fontPx / 380;
+        if (p < PH.words[0] || p > PH.words[1]) return;
+        const phase = smooth(seg(p, PH.words[0], PH.words[0] + 0.03)) * (1 - smooth(seg(p, PH.words[1] - 0.03, PH.words[1])));
+        if (phase <= 0.004) return;
         ctx.fillStyle = '#fff';
-        for (let i = from; i < words.xs.length; i++) {
-            const sx0 = ox + words.xs[i];
-            if (sx0 > W + 60) break;
-            const focus = Math.exp(-Math.pow((sx0 - W / 2) / (W * 0.34), 2));
-            const alpha = vis * (0.14 + 0.86 * focus);
-            if (alpha < 0.012) continue;
-            const gather = (1 - a) * 260 + b * 320;               // dots arrive from the dissolved ring, and leave again
-            const sx = sx0 + words.rx[i] * gather;
-            const sy = oy + words.ys[i] + words.ry[i] * gather - b * 60;
-            const s = (words.edge[i] ? 2.4 : 1.7) * Math.max(0.7, unit);
-            ctx.globalAlpha = alpha;
-            ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
-        }
+        let shift = 0;                                           // how far the row has slid
+        strip.windows.forEach(([from, to], i) => { shift += strip.dist[i] * sine(seg(p, from, to)); });
+        phrases.forEach((ph, i) => {
+            const x = strip.lefts[i] - shift;
+            if (x > W + 60 || x + ph.width < -60) return;
+            const oy = H * 0.5 - ph.fontPx * 0.58;
+            const unit = Math.max(0.7, ph.fontPx / 380);
+            for (let k = lowerBound(ph.xs, -x - 60); k < ph.xs.length; k++) {
+                const sx0 = x + ph.xs[k];
+                if (sx0 > W + 60) break;
+                // the dots condense into letters as they come in from the right, and break up into dust as they leave on the left
+                const form = smooth(seg(sx0, W, W * 0.72)) * smooth(seg(sx0, 0, W * 0.28));
+                const focus = Math.exp(-Math.pow((sx0 - W / 2) / (W * 0.34), 2));
+                const alpha = phase * (0.14 + 0.86 * focus) * (0.3 + 0.7 * form);
+                if (alpha < 0.012) continue;
+                const scatter = (1 - form) * 300;
+                const s = (ph.edge[k] ? 2.4 : 1.7) * unit;
+                ctx.globalAlpha = alpha;
+                ctx.fillRect(sx0 + ph.rx[k] * scatter - s / 2, oy + ph.ys[k] + ph.ry[k] * scatter - s / 2, s, s);
+            }
+        });
         ctx.globalAlpha = 1;
     };
 
-    const placeLayers = (p) => {
-        setVar('--po', 1 - ease(seg(p, T.phraseOut[0], T.phraseOut[1])));
-        setVar('--ho', ease(seg(p, T.headIn[0], T.headIn[1])));
-        setVar('--hy', `${lerp(metrics.centerY, metrics.finalY, ease(seg(p, T.headMove[0], T.headMove[1]))).toFixed(1)}px`, 1);
-        setVar('--co', ease(seg(p, T.cardsIn[0], T.cardsIn[1])));
-        setVar('--cy', `${lerp(48, 0, easeOut(seg(p, T.cardsIn[0], T.cardsIn[1]))).toFixed(1)}px`, 1);
-        const position = seg(p, T.cards[0], T.cards[1]) * last;
-        setVar('--tx', `${(-position * metrics.cardStep).toFixed(1)}px`, 1);
-        cards.forEach((card, i) => {
-            const near = clamp(1 - Math.abs(i - position), 0, 1);
-            const value = (0.42 + 0.58 * near).toFixed(2);
-            if (card.dataset.o !== value) { card.dataset.o = value; card.style.opacity = value; }
-        });
-        const index = Math.round(position);
-        if (pager.dataset.i !== String(index)) { pager.dataset.i = String(index); setPager(index); }
-    };
-
-    const draw = (time) => {
-        const top = scene.getBoundingClientRect().top;
-        const p = clamp(-top / metrics.total);
+    const draw = (p) => {
         ctx.clearRect(0, 0, W, H);
         backdrop(p);
-        drawRing(time, p);
+        drawRing(p);
         drawWords(p);
-        placeLayers(p);
     };
 
-    const loop = whileVisible(scene, draw, '200px');
-    onResize(pin, () => {
-        ({ ctx, w: W, h: H } = fitCanvas(canvas, isPhone() ? 1.5 : 2));
-        applied = {};
-        buildRing();
-        buildWords();
-        measure();
-        loop.redraw();
+    // one draw per tick while the stage is near the screen, and only when the progress actually moved
+    gsap.ticker.add(() => {
+        if (!pinTrigger || !ringTl) return;
+        const y = lenis ? lenis.scroll : window.scrollY;
+        if (y < pinTrigger.start - H * 1.2 || y > pinTrigger.end + H * 0.5) return;
+        const p = ringTl.progress();
+        if (p === lastProgress && !dirty) return;
+        lastProgress = p;
+        dirty = false;
+        draw(p);
     });
 
-    // the arrows (and a tap on a neighbouring card) scroll the page to that card's place in the scene
-    const go = (index) => {
-        const i = clamp(index, 0, last);
-        const p = lerp(T.cards[0], T.cards[1], last ? i / last : 0);
-        const top = scene.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: Math.round(top + p * metrics.total), behavior: 'smooth' });
+    // ---------------------------------------------------------------- layout the timelines depend on
+    const layout = () => {
+        const headH = head.offsetHeight;
+        const below = 48;                                         // between the headline and the cards
+        const group = headH + below + cards[0].offsetHeight + 36 + (foot ? foot.offsetHeight : 48);
+        const top = Math.max(72 + 16, (H - group) / 2);           // the headline, the cards and the email row, centred as a group below the bar
+        scene.style.setProperty('--ct', `${Math.round(top + headH + below)}px`);
+        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || 24);
+        metrics = { centerY: H / 2 - headH / 2, finalY: top, step: cards[0].offsetWidth + gap };
     };
-    const current = () => Math.round(seg(clamp(-scene.getBoundingClientRect().top / metrics.total), T.cards[0], T.cards[1]) * last);
+
+    // ---------------------------------------------------------------- the cards: the active one is full size and bright
+    const setters = cards.map((card) => ({ x: gsap.quickSetter(card, 'scaleX'), y: gsap.quickSetter(card, 'scaleY'), opacity: gsap.quickSetter(card, 'opacity') }));
+    let shown = -1;
+    const paintCards = (position) => {
+        cards.forEach((_, i) => {
+            const near = clamp(1 - Math.abs(i - position), 0, 1);
+            const scale = 0.94 + 0.06 * near;
+            setters[i].x(scale);
+            setters[i].y(scale);
+            setters[i].opacity(0.5 + 0.5 * near);
+        });
+        const index = Math.round(position);
+        if (index !== shown) { shown = index; setPager(index); }
+    };
+
+    // ---------------------------------------------------------------- the ScrollTriggers
+    resizeCanvas();
+    layout();
+    gsap.context(() => {
+        const total = LEN.ring + LEN.settle + LEN.cards;
+        // the pin: one stage held in place for the whole sequence (pinSpacing makes the page below wait for it)
+        pinTrigger = ScrollTrigger.create({ trigger: stage, start: 'top top', end: `+=${total}%`, pin: true, pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true });
+
+        // 1. ring and words: one master timeline, scrubbed, whose progress is all the canvas needs
+        ringTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stage, start: 'top top', end: `+=${LEN.ring}%`, scrub: 1, invalidateOnRefresh: true } });
+        ringTl
+            .to(phrase, { opacity: 0, duration: 0.12, ease: 'power1.out' }, PH.dissolve[0])
+            .fromTo(head, { opacity: 0, color: 'rgba(237,237,243,0.4)', scale: 0.97 }, { opacity: 1, color: '#ffffff', scale: 1, duration: PH.headline[1] - PH.headline[0], ease: 'power2.out' }, PH.headline[0])
+            .to({}, { duration: 1 }, 0);                          // the timeline is exactly 1 long: its time is its progress
+
+        // 2. the headline moves up and the cards arrive under it
+        settleTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stage, start: () => ringTl.scrollTrigger.end, end: `+=${LEN.settle}%`, scrub: 1, invalidateOnRefresh: true } });
+        settleTl
+            .fromTo(head, { y: () => metrics.centerY }, { y: () => metrics.finalY, duration: 1, ease: 'power2.inOut' }, 0)
+            .fromTo(carousel, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 0.3);
+
+        // 3. vertical scroll becomes horizontal travel, and it snaps to each card
+        cardsTl = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: {
+                trigger: stage,
+                start: () => settleTl.scrollTrigger.end,
+                end: `+=${LEN.cards}%`,
+                scrub: 1,
+                invalidateOnRefresh: true,
+                snap: { snapTo: 1 / last, duration: 0.4, ease: 'power2.inOut', inertia: false },
+            },
+            onUpdate: () => paintCards(cardsTl.progress() * last),
+        });
+        cardsTl.fromTo(track, { x: 0 }, { x: () => -last * metrics.step, duration: 1 }, 0);
+        paintCards(0);
+    }, scene);
+
+    // measurements change with the window: remeasure before the triggers do, and rebuild the dots after
+    ScrollTrigger.addEventListener('refreshInit', () => { H = stage.clientHeight || H; layout(); });
+    ScrollTrigger.addEventListener('refresh', () => { if (stage.clientWidth !== W || stage.clientHeight !== H) resizeCanvas(); dirty = true; });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildPhrases(); dirty = true; ScrollTrigger.refresh(); });
+
+    // ---------------------------------------------------------------- the arrows and the pager
+    const go = (index) => {
+        const trigger = cardsTl.scrollTrigger;
+        const i = clamp(index, 0, last);
+        scrollTo(Math.round(lerp(trigger.start, trigger.end, last ? i / last : 0)), { duration: 1.1 });
+    };
+    const current = () => Math.round(cardsTl.scrollTrigger.progress * last);
     prev.addEventListener('click', () => go(current() - 1));
     next.addEventListener('click', () => go(current() + 1));
     cards.forEach((card, i) => card.addEventListener('click', () => { if (i !== current()) go(i); }));
-    setPager(0);
 }

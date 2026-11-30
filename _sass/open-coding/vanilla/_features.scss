@@ -1,0 +1,288 @@
+// The marquee ribbon and the feature cards.
+
+// ---------------------------------------------------------------- marquee: a tilted ribbon of what is inside
+.ocs__vanilla {
+  .ocs__vanilla-ribbon {
+    position: relative;
+    z-index: 3;
+    margin: 0 -2vw;
+    padding: 0.95rem 0;
+    transform: rotate(-1.6deg);
+    background: var(--vanilla-ink);
+    border-block: $vanilla-edge solid var(--vanilla-ink);
+    overflow: hidden;
+    @include vanilla-tone(var(--vanilla-paper));
+  }
+  .ocs__vanilla-ribbon-track {
+    display: flex;
+    width: max-content;
+    gap: 2.2rem;
+    padding-right: 2.2rem;
+    @include vanilla-motion-ok { animation: vanilla-marquee 38s linear infinite; }
+    @include vanilla-calm { flex-wrap: wrap; width: auto; justify-content: center; }
+  }
+  .ocs__vanilla-ribbon-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.2rem;
+    font-family: $vanilla-display;
+    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    font-style: italic;
+    font-weight: 500;
+    white-space: nowrap;
+    @include vanilla-tone(var(--vanilla-paper));
+    &::after {
+      content: "";
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+      background: var(--vanilla-chip, var(--vanilla-accent));
+    }
+  }
+  $ribbon-order: "tangerine", "mint", "butter", "cherry", "blueberry";
+  @for $i from 1 through length($ribbon-order) {
+    .ocs__vanilla-ribbon-item:nth-child(5n + #{$i}) { --vanilla-chip: var(--vanilla-#{nth($ribbon-order, $i)}); }
+  }
+
+  // ---------------------------------------------------------------- feature cards: a bento grid of stickers
+  .ocs__vanilla-bento {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.4rem;
+    @include vanilla-tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include vanilla-mobile { grid-template-columns: minmax(0, 1fr); }
+  }
+  .ocs__vanilla-feature {
+    --tone: var(--vanilla-accent);
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    @include vanilla-sticker;
+    position: relative;
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.4rem 1.4rem 1.3rem;
+    overflow: hidden;
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transition: transform $transition-slow $vanilla-ease, box-shadow $transition-base $vanilla-ease, background-color $transition-slow;
+    &::before {                                         // the coloured band along the top
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 0.55rem;
+      background: var(--tone);
+      border-bottom: $vanilla-edge solid var(--vanilla-edge);
+    }
+    @include vanilla-hover {
+      &:hover { box-shadow: 8px 8px 0 var(--vanilla-shadow); }
+    }
+    &:active { box-shadow: 1px 1px 0 var(--vanilla-shadow); }
+    &.is-wide { grid-column: span 3; }
+    &.is-full { grid-column: 1 / -1; }
+    @include vanilla-tablet { grid-column: span 1; &.is-wide { grid-column: span 1; } }
+    @include vanilla-mobile { &.is-full { grid-column: auto; } }
+    @include vanilla-calm { transform: none; }
+    h3 { @include vanilla-heading(1.45rem); margin-top: 0.4rem; }
+    p { @include vanilla-tone(var(--vanilla-muted)); font-size: 0.97rem; }
+  }
+  .ocs__vanilla-feature--signin { --tone: var(--vanilla-cherry); }
+  .ocs__vanilla-feature--profile { --tone: var(--vanilla-blueberry); }
+  .ocs__vanilla-feature--search { --tone: var(--vanilla-tangerine); }
+  .ocs__vanilla-feature--blog { --tone: var(--vanilla-butter); }
+  .ocs__vanilla-feature--notebook { --tone: var(--vanilla-mint); }
+  .ocs__vanilla-feature--roles { --tone: var(--vanilla-accent); }
+
+  .ocs__vanilla-feature-link {                         // "Open →": stretched over the whole card
+    margin-top: auto;
+    padding-top: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    font-size: $text-md;
+    &::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform $transition-slow $vanilla-spring; }
+  }
+  .ocs__vanilla-feature-link--inline::after { display: none; }
+
+  // ---- the little previews at the top of each card; each comes alive on hover
+  .ocs__vanilla-preview {
+    position: relative;
+    height: 7.2rem;
+    margin: 0.4rem 0 0.3rem;
+    border-radius: 14px;
+    border: $vanilla-edge solid var(--vanilla-edge);
+    background: color-mix(in srgb, var(--tone) 16%, var(--vanilla-card));
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    padding: 0.8rem;
+    font-size: $text-sm;
+  }
+  .ocs__vanilla-field {                                 // a fake input
+    width: 100%;
+    max-width: 14rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--vanilla-edge);
+    background: var(--vanilla-card);
+    font-family: $vanilla-mono;
+    font-size: $text-xs;
+    @include vanilla-tone(var(--vanilla-muted));
+    + .ocs__vanilla-field { margin-top: 0.4rem; }
+  }
+  .ocs__vanilla-dots-typing i {                         // password dots that fill in on hover
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.18rem;
+    border-radius: 50%;
+    background: var(--vanilla-ink);
+    opacity: 0.18;
+    transition: opacity 0.2s;
+    @for $i from 1 through 6 { &:nth-child(#{$i}) { transition-delay: #{$i * 70}ms; } }
+  }
+  .ocs__vanilla-preview-stack { width: 100%; max-width: 14rem; }
+
+  .ocs__vanilla-person {                                // profile preview
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--vanilla-edge);
+    background: var(--vanilla-card);
+    min-width: 12rem;
+    .ocs__vanilla-avatar { transition: transform 0.6s $vanilla-spring; }
+    .ocs__vanilla-piece-lines { flex: 1; i { background: var(--vanilla-line); height: 0.45rem; } }
+  }
+
+  .ocs__vanilla-query {                                 // search preview: the query types itself on hover
+    width: 100%;
+    max-width: 15rem;
+    display: grid;
+    gap: 0.45rem;
+    .ocs__vanilla-field { @include vanilla-tone(var(--vanilla-ink)); }
+    .ocs__vanilla-typed {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: bottom;
+      max-width: 0;
+      transition: max-width 0.9s steps(9);
+    }
+  }
+  .ocs__vanilla-hit {
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--vanilla-line);
+    transform-origin: left;
+    transition: transform 0.4s $vanilla-ease, background-color 0.3s;
+    &:nth-child(3) { width: 80%; }
+    &:nth-child(4) { width: 60%; }
+  }
+
+  .ocs__vanilla-posts {                                 // blog preview: three post cards that fan out on hover
+    position: relative;
+    width: 12rem;
+    height: 5.6rem;
+    > span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: start;
+      gap: 0.35rem;
+      padding: 0.6rem 0.7rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--vanilla-edge);
+      background: var(--vanilla-card);
+      transition: transform 0.5s $vanilla-spring;
+      i { display: block; height: 0.4rem; border-radius: 999px; background: var(--vanilla-line); }
+      i:first-child { width: 60%; height: 0.55rem; background: var(--vanilla-butter); border: 1px solid var(--vanilla-edge); }
+      i:last-child { width: 80%; }
+    }
+    > span:nth-child(1) { transform: rotate(-4deg) translate(-6px, 4px); }
+    > span:nth-child(2) { transform: rotate(3deg) translate(6px, 2px); }
+  }
+
+  .ocs__vanilla-cell {                                  // notebook preview: a code cell whose output appears on hover
+    width: 100%;
+    max-width: 17rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--vanilla-edge);
+    background: var(--vanilla-card);
+    font-family: $vanilla-mono;
+    font-size: $text-sm;
+    overflow: hidden;
+    code, samp { display: block; padding: 0.5rem 0.7rem; background: none; font: inherit; @include vanilla-tone(var(--vanilla-ink)); }
+    b { @include vanilla-tone(var(--vanilla-muted)); font-weight: 500; }
+    samp {
+      border-top: 1.5px dashed var(--vanilla-line);
+      max-height: 0;
+      padding-block: 0;
+      opacity: 0;
+      transition: max-height 0.35s $vanilla-ease, padding 0.35s $vanilla-ease, opacity 0.35s;
+    }
+  }
+  .ocs__vanilla-run {
+    float: right;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0.4rem 0.5rem 0 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--vanilla-mint);
+    border: 1.5px solid var(--vanilla-edge);
+    svg { width: 0.55rem; height: 0.55rem; fill: #{$vanilla-ink}; }
+  }
+
+  .ocs__vanilla-roles {                                 // roles preview: the three role pills of this kit
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    > span {
+      @include vanilla-sticker(2px, 999px);
+      padding: 0.4rem 0.9rem;
+      font-weight: 700;
+      font-size: $text-md;
+      transition: transform 0.4s $vanilla-spring;
+    }
+    > span:nth-child(1) { background: var(--vanilla-tangerine); @include vanilla-tone(#{$vanilla-ink}); }
+    > span:nth-child(2) { background: var(--vanilla-butter); @include vanilla-tone(#{$vanilla-ink}); }
+    > span:nth-child(3) { background: color-mix(in srgb, var(--vanilla-mint) 40%, #{$vanilla-white}); @include vanilla-tone(#{$vanilla-ink}); }
+  }
+  .ocs__vanilla-feature.is-full {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    column-gap: 2rem;
+    .ocs__vanilla-preview { grid-row: 1 / span 4; grid-column: 2; margin: 0.4rem 0 0; height: 100%; min-height: 7.2rem; }
+    @include vanilla-tablet { grid-template-columns: minmax(0, 1fr); .ocs__vanilla-preview { grid-row: auto; grid-column: auto; } }
+  }
+  // ---- hover choreography: pointing at a card (or focusing its link) brings its preview to life
+  .ocs__vanilla-ribbon:hover .ocs__vanilla-ribbon-track { animation-play-state: paused; }
+  .ocs__vanilla-feature:hover,
+  .ocs__vanilla-feature:focus-within {
+    .ocs__vanilla-feature-link svg { transform: translateX(4px); }
+    .ocs__vanilla-dots-typing i { opacity: 0.9; }
+    .ocs__vanilla-person .ocs__vanilla-avatar { transform: rotate(360deg); }
+    .ocs__vanilla-typed { max-width: 9ch; }
+    .ocs__vanilla-hit { background: color-mix(in srgb, var(--tone) 60%, var(--vanilla-card)); }
+    .ocs__vanilla-posts {
+      > span:nth-child(1) { transform: rotate(-12deg) translate(-46px, 6px); }
+      > span:nth-child(2) { transform: rotate(10deg) translate(46px, 4px); }
+      > span:nth-child(3) { transform: translateY(-6px); }
+    }
+    .ocs__vanilla-cell samp { max-height: 3rem; padding-block: 0.5rem; opacity: 1; }
+    .ocs__vanilla-roles > span:nth-child(1) { transform: translateY(-4px) rotate(-4deg); }
+    .ocs__vanilla-roles > span:nth-child(3) { transform: translateY(-4px) rotate(4deg); }
+  }
+}
+
+@keyframes vanilla-marquee { to { transform: translateX(-50%); } }

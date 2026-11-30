@@ -1,0 +1,186 @@
+// "How a post is made": three steps (write, build, publish) as tabs. A dashed track fills as you move along and each
+// step plays a small scene in the stage (assets/js/vanilla/pipeline.js switches them; arrow keys work too).
+.ocs__vanilla {
+  .ocs__vanilla-pipe {
+    @include vanilla-sticker(6px, 28px);
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    overflow: hidden;
+    @include vanilla-tablet { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  // ---- the steps
+  .ocs__vanilla-steps {
+    --step: 0;                                          // 0, 1 or 2: set by pipeline.js
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 0.6rem;
+    padding: clamp(1.2rem, 3vw, 2rem);
+    border-right: $vanilla-edge solid var(--vanilla-edge);
+    background: var(--vanilla-sunken);
+    @include vanilla-tablet { border-right: 0; border-bottom: $vanilla-edge solid var(--vanilla-edge); }
+    @include vanilla-mobile { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; padding: 0.8rem; }
+  }
+  .ocs__vanilla-track {                                 // the dashed line behind the step numbers, and its fill
+    position: absolute;
+    left: calc(clamp(1.2rem, 3vw, 2rem) + 1.4rem + 0.85rem - 1px);
+    top: 3.5rem;
+    bottom: 3.5rem;
+    width: 3px;
+    background: repeating-linear-gradient(to bottom, var(--vanilla-line) 0 6px, transparent 6px 12px);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: calc(var(--step) * 50%);
+      background: var(--vanilla-accent);
+      border-radius: 3px;
+      transition: height 0.5s $vanilla-ease;
+    }
+    @include vanilla-mobile { display: none; }
+  }
+  .ocs__vanilla-step {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.2rem 1rem;
+    padding: 0.85rem;
+    border: $vanilla-edge solid transparent;
+    border-radius: 16px;
+    background: none;
+    text-align: left;
+    @include vanilla-tone(var(--vanilla-ink));
+    transition: background-color $transition-slow $vanilla-ease, border-color $transition-slow, transform $transition-base $vanilla-ease;
+    &:hover { background: color-mix(in srgb, var(--vanilla-card) 70%, transparent); }
+    &[aria-selected="true"] {
+      background: var(--vanilla-card);
+      border-color: var(--vanilla-edge);
+      box-shadow: 3px 3px 0 var(--vanilla-shadow);
+      .ocs__vanilla-step-num { background: var(--vanilla-accent); transform: rotate(-8deg) scale(1.08); @include vanilla-tone(var(--vanilla-on-accent)); }
+    }
+    strong { font-family: $vanilla-display; font-size: 1.2rem; font-weight: 600; }
+    small { grid-column: 2; @include vanilla-tone(var(--vanilla-muted)); font-size: $text-md; line-height: 1.4; }
+    @include vanilla-mobile {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
+      padding: 0.6rem 0.3rem;
+      small { display: none; }
+      strong { font-size: 1rem; }
+    }
+  }
+  .ocs__vanilla-step-num {
+    grid-row: span 2;
+    width: 2.8rem;
+    height: 2.8rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: $vanilla-edge solid var(--vanilla-edge);
+    background: var(--vanilla-card);
+    font-family: $vanilla-mono;
+    font-weight: 700;
+    @include vanilla-tone(var(--vanilla-ink));
+    transition: transform 0.4s $vanilla-spring, background-color $transition-slow;
+    @include vanilla-mobile { grid-row: auto; width: 2.2rem; height: 2.2rem; }
+  }
+
+  // ---- the stage
+  .ocs__vanilla-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 22rem;
+    padding: clamp(1.2rem, 4vw, 2.6rem);
+    @include vanilla-dots(20px, 14%);
+    @include vanilla-mobile { min-height: 18rem; }
+  }
+  .ocs__vanilla-scene {
+    width: 100%;
+    max-width: 30rem;
+    &[hidden] { display: none; }
+    @include vanilla-motion-ok { &.is-active { animation: vanilla-rise 0.5s $vanilla-ease both; } }
+  }
+  .ocs__vanilla-window {                                 // editor and terminal windows
+    @include vanilla-sticker(5px, 16px);
+    overflow: hidden;
+    font-family: $vanilla-mono;
+    font-size: $text-md;
+    line-height: 1.75;
+  }
+  .ocs__vanilla-window-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.85rem;
+    border-bottom: $vanilla-edge solid var(--vanilla-edge);
+    background: var(--vanilla-sunken);
+    font-size: $text-xs;
+    @include vanilla-tone(var(--vanilla-muted));
+    i { width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1.5px solid var(--vanilla-edge); }
+    i:nth-child(1) { background: var(--vanilla-cherry); }
+    i:nth-child(2) { background: var(--vanilla-butter); }
+    i:nth-child(3) { background: var(--vanilla-mint); margin-right: 0.5rem; }
+  }
+  .ocs__vanilla-code {
+    margin: 0;
+    padding: 0.9rem 1.1rem;
+    background: none;
+    border: 0;
+    overflow-x: auto;
+    white-space: pre;
+    font: inherit;
+    @include vanilla-tone(var(--vanilla-ink));
+    > span { display: block; }
+  }
+  .ocs__vanilla-tok-key { @include vanilla-tone(var(--vanilla-blueberry)); }
+  .ocs__vanilla-tok-str { @include vanilla-tone(var(--vanilla-cherry)); }
+  .ocs__vanilla-tok-dim { @include vanilla-tone(var(--vanilla-muted)); }
+  .ocs__vanilla-tok-ok { @include vanilla-tone(var(--vanilla-mint)); font-weight: 700; }
+  [data-vanilla-mode="dark"] & {
+    .ocs__vanilla-tok-key { @include vanilla-tone(color-mix(in srgb, var(--vanilla-blueberry) 55%, #{$vanilla-white})); }
+    .ocs__vanilla-tok-str { @include vanilla-tone(color-mix(in srgb, var(--vanilla-cherry) 60%, #{$vanilla-white})); }
+  }
+  .ocs__vanilla-progress {
+    height: 0.8rem;
+    margin: 0.2rem 1.1rem 1.1rem;
+    border-radius: 999px;
+    border: $vanilla-edge solid var(--vanilla-edge);
+    overflow: hidden;
+    background: var(--vanilla-sunken);
+    span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: repeating-linear-gradient(-45deg, var(--vanilla-accent) 0 10px, color-mix(in srgb, var(--vanilla-accent) 70%, #{$vanilla-white}) 10px 20px);
+      transform-origin: left;
+    }
+  }
+  .ocs__vanilla-post {                                   // the published blog card
+    @include vanilla-sticker(6px, 20px);
+    overflow: hidden;
+  }
+  .ocs__vanilla-post-cover {
+    height: 6.5rem;
+    border-bottom: $vanilla-edge solid var(--vanilla-edge);
+    background:
+      radial-gradient(circle at 20% 30%, var(--vanilla-butter) 0 14%, transparent 15%),
+      radial-gradient(circle at 78% 64%, var(--vanilla-cherry) 0 10%, transparent 11%),
+      radial-gradient(circle at 55% 22%, var(--vanilla-mint) 0 7%, transparent 8%),
+      color-mix(in srgb, var(--vanilla-blueberry) 30%, var(--vanilla-card));
+  }
+  .ocs__vanilla-post-body {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.1rem 1.2rem 1.3rem;
+    time { font-family: $vanilla-mono; font-size: $text-xs; letter-spacing: 0.1em; text-transform: uppercase; @include vanilla-tone(var(--vanilla-muted)); }
+    h3 { @include vanilla-heading(1.5rem); }
+    p { @include vanilla-tone(var(--vanilla-muted)); font-size: 0.95rem; }
+  }
+}
+
+@keyframes vanilla-type-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+@keyframes vanilla-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }

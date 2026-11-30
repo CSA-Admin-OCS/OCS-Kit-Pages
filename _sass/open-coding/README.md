@@ -234,6 +234,21 @@ Jekyll compiles it to `assets/css/<same path>.css`, and the page links that:
 - Liquid does not run inside `_sass`, so a style that needs a Liquid value belongs in the entry file, which has front matter.
 - If a kit feature removes one of these stylesheets, list its entry file and its partial together in `kits/catalog.json` (as `marketEvents` does). Removing only one of them breaks the build with a dangling `@import`.
 
+## Kit sites
+
+Each kit has its own website look, kept in its own partials. Each look defines its palette as Sass variables in one
+tokens file and builds every component from those.
+
+| Kit | Partials | Entry file | Notes |
+| --- | --- | --- | --- |
+| Vanilla | `vanilla/` (`_tokens.scss` first) | `assets/css/vanilla.scss` | See [`assets/js/vanilla/README.md`](../../assets/js/vanilla/README.md). |
+| Business | `business-home.scss`, `business-inner.scss` | `assets/css/business-home.scss`, `business-inner.scss` | |
+| Education | `education/` (`_tokens.scss` first) | `assets/css/education-home.scss` | See [`assets/js/education/README.md`](../../assets/js/education/README.md). |
+
+Vanilla follows the preference contract below in two ways. It points the `--pref-*` tokens at its own colours inside
+its pages, so OCS grammar placed there matches. It also takes a user's saved accent and light or dark background as
+its own.
+
 ## Theme file reference
 
 `user-preferences.scss` defines the current user-selectable theme contract.

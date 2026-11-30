@@ -1,0 +1,167 @@
+// Navigation: a floating sticker bar that sticks to the top. A butter-coloured blob slides under the link you point at
+// (assets/js/vanilla/nav.js moves it); on tablets and phones the links fold into a sheet behind the menu button.
+.ocs__vanilla {
+  .ocs__vanilla-nav {
+    position: sticky;
+    top: 0.75rem;
+    z-index: $z-sticky;
+    padding: 0.75rem clamp(0.75rem, 3vw, 2rem) 0;
+  }
+  .ocs__vanilla-bar {
+    @include vanilla-sticker(3px, 999px);
+    max-width: $vanilla-max;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.45rem 0.5rem 0.45rem 1rem;
+    transition: box-shadow $transition-slow $vanilla-ease, transform $transition-slow $vanilla-ease;
+    @include vanilla-tablet { border-radius: 24px; flex-wrap: wrap; }
+  }
+  .ocs__vanilla-nav.is-stuck .ocs__vanilla-bar { box-shadow: 5px 5px 0 var(--vanilla-shadow); }
+
+  // ---- brand: a scoop with sprinkles
+  .ocs__vanilla-brand {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: $vanilla-display;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    small {
+      @include vanilla-tone(var(--vanilla-muted));
+      font-family: $vanilla-mono;
+      font-size: $text-xs;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      @include vanilla-mobile { display: none; }
+    }
+    &:hover .ocs__vanilla-scoop { transform: rotate(-14deg) scale(1.06); }
+  }
+  .ocs__vanilla-scoop {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    transition: transform 0.4s $vanilla-spring;
+    .is-cream { fill: var(--vanilla-card); stroke: var(--vanilla-edge); stroke-width: 2; }
+    .is-cone { fill: var(--vanilla-butter); stroke: var(--vanilla-edge); stroke-width: 2; stroke-linejoin: round; }
+    .is-s1 { fill: var(--vanilla-cherry); }
+    .is-s2 { fill: var(--vanilla-mint); }
+    .is-s3 { fill: var(--vanilla-blueberry); }
+    .is-s4 { fill: var(--vanilla-accent); }
+  }
+
+  // ---- links with the sliding blob
+  .ocs__vanilla-links {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    a {
+      position: relative;
+      z-index: 1;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: $text-md;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color $transition-base $vanilla-ease;
+      &[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: 6px; text-decoration-color: var(--vanilla-accent); }
+    }
+    @include vanilla-tablet { display: none; }
+  }
+  .ocs__vanilla-blob {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: var(--vanilla-blob-w, 0);
+    transform: translateX(var(--vanilla-blob-x, 0));
+    border-radius: 999px;
+    background: var(--vanilla-butter);
+    border: $vanilla-edge solid var(--vanilla-edge);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s $vanilla-spring, width 0.35s $vanilla-spring, opacity $transition-base;
+    &.is-on { opacity: 1; }
+    [data-vanilla-mode="dark"] & { background: color-mix(in srgb, var(--vanilla-accent) 40%, var(--vanilla-card)); }
+    @include vanilla-calm { transition: opacity $transition-base; }
+  }
+  .ocs__vanilla-links:has(.ocs__vanilla-blob.is-on) a:hover { @include vanilla-tone(#{$vanilla-ink}); }
+  [data-vanilla-mode="dark"] & .ocs__vanilla-links:has(.ocs__vanilla-blob.is-on) a:hover { @include vanilla-tone(var(--vanilla-ink)); }
+
+  // ---- actions
+  .ocs__vanilla-actions {
+    flex: 0 0 auto;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    @include vanilla-mobile { .ocs__vanilla-textlink { display: none; } }
+  }
+  .ocs__vanilla-textlink {
+    padding: 0.45rem 0.6rem;
+    font-size: $text-md;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: border-color $transition-base;
+    &:hover { border-bottom-color: var(--vanilla-accent); }
+  }
+  .ocs__vanilla-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    border: $vanilla-edge solid var(--vanilla-edge);
+    border-radius: 50%;
+    background: var(--vanilla-card);
+    @include vanilla-tone(var(--vanilla-ink));
+    transition: transform 0.4s $vanilla-spring, background-color $transition-base;
+    svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    &:hover { background: var(--vanilla-butter); @include vanilla-tone(#{$vanilla-ink}); transform: rotate(-12deg); }
+    .is-moon { display: none; }
+    [data-vanilla-mode="dark"] & { .is-sun { display: none; } .is-moon { display: block; } }
+  }
+  .ocs__vanilla-burger {
+    display: none;
+    @include vanilla-tablet { display: inline-grid; }
+    .is-close { display: none; }
+    &[aria-expanded="true"] { .is-open { display: none; } .is-close { display: block; } }
+  }
+
+  // ---- the sheet on tablets and phones
+  .ocs__vanilla-sheet {
+    flex: 1 0 100%;
+    display: none;
+    padding: 0.4rem 0.4rem 0.6rem;
+    border-top: $vanilla-edge dashed var(--vanilla-line);
+    margin-top: 0.35rem;
+    &.is-open { display: grid; gap: 0.35rem; }
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: background-color $transition-base;
+      &::after { content: "\2192"; @include vanilla-tone(var(--vanilla-muted)); }
+      &:hover, &[aria-current="page"] { background: var(--vanilla-sunken); }
+    }
+    @include vanilla-desktop { display: none !important; }
+    @include vanilla-motion-ok { &.is-open a { animation: vanilla-drop 0.35s $vanilla-ease both; } }
+    @for $i from 1 through 8 { a:nth-child(#{$i}) { animation-delay: #{($i - 1) * 35}ms; } }
+  }
+}
+
+@keyframes vanilla-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}

@@ -1,0 +1,170 @@
+// Page chrome and the colour roles.
+// Every Vanilla page sets data-vanilla-home on <html> (a one-line script in the include, before first paint), so the
+// whole document becomes Vanilla: the theme's header, page title and footer are hidden and Vanilla brings its own.
+
+// ---------------------------------------------------------------- colour roles
+// Published as custom properties so the mode switch, the accent preview and the OCS theme can all retune them live.
+html[data-vanilla-home] {
+  @each $key, $value in $vanilla-sprinkles { --vanilla-#{$key}: #{$value}; }
+  --vanilla-paper: #{map-get($vanilla-paper, "cream")};
+  --vanilla-sunken: #{map-get($vanilla-paper, "bean")};
+  --vanilla-card: #{map-get($vanilla-paper, "card")};
+  --vanilla-ink: #{$vanilla-ink};
+  --vanilla-muted: #{$vanilla-ink-muted};
+  --vanilla-edge: #{$vanilla-ink};
+  --vanilla-shadow: #{$vanilla-ink};
+  --vanilla-line: color-mix(in srgb, #{$vanilla-ink} 14%, transparent);
+  --vanilla-accent: #{vanilla-sprinkle("tangerine")};
+  --vanilla-on-accent: #{$vanilla-ink};             // text on a filled accent: dark on every sprinkle and preset
+  --vanilla-font: var(--pref-font-family, #{$vanilla-sans});
+  color-scheme: light;
+
+  // A user who saved an OCS theme keeps their own accent colour here too.
+  &.user-theme-active { --vanilla-accent: var(--pref-accent-color); }
+
+  // Espresso: the dark mode. Outlines turn to milk, and the offset shadow takes a deep shade of the accent.
+  &[data-vanilla-mode="dark"] {
+    --vanilla-paper: #{map-get($vanilla-espresso, "cream")};
+    --vanilla-sunken: #{map-get($vanilla-espresso, "bean")};
+    --vanilla-card: #{map-get($vanilla-espresso, "card")};
+    --vanilla-ink: #{$vanilla-milk};
+    --vanilla-muted: #{$vanilla-milk-muted};
+    --vanilla-edge: color-mix(in srgb, #{$vanilla-milk} 78%, transparent);
+    --vanilla-shadow: color-mix(in srgb, var(--vanilla-accent) 62%, #{$vanilla-black});
+    --vanilla-line: color-mix(in srgb, #{$vanilla-milk} 16%, transparent);
+    color-scheme: dark;
+  }
+
+  // The rest of the page belongs to Vanilla.
+  &, body { overflow-x: clip; }                         // 100vw includes the scrollbar; never scroll sideways
+  body {
+    margin: 0;
+    background: var(--vanilla-paper);
+    // Inside Vanilla the OCS preference tokens point at Vanilla's roles, so anything that reads them (the OCS button
+    // grammar, and the forced colours of a saved theme) paints in Vanilla's palette.
+    --pref-bg-color: var(--vanilla-paper);
+    --pref-text-color: var(--vanilla-ink);
+    --pref-accent-color: var(--vanilla-accent);
+    --panel: var(--vanilla-card);
+    --ui-bg: var(--vanilla-sunken);
+    --ui-border: var(--vanilla-line);
+    --text-muted: var(--vanilla-muted);
+  }
+  // The theme lays its footer out with #masterFooter { display: flex }, so it is named by id here to win.
+  .site-header, .post-header, .site-footer, #masterFooter { display: none; }
+  .page-content { padding: 0; background: transparent; }
+  .post-content { margin-bottom: 0; }
+  ::selection { background: var(--vanilla-butter); color: #{$vanilla-ink}; }
+}
+
+// ---------------------------------------------------------------- shell
+.ocs__vanilla {
+  position: relative;
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  min-height: 100vh;
+  margin-left: calc(50% - 50vw);                         // break out of the theme's content column
+  margin-right: calc(50% - 50vw);
+  background: var(--vanilla-paper);
+  @include vanilla-dots;
+  font-family: var(--vanilla-font);
+  font-size: $text-lg;
+  line-height: 1.6;
+  @include vanilla-tone(var(--vanilla-ink));
+  -webkit-font-smoothing: antialiased;
+  transition: background-color $transition-slow $vanilla-ease, color $transition-slow $vanilla-ease;
+
+  &[hidden], [hidden] { display: none !important; }
+}
+
+// Element resets at zero specificity (:where), so every component class below wins over them. They also undo the
+// theme's bare element rules in style.css (same specificity, but this file loads later): its h1 glow, its flex h2,
+// and its colours, margins and padding on p, lists, code, buttons and inputs.
+:where(.ocs__vanilla) {
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, pre { margin: 0; }
+  h1, h2, h3, h4, h5, h6 { display: block; padding: 0; border: 0; color: inherit; font-size: inherit; font-weight: inherit; text-shadow: none; }
+  p, li, ul, ol, dl, dd, pre, code { color: inherit; }
+  ul, ol, dl, dd { padding: 0; }
+  ul, ol { list-style: none; }
+  a, a:visited, a:hover { @include vanilla-tone(var(--vanilla-ink)); text-decoration: none; }
+  a { @include vanilla-focus; }
+  code, pre { padding: 0; border: 0; border-radius: 0; background: none; font-family: $vanilla-mono; }
+  button, button:hover, button:active { color: inherit; background-color: transparent; }
+  button { font: inherit; cursor: pointer; transition: none; @include vanilla-focus; }
+  input { color: inherit; border: 0; border-radius: 0; padding: 0; background: none; filter: none; transition: none; }
+  svg { display: block; }
+  img { max-width: 100%; }
+}
+
+// Shared pieces, nested under the root so they outrank the theme's own heading and link rules.
+.ocs__vanilla {
+  .ocs__vanilla-wrap {
+    width: 100%;
+    max-width: $vanilla-max;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 2.5rem);
+  }
+
+  .ocs__vanilla-section {
+    position: relative;
+    padding: clamp(4rem, 9vw, 7.5rem) 0;
+    scroll-margin-top: 5rem;
+    + .ocs__vanilla-section { padding-top: 0; }        // the gap between two sections is one section's padding, not two
+  }
+
+  .ocs__vanilla-sr { @include vanilla-sr-only; }
+
+  // Section heading block: eyebrow, display heading, lead.
+  .ocs__vanilla-head {
+    max-width: 44rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    &.is-center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      .ocs__vanilla-lead { margin-left: auto; margin-right: auto; }
+    }
+  }
+  .ocs__vanilla-eyebrow {
+    @include vanilla-eyebrow;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    &::before {                                           // a sprinkle in front of every eyebrow
+      content: "";
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      background: var(--vanilla-accent);
+      border: $vanilla-edge solid var(--vanilla-edge);
+    }
+  }
+  .ocs__vanilla-title { @include vanilla-heading(clamp(2.1rem, 5vw, 3.6rem)); }
+  .ocs__vanilla-lead {
+    margin-top: 1.1rem;
+    max-width: 38rem;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    @include vanilla-tone(var(--vanilla-muted));
+  }
+
+  // A highlighter mark behind a word: <mark class="ocs__vanilla-mark">.
+  .ocs__vanilla-mark {
+    background: linear-gradient(transparent 58%, color-mix(in srgb, var(--vanilla-butter) 85%, transparent) 58%, color-mix(in srgb, var(--vanilla-butter) 85%, transparent) 92%, transparent 92%);
+    @include vanilla-tone(inherit);
+    padding: 0 0.08em;
+    [data-vanilla-mode="dark"] & { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--vanilla-accent) 55%, transparent) 62%, color-mix(in srgb, var(--vanilla-accent) 55%, transparent) 92%, transparent 92%); }
+  }
+}
+
+// Scroll-in: pieces marked data-vanilla-reveal rise into place once (assets/js/vanilla/app.js adds is-in).
+@include vanilla-motion-ok {
+  .ocs__vanilla.is-js [data-vanilla-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s $vanilla-ease, transform 0.7s $vanilla-ease;
+    transition-delay: calc(var(--vanilla-stagger, 0) * 70ms);
+    &.is-in { opacity: 1; transform: none; }
+  }
+}

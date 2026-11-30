@@ -1,0 +1,28 @@
+{%- comment -%} The Vanilla footer. Styles: _sass/open-coding/vanilla/_footer.scss. {%- endcomment -%}
+{%- assign vn_home = "/vanilla/" | prepend: site.baseurl -%}
+<footer class="ocs__vanilla-footer">
+<div class="ocs__vanilla-wrap">
+<div class="ocs__vanilla-footer-grid">
+<p class="ocs__vanilla-footer-line">Plain to start. Yours to finish.</p>
+<div class="ocs__vanilla-footer-col">
+<h3>Vanilla</h3>
+<a href="{{ vn_home }}#core">Features</a>
+<a href="{{ site.baseurl }}/vanilla/blog/">Blog</a>
+<a href="{{ site.baseurl }}/vanilla/profile/">Profile</a>
+<a href="{{ site.baseurl }}/search/">Search</a>
+</div>
+<div class="ocs__vanilla-footer-col">
+<h3>OCS in a Kit</h3>
+<a href="{{ site.baseurl }}/#home-kits">Portfolio home</a>
+<a href="{{ vn_home }}#kits">All kits</a>
+<a href="{{ site.baseurl }}/install/">Install</a>
+<a href="{{ site.baseurl }}/admin/" data-feature-admin>Admin dashboard</a>
+</div>
+<button type="button" class="ocs__vanilla-top" data-vanilla-top aria-label="Back to top"><svg aria-hidden="true"><use href="#vanilla-i-up"/></svg></button>
+</div>
+<div class="ocs__vanilla-fineprint">
+<span>{{ site.kit.school_name | default: site.title }}</span>
+<span>OCS Vanilla &middot; the baseline site</span>
+</div>
+</div>
+</footer>

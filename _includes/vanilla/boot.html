@@ -1,0 +1,30 @@
+{%- comment -%}
+  Runs before first paint on every Vanilla page: marks the document as Vanilla (so _sass/open-coding/vanilla/_base.scss
+  hides the theme's header and footer) and picks paper or espresso, so the page never flashes the wrong mode.
+  The mode is the reader's choice from the switch on the home page (localStorage "ocs-vanilla-mode": light | dark |
+  theme). "theme", the default, follows the saved OCS theme: a dark background colour means espresso.
+  Also links the stylesheet: the entry file is assets/css/vanilla.scss, the partials are in _sass/open-coding/vanilla/.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/css/vanilla.css' | relative_url }}">
+<script>
+(function () {
+  var root = document.documentElement;
+  root.setAttribute('data-vanilla-home', '');
+  var mode = 'light';
+  try {
+    var pick = localStorage.getItem('ocs-vanilla-mode') || 'theme';
+    if (pick === 'light' || pick === 'dark') mode = pick;
+    else {
+      var prefs = JSON.parse(localStorage.getItem('sitePreferences') || 'null');
+      var hex = prefs && typeof prefs.bg === 'string' ? prefs.bg.replace('#', '') : '';
+      if (hex.length === 3) hex = hex.replace(/(.)/g, '$1$1');
+      if (/^[0-9a-f]{6}$/i.test(hex)) {
+        var n = parseInt(hex, 16);
+        var light = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+        mode = light > 0.5 ? 'light' : 'dark';
+      }
+    }
+  } catch (e) { /* storage blocked: paper */ }
+  root.setAttribute('data-vanilla-mode', mode);
+})();
+</script>

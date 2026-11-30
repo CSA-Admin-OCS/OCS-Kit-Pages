@@ -1,0 +1,62 @@
+// The kit chooser: Vanilla, Business and Education as three stickers, each with a small emblem drawn in Vanilla's own
+// palette (a scoop, ripples, an orbit). Vanilla is marked "You are here"; the other two open their own sites.
+.ocs__vanilla {
+  .ocs__vanilla-kits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+    @include vanilla-tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include vanilla-mobile { grid-template-columns: minmax(0, 1fr); }
+  }
+  .ocs__vanilla-kit {
+    @include vanilla-sticker;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.5rem 1.4rem 1.4rem;
+    h3 { @include vanilla-heading(1.7rem); }
+    p { @include vanilla-tone(var(--vanilla-muted)); font-size: 0.97rem; }
+    &.is-link { @include vanilla-press; }
+    &.is-current { background: color-mix(in srgb, var(--vanilla-accent) 14%, var(--vanilla-card)); }
+    &.is-link:hover .ocs__vanilla-emblem { transform: rotate(-10deg) scale(1.06); }
+  }
+  .ocs__vanilla-kit-tag {
+    align-self: flex-start;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--vanilla-edge);
+    font-family: $vanilla-mono;
+    font-size: $text-xs;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--vanilla-card);
+  }
+  .ocs__vanilla-kit.is-current .ocs__vanilla-kit-tag { background: var(--vanilla-accent); @include vanilla-tone(var(--vanilla-on-accent)); }
+  .ocs__vanilla-kit-go {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    font-size: $text-md;
+    svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform $transition-slow $vanilla-spring; }
+  }
+  .ocs__vanilla-kit.is-link:hover .ocs__vanilla-kit-go svg { transform: translateX(4px); }
+  .ocs__vanilla-emblem {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 3.6rem;
+    height: 3.6rem;
+    transition: transform 0.5s $vanilla-spring;
+    .is-line { fill: none; stroke: var(--vanilla-edge); stroke-width: 2.5; stroke-linecap: round; }
+    .is-fill-a { fill: var(--vanilla-tangerine); stroke: var(--vanilla-edge); stroke-width: 2.5; }
+    .is-fill-b { fill: var(--vanilla-mint); stroke: var(--vanilla-edge); stroke-width: 2.5; }
+    .is-fill-c { fill: var(--vanilla-blueberry); }
+    .is-fill-d { fill: var(--vanilla-cherry); }
+    .is-fill-e { fill: var(--vanilla-butter); stroke: var(--vanilla-edge); stroke-width: 2.5; }
+  }
+}

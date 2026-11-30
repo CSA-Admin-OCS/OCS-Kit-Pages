@@ -1,0 +1,20 @@
+{%- comment -%}
+  Opens an inner page of the Vanilla site: the Vanilla look, the navigation and a page head. Close it with
+  vanilla-page-foot.html. Parameters: active (blog | profile), eyebrow, title, lead, script (a file in
+  assets/js/vanilla/ that runs the page, e.g. "blog"). Styles: _sass/open-coding/vanilla/_inner.scss.
+{%- endcomment -%}
+{% include vanilla/boot.html %}
+<div class="ocs__vanilla" data-vanilla-root data-base="{{ site.baseurl }}">
+{% include vanilla/icons.html %}
+{% include vanilla/nav.html active=include.active %}
+<section class="ocs__vanilla-page-head">
+<div class="ocs__vanilla-wrap">
+<p class="ocs__vanilla-eyebrow">{{ include.eyebrow }}</p>
+<h1 class="ocs__vanilla-title">{{ include.title }}</h1>
+{%- if include.lead %}
+<p class="ocs__vanilla-lead">{{ include.lead }}</p>
+{%- endif %}
+</div>
+</section>
+<div class="ocs__vanilla-page-body">
+<div class="ocs__vanilla-wrap">

@@ -1,0 +1,55 @@
+// Footer: a sunken band with a big closing line, the site links and a back-to-top button.
+.ocs__vanilla {
+  .ocs__vanilla-footer {
+    margin-top: clamp(2rem, 6vw, 4rem);
+    border-top: $vanilla-edge solid var(--vanilla-edge);
+    background: var(--vanilla-sunken);
+    padding: clamp(2.5rem, 6vw, 4rem) 0 2rem;
+  }
+  .ocs__vanilla-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)) auto;
+    gap: 2rem;
+    align-items: start;
+    @include vanilla-tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include vanilla-mobile { grid-template-columns: minmax(0, 1fr); }
+  }
+  .ocs__vanilla-footer-line {
+    @include vanilla-heading(clamp(1.6rem, 3vw, 2.2rem));
+    font-style: italic;
+    font-weight: 500;
+    max-width: 18rem;
+  }
+  .ocs__vanilla-footer-col {
+    display: grid;
+    gap: 0.5rem;
+    h3 { @include vanilla-eyebrow; margin: 0 0 0.3rem; }
+    a { font-weight: 600; width: fit-content; border-bottom: 2px solid transparent; transition: border-color $transition-base; &:hover { border-bottom-color: var(--vanilla-accent); } }
+  }
+  .ocs__vanilla-top {
+    @include vanilla-sticker(3px, 50%);
+    @include vanilla-press(3px);
+    width: 3.2rem;
+    height: 3.2rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: var(--vanilla-accent);
+    @include vanilla-tone(var(--vanilla-on-accent));
+    svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  }
+  .ocs__vanilla-fineprint {
+    margin-top: 2.5rem;
+    padding-top: 1.2rem;
+    border-top: 1.5px dashed var(--vanilla-line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem;
+    font-family: $vanilla-mono;
+    font-size: $text-xs;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    @include vanilla-tone(var(--vanilla-muted));
+  }
+}

@@ -1,0 +1,252 @@
+// Inner pages of the Vanilla site (the blog and the profile): a page head under the navigation, then the page's body.
+// They open with vanilla-page-head.html and close with vanilla-page-foot.html.
+.ocs__vanilla {
+  .ocs__vanilla-page-head {
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+    .ocs__vanilla-title { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+    @include vanilla-motion-ok { > .ocs__vanilla-wrap > * { animation: vanilla-rise 0.7s $vanilla-ease both; } }
+  }
+  .ocs__vanilla-page-body { padding-bottom: clamp(3rem, 8vw, 6rem); }
+
+  // ---------------------------------------------------------------- blog
+  .ocs__vanilla-toolbar {
+    @include vanilla-sticker(4px, 22px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.2rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: 2rem;
+  }
+  .ocs__vanilla-search {
+    flex: 1 1 16rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.9rem;
+    border: $vanilla-edge solid var(--vanilla-edge);
+    border-radius: 999px;
+    background: var(--vanilla-paper);
+    transition: box-shadow $transition-base;
+    &:focus-within { box-shadow: 3px 3px 0 var(--vanilla-accent); }
+    svg { flex: 0 0 auto; width: 1.05rem; height: 1.05rem; fill: none; stroke: var(--vanilla-muted); stroke-width: 2.4; stroke-linecap: round; }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font: inherit;
+      font-size: $text-lg;
+      @include vanilla-tone(var(--vanilla-ink));
+      &::placeholder { color: var(--vanilla-muted); }
+    }
+  }
+  .ocs__vanilla-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    button {
+      padding: 0.4rem 0.85rem;
+      border: $vanilla-edge solid var(--vanilla-line);
+      border-radius: 999px;
+      background: var(--vanilla-card);
+      font-size: $text-sm;
+      font-weight: 700;
+      @include vanilla-tone(var(--vanilla-ink));
+      transition: border-color $transition-base, background-color $transition-base, transform 0.3s $vanilla-spring;
+      &:hover { border-color: var(--vanilla-edge); transform: translateY(-2px); }
+      &[aria-pressed="true"] { border-color: var(--vanilla-edge); background: var(--vanilla-accent); @include vanilla-tone(var(--vanilla-on-accent)); }
+    }
+  }
+  .ocs__vanilla-count {
+    margin-left: auto;
+    font-family: $vanilla-mono;
+    font-size: $text-xs;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    @include vanilla-tone(var(--vanilla-muted));
+  }
+  .ocs__vanilla-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.6rem;
+  }
+  .ocs__vanilla-postcard {
+    @include vanilla-sticker;
+    @include vanilla-press;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    &[hidden] { display: none; }
+    @include vanilla-motion-ok { &.is-shown { animation: vanilla-pop 0.45s $vanilla-spring both; } }
+  }
+  .ocs__vanilla-postcard-cover {
+    position: relative;
+    height: 8.5rem;
+    border-bottom: $vanilla-edge solid var(--vanilla-edge);
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 22% 32%, var(--c1) 0 13%, transparent 14%),
+      radial-gradient(circle at 74% 66%, var(--c2) 0 10%, transparent 11%),
+      radial-gradient(circle at 56% 20%, var(--c3) 0 6%, transparent 7%),
+      color-mix(in srgb, var(--c4) 28%, var(--vanilla-card));
+    img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s $vanilla-ease; }
+  }
+  .ocs__vanilla-postcard:hover .ocs__vanilla-postcard-cover img { transform: scale(1.05); }
+  $cover-sets: (
+    ("butter", "cherry", "mint", "blueberry"),
+    ("tangerine", "blueberry", "butter", "mint"),
+    ("mint", "tangerine", "cherry", "butter"),
+    ("cherry", "butter", "blueberry", "tangerine"),
+    ("blueberry", "mint", "tangerine", "cherry")
+  );
+  @for $i from 1 through length($cover-sets) {
+    $set: nth($cover-sets, $i);
+    .ocs__vanilla-posts-grid > :nth-child(5n + #{$i}) {
+      --c1: var(--vanilla-#{nth($set, 1)});
+      --c2: var(--vanilla-#{nth($set, 2)});
+      --c3: var(--vanilla-#{nth($set, 3)});
+      --c4: var(--vanilla-#{nth($set, 4)});
+    }
+  }
+  .ocs__vanilla-postcard-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.1rem 1.2rem 1.25rem;
+    time { font-family: $vanilla-mono; font-size: $text-xs; letter-spacing: 0.1em; text-transform: uppercase; @include vanilla-tone(var(--vanilla-muted)); }
+    h2 { @include vanilla-heading(1.35rem); line-height: 1.15; }
+    p { @include vanilla-tone(var(--vanilla-muted)); font-size: 0.95rem; }
+    a::after { content: ""; position: absolute; inset: 0; }      // the whole card is the link
+  }
+  .ocs__vanilla-tags {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    span {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--vanilla-line);
+      font-size: $text-xs;
+      font-weight: 700;
+      @include vanilla-tone(var(--vanilla-muted));
+    }
+  }
+  .ocs__vanilla-empty {
+    @include vanilla-sticker(4px, 22px);
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    border-style: dashed;
+    box-shadow: none;
+    h2 { @include vanilla-heading(1.6rem); }
+    p { @include vanilla-tone(var(--vanilla-muted)); max-width: 28rem; }
+    code { font-family: $vanilla-mono; font-size: 0.9em; }
+  }
+
+  // ---------------------------------------------------------------- profile
+  .ocs__vanilla-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 1.6rem;
+    align-items: start;
+    @include vanilla-tablet { grid-template-columns: minmax(0, 1fr); }
+  }
+  .ocs__vanilla-panel {
+    @include vanilla-sticker(6px, 26px);
+    padding: clamp(1.3rem, 3vw, 2rem);
+    &[aria-busy="true"] { opacity: 0.7; }
+  }
+  .ocs__vanilla-id {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding-bottom: 1.4rem;
+    margin-bottom: 1.4rem;
+    border-bottom: 1.5px dashed var(--vanilla-line);
+    .ocs__vanilla-avatar { width: 4.6rem; height: 4.6rem; font-size: 2rem; background: var(--vanilla-accent); @include vanilla-tone(var(--vanilla-on-accent)); border-color: var(--vanilla-edge); }
+    h2 { @include vanilla-heading(clamp(1.6rem, 3vw, 2.2rem)); }
+    p { @include vanilla-tone(var(--vanilla-muted)); font-family: $vanilla-mono; font-size: $text-md; }
+    @include vanilla-mobile { flex-direction: column; align-items: flex-start; }
+  }
+  .ocs__vanilla-role {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--vanilla-edge);
+    background: var(--vanilla-butter);
+    font-size: $text-xs;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    @include vanilla-tone(#{$vanilla-ink});
+  }
+  .ocs__vanilla-facts-list {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.8rem 1.6rem;
+    dt { @include vanilla-eyebrow; margin: 0; align-self: center; }
+    dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+    @include vanilla-mobile { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; dd { margin-bottom: 0.7rem; } }
+  }
+  .ocs__vanilla-actions-list {
+    display: grid;
+    gap: 0.7rem;
+    a, button {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: $vanilla-edge solid var(--vanilla-edge);
+      border-radius: 16px;
+      background: var(--vanilla-card);
+      font-weight: 700;
+      text-align: left;
+      @include vanilla-tone(var(--vanilla-ink));
+      @include vanilla-press(0px);
+      transition: background-color $transition-base, transform $transition-base $vanilla-ease;
+      &:hover { background: color-mix(in srgb, var(--tone, var(--vanilla-accent)) 22%, var(--vanilla-card)); }
+      small { display: block; font-weight: 500; font-size: $text-sm; @include vanilla-tone(var(--vanilla-muted)); }
+      &::after { content: "\2192"; margin-left: auto; transition: transform 0.3s $vanilla-spring; }
+      &:hover::after { transform: translateX(4px); }
+    }
+    i {
+      flex: 0 0 auto;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--vanilla-edge);
+      background: var(--tone, var(--vanilla-accent));
+    }
+    > :nth-child(1) { --tone: var(--vanilla-blueberry); }
+    > :nth-child(2) { --tone: var(--vanilla-butter); }
+    > :nth-child(3) { --tone: var(--vanilla-mint); }
+    > :nth-child(4) { --tone: var(--vanilla-tangerine); }
+    > :nth-child(5) { --tone: var(--vanilla-cherry); }
+  }
+  .ocs__vanilla-skeleton {                              // loading placeholder lines
+    display: grid;
+    gap: 0.7rem;
+    i { display: block; height: 0.9rem; border-radius: 999px; background: var(--vanilla-line); }
+    i:nth-child(1) { width: 45%; height: 1.6rem; }
+    i:nth-child(3) { width: 70%; }
+    @include vanilla-motion-ok { i { animation: vanilla-shimmer 1.2s ease-in-out infinite alternate; } }
+  }
+}
+
+@keyframes vanilla-shimmer { from { opacity: 0.45; } to { opacity: 1; } }
+
+.ocs__vanilla .ocs__vanilla-panel {
+  .ocs__vanilla-title { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+  .ocs__vanilla-profile-cta { margin-top: 1.5rem; }
+}

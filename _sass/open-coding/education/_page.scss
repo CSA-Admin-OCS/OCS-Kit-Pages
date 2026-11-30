@@ -1,0 +1,104 @@
+// Inner pages of the Education site (_includes/education/page-head.html): a page head on the indigo hero gradient under
+// the fixed navigation, then cards, forms and tabs in the same dark palette as the home page.
+
+// The site footer is the theme's, not Education's (which brings its own): hide it on every Education page.
+html[data-edu-home] {
+  #masterFooter { display: none; }
+  .page-content { padding: 0; }
+}
+
+.edu {
+  // documentation.scss leaks a site-wide h1 glow and a flex h2 into style.css; Education headings are plain blocks.
+  h1, h2, h3 { display: block; text-shadow: none; }
+
+  .edu-page__head {
+    padding: calc(72px + 56px) 0 48px;                  // clear the fixed navigation bar
+    background: radial-gradient(120% 90% at 20% 0%, $edu-hero-b, $edu-hero-a 55%, $edu-bg);
+    @include edu-desktop { padding-bottom: 64px; }
+  }
+  .edu-page__eyebrow { margin-bottom: 14px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: $edu-muted; }
+  .edu-page__title { font-size: 36px; line-height: 1.1; text-wrap: balance; @include edu-desktop { font-size: 52px; } }
+  .edu-page__body { padding-top: 40px; padding-bottom: 80px; }
+
+  // ---- a surface on the page (.edu-card and .edu-panel belong to the home page's scene)
+  .edu-sheet {
+    padding: 28px;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius;
+    background: $edu-bg-2;
+    @include edu-mobile { padding: 22px; }
+  }
+
+  // ---- tabs (Sign in / Create account)
+  .edu-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 24px;
+    border: 1px solid $edu-line;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    button {
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: none;
+      font-size: 15px;
+      color: $edu-muted;
+      cursor: pointer;
+      transition: background 0.25s $edu-ease, color 0.25s;
+      &:hover { color: $edu-ink; }
+      &[aria-selected="true"] { background: $edu-accent; color: #fff; }
+    }
+  }
+
+  // ---- forms
+  .edu-form { display: grid; gap: 18px; &[aria-busy="true"] { cursor: progress; } .edu-btn { justify-self: start; padding: 12px 22px; font-size: 16px; } }
+  .edu-field {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: $edu-muted;
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      background: rgba(52, 52, 70, 0.55);
+      color: $edu-ink;
+      font: inherit;
+      font-size: 16px;
+      transition: border-color 0.25s;
+      filter: none;                                     // the OCS text-input grammar adds a drop shadow to every input
+      &:focus-visible { outline: 0; border-color: rgba(255, 255, 255, 0.6); }
+      &:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus {
+        -webkit-background-clip: border-box;
+        -webkit-text-fill-color: $edu-ink;
+        box-shadow: inset 0 0 0 100px $edu-slate;
+      }
+    }
+    small { font-size: 13px; color: $edu-muted; }
+  }
+  .edu-msg {
+    padding: 12px 16px;
+    border: 1px solid $edu-line;
+    border-radius: 14px;
+    font-size: 15px;
+    &[data-kind="bad"] { border-color: rgba(255, 120, 140, 0.6); background: rgba(255, 120, 140, 0.12); }
+    &[data-kind="good"] { border-color: rgba(120, 220, 180, 0.6); background: rgba(120, 220, 180, 0.12); }
+    &[data-kind="warn"] { border-color: rgba(255, 200, 110, 0.6); background: rgba(255, 200, 110, 0.12); }
+    a { text-decoration: underline; text-underline-offset: 3px; }
+  }
+  .edu-auth {
+    max-width: 520px;
+    // The OCS Login system adds OCS grammar to the form (password checklist, Show/Hide, Caps Lock pill), which reads the
+    // --pref-* tokens; here they point at the Education palette so that grammar matches the page.
+    --pref-bg-color: #{$edu-bg-2};
+    --pref-text-color: #{$edu-ink};
+    --pref-accent-color: #{$edu-accent};
+    --ui-border: #{$edu-line};
+    --text-muted: #{$edu-muted};
+  }
+  .edu-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+}

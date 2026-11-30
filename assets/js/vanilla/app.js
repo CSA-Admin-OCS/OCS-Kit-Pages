@@ -1,7 +1,9 @@
 // Shared by every Vanilla page (the home page and the pages under /vanilla/): who is signed in, paper or espresso,
 // the scroll-in reveals and back to top.
 // Each page has its own entry file (home.js, page.js) that starts what it needs from here.
-import { baseurl, pythonURI, fetchOptions } from '../api/config.js';
+import { baseurl, pythonURI, javaURI, fetchOptions, springEnabled } from '../api/config.js';
+import { createBackends } from '../login/backend.js';
+import { createSession } from '../login/session.js';
 
 export const BASE = baseurl.replace(/\/$/, '');
 export const $ = (selector, root = document) => root.querySelector(selector);
@@ -18,25 +20,13 @@ export function el(tag, className, text) {
 
 // ---------------------------------------------------------------- who is signed in
 
+// The OCS Login session (assets/js/login/), the same one the sign-in page and /logout use.
+export const session = createSession(createBackends({ pythonURI, javaURI, fetchOptions, springEnabled }));
+
 let userPromise = null;
-/** The signed-in user from the Flask backend (GET /api/id), or null when signed out or the backend is down. Asked once. */
+/** The signed-in user (session.currentUser(): Flask's GET /api/id), or null. Asked once per page. */
 export function currentUser() {
-    if (!userPromise) {
-        userPromise = (async () => {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 4000);
-            try {
-                const res = await fetch(`${pythonURI}/api/id`, { ...fetchOptions, signal: controller.signal });
-                if (!res.ok) return null;
-                const user = await res.json();
-                return user && user.uid ? user : null;
-            } catch (_) {
-                return null;
-            } finally {
-                clearTimeout(timer);
-            }
-        })();
-    }
+    if (!userPromise) userPromise = session.currentUser();
     return userPromise;
 }
 
@@ -57,7 +47,7 @@ async function showSession(root) {
     const user = await currentUser();
     if (!user) return;
     $$('[data-vanilla-signin]', root).forEach((a) => { a.textContent = 'Profile'; a.href = `${BASE}/vanilla/profile/`; });
-    $$('[data-vanilla-signup]', root).forEach((a) => { a.textContent = 'Sign out'; a.href = `${BASE}/logout`; });
+    $$('[data-vanilla-signup]', root).forEach((a) => { a.textContent = 'Sign out'; a.href = `${BASE}/logout?returnTo=${encodeURIComponent(BASE + '/vanilla/')}`; });
     root.dispatchEvent(new CustomEvent('vanilla:user', { detail: user }));
 }
 

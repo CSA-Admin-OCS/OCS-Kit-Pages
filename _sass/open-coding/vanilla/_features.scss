@@ -120,7 +120,7 @@
     padding: 0.8rem;
     font-size: $text-sm;
   }
-  .ocs__vanilla-field {                                 // a fake input
+  .ocs__vanilla-fakefield {                                 // a fake input
     width: 100%;
     max-width: 14rem;
     display: flex;
@@ -133,7 +133,7 @@
     font-family: $vanilla-mono;
     font-size: $text-xs;
     @include vanilla-tone(var(--vanilla-muted));
-    + .ocs__vanilla-field { margin-top: 0.4rem; }
+    + .ocs__vanilla-fakefield { margin-top: 0.4rem; }
   }
   .ocs__vanilla-dots-typing i {                         // password dots that fill in on hover
     display: inline-block;
@@ -166,7 +166,7 @@
     max-width: 15rem;
     display: grid;
     gap: 0.45rem;
-    .ocs__vanilla-field { @include vanilla-tone(var(--vanilla-ink)); }
+    .ocs__vanilla-fakefield { @include vanilla-tone(var(--vanilla-ink)); }
     .ocs__vanilla-typed {
       display: inline-block;
       overflow: hidden;

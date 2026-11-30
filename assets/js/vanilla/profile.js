@@ -10,9 +10,10 @@ function signedOut() {
     const row = el('div', 'ocs__vanilla-cta-row');
     row.classList.add('ocs__vanilla-profile-cta');
     const signin = el('a', 'ocs__vanilla-btn ocs__vanilla-btn--accent', 'Sign in');
-    signin.href = `${BASE}/login`;
+    const back = `?returnTo=${encodeURIComponent(`${BASE}/vanilla/profile/`)}`;   // come back here after signing in
+    signin.href = `${BASE}/vanilla/login/${back}`;
     const signup = el('a', 'ocs__vanilla-btn', 'Create an account');
-    signup.href = `${BASE}/signup`;
+    signup.href = `${BASE}/vanilla/login/${back}#signup`;
     row.append(signin, signup);
     box.append(lead, row);
 }

@@ -5,278 +5,75 @@ permalink: /login
 search_exclude: true
 show_reading_time: false
 ---
+{%- comment -%}
+  The site's own sign-in and sign-up page (the kit sites each have theirs: /vanilla/login/, /business/login/,
+  /education/login/). Sign-in and sign-up are the OCS Login system (assets/js/login/README.md), started by
+  _includes/login/starter.html; after signing in, people go back to the page that sent them, or else to /profile.
+  Styles: _sass/open-coding/pages/navigation/authentication/login.scss.
+{%- endcomment -%}
 <link rel="stylesheet" href="{{ '/assets/css/pages/navigation/authentication/login.css' | relative_url }}">
 <br>
-<div class="login-container">
-    <!-- Python Login Form -->
-    <div class="login-card">
+<div class="login-container" data-login-root data-home="{{ site.baseurl }}/profile">
+    <div class="login-card" data-login-signed-out>
         <h1 id="pythonTitle">User Login</h1>
         <hr>
-        <form id="pythonForm" onsubmit="loginBoth(); return false;">
+        <form id="pythonForm" data-login-form="signin" novalidate>
             <div class="form-group">
-                <input type="text" id="uid" placeholder="GitHub ID" required>
+                <input type="text" id="uid" name="uid" placeholder="GitHub ID" autocomplete="username" required>
             </div>
             <div class="form-group">
-                <input type="password" id="password" placeholder="Password" required>
+                <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required>
             </div>
+            <p class="login-message" id="message" role="status" data-login-message hidden></p>
             <p>
                 <button type="submit" class="large primary submit-button">Login</button>
             </p>
-            <p id="message" style="color: red;"></p>
         </form>
     </div>
-    <div class="signup-card">
+    <div class="signup-card" data-login-signed-out>
         <h1 id="signupTitle">Sign Up</h1>
         <hr>
-        <form id="signupForm" onsubmit="signup(); return false;">
+        <form id="signupForm" data-login-form="signup" novalidate>
             <div class="form-group">
-                <input type="text" id="name" placeholder="Name" required>
+                <input type="text" id="name" name="name" placeholder="Name" autocomplete="name" required>
             </div>
             <div class="form-group">
-                <input type="text" id="signupUid" placeholder="GitHub ID" required>
+                <input type="text" id="signupUid" name="uid" placeholder="GitHub ID" autocomplete="username" required>
             </div>
             <div class="form-group">
-                <input type="text" id="signupSid" placeholder="Student ID" required>
+                <input type="text" id="signupSid" name="sid" placeholder="Student ID" autocomplete="off" required>
             </div>
             <div class="form-group">
-                <input type="text" id="signupEmail" placeholder="Email" required>
+                <input type="email" id="signupEmail" name="email" placeholder="Email" autocomplete="email" required>
             </div>
             <div class="form-group">
-                <input type="password" id="signupPassword" placeholder="Password" required>
+                <input type="password" id="signupPassword" name="password" placeholder="Password" autocomplete="new-password" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="confirmPassword" name="confirm" placeholder="Confirm Password" autocomplete="new-password" required>
             </div>
             <p>
                 <label class="switch">
                     <span class="toggle">
-                        <input type="checkbox" name="kasmNeeded" id="kasmNeeded">
+                        <input type="checkbox" name="kasm" id="kasmNeeded">
                         <span class="slider"></span>
                     </span>
                     <span class="label-text">Kasm Server Needed</span>
                 </label>
-
             </p>
+            <p class="login-message" id="signupMessage" role="status" data-login-message hidden></p>
             <p>
                 <button type="submit" class="large primary submit-button">Sign Up</button>
             </p>
-            <p id="signupMessage" style="color: green;"></p>
         </form>
     </div>
+    <div class="login-card login-signed-in" data-login-signed-in hidden>
+        <h1>You're signed in as <span data-login-who></span>.</h1>
+        <hr>
+        <p>
+            <a class="ocs__btn accent fill" href="{{ site.baseurl }}/profile" data-login-continue>Continue</a>
+            <a class="ocs__btn" href="{{ site.baseurl }}/logout">Sign out</a>
+        </p>
+    </div>
 </div>
-<script type="module">
-    import { login, pythonURI, javaURI, fetchOptions } from '{{site.baseurl}}/assets/js/api/config.js';
-    // Function to handle both Python and Java login simultaneously
-    window.loginBoth = function () {
-    javaLogin();  // Call Java login
-    pythonLogin();
-};
-    // Function to handle Python login
-    window.pythonLogin = function () {
-        const options = {
-            URL: `${pythonURI}/api/authenticate`,
-            callback: pythonDatabase,
-            message: "message",
-            method: "POST",
-            cache: "no-cache",
-            body: {
-                uid: document.getElementById("uid").value,
-                password: document.getElementById("password").value,
-            }
-        };
-        login(options);
-    }
-    // Function to handle Java login
-    window.javaLogin = function () {
-    const loginURL = `${javaURI}/authenticate`;
-    const databaseURL = `${javaURI}/api/person/get`;
-    const signupURL = `${javaURI}/api/person/create`;
-    const userCredentials = JSON.stringify({
-        uid: document.getElementById("uid").value,
-        password: document.getElementById("password").value,
-    });
-    const loginOptions = {
-        ...fetchOptions,
-        method: "POST",
-        body: userCredentials,
-    };
-    console.log("Attempting Java login...");
-    fetch(loginURL, loginOptions)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("Invalid login");
-            }
-            return response.json();
-        })
-        .then(data => {
-            console.log("Login successful!", data);
-            window.location.href = '{{site.baseurl}}/profile';
-            // Fetch database after login success using fetchOptions
-            return fetch(databaseURL, fetchOptions);
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Spring server response: ${response.status}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            console.log("Java database response:", data);
-        })
-        .catch(error => {
-            console.error("Login failed:", error.message);
-            // If login fails, attempt account creation
-            if (error.message === "Invalid login") {
-                alert("Login for Spring failed. Creating a new Java account...");
-                const signupData = JSON.stringify({
-                    uid: document.getElementById("uid").value,
-                    email: document.getElementById("uid").value + "@gmail.com",
-                    dob: "11-01-2024", // Static date, can be modified
-                    name: document.getElementById("uid").value,
-                    password: document.getElementById("password").value,
-                    kasmServerNeeded: false,
-                });
-                const signupOptions = {
-                    ...fetchOptions,
-                    method: "POST",
-                    body: signupData,
-                };
-                fetch(signupURL, signupOptions)
-                    .then(signupResponse => {
-                        if (!signupResponse.ok) {
-                            throw new Error("Account creation failed!");
-                        }
-                        return signupResponse.json();
-                    })
-                    .then(signupResult => {
-                        console.log("Account creation successful!", signupResult);
-                        alert("Account Creation Successful. Logging you into Flask/Spring!");
-                        // Retry login after account creation
-                        return fetch(loginURL, loginOptions);
-                    })
-                    .then(newLoginResponse => {
-                        if (!newLoginResponse.ok) {
-                            throw new Error("Login failed after account creation");
-                        }
-                        console.log("Login successful after account creation!");
-                        // Fetch database after successful login
-                        return fetch(databaseURL, fetchOptions);
-                    })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`Spring server response: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .then(data => {
-                        console.log("Java database response:", data);
-                    })
-                    .catch(newLoginError => {
-                        console.error("Error after account creation:", newLoginError.message);
-                    });
-            } else {
-                console.log("Logged in!");
-            }
-        });
-};
-    // Function to fetch and display Python data
-    function pythonDatabase() {
-        const URL = `${pythonURI}/api/id`;
-        fetch(URL, fetchOptions)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`Flask server response: ${response.status}`);
-                }
-                return response.json();
-            })
-            .then(data => {
-                window.location.href = '{{site.baseurl}}/profile';
-            })
-            .catch(error => {
-                document.getElementById("message").textContent = `Error: ${error.message}`;
-            });
-    }
-    window.signup = function () {
-        const signupButton = document.querySelector(".signup-card button");
-        // Disable the button and change its color
-        signupButton.disabled = true;
-        signupButton.classList.add("disabled");
-        const signupOptionsPython = {
-            URL: `${pythonURI}/api/user`,
-            method: "POST",
-            cache: "no-cache",
-            body: {
-                name: document.getElementById("name").value,
-                uid: document.getElementById("signupUid").value,
-                email: document.getElementById("signupEmail").value,
-                password: document.getElementById("signupPassword").value,
-                kasm_server_needed: document.getElementById("kasmNeeded").checked,
-            }
-        };
-        const signupOptionsJava = {
-            URL: `${javaURI}/api/person/create`,
-            method: "POST",
-            cache: "no-cache",
-            headers: new Headers({
-                "Content-Type": "application/json"
-            }),
-            body: JSON.stringify({
-                uid: document.getElementById("signupUid").value,
-                sid: document.getElementById("signupSid").value,
-                email: document.getElementById("signupEmail").value,
-                dob: "11-01-2024",  // Static date for now, you can modify this
-                name: document.getElementById("name").value,
-                password: document.getElementById("signupPassword").value,
-                kasmServerNeeded: document.getElementById("kasmNeeded").checked,
-            })
-        };
-        fetch(signupOptionsJava.URL, signupOptionsJava)
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    document.getElementById("signupMessage").innerText = "Sign up successful!";
-                } else {
-                    document.getElementById("signupMessage").innerText = "Sign up failed: " + data.message;
-                }
-            })
-            .catch(error => {
-                document.getElementById("signupMessage").innerText = "Error: " + error.message;
-                console.error('Error during signup:', error);
-            });
-        fetch(signupOptionsPython.URL, {
-            method: signupOptionsPython.method,
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(signupOptionsPython.body)
-        })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`Signup failed on one or both backends: ${response.status}`);
-                }
-                return response.json();
-            })
-            .then(data => {
-                document.getElementById("signupMessage").textContent = "Signup successful!";
-                // Optionally redirect to login page or handle as needed
-                // window.location.href = '{{site.baseurl}}/profile';
-            })
-            .catch(error => {
-                console.error("Signup Error:", error);
-                document.getElementById("signupMessage").textContent = `Signup Error: ${error.message}`;
-                // Re-enable the button if there is an error
-                signupButton.disabled = false;
-                signupButton.style.backgroundColor = ''; // Reset to default color
-            });
-    }
-    function javaDatabase() {
-        const URL = `${javaURI}/api/person/get`;
-        fetch(URL, fetchOptions)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`Spring server response: ${response.status}`);
-                }
-                return response.json();
-            })
-            .catch(error => {
-                console.error("Java Database Error:", error);
-            });
-    }
-</script>
+{% include login/starter.html %}

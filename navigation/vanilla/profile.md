@@ -24,7 +24,7 @@ search_exclude: true
 <a href="{{ site.baseurl }}/dashboard"><i aria-hidden="true"></i><span>Preferences<small>Theme, accent colour, font and language</small></span></a>
 <a href="{{ site.baseurl }}/vanilla/blog/"><i aria-hidden="true"></i><span>The blog<small>Posts and notebooks from this site</small></span></a>
 <a href="{{ site.baseurl }}/admin/" data-feature-admin><i aria-hidden="true"></i><span>Admin dashboard<small>Kit, roles, users and features</small></span></a>
-<a href="{{ site.baseurl }}/logout" data-vanilla-signout hidden><i aria-hidden="true"></i><span>Sign out<small>See you soon</small></span></a>
+<a href="{{ site.baseurl }}/logout?returnTo={{ site.baseurl }}/vanilla/" data-vanilla-signout hidden><i aria-hidden="true"></i><span>Sign out<small>See you soon</small></span></a>
 </div>
 </nav>
 </div>

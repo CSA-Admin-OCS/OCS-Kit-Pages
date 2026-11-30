@@ -50,3 +50,14 @@ input {
   width: 100%;
   box-sizing: border-box;
 }
+
+// Sign-in and sign-up results, written by the OCS Login page script (assets/js/login/kit-login-page.js sets data-kind).
+// They replace the old inline red and green text, in the theme's own semantic colours (as .ocs__btn alert-* use).
+.login-message {
+  margin: 0 0 1rem;
+  &[data-kind="bad"] { color: var(--red); }
+  &[data-kind="good"] { color: var(--green); }
+  &[data-kind="warn"] { color: var(--warn); }
+  a { color: inherit; text-decoration: underline; }
+}
+.login-signed-in .ocs__btn + .ocs__btn { margin-left: 0.6rem; }

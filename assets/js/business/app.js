@@ -3,7 +3,12 @@
 // Shared by the inner pages of the Business site (profile, assistant, posts, ...).
 // Keeps the nav in step with the saved brand and with who is signed in, and gives the page scripts
 // two small helpers: api() for the Flask backend and el() for building elements without innerHTML.
-import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
+import { pythonURI, javaURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
+import { createBackends } from '{{ site.baseurl }}/assets/js/login/backend.js';
+import { createSession } from '{{ site.baseurl }}/assets/js/login/session.js';
+
+// The OCS Login session (assets/js/login/): Flask alone, as OCS for Business, like /business/login/ uses.
+export const session = createSession(createBackends({ pythonURI, javaURI, fetchOptions, springEnabled: false }));
 
 const BASE = '{{ site.baseurl }}';
 export const $ = (selector, root = document) => root.querySelector(selector);
@@ -32,11 +37,12 @@ export async function api(path, options = {}) {
 let userPromise = null;
 /** The signed-in user, or null. Asked once per page. */
 export function currentUser() {
-    if (!userPromise) userPromise = api('/api/id').then(r => (r.ok && r.body && r.body.uid ? r.body : null));
+    if (!userPromise) userPromise = session.currentUser();
     return userPromise;
 }
 
-export const loginUrl = `${BASE}/login`;
+// Sign in on the Business site, then come back to the page that asked.
+export const loginUrl = `${BASE}/business/login/?returnTo=${encodeURIComponent(location.pathname)}`;
 
 function safeUrl(value) {
     return /^https?:\/\//i.test(value) || (value.startsWith('/') && !value.startsWith('//')) ? value : '';
@@ -64,7 +70,7 @@ async function showSession() {
     const action = $('[data-biz-action]');
     if (user) {
         if (signin) signin.hidden = true;                    // the nav already has Profile
-        if (action) { action.textContent = 'Sign out'; action.href = `${BASE}/logout`; }
+        if (action) { action.textContent = 'Sign out'; action.href = `${BASE}/logout?returnTo=${encodeURIComponent(`${BASE}/business/`)}`; }
     }
 }
 

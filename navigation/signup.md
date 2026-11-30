@@ -4,122 +4,66 @@ title: Sign Up
 permalink: /signup
 search_exclude: true
 ---
+{%- comment -%}
+  A stand-alone sign-up page, linked from the Java toolkit menu. Sign-up is the OCS Login system
+  (assets/js/login/README.md), started by _includes/login/starter.html, the same as /login and the kit sign-in pages.
+  Styles: _sass/open-coding/pages/navigation/signup.scss.
+{%- endcomment -%}
 
 {% include nav/homejava.html %}
 
 <link rel="stylesheet" href="{{ '/assets/css/pages/navigation/signup.css' | relative_url }}">
 
-<div id="login-container">
-  <div class="signup-card">
+<div id="login-container" data-login-root data-home="{{ site.baseurl }}/login">
+  <div class="signup-card" data-login-signed-out>
     <h1 id="signupTitle">Sign Up</h1>
-    <form id="signupForm" onsubmit="signup(); return false;">
+    <form id="signupForm" data-login-form="signup" novalidate>
       <p>
         <label>
           Name:
-          <input type="text" name="name" id="name" required>
+          <input type="text" name="name" id="name" autocomplete="name" required>
         </label>
       </p>
       <p>
         <label>
           Github Id:
-          <input type="text" name="signupUid" id="signupUid" required>
+          <input type="text" name="uid" id="signupUid" autocomplete="username" required>
         </label>
       </p>
       <p>
         <label>
           SID:
-          <input type="text" name="sid" id="sid" required>
+          <input type="text" name="sid" id="sid" autocomplete="off" required>
         </label>
       </p>
       <p>
         <label>
           Email:
-          <input type="email" name="email" id="email" required>
+          <input type="email" name="email" id="email" autocomplete="email" required>
         </label>
       </p>
       <p>
         <label>
           Password:
-          <input type="password" name="signupPassword" id="signupPassword" required>
+          <input type="password" name="password" id="signupPassword" autocomplete="new-password" required>
         </label>
       </p>
       <p>
+        <label>
+          Confirm password:
+          <input type="password" name="confirm" id="confirmPassword" autocomplete="new-password" required>
+        </label>
+      </p>
+      <p class="signup-message" id="signupMessage" role="status" data-login-message hidden></p>
+      <p>
         <button type="submit" class="medium filledHighlight primary">Sign Up</button>
       </p>
-      <p id="signupMessage" style="color: green;"></p>
+      <p>Already have an account? <a href="{{ site.baseurl }}/login">Log in</a></p>
     </form>
   </div>
+  <div class="signup-card" data-login-signed-in hidden>
+    <h1>You're signed in as <span data-login-who></span>.</h1>
+    <p><a href="{{ site.baseurl }}/profile" data-login-continue>Continue</a> or <a href="{{ site.baseurl }}/logout">sign out</a>.</p>
+  </div>
 </div>
-
-<script type="module">
-  import { javaURI, pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
-
-  // Sign up function to handle form submission
-  window.signup = async function() {
-    const signupMessage = document.getElementById("signupMessage");
-    const signupData = {
-      uid: document.getElementById("signupUid").value,
-      sid: document.getElementById("sid").value,
-      email: document.getElementById("email").value,
-      name: document.getElementById("name").value,
-      password: document.getElementById("signupPassword").value,
-      kasmServerNeeded: false,
-      // Keep snake_case alias so Flask handlers expecting either key still work.
-      kasm_server_needed: false,
-    };
-
-    const springURL = `${javaURI}/api/person/create`;
-    const flaskURL = `${pythonURI}/api/user`;
-
-    // Use shared defaults from config.js so credentials/CORS behavior is consistent site-wide.
-    const springRequest = {
-      ...fetchOptions,
-      method: "POST",
-      body: JSON.stringify(signupData),
-    };
-
-    const flaskRequest = {
-      ...fetchOptions,
-      method: "POST",
-      body: JSON.stringify(signupData),
-    };
-
-    console.log("Sending signup requests:", { springURL, flaskURL, springRequest, flaskRequest });
-
-    signupMessage.innerText = "Signing up...";
-
-    try {
-      // Flask signup is primary because login/auth reads from Flask user records.
-      const flaskResponse = await fetch(flaskURL, flaskRequest);
-      const flaskRaw = await flaskResponse.text();
-      let flaskData;
-      try {
-        flaskData = flaskRaw ? JSON.parse(flaskRaw) : {};
-      } catch (_) {
-        flaskData = { message: flaskRaw };
-      }
-
-      if (!flaskResponse.ok || flaskData.success === false) {
-        const flaskMessage = flaskData.message || flaskRaw || `Flask signup failed (${flaskResponse.status})`;
-        throw new Error(flaskMessage);
-      }
-
-      signupMessage.innerText = "Sign up successful!";
-
-      // Spring write is best-effort so API/MVC path issues do not block signup.
-      fetch(springURL, springRequest)
-        .then(async (springResponse) => {
-          const springRaw = await springResponse.text();
-          if (!springResponse.ok) {
-            console.warn("Spring signup failed:", springResponse.status, springRaw);
-          }
-        })
-        .catch((springError) => {
-          console.warn("Spring signup error:", springError.message);
-        });
-    } catch (error) {
-      signupMessage.innerText = "Sign up failed: " + error.message;
-      console.error("Error during signup:", error);
-    }
-  };
-</script>
+{% include login/starter.html %}

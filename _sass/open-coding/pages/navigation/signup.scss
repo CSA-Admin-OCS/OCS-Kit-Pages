@@ -25,3 +25,12 @@
     margin-bottom: 20px;
   }
 }
+
+// Sign-up results, written by the OCS Login page script (assets/js/login/kit-login-page.js sets data-kind),
+// in the theme's semantic colours instead of the old inline green text.
+.signup-message {
+  &[data-kind="bad"] { color: var(--red); }
+  &[data-kind="good"] { color: var(--green); }
+  &[data-kind="warn"] { color: var(--warn); }
+  a { color: inherit; text-decoration: underline; }
+}

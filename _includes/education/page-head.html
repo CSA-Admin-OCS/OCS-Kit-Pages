@@ -1,0 +1,21 @@
+{%- comment -%}
+  Opens an inner page of the Education site: the same dark look, navigation and footer as the home page (/education/),
+  then a page head. Close it with education/page-foot.html. Parameters: eyebrow, title, lead.
+  Styles: _sass/open-coding/education/_page.scss (compiled with the rest of the Education styles by assets/css/education-home.scss).
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/css/education-home.css' | relative_url }}">
+<script>document.documentElement.setAttribute('data-edu-home', '');</script>
+<div class="edu edu--page" id="education-page" data-base="{{ site.baseurl }}">
+{%- include education/icons.html -%}
+{%- include education/navbar.html -%}
+<main id="edu-main" class="edu-page">
+<header class="edu-page__head">
+<div class="edu-wrap">
+<p class="edu-page__eyebrow">{{ include.eyebrow }}</p>
+<h1 class="edu-page__title">{{ include.title }}</h1>
+{%- if include.lead %}
+<p class="edu-lead">{{ include.lead }}</p>
+{%- endif %}
+</div>
+</header>
+<div class="edu-wrap edu-page__body">

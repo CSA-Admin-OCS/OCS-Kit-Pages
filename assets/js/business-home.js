@@ -5,7 +5,7 @@
 // Branding), and drives the side indicators and the gentle mouse parallax.
 // Anything not set yet keeps its placeholder. Styling is all in _sass/open-coding/business-home.scss.
 import { pythonURI } from '{{ site.baseurl }}/assets/js/api/config.js';
-import { track } from '{{ site.baseurl }}/assets/js/business/app.js';
+import { track, currentUser } from '{{ site.baseurl }}/assets/js/business/app.js';
 
 const KIT = 'business';
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -175,18 +175,20 @@ function setupHero() {
 
 // ---------------------------------------------------------------- one navigation: reflect who is signed in
 
+// Asks the OCS Login session itself (business/app.js), instead of waiting for the theme header's ocs:user event: the
+// header is hidden on this page, and when its script cannot reach the backend that event never comes.
 function setupSession() {
-    document.addEventListener('ocs:user', (event) => {
-        const user = event.detail;
+    currentUser().then((user) => {
         const signin = $$('[data-pearl-signin]');
         const signup = $('[data-pearl-signup]');
-        const base = (window.baseurl || '').replace(/\/$/, '');
+        // Every account link stays inside the Business site: its own profile, sign-in page and sign-out.
+        const base = '{{ site.baseurl }}';
         if (user) {
-            signin.forEach(a => { a.textContent = a.classList.contains('ocs__pearl-cta') ? 'Open your profile' : 'Profile'; a.href = `${base}/profile`; });
-            if (signup) { signup.textContent = 'Sign out'; signup.href = `${base}/logout`; }
+            signin.forEach(a => { a.textContent = a.classList.contains('ocs__pearl-cta') ? 'Open your profile' : 'Profile'; a.href = `${base}/business/profile/`; });
+            if (signup) { signup.textContent = 'Sign out'; signup.href = `${base}/logout?returnTo=${encodeURIComponent(`${base}/business/`)}`; }
         } else {
-            signin.forEach(a => { a.textContent = 'Sign in'; a.href = `${base}/login`; });
-            if (signup) { signup.textContent = 'Get started'; signup.href = `${base}/signup`; }
+            signin.forEach(a => { a.textContent = 'Sign in'; a.href = `${base}/business/login/`; });
+            if (signup) { signup.textContent = 'Get started'; signup.href = `${base}/business/login/#signup`; }
         }
     });
 }

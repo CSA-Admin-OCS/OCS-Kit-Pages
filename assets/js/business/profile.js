@@ -32,6 +32,6 @@ if (!user) {
     if (rows.children.length) box.append(rows);
 
     const out = el('a', 'ocs__pearl-outline', 'Sign out');
-    out.href = '{{ site.baseurl }}/logout';
+    out.href = '{{ site.baseurl }}/logout?returnTo={{ site.baseurl }}/business/';
     box.append(out);
 }

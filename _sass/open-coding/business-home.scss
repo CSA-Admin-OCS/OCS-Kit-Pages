@@ -93,8 +93,9 @@ html[data-brand-home] {
 
   &[hidden], [hidden] { display: none !important; }
   * { box-sizing: border-box; }
-  h1, h2, h3 { margin: 0; color: inherit; }
+  h1, h2, h3 { display: block; margin: 0; color: inherit; text-shadow: none; }   // documentation.scss leaks a site-wide h1 glow and flex h2 into style.css
   a { color: inherit; text-decoration: none; }
+  button { color: inherit; }                             // the theme's bare button rule would paint button labels white
   :focus-visible { outline: 2px solid holo("blue"); outline-offset: 3px; border-radius: 6px; }
 
   // fade and slide in on load

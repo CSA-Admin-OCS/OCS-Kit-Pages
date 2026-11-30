@@ -47,6 +47,7 @@
 </ul></div>
 <div class="edu-mega__col"><h3>Other kits</h3><p>The same platform, set up for other uses.</p><ul>
 <li><a href="{{ site.baseurl }}/"><svg class="edu-i" aria-hidden="true"><use href="#edu-i-grid"/></svg>All kits</a></li>
+<li><a href="{{ site.baseurl }}/vanilla/"><svg class="edu-i" aria-hidden="true"><use href="#edu-i-layers"/></svg>Vanilla kit</a></li>
 <li><a href="{{ site.baseurl }}/business/"><svg class="edu-i" aria-hidden="true"><use href="#edu-i-layers"/></svg>Business kit</a></li>
 </ul></div>
 </div>
@@ -55,7 +56,7 @@
 <button type="button" class="edu-menu__btn" aria-expanded="false" aria-controls="edu-m-about">About<svg class="edu-i edu-i--chev" aria-hidden="true"><use href="#edu-i-chev"/></svg></button>
 <div class="edu-mega edu-mega--one" id="edu-m-about">
 <div class="edu-mega__col"><h3>OCS in a Kit</h3><p>An installable classroom platform you can make your own.</p><ul>
-<li><a href="{{ site.baseurl }}/ocs-kit"><svg class="edu-i" aria-hidden="true"><use href="#edu-i-layers"/></svg>How it works</a></li>
+
 <li><a href="{{ site.baseurl }}/install/"><svg class="edu-i" aria-hidden="true"><use href="#edu-i-code"/></svg>Install</a></li>
 <li><a href="https://github.com/CSA-Admin-OCS"><svg class="edu-i" aria-hidden="true"><use href="#edu-i-github"/></svg>Source code</a></li>
 </ul></div>
@@ -65,9 +66,9 @@
 </ul>
 </nav>
 <div class="edu-nav__actions">
-<a class="edu-link" href="{{ site.baseurl }}/login" data-edu-login>Log in</a>
-<a class="edu-btn edu-btn--ghost" href="#tour" data-edu-ghost>Take the tour</a>
-<a class="edu-btn edu-btn--primary" href="{{ site.baseurl }}/signup" data-edu-cta>Create account</a>
+<a class="edu-link" href="{{ site.baseurl }}/education/login/" data-edu-login>Log in</a>
+<a class="edu-btn edu-btn--ghost" href="{% if page.url == "/education/" %}#tour{% else %}{{ site.baseurl }}/education/#tour{% endif %}" data-edu-ghost>Take the tour</a>
+<a class="edu-btn edu-btn--primary" href="{{ site.baseurl }}/education/login/#signup" data-edu-cta>Create account</a>
 </div>
 <button type="button" class="edu-burger" aria-expanded="false" aria-controls="edu-drawer" aria-label="Open menu" data-edu-burger><span></span><span></span><span></span></button>
 </div>
@@ -88,12 +89,12 @@
 <li data-drawer-group><button type="button" aria-expanded="false">Resources<svg class="edu-i" aria-hidden="true"><use href="#edu-i-chev-r"/></svg></button>
 <div class="edu-drawer__sub"><a href="{{ site.baseurl }}/guides/">Guides</a><a href="{{ site.baseurl }}/blogs/">Blog</a><a href="{{ site.baseurl }}/search/">Search</a><a href="{{ site.baseurl }}/">All kits</a></div></li>
 <li data-drawer-group><button type="button" aria-expanded="false">About<svg class="edu-i" aria-hidden="true"><use href="#edu-i-chev-r"/></svg></button>
-<div class="edu-drawer__sub"><a href="{{ site.baseurl }}/ocs-kit">How it works</a><a href="{{ site.baseurl }}/install/">Install</a><a href="https://github.com/CSA-Admin-OCS">Source code</a></div></li>
+<div class="edu-drawer__sub"><a href="{{ site.baseurl }}/install/">Install</a><a href="https://github.com/CSA-Admin-OCS">Source code</a></div></li>
 <li><a href="{{ site.baseurl }}/student/calendar">Calendar</a></li>
 </ul>
 <div class="edu-drawer__actions">
-<a class="edu-btn edu-btn--primary" href="{{ site.baseurl }}/signup" data-edu-cta>Create account</a>
-<a class="edu-btn edu-btn--slate" href="{{ site.baseurl }}/login" data-edu-login>Log in</a>
+<a class="edu-btn edu-btn--primary" href="{{ site.baseurl }}/education/login/#signup" data-edu-cta>Create account</a>
+<a class="edu-btn edu-btn--slate" href="{{ site.baseurl }}/education/login/" data-edu-login>Log in</a>
 </div>
 </div>
 </header>

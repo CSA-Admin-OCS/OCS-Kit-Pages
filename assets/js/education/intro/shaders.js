@@ -1,4 +1,4 @@
-// The intro's shaders. One Points system: every dot has three resting places (attributes A, B and C) and the vertex shader moves it
+// The intro's shaders. One Points system: every dot has two resting places (attributes A and B) and the vertex shader moves it
 // between them as the progress uniform passes through the timeline's windows. Each dot starts and ends its moves a little earlier or
 // later than the others (its own random number), curls a little off its straight path while it travels, and takes its size and
 // brightness from the same mix. Dots are small, soft and additive; only a few percent are bright.
@@ -12,8 +12,7 @@ precision highp float;
 
 layout(location = 0) in vec3 aA;   // starfield: x, y (-1..1 of what the camera sees at that depth), depth (0 near .. 1 far)
 layout(location = 1) in vec3 aB;   // galaxy: radius (0..1), angle round the disc, height off it
-layout(location = 2) in vec3 aC;   // ring: angle round the cylinder, height up its axis (-0.5..0.5), kind (0 row, 1 connector, 2 floor)
-layout(location = 3) in vec4 aR;   // four random numbers
+layout(location = 2) in vec4 aR;   // four random numbers
 
 uniform mat4 uProj;
 uniform mat4 uView;
@@ -27,19 +26,12 @@ uniform float uTan;        // tan(fov / 2)
 uniform float uGalR;       // galaxy radius, px
 uniform float uGal;        // how far the galaxy has turned
 uniform float uTiltG;      // galaxy tilt about x
-uniform float uRing;       // ring radius, px
-uniform float uBand;       // height of the ring's cylinder, px
-uniform float uSpin;       // how far the ring has turned
-uniform float uTilt;       // ring tilt about x
-uniform float uLift;       // how far the ring is raised, px
 uniform float uSwirl;      // how far a dot curls off its path while it travels, px
 
 out float vAlpha;
 
 const vec2 W1 = ${v2(T.galaxy)};
-const vec2 W2 = ${v2(T.ring)};
 const float S1 = ${f(STAGGER.galaxy)};
-const float S2 = ${f(STAGGER.ring)};
 const float ZNEAR = 0.45;
 const float ZFAR = -2.4;
 
@@ -56,9 +48,7 @@ float vnoise(vec3 x) {
 vec3 flow(vec3 p) { return vec3(vnoise(p), vnoise(p + vec3(31.4, 17.7, 5.2)), vnoise(p + vec3(7.1, 53.3, 19.9))) * 2.0 - 1.0; }
 
 void main() {
-  float rnd = aR.x;
-  float t1 = win(W1, S1, rnd);
-  float t2 = win(W2, S2, rnd);
+  float t1 = win(W1, S1, aR.x);
 
   // A: the starfield, spread over everything the hero's camera sees
   float zA = mix(ZNEAR, ZFAR, aA.z) * uFlat;
@@ -70,32 +60,16 @@ void main() {
   float angB = aB.y + uGal * (0.45 + 2.4 / (1.0 + 8.0 * aB.x));
   vec3 pB = rotX(vec3(cos(angB) * rB, aB.z * uGalR, sin(angB) * rB), uTiltG);
 
-  // C: a tilted ring: stacked rows on a wide cylinder, sparse connector lines, and an outline on the floor under it
-  float isFloor = step(1.5, aC.z);
-  float isLine = step(0.5, aC.z) - isFloor;
-  float radC = uRing * (1.0 + 0.34 * isFloor);
-  float angC = aC.x + uSpin;
-  float yC = mix(aC.y * uBand, -0.5 * uBand - 0.14 * uRing, isFloor);
-  vec3 pC = rotX(vec3(cos(angC) * radC, yC, sin(angC) * radC), uTilt) + vec3(0.0, uLift, 0.0);
-
   vec3 p = mix(pA, pB, t1);
-  p = mix(p, pC, t2);
 
   // a little curl off the straight path while a dot is travelling
-  float moving = bump(t1) + bump(t2);
-  p += flow(p * 0.0028 + vec3(0.0, 0.0, uP * 1.7)) * (uSwirl * moving);
+  p += flow(p * 0.0028 + vec3(0.0, 0.0, uP * 1.7)) * (uSwirl * bump(t1));
 
-  // brightness
-  float depthC = clamp(pC.z / (uRing * 1.5) * 0.5 + 0.5, 0.0, 1.0);
+  // brightness and size: every dot is tiny; the galaxy's core is brighter, and a few percent of the dots are brighter and larger
   float aStar = 0.20 + 0.55 * aR.y;
   float aGal = (0.16 + 0.50 * aR.y) * (1.0 + 1.8 * exp(-aB.x * 8.0));
-  float aRing = mix(0.14 + 0.78 * depthC * depthC, 0.55, isLine);
-  aRing = mix(aRing, 0.30, isFloor);
-  float a = mix(mix(aStar, aGal, t1), aRing, t2);
-
-  // size: every dot is tiny; a few percent are brighter and larger
-  float sz = 1.0 + 1.0 * aR.w;
-  float size = mix(sz, sz * 1.15, t2);
+  float a = mix(aStar, aGal, t1);
+  float size = 1.0 + 1.0 * aR.w;
   float bright = step(0.96, aR.z);
   size *= 1.0 + 0.9 * bright;
   a = min(1.0, a * (1.0 + 0.9 * bright));

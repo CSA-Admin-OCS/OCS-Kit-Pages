@@ -6,7 +6,7 @@ component), styles in `_sass/open-coding/education/` (one partial per component,
 
 | Module | What it does |
 | --- | --- |
-| `intro.js` + `intro/` | The intro: the hero and the dotted ring it turns into, as ONE WebGL2 scene (see below). |
+| `intro.js` + `intro/` | The intro: the hero and the galaxy it swirls into, as ONE WebGL2 scene (see below). |
 | `showcase.js` | The Student / Teacher / Admin carousel: its stage is pinned and vertical scroll becomes horizontal travel, snapping to each card. |
 | `motion.js` | Loads GSAP and ScrollTrigger (for the carousel, the reveals and the cloud). Does nothing for reduced motion. |
 | `nav.js` | The bar turns solid on scroll, desktop mega-menus open on hover or click, the full-screen menu on phones and tablets. |
@@ -19,7 +19,7 @@ component), styles in `_sass/open-coding/education/` (one partial per component,
 
 ## The intro (`intro.js`, `intro/`)
 
-The hero and the dotted ring it turns into are one continuous particle scene. A wrapper about two screens tall (`.edu-intro.is-live`, 220lvh) holds a
+The hero and the galaxy it swirls into are one continuous particle scene. A wrapper under two screens tall (`.edu-intro.is-live`, 190lvh) holds a
 `position: sticky; top: 0; height: 100lvh` stage. In the stage: one full-viewport WebGL2 canvas of about 64,000 particles (40,000 on phones) drawn as a
 single `Points` system, plus the hero's HTML (its headline and the email form). The page scrolls natively. How far through the wrapper it has scrolled is
 the progress `p` (0 to 1); each frame it is damped (`smoothed += (p - smoothed) * 0.1`, `DAMPING` at the top of `intro.js`) and passed to the shaders as
@@ -28,23 +28,22 @@ everything in reverse.
 
 | Progress | What you see | Where it is set |
 | --- | --- | --- |
-| 0 to .09 | Dense starfield (the same particles); the hero text fades up and out | `overlay()` in `intro.js` |
-| .08 to .38 | The stars swirl into a galaxy vortex | `T.galaxy` |
-| .38 to .66 | The galaxy settles into a tilted ring: stacked rows on a wide cylinder, sparse vertical connector lines, an outline on the floor | `T.ring` |
-| .66 to 1 | The ring turns slowly while the camera drifts in; then the stage is released into the page | `CAM`, `PITCH`, `YAW` in `intro.js` |
+| 0 to .10 | Dense starfield (the same particles); the hero text fades up and out | `overlay()` in `intro.js` |
+| .06 to .62 | The stars swirl into a galaxy vortex (three spiral arms that turn faster near the middle), the camera pulling back to take in all of it | `T.galaxy`, `CAM`, `uGal` in `intro.js` |
+| .62 to 1 | The galaxy keeps turning slowly while the camera drifts in; then the stage is released into the page | `CAM`, `PITCH`, `YAW`, `uGal` in `intro.js` |
 
-Every part of that story is a number in `intro/timeline.js`; the wrapper's height (in `_intro.scss`) sets how much scrolling it takes. The three resting
-places of every dot are the shader's attributes: A starfield, B galaxy and C ring (`buildBase()` in `intro/targets.js`). The vertex shader
-(`intro/shaders.js`) mixes between them with a smoothstep per transition, staggered per dot, adds a little curl while a dot travels, and sets size (about
-1 to 3px, larger when near) and brightness from the same mix; the fragment shader draws a soft round dot, additively. A few percent are bright.
+Every part of that story is a number in `intro/timeline.js`; the wrapper's height (in `_intro.scss`) sets how much scrolling it takes. The two resting
+places of every dot are the shader's attributes: A starfield and B galaxy (`buildBase()` in `intro/targets.js`). The vertex shader (`intro/shaders.js`)
+mixes between them with a smoothstep, staggered per dot, adds a little curl while a dot travels, and sets size (about 1 to 3px, larger when near) and
+brightness from the same mix; the fragment shader draws a soft round dot, additively. A few percent are bright.
 
 Quality: the canvas never renders more than 2 device pixels per pixel; the loop stops while the wrapper is off screen or the tab is hidden; nothing is
-allocated per frame (typed arrays are reused). With reduced motion the stage is a static hero over a still frame of the scene; without WebGL2 (or if
-the context is lost) it is the same over a still dotted ring drawn with the 2D canvas (`intro/fallback.js`). "Take the tour" scrolls to the carousel.
+allocated per frame (typed arrays are reused). With reduced motion the stage is a static hero over a still frame of the galaxy; without WebGL2 (or if
+the context is lost) it is the same over a still galaxy drawn with the 2D canvas (`intro/fallback.js`). "Take the tour" scrolls to the carousel.
 
 ## How long the page takes to scroll
 
-The page is meant to be quick: about 5,800px from top to bottom on a 1440x900 window (under 7 screens), so two firm trackpad swipes reach the bottom.
+The page is meant to be quick: about 5,600px from top to bottom on a 1440x900 window (about 6 screens), so two firm trackpad swipes reach the bottom.
 The length comes from three places: the intro wrapper (`height` in `_intro.scss`), the carousel's pinned stretch (`LEN` in `showcase.js`), and the
 padding and gaps of the sections below (`_base.scss`, `_rows.scss`, `_footer.scss` and the other partials). To make the page longer or shorter, change those.
 

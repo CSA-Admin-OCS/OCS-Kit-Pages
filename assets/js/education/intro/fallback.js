@@ -1,8 +1,8 @@
-// A still picture of the scene for browsers without WebGL2: the hero's indigo gradient, a scatter of stars and a dotted, tilted
-// ring, drawn once with the 2D canvas.
+// A still picture of the scene for browsers without WebGL2: the hero's indigo gradient, a scatter of stars and a spiral galaxy, drawn
+// once with the 2D canvas.
 import { seeded, gauss } from '../util.js';
 
-export function drawFallbackRing(canvas) {
+export function drawFallbackGalaxy(canvas) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(1, canvas.clientWidth);
     const h = Math.max(1, canvas.clientHeight);
@@ -23,16 +23,16 @@ export function drawFallbackRing(canvas) {
         const s = 0.8 + rnd() * 1.4;
         ctx.fillRect(rnd() * w, rnd() * h, s, s);
     }
-    const cx = w / 2, cy = h * 0.52, R = Math.min(w * 0.46, h * 0.9), squash = 0.38;
-    for (let row = 0; row < 7; row++) {                          // the ring: seven rows on a tilted cylinder
-        const y = (row - 3) * R * 0.05;
-        for (let k = 0; k < 360; k++) {
-            const a = (k / 360) * Math.PI * 2 + gauss(rnd) * 0.01;
-            const depth = (Math.sin(a) + 1) / 2;                 // 0 at the back, 1 at the front
-            ctx.globalAlpha = 0.12 + 0.75 * depth * depth;
-            const s = 1 + depth * 1.3;
-            ctx.fillRect(cx + Math.cos(a) * R - s / 2, cy + Math.sin(a) * R * squash + y - s / 2, s, s);
-        }
+    const cx = w / 2, cy = h * 0.52, R = Math.min(w * 0.36, h * 0.9), tilt = 0.62;
+    for (let i = 0; i < 9000; i++) {                             // the galaxy: three spiral arms and a haze, seen at an angle
+        const r = Math.pow(rnd(), 0.6);
+        const arm = Math.floor(rnd() * 3) * (Math.PI * 2 / 3);
+        const a = (rnd() < 0.22 ? rnd() * Math.PI * 2 : arm + r * 5.2 + gauss(rnd) * 0.42 * (1 - 0.45 * r)) + 4 * (0.45 + 2.4 / (1 + 8 * r));
+        const x = Math.cos(a) * r * R;
+        const z = Math.sin(a) * r * R;
+        ctx.globalAlpha = Math.min(1, (0.2 + 0.5 * rnd()) * (1 + 1.8 * Math.exp(-r * 8)));
+        const s = 0.8 + rnd() * 1.3;
+        ctx.fillRect(cx + x - s / 2, cy - z * Math.sin(tilt) - s / 2, s, s);
     }
     ctx.globalAlpha = 1;
 }

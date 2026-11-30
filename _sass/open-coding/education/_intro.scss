@@ -1,5 +1,5 @@
-// The intro: the hero and the dotted ring it turns into are ONE scene. A single WebGL canvas of particles sits in a sticky stage; the
-// wrapper around it is about two screens tall, and how far you have scrolled through the wrapper drives every particle (see
+// The intro: the hero and the galaxy it swirls into are ONE scene. A single WebGL canvas of particles sits in a sticky stage; the
+// wrapper around it is under two screens tall, and how far you have scrolled through the wrapper drives every particle (see
 // intro.js). Without WebGL, or with reduced motion, it is a static hero over a still frame.
 .edu {
   .edu-intro { position: relative; background: $edu-bg; }
@@ -14,7 +14,7 @@
   .edu-intro.is-still .edu-intro__gl { display: block; }
 
   // live: the stage is held in place for the whole wrapper
-  .edu-intro.is-live { height: 220vh; height: 220lvh; }
+  .edu-intro.is-live { height: 190vh; height: 190lvh; }
   .edu-intro.is-live .edu-intro__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; }
   .edu-intro.is-live .edu-intro__gl { display: block; }
   .edu-intro.is-live .edu-intro__hero { position: absolute; top: 0; left: 0; right: 0; bottom: 0; min-height: 0; will-change: transform, opacity; }

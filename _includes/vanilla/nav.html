@@ -3,21 +3,23 @@
   and the mode button; assets/js/vanilla/app.js swaps Sign in / Get started for Profile / Sign out when someone is signed in.
   Styles: _sass/open-coding/vanilla/_nav.scss.
 {%- endcomment -%}
-{%- assign vn_home = "/vanilla/" | prepend: site.baseurl -%}
+{%- comment -%} Vanilla's home is the front page, except on a Business build, where / is the Business site. {%- endcomment -%}
+{%- assign vn_kit = site.data.kit.kit | default: site.kit.name -%}
+{%- if vn_kit == "business" -%}{%- assign vn_home = "/vanilla/" | prepend: site.baseurl -%}{%- else -%}{%- assign vn_home = "/" | prepend: site.baseurl -%}{%- endif -%}
 <header class="ocs__vanilla-nav" data-vanilla-nav>
 <div class="ocs__vanilla-bar">
-<a class="ocs__vanilla-brand" href="{{ vn_home }}" aria-label="OCS Vanilla home">
-<svg class="ocs__vanilla-scoop" viewBox="0 0 32 32" aria-hidden="true"><path class="is-cone" d="M9 17h14l-7 13z"/><circle class="is-cream" cx="16" cy="12.5" r="8.5"/><rect class="is-s1" x="11" y="8" width="3.2" height="1.6" rx=".8" transform="rotate(-30 12.6 8.8)"/><rect class="is-s2" x="17.5" y="7" width="3.2" height="1.6" rx=".8" transform="rotate(25 19.1 7.8)"/><rect class="is-s3" x="14" y="13" width="3.2" height="1.6" rx=".8" transform="rotate(60 15.6 13.8)"/><rect class="is-s4" x="19" y="12.5" width="3.2" height="1.6" rx=".8" transform="rotate(-15 20.6 13.3)"/></svg>
-<span>Vanilla</span><small>OCS in a Kit</small>
+<a class="ocs__vanilla-brand" href="{{ vn_home }}" aria-label="Portfolio Home">
+<img class="ocs__vanilla-brand-logo" src="{{ '/images/logo.png' | relative_url }}" alt="">
+<span>Portfolio</span><small>OCS Vanilla</small>
 </a>
 <nav class="ocs__vanilla-links" aria-label="Vanilla" data-vanilla-links>
 <span class="ocs__vanilla-blob" aria-hidden="true" data-vanilla-blob></span>
 <a href="{{ vn_home }}"{% if include.active == "home" %} aria-current="page"{% endif %}>Home</a>
-<a href="{{ vn_home }}#core">Features</a>
+<a href="{{ vn_home }}#kits">Kits</a>
+<a href="{{ vn_home }}#portfolio">Portfolio</a>
+<a href="{{ vn_home }}#lessons">Lessons</a>
 <a href="{{ site.baseurl }}/vanilla/blog/"{% if include.active == "blog" %} aria-current="page"{% endif %}>Blog</a>
 <a href="{{ site.baseurl }}/vanilla/profile/"{% if include.active == "profile" %} aria-current="page"{% endif %}>Profile</a>
-<a href="{{ site.baseurl }}/search/">Search</a>
-<a href="{{ vn_home }}#kits">Kits</a>
 </nav>
 <div class="ocs__vanilla-actions">
 <button type="button" class="ocs__vanilla-icon" data-vanilla-mode-toggle aria-label="Switch between paper and espresso">
@@ -31,11 +33,11 @@
 </div>
 <nav class="ocs__vanilla-sheet" id="vanilla-sheet" aria-label="Vanilla, menu" data-vanilla-sheet>
 <a href="{{ vn_home }}"{% if include.active == "home" %} aria-current="page"{% endif %}>Home</a>
-<a href="{{ vn_home }}#core">Features</a>
+<a href="{{ vn_home }}#kits">Kits</a>
+<a href="{{ vn_home }}#portfolio">Portfolio</a>
+<a href="{{ vn_home }}#lessons">Lessons</a>
 <a href="{{ site.baseurl }}/vanilla/blog/"{% if include.active == "blog" %} aria-current="page"{% endif %}>Blog</a>
 <a href="{{ site.baseurl }}/vanilla/profile/"{% if include.active == "profile" %} aria-current="page"{% endif %}>Profile</a>
-<a href="{{ site.baseurl }}/search/">Search</a>
-<a href="{{ vn_home }}#kits">Kits</a>
 <a href="{{ site.baseurl }}/vanilla/login/" data-vanilla-signin>Sign in</a>
 </nav>
 </div>

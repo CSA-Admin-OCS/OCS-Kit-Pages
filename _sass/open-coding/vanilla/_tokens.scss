@@ -29,6 +29,12 @@ $vanilla-ink: #2a1d14;            // espresso text on cream (contrast 15:1)
 $vanilla-ink-muted: #6e5c4c;      // secondary text on cream (contrast 5.9:1)
 $vanilla-milk: #f7ecdc;           // text on espresso
 $vanilla-milk-muted: #c9b8a4;     // secondary text on espresso (contrast 8:1)
+// The OCS semantic colours (--green, --warn, --red: the alert-* buttons) are tuned for the dark site theme; on cream
+// paper Vanilla uses these darker shades of its own sprinkles so labels stay readable (5:1 or better, on paper and on
+// the 20% tinted fill).
+$vanilla-alert-green: #066049;
+$vanilla-alert-warn: #744b00;
+$vanilla-alert-red: #9c1d3c;
 $vanilla-white: #fff;             // text on cherry and blueberry; the light end of tints
 $vanilla-black: #000;             // the dark end of the espresso shadow
 

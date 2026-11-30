@@ -113,8 +113,20 @@ function initTop(root) {
     });
 }
 
+// ---------------------------------------------------------------- the front page's kit
+
+/** On the front page the live kit may be Business, whose home then takes over (assets/js/business-home.js hides
+ *  #home-default). Vanilla only marks the document as its own while its home is the one showing. */
+function followKit(root) {
+    if (root.id !== 'home-default' || root.hasAttribute('data-forced')) return;
+    const sync = () => document.documentElement.toggleAttribute('data-vanilla-home', !root.hidden);
+    document.addEventListener('ocs:kit', () => setTimeout(sync, 0));
+    sync();
+}
+
 /** Called once by each page's entry file. */
 export function initShell(root) {
+    followKit(root);
     showSession(root);
     initReveal(root);
     initTop(root);

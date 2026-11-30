@@ -1,5 +1,6 @@
-// The kit chooser: Vanilla, Business and Education as three stickers, each with a small emblem drawn in Vanilla's own
-// palette (a scoop, ripples, an orbit). Vanilla is marked "You are here"; the other two open their own sites.
+// "OCS in a Kit: Choose a kit": Vanilla, Business and Education as three stickers, each with a small emblem drawn in
+// Vanilla's own palette (a scoop, ripples, an orbit) and a button. Vanilla is marked "You are here"; the other two open
+// their own websites.
 .ocs__vanilla {
   .ocs__vanilla-kits {
     display: grid;
@@ -16,11 +17,11 @@
     gap: 0.6rem;
     padding: 1.5rem 1.4rem 1.4rem;
     h3 { @include vanilla-heading(1.7rem); }
-    p { @include vanilla-tone(var(--vanilla-muted)); font-size: 0.97rem; }
-    &.is-link { @include vanilla-press; }
+    > p { margin-bottom: 0.6rem; @include vanilla-tone(var(--vanilla-muted)); font-size: 0.97rem; }
     &.is-current { background: color-mix(in srgb, var(--vanilla-accent) 14%, var(--vanilla-card)); }
-    &.is-link:hover .ocs__vanilla-emblem { transform: rotate(-10deg) scale(1.06); }
+    &:hover .ocs__vanilla-emblem { transform: rotate(-10deg) scale(1.06); }
   }
+  .ocs__vanilla-kit-btn { align-self: flex-start; margin-top: auto; }
   .ocs__vanilla-kit-tag {
     align-self: flex-start;
     padding: 0.25rem 0.7rem;
@@ -34,17 +35,6 @@
     background: var(--vanilla-card);
   }
   .ocs__vanilla-kit.is-current .ocs__vanilla-kit-tag { background: var(--vanilla-accent); @include vanilla-tone(var(--vanilla-on-accent)); }
-  .ocs__vanilla-kit-go {
-    margin-top: auto;
-    padding-top: 0.8rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-weight: 700;
-    font-size: $text-md;
-    svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform $transition-slow $vanilla-spring; }
-  }
-  .ocs__vanilla-kit.is-link:hover .ocs__vanilla-kit-go svg { transform: translateX(4px); }
   .ocs__vanilla-emblem {
     position: absolute;
     top: 1.2rem;

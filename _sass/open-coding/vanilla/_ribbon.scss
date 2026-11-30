@@ -1,0 +1,48 @@
+// The ribbon: a tilted strip of what the portfolio covers, scrolling slowly (paused on hover, wrapped and still with
+// reduced motion).
+.ocs__vanilla {
+  .ocs__vanilla-ribbon {
+    position: relative;
+    z-index: 3;
+    margin: 0 -2vw;
+    padding: 0.95rem 0;
+    transform: rotate(-1.6deg);
+    background: var(--vanilla-ink);
+    border-block: $vanilla-edge solid var(--vanilla-ink);
+    overflow: hidden;
+    @include vanilla-tone(var(--vanilla-paper));
+  }
+  .ocs__vanilla-ribbon-track {
+    display: flex;
+    width: max-content;
+    gap: 2.2rem;
+    padding-right: 2.2rem;
+    @include vanilla-motion-ok { animation: vanilla-marquee 38s linear infinite; }
+    @include vanilla-calm { flex-wrap: wrap; width: auto; justify-content: center; }
+  }
+  .ocs__vanilla-ribbon-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.2rem;
+    font-family: $vanilla-display;
+    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    font-style: italic;
+    font-weight: 500;
+    white-space: nowrap;
+    @include vanilla-tone(var(--vanilla-paper));
+    &::after {
+      content: "";
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+      background: var(--vanilla-chip, var(--vanilla-accent));
+    }
+  }
+  $ribbon-order: "tangerine", "mint", "butter", "cherry", "blueberry";
+  @for $i from 1 through length($ribbon-order) {
+    .ocs__vanilla-ribbon-item:nth-child(5n + #{$i}) { --vanilla-chip: var(--vanilla-#{nth($ribbon-order, $i)}); }
+  }
+  .ocs__vanilla-ribbon:hover .ocs__vanilla-ribbon-track { animation-play-state: paused; }
+}
+
+@keyframes vanilla-marquee { to { transform: translateX(-50%); } }

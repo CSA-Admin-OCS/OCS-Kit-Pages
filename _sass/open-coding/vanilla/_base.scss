@@ -49,6 +49,14 @@ html[data-vanilla-home] {
     --ui-bg: var(--vanilla-sunken);
     --ui-border: var(--vanilla-line);
     --text-muted: var(--vanilla-muted);
+    --green: #{$vanilla-alert-green};
+    --warn: #{$vanilla-alert-warn};
+    --red: #{$vanilla-alert-red};
+  }
+  &[data-vanilla-mode="dark"] body {                    // on espresso the bright sprinkles read well
+    --green: var(--vanilla-mint);
+    --warn: var(--vanilla-butter);
+    --red: var(--vanilla-cherry);
   }
   // The theme lays its footer out with #masterFooter { display: flex }, so it is named by id here to win.
   .site-header, .post-header, .site-footer, #masterFooter { display: none; }
@@ -149,13 +157,6 @@ html[data-vanilla-home] {
     @include vanilla-tone(var(--vanilla-muted));
   }
 
-  // A highlighter mark behind a word: <mark class="ocs__vanilla-mark">.
-  .ocs__vanilla-mark {
-    background: linear-gradient(transparent 58%, color-mix(in srgb, var(--vanilla-butter) 85%, transparent) 58%, color-mix(in srgb, var(--vanilla-butter) 85%, transparent) 92%, transparent 92%);
-    @include vanilla-tone(inherit);
-    padding: 0 0.08em;
-    [data-vanilla-mode="dark"] & { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--vanilla-accent) 55%, transparent) 62%, color-mix(in srgb, var(--vanilla-accent) 55%, transparent) 92%, transparent 92%); }
-  }
 }
 
 // Scroll-in: pieces marked data-vanilla-reveal rise into place once (assets/js/vanilla/app.js adds is-in).

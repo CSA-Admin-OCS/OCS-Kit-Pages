@@ -1,39 +1,45 @@
 {%- comment -%}
-  Home page of OCS Vanilla, the baseline site, at /vanilla/ (navigation/vanilla/home.md). Reached from the kit chooser
-  on the Portfolio home page (_includes/kit-chooser.html).
+  OCS Vanilla: the Portfolio Home and the gateway to the other kits. Shown at / on every kit except Business (index.md),
+  and always at /vanilla/ (navigation/vanilla/home.md passes force=true), so it can be reached on a Business build too.
+  It keeps id="home-default" and id="home-kits": assets/js/business-home.js hides both when the live kit is Business.
+  The portfolio sections keep the original Portfolio Home's buttons and classes: they are there to show the OCS Sass
+  grammar (OCS buttons, iridescent, alert colours, sizes), which takes Vanilla's palette through the --pref-* tokens.
   Components: _includes/vanilla/ (boot, icons, nav, footer). Styles: _sass/open-coding/vanilla/. Scripts: assets/js/vanilla/home.js.
 {%- endcomment -%}
-{% include vanilla/boot.html %}
-<div class="ocs__vanilla" data-vanilla-root data-base="{{ site.baseurl }}">
+{%- assign vn_kit = site.data.kit.kit | default: site.kit.name -%}
+{%- assign vn_hidden = false -%}
+{%- if vn_kit == "business" and include.force != true -%}{%- assign vn_hidden = true -%}{%- endif -%}
+{% include vanilla/boot.html hidden=vn_hidden %}
+<div class="ocs__vanilla" id="home-default" data-vanilla-root data-base="{{ site.baseurl }}"{% if include.force %} data-forced{% endif %}{% if vn_hidden %} hidden{% endif %}>
 {% include vanilla/icons.html %}
 {% include vanilla/nav.html active="home" %}
 
-{%- comment -%} ---------------------------------------------------------------- hero {%- endcomment %}
+{%- comment -%} ---------------------------------------------------------------- hero: whose portfolio this is {%- endcomment %}
 <section class="ocs__vanilla-hero" id="top">
 <div class="ocs__vanilla-wrap ocs__vanilla-hero-grid">
 <div class="ocs__vanilla-hero-copy">
-<p class="ocs__vanilla-eyebrow">OCS Vanilla &middot; the baseline site</p>
-<h1 class="ocs__vanilla-hero-title">Start plain.<br>Make it <em class="ocs__vanilla-squiggle">yours<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13c22-9 40-9 58-2s36 8 56 0 46-9 80-1"/></svg></em>.</h1>
-<p class="ocs__vanilla-hero-lead">Accounts, profiles, a blog and notebooks: the core of {{ site.kit.school_name | default: "your site" }}, ready to hand to anyone. Add more whenever you like.</p>
+<p class="ocs__vanilla-brandline"><img class="ocs__vanilla-logo" src="{{ '/images/logo.png' | relative_url }}" alt="Open Coding Society logo"><span>Open Coding Society &middot; Portfolio Home</span></p>
+<h1 class="ocs__vanilla-hero-title">Hi! My name is<br><em class="ocs__vanilla-squiggle">[Your Full Name]<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13c22-9 40-9 58-2s36 8 56 0 46-9 80-1"/></svg></em></h1>
+<p class="ocs__vanilla-hero-lead">This is my portfolio: the Sass I've learned, the lessons I've worked through and the games I've built. It's also the way into OCS in a Kit, so pick a kit to explore its website.</p>
 <div class="ocs__vanilla-cta-row">
-<a class="ocs__vanilla-btn ocs__vanilla-btn--accent" href="{{ site.baseurl }}/vanilla/login/#signup" data-vanilla-cta>Get started <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
-<a class="ocs__vanilla-btn" href="{{ site.baseurl }}/vanilla/blog/" data-vanilla-cta-alt>Read the blog</a>
+<a class="ocs__vanilla-btn ocs__vanilla-btn--accent" href="#kits">Choose a kit <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
+<a class="ocs__vanilla-btn" href="#portfolio">See my work</a>
 </div>
 <p class="ocs__vanilla-hello" data-vanilla-hello hidden></p>
 <ul class="ocs__vanilla-facts">
-<li>No setup</li>
-<li>Three roles</li>
-<li>Works with every kit</li>
+<li>Sass grammar</li>
+<li>Python &amp; Java</li>
+<li>Games</li>
 </ul>
 </div>
 
 <div class="ocs__vanilla-board" data-vanilla-board>
-<div class="ocs__vanilla-piece ocs__vanilla-piece--signin" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span class="ocs__vanilla-piece-row"><svg class="ocs__vanilla-piece-icon"><use href="#vanilla-i-key"/></svg>Sign in</span></div></div>
-<div class="ocs__vanilla-piece ocs__vanilla-piece--profile" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span class="ocs__vanilla-piece-row"><span class="ocs__vanilla-avatar">Y</span><span>Your profile<br><small>@you</small></span></span></div></div>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--signin" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span class="ocs__vanilla-piece-row"><svg class="ocs__vanilla-piece-icon"><use href="#vanilla-i-code"/></svg>Sass</span></div></div>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--profile" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span class="ocs__vanilla-piece-row"><span class="ocs__vanilla-avatar">Y</span><span>[Your Full Name]<br><small>portfolio</small></span></span></div></div>
 <div class="ocs__vanilla-piece ocs__vanilla-piece--dot" data-vanilla-piece aria-hidden="true"></div>
-<div class="ocs__vanilla-piece ocs__vanilla-piece--blog" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span>New post</span><span class="ocs__vanilla-piece-lines"><i></i><i></i><i></i></span></div></div>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--blog" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span>Lessons &amp; guides</span><span class="ocs__vanilla-piece-lines"><i></i><i></i><i></i></span></div></div>
 <div class="ocs__vanilla-piece ocs__vanilla-piece--notebook" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span><b>In [1]:</b> print("hi")</span><span>hi</span></div></div>
-<div class="ocs__vanilla-piece ocs__vanilla-piece--search" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span class="ocs__vanilla-piece-row"><svg class="ocs__vanilla-piece-icon"><use href="#vanilla-i-search"/></svg>notebooks<span class="ocs__vanilla-caret"></span></span></div></div>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--search" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span class="ocs__vanilla-piece-row"><svg class="ocs__vanilla-piece-icon"><use href="#vanilla-i-play"/></svg>Gamify<span class="ocs__vanilla-caret"></span></span></div></div>
 <div class="ocs__vanilla-piece ocs__vanilla-piece--star" data-vanilla-piece aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M30 4l6.5 16.5L53 17l-11 13 11 13-16.5-3.5L30 56l-6.5-16.5L7 43l11-13L7 17l16.5 3.5z"/></svg></div>
 <div class="ocs__vanilla-piece ocs__vanilla-piece--wave" data-vanilla-piece aria-hidden="true"><svg viewBox="0 0 80 24"><path d="M4 14c8-10 16-10 24 0s16 10 24 0 16-10 24 0"/></svg></div>
 <div class="ocs__vanilla-board-bar">
@@ -47,7 +53,7 @@
 {%- comment -%} ---------------------------------------------------------------- ribbon {%- endcomment %}
 <div class="ocs__vanilla-ribbon" aria-hidden="true">
 <div class="ocs__vanilla-ribbon-track">
-{%- assign vn_words = "Accounts,Profiles,Blog,Notebooks,Search,Roles,Groups,Themes,Admin" | split: "," -%}
+{%- assign vn_words = "Portfolio,Sass,Python,Java,JavaScript,Games,Guides,GitHub,OCS in a Kit" | split: "," -%}
 {%- comment -%} The words twice over, so the loop scrolls seamlessly (the track moves by half its width). {%- endcomment -%}
 {%- for round in (1..2) -%}
 {%- for word in vn_words -%}<span class="ocs__vanilla-ribbon-item">{{ word }}</span>{%- endfor -%}
@@ -55,93 +61,131 @@
 </div>
 </div>
 
-{%- comment -%} ---------------------------------------------------------------- the core {%- endcomment %}
-<section class="ocs__vanilla-section" id="core" aria-labelledby="vanilla-core-title">
-<div class="ocs__vanilla-wrap">
-<div class="ocs__vanilla-head" data-vanilla-reveal>
-<p class="ocs__vanilla-eyebrow">The core</p>
-<h2 class="ocs__vanilla-title" id="vanilla-core-title">Everything a site needs. <mark class="ocs__vanilla-mark">Nothing it doesn't.</mark></h2>
-<p class="ocs__vanilla-lead">Six pieces every kit is built on. Vanilla gives you exactly these, safe to hand to anyone.</p>
+{%- comment -%} ---------------------------------------------------------------- OCS in a Kit: choose a kit {%- endcomment %}
+<section class="ocs__vanilla-section" id="kits" aria-labelledby="vanilla-kits-title">
+<div class="ocs__vanilla-wrap" id="home-kits">
+<div class="ocs__vanilla-head is-center" data-vanilla-reveal>
+<p class="ocs__vanilla-eyebrow">OCS in a Kit</p>
+<h2 class="ocs__vanilla-title" id="vanilla-kits-title">Choose a kit</h2>
+<p class="ocs__vanilla-lead">Three websites, one platform. You're on Vanilla, the portfolio; Business and Education are one click away.</p>
 </div>
-<div class="ocs__vanilla-bento" data-vanilla-tilt>
-<div class="ocs__vanilla-feature ocs__vanilla-feature--signin" data-vanilla-reveal>
-<div class="ocs__vanilla-preview" aria-hidden="true"><div class="ocs__vanilla-preview-stack"><span class="ocs__vanilla-fakefield">@you</span><span class="ocs__vanilla-fakefield ocs__vanilla-dots-typing"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
-<h3>Accounts</h3>
-<p>Sign up, sign in and sign out, with one account across the whole site.</p>
-<a class="ocs__vanilla-feature-link" href="{{ site.baseurl }}/vanilla/login/">Sign in <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
+<div class="ocs__vanilla-kits">
+<div class="ocs__vanilla-kit is-current" aria-current="page" data-vanilla-reveal>
+<svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><path class="is-fill-e" d="M18 32h24L30 56z"/><circle class="is-fill-a" cx="30" cy="24" r="15"/><circle class="is-fill-c" cx="24" cy="19" r="2"/><circle class="is-fill-d" cx="35" cy="22" r="2"/><circle class="is-fill-c" cx="31" cy="30" r="2"/></svg>
+<span class="ocs__vanilla-kit-tag">You are here</span>
+<h3>Vanilla</h3>
+<p>The portfolio website, featuring OCS information, development projects, educational resources, and navigation to the other kits.</p>
+<a class="ocs__vanilla-btn ocs__vanilla-btn--small ocs__vanilla-kit-btn" href="#portfolio">Explore the portfolio <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
 </div>
-<div class="ocs__vanilla-feature ocs__vanilla-feature--profile" data-vanilla-reveal>
-<div class="ocs__vanilla-preview" aria-hidden="true"><span class="ocs__vanilla-person"><span class="ocs__vanilla-avatar">A</span><span class="ocs__vanilla-piece-lines"><i></i><i></i></span></span></div>
-<h3>Profiles</h3>
-<p>Your name, your groups and your settings, on a page of your own.</p>
-<a class="ocs__vanilla-feature-link" href="{{ site.baseurl }}/vanilla/profile/">Open your profile <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
+<div class="ocs__vanilla-kit" data-vanilla-reveal>
+<svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><circle class="is-line" cx="30" cy="30" r="25"/><circle class="is-line" cx="30" cy="30" r="17"/><circle class="is-fill-b" cx="30" cy="30" r="9"/></svg>
+<span class="ocs__vanilla-kit-tag">Organizations</span>
+<h3>Business</h3>
+<p>For organizations: chat and posts, calendar, analytics, an AI assistant, and resumes, under their own brand.</p>
+<a class="ocs__vanilla-btn ocs__vanilla-btn--accent ocs__vanilla-btn--small ocs__vanilla-kit-btn" href="{{ site.baseurl }}/business/">Open OCS Business <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
 </div>
-<div class="ocs__vanilla-feature ocs__vanilla-feature--search" data-vanilla-reveal>
-<div class="ocs__vanilla-preview" aria-hidden="true"><div class="ocs__vanilla-query"><span class="ocs__vanilla-fakefield"><span class="ocs__vanilla-typed">notebooks</span><span class="ocs__vanilla-caret"></span></span><span class="ocs__vanilla-hit"></span><span class="ocs__vanilla-hit"></span><span class="ocs__vanilla-hit"></span></div></div>
-<h3>Search</h3>
-<p>Find any post or page on the site in a few keystrokes.</p>
-<a class="ocs__vanilla-feature-link" href="{{ site.baseurl }}/search/">Search the site <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
-</div>
-<div class="ocs__vanilla-feature ocs__vanilla-feature--blog is-wide" data-vanilla-reveal>
-<div class="ocs__vanilla-preview" aria-hidden="true"><span class="ocs__vanilla-posts"><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span></span></div>
-<h3>Blog</h3>
-<p>Write in Markdown and it becomes a post: dated, tagged and listed for everyone.</p>
-<a class="ocs__vanilla-feature-link" href="{{ site.baseurl }}/vanilla/blog/">Read the blog <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
-</div>
-<div class="ocs__vanilla-feature ocs__vanilla-feature--notebook is-wide" data-vanilla-reveal>
-<div class="ocs__vanilla-preview" aria-hidden="true"><span class="ocs__vanilla-cell"><span class="ocs__vanilla-run"><svg><use href="#vanilla-i-play"/></svg></span><code><b>In [1]:</b> print("Hello, world")</code><samp>Hello, world</samp></span></div>
-<h3>Notebooks</h3>
-<p>Jupyter notebooks turn into posts too, code, output and all.</p>
-<a class="ocs__vanilla-feature-link" href="{{ site.baseurl }}/vanilla/blog/?type=notebook">See notebook posts <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
-</div>
-<div class="ocs__vanilla-feature ocs__vanilla-feature--roles is-full" data-vanilla-reveal>
-<div class="ocs__vanilla-preview" aria-hidden="true"><span class="ocs__vanilla-roles"><span data-role-label="admin">Admin</span><span data-role-label="staff">Editor</span><span data-role-label="member">User</span></span></div>
-<h3>Roles and groups</h3>
-<p>Three roles out of the box, and groups to sort people into. Admins run the site and can add any other feature from the dashboard.</p>
-<a class="ocs__vanilla-feature-link ocs__vanilla-feature-link--inline" href="{{ site.baseurl }}/admin/" data-feature-admin>Open the admin dashboard <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
+<div class="ocs__vanilla-kit" data-vanilla-reveal>
+<svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><ellipse class="is-line" cx="30" cy="30" rx="26" ry="11" transform="rotate(-25 30 30)"/><circle class="is-fill-e" cx="30" cy="30" r="10"/><circle class="is-fill-d" cx="51" cy="20" r="4"/><circle class="is-fill-c" cx="9" cy="40" r="3"/></svg>
+<span class="ocs__vanilla-kit-tag">Classrooms</span>
+<h3>Education</h3>
+<p>For classrooms: lessons, code runners, assignments, games, and a tutor, with separate experiences for students, teachers, and administrators.</p>
+<a class="ocs__vanilla-btn ocs__vanilla-btn--accent ocs__vanilla-btn--small ocs__vanilla-kit-btn" href="{{ site.baseurl }}/education/">Open OCS Education <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
 </div>
 </div>
 </div>
 </section>
 
-{%- comment -%} ---------------------------------------------------------------- how a post is made {%- endcomment %}
-<section class="ocs__vanilla-section" id="how" aria-labelledby="vanilla-how-title">
+{%- comment -%}
+  ---------------------------------------------------------------- the portfolio
+  The original Portfolio Home's sections, descriptions, links and button classes. Feature links go through
+  kit/link.html, so they disappear when their feature is off; a card whose feature links are all off hides itself
+  (data-kit-group, assets/js/kit-features.js).
+{%- endcomment %}
+<section class="ocs__vanilla-section" id="portfolio" aria-labelledby="vanilla-portfolio-title">
 <div class="ocs__vanilla-wrap">
 <div class="ocs__vanilla-head" data-vanilla-reveal>
-<p class="ocs__vanilla-eyebrow">How a post is made</p>
-<h2 class="ocs__vanilla-title" id="vanilla-how-title">From a notebook to the blog, in three steps.</h2>
+<p class="ocs__vanilla-eyebrow">Portfolio</p>
+<h2 class="ocs__vanilla-title" id="vanilla-portfolio-title">Development environment</h2>
+<p class="ocs__vanilla-lead">The Sass grammar this site is built from, the mixins behind it, and the tools I code with.</p>
 </div>
-<div class="ocs__vanilla-pipe" data-vanilla-pipeline data-vanilla-reveal>
-<div class="ocs__vanilla-steps" role="tablist" aria-label="Steps" data-vanilla-steps>
-<span class="ocs__vanilla-track" aria-hidden="true"></span>
-<button type="button" class="ocs__vanilla-step" role="tab" id="vanilla-step-1" aria-controls="vanilla-scene-1" aria-selected="true"><span class="ocs__vanilla-step-num">1</span><strong>Write</strong><small>A Markdown file or a Jupyter notebook, with a few lines of front matter.</small></button>
-<button type="button" class="ocs__vanilla-step" role="tab" id="vanilla-step-2" aria-controls="vanilla-scene-2" aria-selected="false" tabindex="-1"><span class="ocs__vanilla-step-num">2</span><strong>Build</strong><small>The site converts notebooks and builds every page.</small></button>
-<button type="button" class="ocs__vanilla-step" role="tab" id="vanilla-step-3" aria-controls="vanilla-scene-3" aria-selected="false" tabindex="-1"><span class="ocs__vanilla-step-num">3</span><strong>Publish</strong><small>Your post is on the blog, dated, tagged and searchable.</small></button>
+<div class="ocs__vanilla-projects ocs__vanilla-projects--two" data-vanilla-tilt>
+<div class="ocs__vanilla-project ocs__vanilla-project--wide" data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">01</p>
+<h3>Sass grammar</h3>
+<p>The OCS grammar every page here is made of: buttons, grids and containers.</p>
+{% include sass-nav.html %}
 </div>
-<div class="ocs__vanilla-stage">
-<div class="ocs__vanilla-scene is-active" role="tabpanel" id="vanilla-scene-1" aria-labelledby="vanilla-step-1">
-<div class="ocs__vanilla-window">
-<div class="ocs__vanilla-window-bar"><i></i><i></i><i></i>_notebooks/2026-11-30-hello.ipynb</div>
-<pre class="ocs__vanilla-code"><span class="ocs__vanilla-tok-dim">---</span><span><span class="ocs__vanilla-tok-key">layout:</span> post</span><span><span class="ocs__vanilla-tok-key">title:</span> <span class="ocs__vanilla-tok-str">Hello, world</span></span><span><span class="ocs__vanilla-tok-key">categories:</span> [Notes]</span><span class="ocs__vanilla-tok-dim">---</span><span># My first post</span><span>print(<span class="ocs__vanilla-tok-str">"hi"</span>)</span></pre>
-</div>
-</div>
-<div class="ocs__vanilla-scene" role="tabpanel" id="vanilla-scene-2" aria-labelledby="vanilla-step-2" hidden>
-<div class="ocs__vanilla-window">
-<div class="ocs__vanilla-window-bar"><i></i><i></i><i></i>terminal</div>
-<pre class="ocs__vanilla-code"><span><span class="ocs__vanilla-tok-dim">$</span> make</span><span>Converting notebooks&hellip; <span class="ocs__vanilla-tok-ok">done</span></span><span>Building pages&hellip; <span class="ocs__vanilla-tok-ok">done</span></span><span>Updating the search index&hellip; <span class="ocs__vanilla-tok-ok">done</span></span></pre>
-<div class="ocs__vanilla-progress" aria-hidden="true"><span></span></div>
+<div class="ocs__vanilla-project" data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">02</p>
+<h3>Learning Buttons</h3>
+<p>SASS Mixins examples and code, explore these topics by clicking standard OCS SASS buttons.</p>
+<div class="ocs__links" data-kit-group>
+{% include kit/link.html url="/navigation/sass/buttons/" text="Buttons Lesson" class="ocs__btn" %}
+<a class="ocs__btn" href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}/blob/main/_sass/open-coding/mixins/_buttons.scss">Button Mixins</a>
+<a class="ocs__btn" href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}/blob/main/_sass/open-coding/mixins/_container.scss">Container Mixins</a>
 </div>
 </div>
-<div class="ocs__vanilla-scene" role="tabpanel" id="vanilla-scene-3" aria-labelledby="vanilla-step-3" hidden>
-<div class="ocs__vanilla-post">
-<div class="ocs__vanilla-post-cover" aria-hidden="true"></div>
-<div class="ocs__vanilla-post-body">
-<time>Nov 30, 2026</time>
-<h3>Hello, world</h3>
-<p>My first post, straight from a notebook.</p>
-<div class="ocs__vanilla-tags"><span>Notes</span><span>Notebook</span></div>
+<div class="ocs__vanilla-project" data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">03</p>
+<h3>Development tools</h3>
+<p>Coding starts with tools, explore these tools clicking SASS buttons with SVG.</p>
+<div class="ocs__links ocs__links--wide">
+<a class="ocs__btn ocs__btn--icon alert-green" href="{{ site.baseurl }}/">
+<span class="ocs__btn-icon" aria-hidden="true"><img src="{{ '/favicon.ico' | relative_url }}" alt=""></span>
+<span>{{ site.kit.school_name }}</span>
+</a>
+<a class="ocs__btn ocs__btn--icon alert-yellow" href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}">
+<span class="ocs__btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span>
+<span>GitHub</span>
+</a>
+<a class="ocs__btn ocs__btn--icon alert-red" href="https://vscode.dev/">
+<span class="ocs__btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.34 0L5.66 5.39l-2.4-1.8L1.19 4.82v6.36l2.07 1.23 2.4-1.8L11.34 16 15 14.23V1.77L11.34 0zm.59 11.57l-3.86-3.54 3.86-3.54v7.08z"/></svg></span>
+<span>VSCode.dev</span>
+</a>
 </div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="ocs__vanilla-section" id="lessons" aria-labelledby="vanilla-lessons-title">
+<div class="ocs__vanilla-wrap">
+<div class="ocs__vanilla-head" data-vanilla-reveal>
+<p class="ocs__vanilla-eyebrow">Lessons and projects</p>
+<h2 class="ocs__vanilla-title" id="vanilla-lessons-title">What I've learned and built</h2>
+<p class="ocs__vanilla-lead">Courses, runnable lessons and the games from class, all one click away.</p>
+</div>
+<div class="ocs__vanilla-projects" data-vanilla-tilt>
+<div class="ocs__vanilla-project" data-kit-group data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">04</p>
+<h3>Lessons and Guides</h3>
+<p>Full courses in Python and Java, plus setup guides for your tools.</p>
+<div class="ocs__links">
+{% include kit/link.html url="/lessons/python/" text="Python" class="ocs__btn iridescent" %}
+{% include kit/link.html url="/lessons/java/" text="Java" class="ocs__btn alert-green iridescent" %}
+{% include kit/link.html url="/guides/" text="Guides" class="ocs__btn alert-yellow iridescent" %}
+</div>
+</div>
+<div class="ocs__vanilla-project" data-kit-group data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">05</p>
+<h3>Code Runner Lessons</h3>
+<p>Foundations in Tech are essential, click my iridescent buttons to see some of my lesson creations.</p>
+<div class="ocs__links">
+{% include kit/link.html url="/code/javascript" text="JS Basics" class="ocs__btn iridescent" %}
+{% include kit/link.html url="/game/essentials/variables" text="JS Variables" class="ocs__btn alert-green iridescent" %}
+{% include kit/link.html url="/navigation/sass" text="SASS" class="ocs__btn alert-yellow iridescent" %}
+{% include kit/link.html url="/gamerunner" text="Gamerunner" class="ocs__btn alert-yellow iridescent" %}
+{% include kit/link.html url="/network/stack" text="Networking" class="ocs__btn alert-red iridescent" %}
+</div>
+</div>
+<div class="ocs__vanilla-project" data-kit-group data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">06</p>
+<h3>Class Progress</h3>
+<p>Here is my game progress through coding, click multicolor and size buttons to see these in the browser.</p>
+<div class="ocs__links">
+{% include kit/link.html url="/snake" text="Snake" class="ocs__btn pill alert-green fill" %}
+{% include kit/link.html url="/gamify/parallax" text="Fish" class="ocs__btn small alert-yellow fill" %}
+{% include kit/link.html url="/gamify" text="Gamify" class="ocs__btn alert-red fill" %}
 </div>
 </div>
 </div>
@@ -154,7 +198,7 @@
 <div data-vanilla-reveal>
 <p class="ocs__vanilla-eyebrow">Make it yours</p>
 <h2 class="ocs__vanilla-title" id="vanilla-yours-title">Your theme, your colours.</h2>
-<p class="ocs__vanilla-lead">Vanilla follows your OCS theme. Save an accent colour and a background in Preferences and Vanilla picks them up, in paper or espresso.</p>
+<p class="ocs__vanilla-lead">This portfolio follows your OCS theme. Save an accent colour and a background in Preferences and it picks them up, in paper or espresso.</p>
 <div class="ocs__vanilla-cta-row ocs__vanilla-yours-cta">
 <a class="ocs__vanilla-btn" href="{{ site.baseurl }}/dashboard">Open Preferences <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
 </div>
@@ -175,42 +219,9 @@
 <div class="ocs__vanilla-sample" aria-hidden="true">
 <span class="ocs__vanilla-avatar">Y</span>
 <strong>A page that looks like you</strong>
-<span class="ocs__vanilla-chips"><span class="ocs__vanilla-chip">Blog</span><span class="ocs__vanilla-chip">Notebooks</span><span class="ocs__vanilla-chip">Profile</span></span>
+<span class="ocs__vanilla-chips"><span class="ocs__vanilla-chip">Sass</span><span class="ocs__vanilla-chip">Lessons</span><span class="ocs__vanilla-chip">Games</span></span>
 </div>
-<p class="ocs__vanilla-note" data-vanilla-palette-note>Accent picks are a preview on this page. To keep one everywhere, save it in <a href="{{ site.baseurl }}/dashboard">Preferences</a>.</p>
-</div>
-</div>
-</section>
-
-{%- comment -%} ---------------------------------------------------------------- kits {%- endcomment %}
-<section class="ocs__vanilla-section" id="kits" aria-labelledby="vanilla-kits-title">
-<div class="ocs__vanilla-wrap">
-<div class="ocs__vanilla-head is-center" data-vanilla-reveal>
-<p class="ocs__vanilla-eyebrow">OCS in a Kit</p>
-<h2 class="ocs__vanilla-title" id="vanilla-kits-title">One platform, three kits.</h2>
-<p class="ocs__vanilla-lead">This is Vanilla, the baseline site. Pick a kit to see its own website.</p>
-</div>
-<div class="ocs__vanilla-kits">
-<div class="ocs__vanilla-kit is-current" aria-current="page" data-vanilla-reveal>
-<svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><path class="is-fill-e" d="M18 32h24L30 56z"/><circle class="is-fill-a" cx="30" cy="24" r="15"/><circle class="is-fill-c" cx="24" cy="19" r="2"/><circle class="is-fill-d" cx="35" cy="22" r="2"/><circle class="is-fill-c" cx="31" cy="30" r="2"/></svg>
-<span class="ocs__vanilla-kit-tag">You are here</span>
-<h3>Vanilla</h3>
-<p>The baseline site: sign in, profiles, the blog and notebooks. Safe to hand to anyone.</p>
-</div>
-<a class="ocs__vanilla-kit is-link" href="{{ site.baseurl }}/business/" data-vanilla-reveal>
-<svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><circle class="is-line" cx="30" cy="30" r="25"/><circle class="is-line" cx="30" cy="30" r="17"/><circle class="is-fill-b" cx="30" cy="30" r="9"/></svg>
-<span class="ocs__vanilla-kit-tag">Open</span>
-<h3>Business</h3>
-<p>For organizations: chat and posts, calendar, analytics, an AI assistant and resumes, under your own brand.</p>
-<span class="ocs__vanilla-kit-go">View the Business site <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></span>
-</a>
-<a class="ocs__vanilla-kit is-link" href="{{ site.baseurl }}/education/" data-vanilla-reveal>
-<svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><ellipse class="is-line" cx="30" cy="30" rx="26" ry="11" transform="rotate(-25 30 30)"/><circle class="is-fill-e" cx="30" cy="30" r="10"/><circle class="is-fill-d" cx="51" cy="20" r="4"/><circle class="is-fill-c" cx="9" cy="40" r="3"/></svg>
-<span class="ocs__vanilla-kit-tag">Open</span>
-<h3>Education</h3>
-<p>For classrooms: lessons, code runners, assignments, games and a tutor, with a view for students, teachers and admins.</p>
-<span class="ocs__vanilla-kit-go">View the Education site <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></span>
-</a>
+<p class="ocs__vanilla-note">Accent picks are a preview on this page. To keep one everywhere, save it in <a href="{{ site.baseurl }}/dashboard">Preferences</a>.</p>
 </div>
 </div>
 </section>

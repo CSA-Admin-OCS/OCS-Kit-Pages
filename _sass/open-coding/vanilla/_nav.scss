@@ -20,7 +20,7 @@
   }
   .ocs__vanilla-nav.is-stuck .ocs__vanilla-bar { box-shadow: 5px 5px 0 var(--vanilla-shadow); }
 
-  // ---- brand: a scoop with sprinkles
+  // ---- brand: the OCS logo and "Portfolio"
   .ocs__vanilla-brand {
     flex: 0 0 auto;
     display: inline-flex;
@@ -40,19 +40,18 @@
       text-transform: uppercase;
       @include vanilla-mobile { display: none; }
     }
-    &:hover .ocs__vanilla-scoop { transform: rotate(-14deg) scale(1.06); }
+    &:hover .ocs__vanilla-brand-logo { transform: rotate(-8deg) scale(1.06); }
   }
-  .ocs__vanilla-scoop {
+  .ocs__vanilla-brand-logo {                           // the OCS logo, framed like a sticker
     width: 30px;
     height: 30px;
     flex: 0 0 auto;
+    object-fit: contain;
+    padding: 2px;
+    border: $vanilla-edge solid var(--vanilla-edge);
+    border-radius: 9px;
+    background: var(--vanilla-card);
     transition: transform 0.4s $vanilla-spring;
-    .is-cream { fill: var(--vanilla-card); stroke: var(--vanilla-edge); stroke-width: 2; }
-    .is-cone { fill: var(--vanilla-butter); stroke: var(--vanilla-edge); stroke-width: 2; stroke-linejoin: round; }
-    .is-s1 { fill: var(--vanilla-cherry); }
-    .is-s2 { fill: var(--vanilla-mint); }
-    .is-s3 { fill: var(--vanilla-blueberry); }
-    .is-s4 { fill: var(--vanilla-accent); }
   }
 
   // ---- links with the sliding blob

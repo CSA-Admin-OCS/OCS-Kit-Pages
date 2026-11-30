@@ -19,7 +19,6 @@
     &:hover svg { transform: translateX(3px); }
   }
   .ocs__vanilla-btn--accent { background: var(--vanilla-accent); @include vanilla-tone(var(--vanilla-on-accent)); }
-  .ocs__vanilla-btn--ghost { background: transparent; }
   .ocs__vanilla-btn--small { padding: 0.5rem 0.95rem; font-size: $text-md; }
   .ocs__vanilla-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; }
 

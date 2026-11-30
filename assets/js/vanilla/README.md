@@ -1,12 +1,15 @@
-# OCS Vanilla site (`/vanilla/`)
+# OCS Vanilla: the Portfolio Home (`/`, also `/vanilla/`)
 
-The baseline site's own look, "Studio Vanilla": warm cream paper, espresso ink and five sprinkle colours, built from
-outlined sticker pieces with hard offset shadows that lift on hover and press in on click. An espresso dark mode
-follows the reader's saved OCS theme.
+OCS Vanilla is the portfolio and the gateway to the OCS kits: who the portfolio belongs to, "OCS in a Kit: Choose a
+kit" (Vanilla, Business, Education), and the original Portfolio Home's sections (Sass grammar, Learning Buttons,
+Development tools, Lessons and Guides, Code Runner Lessons, Class Progress) with their OCS grammar buttons.
+Its look, "Studio Vanilla": warm cream paper, espresso ink and five sprinkle colours, built from outlined sticker pieces
+with hard offset shadows that lift on hover and press in on click. An espresso dark mode follows the saved OCS theme.
 
 | Page | Markup | Shown at |
 | --- | --- | --- |
-| Home | `_includes/vanilla-home.html` | `/vanilla/`, opened from the Vanilla card in the Portfolio page's kit chooser (`_includes/kit-chooser.html`) |
+| Portfolio Home | `_includes/vanilla-home.html` | `/` on every kit except Business (`index.md`), and always at `/vanilla/` |
+| Sign in | `navigation/vanilla/login.md` | `/vanilla/login/`, the OCS Login system (`assets/js/login/README.md`) |
 | Blog | `navigation/vanilla/blog.md` | `/vanilla/blog/`, the same posts as `/blogs/` |
 | Profile | `navigation/vanilla/profile.md` | `/vanilla/profile/`, a read-only card; editing stays at `/profile` |
 
@@ -17,11 +20,10 @@ per component, all compiled by `assets/css/vanilla.scss`.
 | Module | What it does |
 | --- | --- |
 | `home.js`, `page.js` | Entry points for the home page and the inner pages. |
-| `app.js` | Shared: who is signed in (`GET /api/id`), the mode (paper, espresso, or follow my theme), scroll-in reveals and back to top. |
+| `app.js` | Shared: who is signed in (the OCS Login session), the mode (paper, espresso, or follow my theme), scroll-in reveals, back to top, and stepping aside when the live kit puts Business on the front page. |
 | `nav.js` | The sticky bar, the blob under the link you point at, the sheet on tablets and phones, and the mode button. |
 | `canvas.js` | The hero's sticker canvas: drag a sticker, or press Shuffle. |
-| `tilt.js` | Feature cards lean toward the pointer (mouse and pen only, never with reduced motion). |
-| `pipeline.js` | The "How a post is made" steps, as an ARIA tablist with arrow-key support. |
+| `tilt.js` | Portfolio cards lean toward the pointer (mouse and pen only, never with reduced motion). |
 | `palette.js` | The accent swatches (Vanilla, your saved accent, and the OCS presets from `window.SitePreferences.PRESETS`) as a preview on this page, plus the mode switch. |
 | `blog.js`, `profile.js` | The blog's search box and filters, and the profile card. |
 

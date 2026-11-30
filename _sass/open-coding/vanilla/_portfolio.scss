@@ -1,0 +1,62 @@
+// The portfolio: the original Portfolio Home's sections (Sass grammar, Learning Buttons, Development tools, Lessons and
+// Guides, Code Runner Lessons, Class Progress) as sticker project cards. Each card keeps the original OCS grammar
+// buttons (.ocs__btn with iridescent, alert-*, pill, small, fill); they take Vanilla's palette through the --pref-*
+// tokens _base.scss points at Vanilla's roles, so the grammar shows here exactly as it is meant to be learned.
+// Cards lean toward the pointer (assets/js/vanilla/tilt.js sets --tilt-x / --tilt-y).
+.ocs__vanilla {
+  .ocs__vanilla-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 1.4rem;
+    @include vanilla-mobile { grid-template-columns: minmax(0, 1fr); }
+  }
+  .ocs__vanilla-projects--two {                        // a section of one wide card and two halves
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    @include vanilla-mobile { grid-template-columns: minmax(0, 1fr); }
+  }
+  .ocs__vanilla-project {
+    --tone: var(--vanilla-accent);
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    @include vanilla-sticker;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1.9rem 1.5rem 1.5rem;
+    overflow: hidden;
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transition: transform $transition-slow $vanilla-ease, box-shadow $transition-base $vanilla-ease;
+    &::before {                                         // the coloured band along the top
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 0.55rem;
+      background: var(--tone);
+      border-bottom: $vanilla-edge solid var(--vanilla-edge);
+    }
+    @include vanilla-hover { &:hover { box-shadow: 8px 8px 0 var(--vanilla-shadow); } }
+    @include vanilla-calm { transform: none; }
+    h3 { @include vanilla-heading(1.5rem); }
+    > p:not(.ocs__vanilla-project-num) { @include vanilla-tone(var(--vanilla-muted)); font-size: 0.97rem; }
+    .ocs__links { margin-top: auto; padding-top: 0.4rem; }
+  }
+  .ocs__vanilla-project--wide { grid-column: 1 / -1; }
+  .ocs__vanilla-project-num {
+    align-self: flex-start;
+    padding: 0.15rem 0.6rem;
+    border: 1.5px solid var(--vanilla-edge);
+    border-radius: 999px;
+    background: var(--tone);
+    font-family: $vanilla-mono;
+    font-size: $text-sm;
+    font-weight: 700;
+    @include vanilla-tone(#{$vanilla-ink});
+  }
+  // each card in a section takes the next sprinkle
+  $project-tones: "tangerine", "blueberry", "mint", "cherry", "butter", "mint";
+  @for $i from 1 through length($project-tones) {
+    .ocs__vanilla-projects > :nth-child(#{$i}) { --tone: var(--vanilla-#{nth($project-tones, $i)}); }
+  }
+  .ocs__vanilla-projects > :nth-child(2) .ocs__vanilla-project-num { @include vanilla-tone($vanilla-white); }
+}

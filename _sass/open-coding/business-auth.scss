@@ -69,3 +69,13 @@
     box-shadow: inset 0 0 0 100px rgba(bg("silver"), 0.92);
   }
 }
+
+// The OCS password checklist (passwordRules.js): a rule that is met gets a solid box with a tick, not just a tint.
+.ocs__biz-auth .ocs__checklist li.done { color: $ink; }
+.ocs__biz-auth .ocs__checklist li.done .ocs__checklist-box {
+  display: grid;
+  place-items: center;
+  background: $ink;
+  border-color: $ink;
+  &::after { content: "\2713"; font-size: 0.75rem; font-weight: 700; line-height: 1; color: bg("silver"); }
+}

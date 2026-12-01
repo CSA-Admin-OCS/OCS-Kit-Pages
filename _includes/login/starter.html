@@ -14,7 +14,7 @@
     startKitLoginPage({
         root: document.querySelector('[data-login-root]'),
         session: createSession(createBackends({ pythonURI, javaURI, fetchOptions, springEnabled: {% if include.flask_only %}false{% else %}springEnabled{% endif %} })),
-        baseurl, loginReturnPath,
+        baseurl, loginReturnPath, pythonURI, javaURI,
         attachPasswordChecklist, meetsSpringPasswordRules, SPRING_PASSWORD_RULES,
     });
 </script>

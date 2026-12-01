@@ -34,3 +34,12 @@
   &[data-kind="warn"] { color: var(--warn); }
   a { color: inherit; text-decoration: underline; }
 }
+
+// The OCS password checklist (passwordRules.js): a rule that is met gets a solid box with a tick, not just a tint.
+#login-container .ocs__checklist li.done { color: var(--pref-text-color); }
+#login-container .ocs__checklist li.done .ocs__checklist-box {
+  display: grid;
+  place-items: center;
+  background: var(--pref-accent-color);
+  &::after { content: "\2713"; font-size: 0.75rem; font-weight: 700; line-height: 1; color: var(--pref-bg-color); }
+}

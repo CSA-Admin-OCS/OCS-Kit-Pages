@@ -10,13 +10,16 @@
 //   form[data-login-form="signin|signup"]                  inputs named uid, password, and for sign-up name, email,
 //                                                          confirm, and optionally sid and a kasm checkbox
 //   [data-login-message]                                   in each form: where results and errors are written
+//   [data-login-status] [data-login-backend="flask|spring"]  in each form: one status per backend, as the OCS
+//                                                          website's sign-up shows them (⏳ waiting, ✅ done,
+//                                                          ❌ failed); Spring's is hidden on a Flask-only kit
 //   [data-login-signed-in]                                 shown instead of the forms when someone is signed in, with
 //                                                          [data-login-who] (their name) and [data-login-continue];
 //                                                          the tabs, the panels and [data-login-signed-out] are hidden
 // The tabs follow #signup; ?email= opens sign-up with the email filled in (the Education home's email boxes).
 // After signing in: ?returnTo=, else the page that linked here (login-return.js), else data-home.
 export function startKitLoginPage({
-    root, session, baseurl, loginReturnPath,
+    root, session, baseurl, loginReturnPath, pythonURI, javaURI,
     attachPasswordChecklist, meetsSpringPasswordRules, SPRING_PASSWORD_RULES,
 }) {
     if (!root) return;
@@ -60,16 +63,33 @@ export function startKitLoginPage({
         return out;
     }
 
+    // ---------------------------------------------------------------- Flask and Spring, each with its status
+
+    // A Flask-only kit (FlaskSession) has no Spring account, so its Spring status is not shown at all.
+    root.querySelectorAll('[data-login-backend="spring"]').forEach((pill) => { pill.hidden = !session.usesSpring; });
+    const NAMES = { flask: 'Flask', spring: 'Spring' };
+    const ICONS = { pending: '⏳', good: '✅', bad: '❌' };
+    const PILLS = { idle: 'neutral', pending: 'neutral', good: 'good', bad: 'bad' };
+    function status(form, backend, state, note) {
+        const pill = form && form.querySelector(`[data-login-backend="${backend}"]`);
+        if (!pill) return;
+        pill.className = `ocs__status-pill ocs__status-pill--${PILLS[state]}`;
+        pill.dataset.state = state;
+        pill.textContent = `${ICONS[state] ? `${ICONS[state]} ` : ''}${NAMES[backend]}${note ? `: ${note}` : ''}`;
+    }
+    function reset(form) { ['flask', 'spring'].forEach((backend) => status(form, backend, 'idle')); }
+    const why = (error) => (!error || error.status === 0 ? 'not reachable' : `error ${error.status}`);
+
     // The session rejects with a BackendError: status 0 when no answer came back at all.
     function signInError(error) {
-        if (!error || error.status === 0) return 'The sign-in server could not be reached. Check that the backend is running, then try again.';
+        if (!error || error.status === 0) return `Flask could not be reached${pythonURI ? ` at ${pythonURI}` : ''}. Start the Flask backend, then try again.`;
         const said = error.body && typeof error.body.message === 'string' ? error.body.message : '';
         if (error.status === 401) return "That username and password don't match.";
         if (error.status === 403) return said || 'This account cannot sign in right now.';
         return said || `Signing in failed (error ${error.status}).`;
     }
     function signUpError(error) {
-        if (!error || error.status === 0) return 'The server could not be reached. Check that the backend is running, then try again.';
+        if (!error || error.status === 0) return `Flask could not be reached${pythonURI ? ` at ${pythonURI}` : ''}. Start the Flask backend, then try again.`;
         return error.message || `Creating the account failed (error ${error.status}).`;
     }
 
@@ -81,9 +101,13 @@ export function startKitLoginPage({
         const { uid, password } = values(signinForm);
         say(signinForm, '');
         busy(signinForm, true, 'Signing in…');
+        status(signinForm, 'flask', 'pending');
+        if (session.usesSpring) status(signinForm, 'spring', 'pending');
         try {
             const { flask, spring } = await session.signIn(uid, password);
             const guest = flask && flask.user && flask.user.limited;
+            status(signinForm, 'flask', 'good', 'signed in');
+            if (session.usesSpring) status(signinForm, 'spring', spring === false ? 'bad' : 'good', spring === false ? `not signed in${javaURI ? ` (${javaURI})` : ''}` : 'signed in');
             // Flask accepted, Spring refused: the navbar would say signed in while every Spring feature answers
             // 401, so say so (as the OCS website's /login does) and let them carry on.
             if (session.usesSpring && spring === false && !guest) {
@@ -98,6 +122,8 @@ export function startKitLoginPage({
             location.assign(destination);
         } catch (error) {
             busy(signinForm, false);
+            status(signinForm, 'flask', 'bad', error && error.status === 401 ? 'wrong username or password' : why(error));
+            status(signinForm, 'spring', 'idle');          // Flask refused, so whatever Spring said does not count
             say(signinForm, signInError(error), 'bad');
         }
     });
@@ -124,9 +150,15 @@ export function startKitLoginPage({
             }
             say(signupForm, '');
             busy(signupForm, true, 'Creating your account…');
+            reset(signupForm);
+            status(signupForm, 'flask', 'pending');
+            const springToo = session.createsSpringAccount(account);
+            if (springToo) status(signupForm, 'spring', 'pending');
             try {
                 const { spring } = await session.signUp(account);   // rejects only when Flask refuses
+                status(signupForm, 'flask', 'good', 'account created');
                 const springResult = spring ? await spring : { created: true };
+                if (springToo) status(signupForm, 'spring', springResult.created ? 'good' : 'bad', springResult.created ? 'account created' : (springResult.error || 'not created'));
                 busy(signupForm, false);
                 signupForm.reset();
                 const springNote = springResult.created ? '' : ` Spring did not create its copy${springResult.error ? `: ${springResult.error}` : ''}, so features that use Spring may not work until it does.`;
@@ -137,12 +169,17 @@ export function startKitLoginPage({
                 show('signin');
                 if (signinForm) {
                     signinForm.querySelector('[name="uid"]').value = account.uid;
+                    // the sign-up's result stays in view on the sign-in tab
+                    status(signinForm, 'flask', 'good', 'account created');
+                    if (springToo) status(signinForm, 'spring', springResult.created ? 'good' : 'bad', springResult.created ? 'account created' : 'not created');
                     if (springResult.created) say(signinForm, 'Your account is ready. Sign in to continue.', 'good');
                     else say(signinForm, `Your account is ready, but Spring did not create its copy${springResult.error ? `: ${springResult.error}` : ''}. ` +
                         'Features that use Spring may not work until it does. Sign in to continue.', 'warn');
                 }
             } catch (error) {
                 busy(signupForm, false);
+                status(signupForm, 'flask', 'bad', why(error));
+                if (springToo) status(signupForm, 'spring', 'idle', 'not tried');   // Spring only follows a Flask account
                 say(signupForm, signUpError(error), 'bad');
             }
         });

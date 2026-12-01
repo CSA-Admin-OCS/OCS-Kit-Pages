@@ -24,6 +24,7 @@ search_exclude: true
 <form class="ocs__vanilla-form" data-login-form="signin" novalidate>
 <label class="ocs__vanilla-field">Username<input type="text" name="uid" autocomplete="username" required minlength="2"></label>
 <label class="ocs__vanilla-field">Password<input type="password" name="password" autocomplete="current-password" required></label>
+<p class="ocs__links" role="status" aria-label="Backends" data-login-status><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="flask">Flask</span><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="spring">Spring</span></p>
 <p class="ocs__vanilla-form-msg" role="status" data-login-message hidden></p>
 <button type="submit" class="ocs__vanilla-btn ocs__vanilla-btn--accent">Sign in</button>
 </form>
@@ -36,6 +37,7 @@ search_exclude: true
 <label class="ocs__vanilla-field">Email<input type="email" name="email" autocomplete="email" required></label>
 <label class="ocs__vanilla-field">Password<input type="password" name="password" autocomplete="new-password" required></label>
 <label class="ocs__vanilla-field">Confirm password<input type="password" name="confirm" autocomplete="new-password" required></label>
+<p class="ocs__links" role="status" aria-label="Backends" data-login-status><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="flask">Flask</span><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="spring">Spring</span></p>
 <p class="ocs__vanilla-form-msg" role="status" data-login-message hidden></p>
 <button type="submit" class="ocs__vanilla-btn ocs__vanilla-btn--accent">Create account</button>
 </form>

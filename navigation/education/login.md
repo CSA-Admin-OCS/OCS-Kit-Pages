@@ -23,6 +23,7 @@ search_exclude: true
 <form class="edu-form" data-login-form="signin" novalidate>
 <label class="edu-field">GitHub username<input type="text" name="uid" autocomplete="username" required minlength="2"></label>
 <label class="edu-field">Password<input type="password" name="password" autocomplete="current-password" required></label>
+<p class="ocs__links" role="status" aria-label="Backends" data-login-status><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="flask">Flask</span><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="spring">Spring</span></p>
 <p class="edu-msg" role="status" data-login-message hidden></p>
 <button type="submit" class="edu-btn edu-btn--primary">Log in</button>
 </form>
@@ -35,6 +36,7 @@ search_exclude: true
 <label class="edu-field">Student ID<input type="text" name="sid" inputmode="numeric" autocomplete="off"><small>If your school gave you one. Teachers can leave this blank.</small></label>
 <label class="edu-field">Password<input type="password" name="password" autocomplete="new-password" required></label>
 <label class="edu-field">Confirm password<input type="password" name="confirm" autocomplete="new-password" required></label>
+<p class="ocs__links" role="status" aria-label="Backends" data-login-status><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="flask">Flask</span><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="spring">Spring</span></p>
 <p class="edu-msg" role="status" data-login-message hidden></p>
 <button type="submit" class="edu-btn edu-btn--primary">Create account</button>
 </form>

@@ -87,4 +87,14 @@
     &[data-kind="warn"] { border-color: var(--vanilla-butter); background: color-mix(in srgb, var(--vanilla-butter) 22%, var(--vanilla-card)); }
     a { text-decoration: underline 2px; text-decoration-color: var(--vanilla-accent); text-underline-offset: 3px; }
   }
+
+  // The OCS password checklist (passwordRules.js): a rule that is met gets a solid box with a tick, not just a tint.
+  .ocs__vanilla-form .ocs__checklist li.done { @include vanilla-tone(var(--vanilla-ink)); }
+  .ocs__vanilla-form .ocs__checklist li.done .ocs__checklist-box {
+    display: grid;
+    place-items: center;
+    background: var(--vanilla-accent);
+    border-color: var(--vanilla-edge);
+    &::after { content: "\2713"; font-size: 0.75rem; font-weight: 700; line-height: 1; @include vanilla-tone(var(--vanilla-on-accent)); }
+  }
 }

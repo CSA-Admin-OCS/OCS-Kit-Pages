@@ -24,6 +24,7 @@ show_reading_time: false
             <div class="form-group">
                 <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required>
             </div>
+            <p class="ocs__links" role="status" aria-label="Backends" data-login-status><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="flask">Flask</span><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="spring">Spring</span></p>
             <p class="login-message" id="message" role="status" data-login-message hidden></p>
             <p>
                 <button type="submit" class="large primary submit-button">Login</button>
@@ -61,6 +62,7 @@ show_reading_time: false
                     <span class="label-text">Kasm Server Needed</span>
                 </label>
             </p>
+            <p class="ocs__links" role="status" aria-label="Backends" data-login-status><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="flask">Flask</span><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="spring">Spring</span></p>
             <p class="login-message" id="signupMessage" role="status" data-login-message hidden></p>
             <p>
                 <button type="submit" class="large primary submit-button">Sign Up</button>

@@ -54,6 +54,7 @@ search_exclude: true
           <input type="password" name="confirm" id="confirmPassword" autocomplete="new-password" required>
         </label>
       </p>
+      <p class="ocs__links" role="status" aria-label="Backends" data-login-status><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="flask">Flask</span><span class="ocs__status-pill ocs__status-pill--neutral" data-login-backend="spring">Spring</span></p>
       <p class="signup-message" id="signupMessage" role="status" data-login-message hidden></p>
       <p>
         <button type="submit" class="medium filledHighlight primary">Sign Up</button>

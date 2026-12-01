@@ -231,5 +231,23 @@ function startTabs(root) {
     if (field) field.value = email;
     show(location.hash === '#signup' || field ? 'signup' : 'signin');
     window.addEventListener('hashchange', () => show(location.hash === '#signup' ? 'signup' : 'signin'));
+    // A "Get started" or "Sign in" link to this very page (the kit's navbar) switches the tab and puts the cursor in the
+    // form's first box, instead of doing nothing because the address is already that page.
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest && event.target.closest('a[href]');
+        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const url = new URL(link.href, location.href);
+        if (url.origin !== location.origin || url.pathname !== location.pathname || root.contains(link)) return;
+        event.preventDefault();
+        const name = url.hash === '#signup' ? 'signup' : 'signin';
+        show(name);
+        history.replaceState(null, '', name === 'signup' ? '#signup' : location.pathname + location.search);
+        const form = root.querySelector(`form[data-login-form="${name}"]`);
+        if (form) {
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const first = form.querySelector('input:not([type="hidden"]):not([type="checkbox"])');
+            if (first) first.focus({ preventScroll: true });
+        }
+    });
     return show;
 }

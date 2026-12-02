@@ -1,5 +1,6 @@
 {%- comment -%}
-  OCS Vanilla: the Portfolio Home and the gateway to the other kits. Shown at / on every kit except Business (index.md),
+  OCS Vanilla: the Portfolio Home and the gateway to the other kits. Vanilla is the starter that Business and Education
+  are built from; it is not a kit we give to, or support for, schools or organizations, so it has no member accounts. Shown at / on every kit except Business (index.md),
   and always at /vanilla/ (navigation/vanilla/home.md passes force=true), so it can be reached on a Business build too.
   It keeps id="home-default" and id="home-kits": assets/js/business-home.js hides both when the live kit is Business.
   The portfolio sections keep the original Portfolio Home's buttons and classes: they are there to show the OCS Sass
@@ -20,12 +21,11 @@
 <div class="ocs__vanilla-hero-copy">
 <p class="ocs__vanilla-brandline"><img class="ocs__vanilla-logo" src="{{ '/images/logo.png' | relative_url }}" alt="Open Coding Society logo"><span>Open Coding Society &middot; Portfolio Home</span></p>
 <h1 class="ocs__vanilla-hero-title">Hi! My name is<br><em class="ocs__vanilla-squiggle">[Your Full Name]<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13c22-9 40-9 58-2s36 8 56 0 46-9 80-1"/></svg></em></h1>
-<p class="ocs__vanilla-hero-lead">This is my portfolio: the Sass I've learned, the lessons I've worked through and the games I've built. It's also the way into OCS in a Kit, so pick a kit to explore its website.</p>
+<p class="ocs__vanilla-hero-lead">This is my portfolio: the Sass I've learned, the lessons I've worked through and the games I've built. It's also the front door to OCS in a Kit: Vanilla is the starter we build from, and Business and Education are the kits schools and organizations use.</p>
 <div class="ocs__vanilla-cta-row">
 <a class="ocs__vanilla-btn ocs__vanilla-btn--accent" href="#kits">Choose a kit <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
 <a class="ocs__vanilla-btn" href="#portfolio">See my work</a>
 </div>
-<p class="ocs__vanilla-hello" data-vanilla-hello hidden></p>
 <ul class="ocs__vanilla-facts">
 <li>Sass grammar</li>
 <li>Python &amp; Java</li>
@@ -61,37 +61,66 @@
 </div>
 </div>
 
-{%- comment -%} ---------------------------------------------------------------- OCS in a Kit: choose a kit {%- endcomment %}
+{%- comment -%}
+  ---------------------------------------------------------------- OCS in a Kit: choose a kit, and what's next
+  Both read _data/ocs_kit.json (site.data.ocs_kit), the one place the project's facts live. Only kits marked
+  "offered" get a button: Vanilla is the starter Business and Education are built from, and this site's front door,
+  so it is described here but not handed out, and it has no member accounts.
+{%- endcomment %}
+{%- assign ocs_kit = site.data.ocs_kit -%}
 <section class="ocs__vanilla-section" id="kits" aria-labelledby="vanilla-kits-title">
 <div class="ocs__vanilla-wrap" id="home-kits">
 <div class="ocs__vanilla-head is-center" data-vanilla-reveal>
-<p class="ocs__vanilla-eyebrow">OCS in a Kit</p>
+<p class="ocs__vanilla-eyebrow">{{ ocs_kit.project.name }}</p>
 <h2 class="ocs__vanilla-title" id="vanilla-kits-title">Choose a kit</h2>
-<p class="ocs__vanilla-lead">Three websites, one platform. You're on Vanilla, the portfolio; Business and Education are one click away.</p>
+<p class="ocs__vanilla-lead">{{ ocs_kit.project.summary }} Schools pick Education; organizations pick Business.</p>
 </div>
 <div class="ocs__vanilla-kits">
-<div class="ocs__vanilla-kit is-current" aria-current="page" data-vanilla-reveal>
-<svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><path class="is-fill-e" d="M18 32h24L30 56z"/><circle class="is-fill-a" cx="30" cy="24" r="15"/><circle class="is-fill-c" cx="24" cy="19" r="2"/><circle class="is-fill-d" cx="35" cy="22" r="2"/><circle class="is-fill-c" cx="31" cy="30" r="2"/></svg>
-<span class="ocs__vanilla-kit-tag">You are here</span>
-<h3>Vanilla</h3>
-<p>The portfolio website, featuring OCS information, development projects, educational resources, and navigation to the other kits.</p>
-<a class="ocs__vanilla-btn ocs__vanilla-btn--small ocs__vanilla-kit-btn" href="#portfolio">Explore the portfolio <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
-</div>
-<div class="ocs__vanilla-kit" data-vanilla-reveal>
+{%- for kit in ocs_kit.kits %}
+<div class="ocs__vanilla-kit{% unless kit.offered %} is-current is-starter{% endunless %}" data-vanilla-reveal>
+{%- case kit.id -%}
+{%- when "business" %}
 <svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><circle class="is-line" cx="30" cy="30" r="25"/><circle class="is-line" cx="30" cy="30" r="17"/><circle class="is-fill-b" cx="30" cy="30" r="9"/></svg>
-<span class="ocs__vanilla-kit-tag">Organizations</span>
-<h3>Business</h3>
-<p>For organizations: chat and posts, calendar, analytics, an AI assistant, and resumes, under their own brand.</p>
-<a class="ocs__vanilla-btn ocs__vanilla-btn--accent ocs__vanilla-btn--small ocs__vanilla-kit-btn" href="{{ site.baseurl }}/business/">Open OCS Business <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
-</div>
-<div class="ocs__vanilla-kit" data-vanilla-reveal>
+{%- when "education" %}
 <svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><ellipse class="is-line" cx="30" cy="30" rx="26" ry="11" transform="rotate(-25 30 30)"/><circle class="is-fill-e" cx="30" cy="30" r="10"/><circle class="is-fill-d" cx="51" cy="20" r="4"/><circle class="is-fill-c" cx="9" cy="40" r="3"/></svg>
-<span class="ocs__vanilla-kit-tag">Classrooms</span>
-<h3>Education</h3>
-<p>For classrooms: lessons, code runners, assignments, games, and a tutor, with separate experiences for students, teachers, and administrators.</p>
-<a class="ocs__vanilla-btn ocs__vanilla-btn--accent ocs__vanilla-btn--small ocs__vanilla-kit-btn" href="{{ site.baseurl }}/education/">Open OCS Education <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
+{%- else %}
+<svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><path class="is-fill-e" d="M18 32h24L30 56z"/><circle class="is-fill-a" cx="30" cy="24" r="15"/><circle class="is-fill-c" cx="24" cy="19" r="2"/><circle class="is-fill-d" cx="35" cy="22" r="2"/><circle class="is-fill-c" cx="31" cy="30" r="2"/></svg>
+{%- endcase %}
+<span class="ocs__vanilla-kit-tag">{{ kit.tag }}</span>
+<h3>{{ kit.name }}</h3>
+<p>{{ kit.description }}</p>
+{%- if kit.offered %}
+<p class="ocs__vanilla-kit-meta">Roles: {{ kit.roles | join: ", " }} &middot; {{ kit.backends | join: " + " }}</p>
+<a class="ocs__vanilla-btn ocs__vanilla-btn--accent ocs__vanilla-btn--small ocs__vanilla-kit-btn" href="{{ kit.url | relative_url }}">{{ kit.cta }} <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
+{%- else %}
+<p class="ocs__vanilla-kit-meta">Not offered to schools or organizations, and not supported for them.</p>
+<a class="ocs__vanilla-btn ocs__vanilla-btn--small ocs__vanilla-kit-btn" href="#portfolio">{{ kit.cta }} <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
+{%- endif %}
+</div>
+{%- endfor %}
 </div>
 </div>
+</section>
+
+<section class="ocs__vanilla-section" id="next" aria-labelledby="vanilla-next-title">
+<div class="ocs__vanilla-wrap">
+<div class="ocs__vanilla-head" data-vanilla-reveal>
+<p class="ocs__vanilla-eyebrow">What's next</p>
+<h2 class="ocs__vanilla-title" id="vanilla-next-title">The road to v1</h2>
+<p class="ocs__vanilla-lead">Every step has a target date and a priority. Updated {{ ocs_kit.updated | date: "%b %-d, %Y" }}.</p>
+</div>
+<ol class="ocs__vanilla-roadmap">
+{%- for step in ocs_kit.roadmap %}
+<li class="ocs__vanilla-step" data-vanilla-reveal>
+<span class="ocs__vanilla-step-num" aria-hidden="true">{{ step.step }}</span>
+<div class="ocs__vanilla-step-body">
+<h3>{{ step.title }}</h3>
+<p>{{ step.detail }}</p>
+<p class="ocs__vanilla-step-meta"><time datetime="{{ step.due }}">{{ step.due | date: "%b %-d, %Y" }}</time><span class="ocs__vanilla-priority is-{{ step.priority }}">{{ step.priority | capitalize }} priority</span></p>
+</div>
+</li>
+{%- endfor %}
+</ol>
 </div>
 </section>
 

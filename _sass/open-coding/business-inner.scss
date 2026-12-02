@@ -213,8 +213,63 @@
   &.is-static { cursor: default; background: rgba(255, 255, 255, 0.7); }
 }
 
-// ---------------------------------------------------------------- calendar
-// The main column is narrow for reading; the calendar and analytics get more room.
+// ---------------------------------------------------------------- events
+// The Events page (/business/events/): upcoming event cards, each opening a dialog with every detail
+// (assets/js/kit-events/events.js builds both with the ocs__biz-ev prefix), then the month grid below.
+.ocs__biz-ev-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.9rem; }
+.ocs__biz-ev-empty { margin: 0; color: $ink-muted; }
+.ocs__biz-ev-card {
+  display: flex; align-items: flex-start; gap: 0.9rem; width: 100%;
+  padding: 1rem; border-radius: 18px; border: 1px solid rgba($ink, 0.08);
+  background: rgba(255, 255, 255, 0.6); font: inherit; color: $ink; text-align: left; cursor: pointer;
+  @include soft(background, border-color, transform);
+  &:hover { background: rgba(255, 255, 255, 0.92); border-color: holo("blue"); transform: translateY(-2px); }
+  &:focus-visible { outline: 2px solid holo("blue"); outline-offset: 2px; }
+  &:hover .ocs__biz-ev-more { text-decoration: underline; }
+}
+.ocs__biz-ev-badge {
+  flex: 0 0 auto; display: grid; place-items: center; width: 3.4rem; padding: 0.4rem 0; border-radius: 14px;
+  background: linear-gradient(145deg, rgba(168, 236, 245, 0.8), rgba(187, 167, 246, 0.65));
+}
+.ocs__biz-ev-badge-month { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; }
+.ocs__biz-ev-badge-day { font-size: 1.5rem; line-height: 1.1; }
+.ocs__biz-ev-body { display: grid; gap: 0.25rem; min-width: 0; }
+.ocs__biz-ev-title { font-weight: 500; overflow-wrap: anywhere; }
+.ocs__biz-ev-meta, .ocs__biz-ev-snippet { font-size: 0.85rem; color: $ink-muted; }
+.ocs__biz-ev-snippet { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ocs__biz-ev-more { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: $ink; }
+.ocs__biz-event-actions { display: flex; gap: 0.2rem; }
+
+.ocs__biz-ev-dialog {
+  width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); margin: auto; padding: 1.5rem; font-family: inherit;
+  border: 1px solid rgba($ink, 0.1); border-radius: 24px; background: #fdfcff; color: $ink;
+  box-shadow: 0 24px 60px rgba(30, 40, 80, 0.25);
+  &::backdrop { background: rgba(20, 28, 48, 0.4); backdrop-filter: blur(4px); }
+}
+.ocs__biz-ev-dialog-head { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+.ocs__pearl .ocs__biz-ev-dialog-title { flex: 1; margin: 0; padding: 0; border: 0; font-family: inherit; color: $ink; font-size: 1.45rem; font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.ocs__biz-ev-dialog-close {
+  flex: 0 0 auto; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid rgba($ink, 0.15);
+  background: #fff; font: inherit; font-size: 1.3rem; line-height: 1; color: $ink; cursor: pointer;
+  &:hover { background: rgba($ink, 0.06); }
+}
+.ocs__biz-ev-dialog-facts { display: grid; gap: 0.75rem; margin: 0 0 1.4rem; }
+.ocs__biz-ev-dialog-row {
+  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem;
+  dt { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: $ink-muted; padding-top: 0.15rem; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  &.is-details dd { white-space: pre-wrap; line-height: 1.6; }
+  @include mobile { grid-template-columns: 1fr; gap: 0.15rem; }
+}
+.ocs__biz-ev-dialog-actions {
+  display: flex; justify-content: flex-end; gap: 0.6rem;
+  button { padding: 0.6rem 1.1rem; border-radius: 999px; border: 1px solid $ink; font: inherit; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+}
+.ocs__pearl .ocs__biz-ev-dialog-edit { background: transparent; color: $ink; }
+.ocs__pearl .ocs__biz-ev-dialog-done { background: $ink; color: #fff; }
+
+// ---------------------------------------------------------------- month grid
+// The main column is narrow for reading; the events and analytics get more room.
 .ocs__biz-main.is-wide { max-width: 62rem; }
 .ocs__biz-cal-bar {
   display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.1rem;

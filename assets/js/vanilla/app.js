@@ -1,9 +1,8 @@
-// Shared by every Vanilla page (the home page and the pages under /vanilla/): who is signed in, paper or espresso,
-// the scroll-in reveals and back to top.
+// Shared by every Vanilla page (the home page and the pages under /vanilla/): paper or espresso, the scroll-in reveals
+// and back to top. Vanilla has no member accounts (it is the starter, not a kit anyone is given), so nothing here asks
+// who is signed in.
 // Each page has its own entry file (home.js, page.js) that starts what it needs from here.
-import { baseurl, pythonURI, javaURI, fetchOptions, springEnabled } from '../api/config.js';
-import { createBackends } from '../login/backend.js';
-import { createSession } from '../login/session.js';
+import { baseurl } from '../api/config.js';
 
 export const BASE = baseurl.replace(/\/$/, '');
 export const $ = (selector, root = document) => root.querySelector(selector);
@@ -16,39 +15,6 @@ export function el(tag, className, text) {
     if (className) node.className = className;
     if (text !== undefined && text !== null) node.textContent = text;
     return node;
-}
-
-// ---------------------------------------------------------------- who is signed in
-
-// The OCS Login session (assets/js/login/), the same one the sign-in page and /logout use.
-export const session = createSession(createBackends({ pythonURI, javaURI, fetchOptions, springEnabled }));
-
-let userPromise = null;
-/** The signed-in user (session.currentUser(): Flask's GET /api/id), or null. Asked once per page. */
-export function currentUser() {
-    if (!userPromise) userPromise = session.currentUser();
-    return userPromise;
-}
-
-export function firstName(user) {
-    return String(user.name || user.uid || '').trim().split(/\s+/)[0] || 'there';
-}
-
-/** A readable role for the user: the backend's label, else their role names, else the kit's member label. */
-export function roleLabel(user) {
-    if (user.role_label) return user.role_label;
-    if (Array.isArray(user.roles) && user.roles.length) return user.roles.map(r => (r && r.name) || r).join(', ');
-    if (user.is_admin) return 'Admin';
-    return user.role || 'Member';
-}
-
-/** Signed in: Sign in becomes Profile and Get started becomes Sign out, everywhere on the page. */
-async function showSession(root) {
-    const user = await currentUser();
-    if (!user) return;
-    $$('[data-vanilla-signin]', root).forEach((a) => { a.textContent = 'Profile'; a.href = `${BASE}/vanilla/profile/`; });
-    $$('[data-vanilla-signup]', root).forEach((a) => { a.textContent = 'Sign out'; a.href = `${BASE}/logout?returnTo=${encodeURIComponent(BASE + '/vanilla/')}`; });
-    root.dispatchEvent(new CustomEvent('vanilla:user', { detail: user }));
 }
 
 // ---------------------------------------------------------------- paper or espresso
@@ -127,7 +93,6 @@ function followKit(root) {
 /** Called once by each page's entry file. */
 export function initShell(root) {
     followKit(root);
-    showSession(root);
     initReveal(root);
     initTop(root);
 }

@@ -6,8 +6,8 @@ search_exclude: true
 show_reading_time: false
 ---
 {%- comment -%}
-  The site's own sign-in and sign-up page (the kit sites each have theirs: /vanilla/login/, /business/login/,
-  /education/login/). Sign-in and sign-up are the OCS Login system (assets/js/login/README.md), started by
+  The site's own sign-in and sign-up page (Business and Education each have theirs: /business/login/ and
+  /education/login/; Vanilla has no member accounts, so admins sign in here). Sign-in and sign-up are the OCS Login system (assets/js/login/README.md), started by
   _includes/login/starter.html; after signing in, people go back to the page that sent them, or else to /profile.
   Styles: _sass/open-coding/pages/navigation/authentication/login.scss.
 {%- endcomment -%}

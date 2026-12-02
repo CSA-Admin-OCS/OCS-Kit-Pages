@@ -60,11 +60,6 @@
     @include vanilla-tone(var(--vanilla-muted));
   }
   .ocs__vanilla-hero .ocs__vanilla-cta-row { margin-top: 2rem; }
-  .ocs__vanilla-hello {                                 // "Welcome back, Ada." when someone is signed in
-    @include vanilla-eyebrow;
-    margin: 1.4rem 0 0;
-    @include vanilla-tone(var(--vanilla-ink));
-  }
   .ocs__vanilla-facts {
     margin-top: 2.2rem;
     display: flex;

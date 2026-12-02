@@ -441,8 +441,11 @@
         "_layouts/calendar.html",
         "_includes/calendar.html",
         "assets/js/pages/calendar/",
-        "navigation/business/calendar.md",
-        "assets/js/business/calendar.js"
+        "navigation/business/events.md",
+        "assets/js/business/events.js",
+        "navigation/education/events.md",
+        "assets/js/education/events.js",
+        "assets/js/kit-events/"
       ]
     },
     "analytics": {

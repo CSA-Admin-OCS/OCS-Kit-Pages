@@ -1,5 +1,5 @@
-// The sign-in page script for this site: /login, /signup and each kit's own sign-in page (/vanilla/login/,
-// /business/login/, /education/login/). Every page keeps its own look and shares these markup hooks; everything it does
+// The sign-in page script for this site: /login, /signup and each kit's own sign-in page
+// (/business/login/, /education/login/; Vanilla has no member accounts). Every page keeps its own look and shares these markup hooks; everything it does
 // goes through the OCS Login session (session.js), the same FlaskSession or SpringSession the OCS website uses.
 // Like the OCS website's login-page.js, it imports nothing: the page's starter passes in the session and helpers.
 //

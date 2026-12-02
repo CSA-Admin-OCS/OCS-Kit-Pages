@@ -1,12 +1,20 @@
 ---
 layout: post
-title: Calendar
+title: Events
 hide: true
 show_reading_time: false
-permalink: /business/calendar/
+permalink: /business/events/
 search_exclude: true
 ---
-{% include business-page-head.html wide="true" active="calendar" eyebrow="Plan" title="Calendar" lead="Dates and schedules for everyone you work with." %}
+{%- comment -%}
+  Events: a card for every upcoming event (click one for every detail), then the month at a glance, where signed-in
+  members add and edit events. assets/js/business/events.js, on the shared assets/js/kit-events/events.js.
+{%- endcomment -%}
+{% include business-page-head.html wide="true" active="events" eyebrow="Plan" title="Events" lead="Everything coming up for everyone you work with. Click an event to see every detail." %}
+<section class="ocs__biz-card" id="ev-upcoming" aria-labelledby="ev-upcoming-title">
+<h2 class="ocs__biz-h2" id="ev-upcoming-title">Upcoming events</h2>
+<div class="ocs__biz-ev-list" id="ev-list" aria-live="polite"></div>
+</section>
 <section class="ocs__biz-card ocs__biz-cal" id="cal">
 <div class="ocs__biz-cal-bar">
 <button type="button" class="ocs__biz-iconbtn" data-cal-prev aria-label="Previous month">&#8249;</button>
@@ -38,4 +46,4 @@ search_exclude: true
 </div>
 </form>
 </section>
-{% include business-page-foot.html script="calendar" %}
+{% include business-page-foot.html script="events" %}

@@ -18,8 +18,8 @@ keeps the same login as the OCS website.
 
 ## What this site adds on top
 
-- **`kit-login-page.js`** (this folder) drives every sign-in page on this site: `/login`, `/signup`, `/vanilla/login/`,
-  `/business/login/` and `/education/login/`. Each page has its own look and the same markup hooks; the script does
+- **`kit-login-page.js`** (this folder) drives every sign-in page on this site: `/login`, `/signup`,
+  `/business/login/` and `/education/login/` (Vanilla has no member accounts). Each page has its own look and the same markup hooks; the script does
   everything through the session above. It takes the place of the OCS website's `login-page.js`, whose sign-up asks
   students to verify with a Poway school Google account.
 - **Flask only or Flask + Spring.** `springEnabled` in `assets/js/api/config.js` comes from `kit.spring` in

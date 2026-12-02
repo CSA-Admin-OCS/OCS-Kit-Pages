@@ -1,5 +1,5 @@
-// Entry point for the inner pages of the Vanilla site (/vanilla/blog/, /vanilla/profile/): the shared shell and the
-// navigation. Each page's own script (blog.js, profile.js) is loaded next to this one by vanilla-page-foot.html.
+// Entry point for the inner pages of the Vanilla site (/vanilla/blog/): the shared shell and the
+// navigation. Each page's own script (blog.js) is loaded next to this one by vanilla-page-foot.html.
 import { initShell } from './app.js';
 import { initNav } from './nav.js';
 

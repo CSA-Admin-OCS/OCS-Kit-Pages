@@ -1,6 +1,6 @@
 ---
 layout: post
-title: OCS Business
+title: Business
 hide: true
 show_reading_time: false
 permalink: /business/

@@ -40,18 +40,6 @@
       text-transform: uppercase;
       @include vanilla-mobile { display: none; }
     }
-    &:hover .ocs__vanilla-brand-logo { transform: rotate(-8deg) scale(1.06); }
-  }
-  .ocs__vanilla-brand-logo {                           // the OCS logo, framed like a sticker
-    width: 30px;
-    height: 30px;
-    flex: 0 0 auto;
-    object-fit: contain;
-    padding: 2px;
-    border: $vanilla-edge solid var(--vanilla-edge);
-    border-radius: 9px;
-    background: var(--vanilla-card);
-    transition: transform 0.4s $vanilla-spring;
   }
 
   // ---- links with the sliding blob

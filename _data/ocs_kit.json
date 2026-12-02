@@ -4,15 +4,32 @@
   "project": {
     "name": "OCS in a Kit",
     "tagline": "Our platform with the school taken out, so anyone can run their own copy.",
-    "summary": "Open Coding Society's classroom platform, packaged so a school or an organization can install and run its own copy with one command.",
+    "summary": "A classroom platform, packaged so a school or an organization can install and run its own copy with one command.",
     "version": "v0.2.0",
     "stats": [
-      { "value": "2", "label": "kits to choose from" },
-      { "value": "16", "label": "features to switch on or off" },
-      { "value": "4", "label": "repositories" },
-      { "value": "1", "label": "install command" }
+      {
+        "value": "2",
+        "label": "kits to choose from"
+      },
+      {
+        "value": "16",
+        "label": "features to switch on or off"
+      },
+      {
+        "value": "4",
+        "label": "repositories"
+      },
+      {
+        "value": "1",
+        "label": "install command"
+      }
     ],
-    "repos": ["OCS-Kit", "OCS-Kit-Pages", "OCS-Kit-Flask", "OCS-Kit-Spring"]
+    "repos": [
+      "OCS-Kit",
+      "OCS-Kit-Pages",
+      "OCS-Kit-Flask",
+      "OCS-Kit-Spring"
+    ]
   },
   "kits": [
     {
@@ -22,10 +39,16 @@
       "offered": true,
       "audience": "An organization serving its own members.",
       "description": "For organizations: events, chat and posts, analytics, an AI assistant, and resumes, under their own brand.",
-      "roles": ["Admin", "Manager", "Member"],
-      "backends": ["Flask"],
+      "roles": [
+        "Admin",
+        "Manager",
+        "Member"
+      ],
+      "backends": [
+        "Flask"
+      ],
       "url": "/business/",
-      "cta": "Open OCS Business"
+      "cta": "Open Business"
     },
     {
       "id": "education",
@@ -34,17 +57,24 @@
       "offered": true,
       "audience": "A teacher or school running a computer science classroom.",
       "description": "For classrooms: lessons, code runners, assignments, games, events, and a tutor, with separate experiences for students, teachers, and administrators.",
-      "roles": ["Admin", "Teacher", "Student"],
-      "backends": ["Flask", "Spring"],
+      "roles": [
+        "Admin",
+        "Teacher",
+        "Student"
+      ],
+      "backends": [
+        "Flask",
+        "Spring"
+      ],
       "url": "/education/",
-      "cta": "Open OCS Education"
+      "cta": "Open Education"
     },
     {
       "id": "vanilla",
       "name": "Vanilla",
       "tag": "The starter",
       "offered": false,
-      "audience": "The OCS team and developers building on the kit. Not given to, or supported for, schools or organizations.",
+      "audience": "The team and developers building on the kit. Not given to, or supported for, schools or organizations.",
       "description": "The plain base that Business and Education are built from, and this site's front door. It holds the portfolio and shows what OCS in a Kit is. It has no member accounts, and nobody signs up for it.",
       "roles": [],
       "backends": [],
@@ -53,14 +83,62 @@
     }
   ],
   "roadmap": [
-    { "step": 1, "title": "Merge", "detail": "Review and merge the CSA-Admin-OCS branches (Business, Education, Vanilla, login, events, roles and permissions) into one kit.", "due": "2026-12-04", "priority": "high" },
-    { "step": 2, "title": "Events in both kits", "detail": "One Events page in Business and Education, with a card for every event that opens its full details.", "due": "2026-12-08", "priority": "high" },
-    { "step": 3, "title": "Harden", "detail": "Security review of login and sign-up, and a bug hunt across both kits.", "due": "2026-12-11", "priority": "high" },
-    { "step": 4, "title": "Go live", "detail": "A hosted deployment with real backend addresses, so sign-in works on the live site.", "due": "2026-12-11", "priority": "high" },
-    { "step": 5, "title": "Teach", "detail": "Install and getting-started lessons, so a school or business can set up a kit alone.", "due": "2026-12-18", "priority": "medium" },
-    { "step": 6, "title": "Prove it", "detail": "The stranger test: someone outside the team installs a kit using only the lessons.", "due": "2027-01-08", "priority": "medium" },
-    { "step": 7, "title": "Release v1", "detail": "One license for all four repos, a tagged release that matches the images, and a way to warn organizations about security fixes.", "due": "2027-01-15", "priority": "medium" },
-    { "step": 8, "title": "Later", "detail": "Pack each kit into its own generated repo, while development stays in one place.", "due": "2027-02-05", "priority": "low" }
+    {
+      "step": 1,
+      "title": "Merge",
+      "detail": "Review and merge the team's branches (Business, Education, Vanilla, login, events, roles and permissions) into one kit.",
+      "due": "2026-12-04",
+      "priority": "high"
+    },
+    {
+      "step": 2,
+      "title": "Events in both kits",
+      "detail": "One Events page in Business and Education, with a card for every event that opens its full details.",
+      "due": "2026-12-08",
+      "priority": "high"
+    },
+    {
+      "step": 3,
+      "title": "Harden",
+      "detail": "Security review of login and sign-up, and a bug hunt across both kits.",
+      "due": "2026-12-11",
+      "priority": "high"
+    },
+    {
+      "step": 4,
+      "title": "Go live",
+      "detail": "A hosted deployment with real backend addresses, so sign-in works on the live site.",
+      "due": "2026-12-11",
+      "priority": "high"
+    },
+    {
+      "step": 5,
+      "title": "Teach",
+      "detail": "Install and getting-started lessons, so a school or business can set up a kit alone.",
+      "due": "2026-12-18",
+      "priority": "medium"
+    },
+    {
+      "step": 6,
+      "title": "Prove it",
+      "detail": "The stranger test: someone outside the team installs a kit using only the lessons.",
+      "due": "2027-01-08",
+      "priority": "medium"
+    },
+    {
+      "step": 7,
+      "title": "Release v1",
+      "detail": "One license for all four repos, a tagged release that matches the images, and a way to warn organizations about security fixes.",
+      "due": "2027-01-15",
+      "priority": "medium"
+    },
+    {
+      "step": 8,
+      "title": "Later",
+      "detail": "Pack each kit into its own generated repo, while development stays in one place.",
+      "due": "2027-02-05",
+      "priority": "low"
+    }
   ],
   "team": [
     {
@@ -71,10 +149,22 @@
       "priority": "high",
       "due": "2026-12-11",
       "tasks": [
-        { "task": "Bring the Business calendar, public events and Spring calendar together into one Events feature", "priority": "high" },
-        { "task": "Event cards that open every detail of an event", "priority": "high" },
-        { "task": "Let admins and managers create, schedule and repeat events", "priority": "medium" },
-        { "task": "Make Events work well on phones", "priority": "medium" }
+        {
+          "task": "Bring the Business calendar, public events and Spring calendar together into one Events feature",
+          "priority": "high"
+        },
+        {
+          "task": "Event cards that open every detail of an event",
+          "priority": "high"
+        },
+        {
+          "task": "Let admins and managers create, schedule and repeat events",
+          "priority": "medium"
+        },
+        {
+          "task": "Make Events work well on phones",
+          "priority": "medium"
+        }
       ],
       "done_when": "One Events page works in Business and Education, with admin controls."
     },
@@ -86,10 +176,22 @@
       "priority": "high",
       "due": "2026-12-11",
       "tasks": [
-        { "task": "Review Flask and Spring sign-in, sign-up and sign-out on every kit's sign-in page", "priority": "high" },
-        { "task": "Check password rules, session cookies and CORS settings", "priority": "high" },
-        { "task": "Check the role permissions (L1 to L4) and admin-only pages", "priority": "medium" },
-        { "task": "Write up findings with fixes", "priority": "medium" }
+        {
+          "task": "Review Flask and Spring sign-in, sign-up and sign-out on every kit's sign-in page",
+          "priority": "high"
+        },
+        {
+          "task": "Check password rules, session cookies and CORS settings",
+          "priority": "high"
+        },
+        {
+          "task": "Check the role permissions (L1 to L4) and admin-only pages",
+          "priority": "medium"
+        },
+        {
+          "task": "Write up findings with fixes",
+          "priority": "medium"
+        }
       ],
       "done_when": "A written security review exists, and its issues are fixed or tracked."
     },
@@ -101,10 +203,22 @@
       "priority": "high",
       "due": "2026-12-11",
       "tasks": [
-        { "task": "Test every page and feature in Business and Education", "priority": "high" },
-        { "task": "Check that the main site's security fixes also exist in the kit", "priority": "high" },
-        { "task": "Look for crashes, bad inputs and broken links", "priority": "medium" },
-        { "task": "Log each bug and fix it, or hand it to the right owner", "priority": "medium" }
+        {
+          "task": "Test every page and feature in Business and Education",
+          "priority": "high"
+        },
+        {
+          "task": "Check that the main site's security fixes also exist in the kit",
+          "priority": "high"
+        },
+        {
+          "task": "Look for crashes, bad inputs and broken links",
+          "priority": "medium"
+        },
+        {
+          "task": "Log each bug and fix it, or hand it to the right owner",
+          "priority": "medium"
+        }
       ],
       "done_when": "There is a bug list for each kit, and the serious bugs are fixed."
     },
@@ -116,10 +230,22 @@
       "priority": "high",
       "due": "2026-12-04",
       "tasks": [
-        { "task": "Merge the team branches into one kit", "priority": "high" },
-        { "task": "Keep the OCS kit data in this JSON file and the pages that read it", "priority": "medium" },
-        { "task": "Hide Spring-only links when Spring is off", "priority": "medium" },
-        { "task": "Work with Lucas on any login fixes", "priority": "medium" }
+        {
+          "task": "Merge the team branches into one kit",
+          "priority": "high"
+        },
+        {
+          "task": "Keep the kit data in this JSON file and the pages that read it",
+          "priority": "medium"
+        },
+        {
+          "task": "Hide Spring-only links when Spring is off",
+          "priority": "medium"
+        },
+        {
+          "task": "Work with Lucas on any login fixes",
+          "priority": "medium"
+        }
       ],
       "done_when": "One merged kit exists, and Business runs on Flask alone."
     },
@@ -127,14 +253,26 @@
       "name": "Dhyan",
       "handle": "",
       "role": "Deployment and upstream lead",
-      "mission": "Get the kit live online and keep it in step with the main OCS site.",
+      "mission": "Get the kit live online and keep it in step with the main site.",
       "priority": "high",
       "due": "2026-12-11",
       "tasks": [
-        { "task": "Bring the hosted deployment online", "priority": "high" },
-        { "task": "Run the weekly upstream scan", "priority": "medium" },
-        { "task": "Plan the tagged release and licensing", "priority": "medium" },
-        { "task": "Coordinate the stranger test", "priority": "low" }
+        {
+          "task": "Bring the hosted deployment online",
+          "priority": "high"
+        },
+        {
+          "task": "Run the weekly upstream scan",
+          "priority": "medium"
+        },
+        {
+          "task": "Plan the tagged release and licensing",
+          "priority": "medium"
+        },
+        {
+          "task": "Coordinate the stranger test",
+          "priority": "low"
+        }
       ],
       "done_when": "The kit runs online, and the weekly sync is happening."
     },
@@ -146,9 +284,18 @@
       "priority": "medium",
       "due": "2026-12-18",
       "tasks": [
-        { "task": "Help merge his Business and Education branches", "priority": "high" },
-        { "task": "Restyle pages that still open in the old site look", "priority": "medium" },
-        { "task": "Polish the Business and Education homes", "priority": "low" }
+        {
+          "task": "Help merge his Business and Education branches",
+          "priority": "high"
+        },
+        {
+          "task": "Restyle pages that still open in the old site look",
+          "priority": "medium"
+        },
+        {
+          "task": "Polish the Business and Education homes",
+          "priority": "low"
+        }
       ],
       "done_when": "No page in either kit falls back to the old look."
     },
@@ -160,10 +307,22 @@
       "priority": "medium",
       "due": "2026-12-18",
       "tasks": [
-        { "task": "Add permissions for new features such as Events", "priority": "high" },
-        { "task": "Have the installer start only the containers a kit needs", "priority": "medium" },
-        { "task": "Keep database upgrades safe", "priority": "medium" },
-        { "task": "Keep JumpStart and the Changelog current", "priority": "low" }
+        {
+          "task": "Add permissions for new features such as Events",
+          "priority": "high"
+        },
+        {
+          "task": "Have the installer start only the containers a kit needs",
+          "priority": "medium"
+        },
+        {
+          "task": "Keep database upgrades safe",
+          "priority": "medium"
+        },
+        {
+          "task": "Keep JumpStart and the Changelog current",
+          "priority": "low"
+        }
       ],
       "done_when": "Every new route has a permission level, and a Flask-only install starts just the containers it needs."
     },
@@ -175,12 +334,30 @@
       "priority": "medium",
       "due": "2026-12-18",
       "tasks": [
-        { "task": "Step-by-step install lessons: running the installer, choosing a kit, turning features on", "priority": "high" },
-        { "task": "Getting-started lessons for admins, teachers and managers", "priority": "medium" },
-        { "task": "Screenshots and troubleshooting tips", "priority": "low" }
+        {
+          "task": "Step-by-step install lessons: running the installer, choosing a kit, turning features on",
+          "priority": "high"
+        },
+        {
+          "task": "Getting-started lessons for admins, teachers and managers",
+          "priority": "medium"
+        },
+        {
+          "task": "Screenshots and troubleshooting tips",
+          "priority": "low"
+        }
       ],
       "done_when": "A new user can install and start using a kit just by following the lessons."
     }
   ],
-  "success": ["One merged kit", "Events in both kits", "Live online", "Security review passed", "Bug list cleared", "Install lessons published", "Stranger test passed", "v1 release tagged"]
+  "success": [
+    "One merged kit",
+    "Events in both kits",
+    "Live online",
+    "Security review passed",
+    "Bug list cleared",
+    "Install lessons published",
+    "Stranger test passed",
+    "v1 release tagged"
+  ]
 }

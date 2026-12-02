@@ -1,0 +1,7 @@
+---
+---
+// Entry point for the inner pages of the Business site. It carries the home page's palette and shared
+// pieces (the partial it imports first), then the inner-page layout.
+@import "open-coding/business-home";
+@import "open-coding/business-inner";
+@import "open-coding/business-auth";

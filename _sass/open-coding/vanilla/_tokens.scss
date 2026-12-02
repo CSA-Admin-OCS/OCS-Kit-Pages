@@ -1,0 +1,137 @@
+// OCS Vanilla: design tokens.
+// "Studio Vanilla": warm vanilla-cream paper, espresso ink, and five bright sprinkle colours, built from outlined
+// sticker-like pieces with hard offset shadows that lift when hovered and press in when clicked. An espresso dark mode
+// follows the user's saved OCS theme (or the toggle in the Vanilla navigation).
+//
+// Spacing, radius, breakpoints, z-index and timing come from the shared OCS scale (mixins/_variables.scss); this file
+// only adds what is Vanilla's own: the palette, the type and the sticker mixins.
+@import "open-coding/mixins/variables";
+
+// ---------------------------------------------------------------- palette
+$vanilla-paper: (
+  "cream": #fbf5e9,     // page
+  "bean":  #f3e8d0,     // sunken bands (marquee, footer)
+  "card":  #fffdf8      // raised pieces
+);
+$vanilla-espresso: (
+  "cream": #1b1410,
+  "bean":  #140f0b,
+  "card":  #261d17
+);
+$vanilla-sprinkles: (
+  "tangerine": #ff6b3d,
+  "cherry":    #e8456b,
+  "mint":      #17b393,
+  "blueberry": #5563de,
+  "butter":    #ffc23d
+);
+$vanilla-ink: #2a1d14;            // espresso text on cream (contrast 15:1)
+$vanilla-ink-muted: #6e5c4c;      // secondary text on cream (contrast 5.9:1)
+$vanilla-milk: #f7ecdc;           // text on espresso
+$vanilla-milk-muted: #c9b8a4;     // secondary text on espresso (contrast 8:1)
+// The OCS semantic colours (--green, --warn, --red: the alert-* buttons) are tuned for the dark site theme; on cream
+// paper Vanilla uses these darker shades of its own sprinkles so labels stay readable (5:1 or better, on paper and on
+// the 20% tinted fill).
+$vanilla-alert-green: #066049;
+$vanilla-alert-warn: #744b00;
+$vanilla-alert-red: #9c1d3c;
+$vanilla-white: #fff;             // text on cherry and blueberry; the light end of tints
+$vanilla-black: #000;             // the dark end of the espresso shadow
+
+@function vanilla-sprinkle($key) { @return map-get($vanilla-sprinkles, $key); }
+
+// ---------------------------------------------------------------- type
+$vanilla-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+$vanilla-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$vanilla-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+// ---------------------------------------------------------------- shape and motion
+$vanilla-radius: $radius-xl + 2px;        // 18px: cards
+$vanilla-radius-sm: $radius-lg;           // 12px: chips, inputs
+$vanilla-edge: 2px;                       // every sticker outline
+$vanilla-lift: 4px;                       // resting offset shadow
+$vanilla-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+$vanilla-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$vanilla-max: 1240px;                     // content width
+
+// ---------------------------------------------------------------- breakpoints (the shared OCS scale)
+@mixin vanilla-mobile { @media (max-width: #{$breakpoint-mobile}) { @content; } }
+@mixin vanilla-tablet { @media (max-width: #{$breakpoint-tablet}) { @content; } }
+@mixin vanilla-desktop { @media (min-width: #{$breakpoint-tablet + 1}) { @content; } }
+@mixin vanilla-motion-ok { @media (prefers-reduced-motion: no-preference) { @content; } }
+@mixin vanilla-calm { @media (prefers-reduced-motion: reduce) { @content; } }
+@mixin vanilla-hover { @media (hover: hover) { @content; } }
+
+// ---------------------------------------------------------------- mixins
+
+// Text colour that survives a saved OCS theme. Once a user saves a theme, the OCS preference stylesheet forces
+// text and link colours to var(--pref-text-color) / var(--pref-accent-color) with !important. Pointing those
+// tokens at the colour we want, on the element itself, makes the forced rule paint our colour instead.
+@mixin vanilla-tone($color) {
+  color: $color;
+  --pref-text-color: #{$color};
+  --pref-accent-color: #{$color};
+}
+
+// The sticker: an outlined piece with a hard offset shadow.
+@mixin vanilla-sticker($lift: $vanilla-lift, $radius: $vanilla-radius) {
+  background: var(--vanilla-card);
+  border: $vanilla-edge solid var(--vanilla-edge);
+  border-radius: $radius;
+  box-shadow: $lift $lift 0 var(--vanilla-shadow);
+}
+
+// Lifts on hover, presses flat when clicked. Pair with vanilla-sticker.
+@mixin vanilla-press($lift: $vanilla-lift) {
+  transition: transform $transition-base $vanilla-ease, box-shadow $transition-base $vanilla-ease,
+    background-color $transition-slow $vanilla-ease, border-color $transition-slow $vanilla-ease;
+  @include vanilla-hover {
+    &:hover { transform: translate(-2px, -2px); box-shadow: ($lift + 2px) ($lift + 2px) 0 var(--vanilla-shadow); }
+  }
+  &:active { transform: translate($lift, $lift); box-shadow: 0 0 0 var(--vanilla-shadow); }
+  @include vanilla-calm { transition: none; &:hover, &:active { transform: none; } }
+}
+
+@mixin vanilla-focus {
+  &:focus-visible { outline: 3px solid var(--vanilla-accent); outline-offset: 3px; }
+}
+
+@mixin vanilla-eyebrow {
+  @include vanilla-tone(var(--vanilla-muted));
+  margin: 0 0 0.9rem;
+  padding: 0;
+  border: 0;
+  font-family: $vanilla-mono;
+  font-size: $text-sm;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@mixin vanilla-heading($size) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: $vanilla-display;
+  font-size: $size;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-shadow: none;                                    // documentation.scss leaks a site-wide h1 glow into style.css
+  @include vanilla-tone(var(--vanilla-ink));
+}
+
+// Dot-grid paper.
+@mixin vanilla-dots($gap: 22px, $alpha: 16%) {
+  background-image: radial-gradient(color-mix(in srgb, var(--vanilla-ink) #{$alpha}, transparent) 1.2px, transparent 1.4px);
+  background-size: $gap $gap;
+}
+
+@mixin vanilla-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

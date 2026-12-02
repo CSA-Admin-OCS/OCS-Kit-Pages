@@ -1,0 +1,45 @@
+// Converted from the <style> block in navigation/signup.md, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// navigation/signup.md now links /assets/css/pages/navigation/signup.css (compiled from this partial by assets/css/pages/navigation/signup.scss) at the spot the <style> block was.
+
+.login-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  /* allows the cards to wrap onto the next line if the screen is too small */
+}
+
+.signup-card {
+  margin: auto;
+  margin-top: 0;
+  /* remove the top margin */
+  width: 45%;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 20px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  margin-bottom: 20px;
+  overflow-x: auto;
+  /* Enable horizontal scrolling */
+
+  h1 {
+    margin-bottom: 20px;
+  }
+}
+
+// Sign-up results, written by the OCS Login page script (assets/js/login/kit-login-page.js sets data-kind),
+// in the theme's semantic colours instead of the old inline green text.
+.signup-message {
+  &[data-kind="bad"] { color: var(--red); }
+  &[data-kind="good"] { color: var(--green); }
+  &[data-kind="warn"] { color: var(--warn); }
+  a { color: inherit; text-decoration: underline; }
+}
+
+// The OCS password checklist (passwordRules.js): a rule that is met gets a solid box with a tick, not just a tint.
+#login-container .ocs__checklist li.done { color: var(--pref-text-color); }
+#login-container .ocs__checklist li.done .ocs__checklist-box {
+  display: grid;
+  place-items: center;
+  background: var(--pref-accent-color);
+  &::after { content: "\2713"; font-size: 0.75rem; font-weight: 700; line-height: 1; color: var(--pref-bg-color); }
+}

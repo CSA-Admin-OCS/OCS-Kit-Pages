@@ -1,0 +1,172 @@
+// Inner pages of the Education site (_includes/education/page-head.html): a page head on the indigo hero gradient under
+// the fixed navigation, then cards, forms and tabs in the same dark palette as the home page.
+
+// The site footer is the theme's, not Education's (which brings its own): hide it on every Education page.
+html[data-edu-home] {
+  #masterFooter { display: none; }
+  .page-content { padding: 0; }
+}
+
+.edu {
+  // documentation.scss leaks a site-wide h1 glow and a flex h2 into style.css; Education headings are plain blocks.
+  h1, h2, h3 { display: block; text-shadow: none; }
+
+  .edu-page__head {
+    padding: calc(72px + 56px) 0 48px;                  // clear the fixed navigation bar
+    background: radial-gradient(120% 90% at 20% 0%, $edu-hero-b, $edu-hero-a 55%, $edu-bg);
+    @include edu-desktop { padding-bottom: 64px; }
+  }
+  .edu-page__eyebrow { margin-bottom: 14px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: $edu-muted; }
+  .edu-page__title { font-size: 36px; line-height: 1.1; text-wrap: balance; @include edu-desktop { font-size: 52px; } }
+  .edu-page__body { padding-top: 40px; padding-bottom: 80px; }
+
+  // ---- a surface on the page (.edu-card and .edu-panel belong to the home page's scene)
+  .edu-sheet {
+    padding: 28px;
+    border: 1px solid $edu-line;
+    border-radius: $edu-radius;
+    background: $edu-bg-2;
+    @include edu-mobile { padding: 22px; }
+  }
+
+  // ---- tabs (Sign in / Create account)
+  .edu-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 24px;
+    border: 1px solid $edu-line;
+    border-radius: 999px;
+    background: rgba($edu-ink, 0.03);
+    button {
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: none;
+      font-size: 15px;
+      color: $edu-muted;
+      cursor: pointer;
+      transition: background 0.25s $edu-ease, color 0.25s;
+      &:hover { color: $edu-ink; }
+      &[aria-selected="true"] { background: $edu-accent; color: $edu-ink; }
+    }
+  }
+
+  // ---- forms
+  .edu-form { display: grid; gap: 18px; &[aria-busy="true"] { cursor: progress; } .edu-btn { justify-self: start; padding: 12px 22px; font-size: 16px; } }
+  .edu-field {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: $edu-muted;
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba($edu-ink, 0.2);
+      border-radius: 14px;
+      background: rgba($edu-field, 0.55);
+      color: $edu-ink;
+      font: inherit;
+      font-size: 16px;
+      transition: border-color 0.25s;
+      filter: none;                                     // the OCS text-input grammar adds a drop shadow to every input
+      &:focus-visible { outline: 0; border-color: rgba($edu-ink, 0.6); }
+      &:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus {
+        -webkit-background-clip: border-box;
+        -webkit-text-fill-color: $edu-ink;
+        box-shadow: inset 0 0 0 100px $edu-slate;
+      }
+    }
+    small { font-size: 13px; color: $edu-muted; }
+  }
+  .edu-msg {
+    padding: 12px 16px;
+    border: 1px solid $edu-line;
+    border-radius: 14px;
+    font-size: 15px;
+    &[data-kind="bad"] { border-color: rgba($edu-bad, 0.6); background: rgba($edu-bad, 0.12); }
+    &[data-kind="good"] { border-color: rgba($edu-good, 0.6); background: rgba($edu-good, 0.12); }
+    &[data-kind="warn"] { border-color: rgba($edu-warn, 0.6); background: rgba($edu-warn, 0.12); }
+    a { text-decoration: underline; text-underline-offset: 3px; }
+  }
+  .edu-auth {
+    max-width: 520px;
+    // The OCS Login system adds OCS grammar to the form (password checklist, Show/Hide, Caps Lock pill), which reads the
+    // --pref-* tokens; here they point at the Education palette so that grammar matches the page.
+    --pref-bg-color: #{$edu-bg-2};
+    --pref-text-color: #{$edu-ink};
+    --pref-accent-color: #{$edu-accent};
+    --ui-border: #{$edu-line};
+    --text-muted: #{$edu-muted};
+  }
+  .edu-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+  // The OCS password checklist (passwordRules.js): a rule that is met gets a solid box with a tick, not just a tint.
+  .edu-auth .ocs__checklist li.done { color: $edu-ink; }
+  .edu-auth .ocs__checklist li.done .ocs__checklist-box {
+    display: grid;
+    place-items: center;
+    background: $edu-accent;
+    border-color: $edu-accent;
+    &::after { content: "\2713"; font-size: 0.75rem; font-weight: 700; line-height: 1; color: $edu-ink; }
+  }
+}
+
+// ---- Events (/education/events/): upcoming event cards and the add/edit form. The cards and the detail dialog are
+// built by assets/js/kit-events/events.js with the edu-ev prefix. The dialog is mounted on #education-page.
+.edu {
+  .edu-ev { margin-bottom: 24px; }
+  .edu-ev__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; .edu-btn { padding: 10px 18px; font-size: 15px; } }
+  .edu-ev .edu-msg { margin-bottom: 16px; }
+  .edu-ev-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .edu-ev-empty { margin: 0; color: $edu-muted; }
+  .edu-ev-card {
+    display: flex; align-items: flex-start; gap: 14px; width: 100%; padding: 16px;
+    border: 1px solid $edu-line; border-radius: 20px; background: rgba($edu-ink, 0.03);
+    font: inherit; color: $edu-ink; text-align: left; cursor: pointer;
+    transition: border-color 0.25s, background 0.25s, transform 0.25s $edu-ease;
+    &:hover { border-color: rgba($edu-accent, 0.8); background: rgba($edu-accent, 0.1); transform: translateY(-2px); }
+    &:focus-visible { outline: 2px solid $edu-accent; outline-offset: 2px; }
+    &:hover .edu-ev-more { text-decoration: underline; }
+  }
+  .edu-ev-badge { flex: 0 0 auto; display: grid; place-items: center; width: 56px; padding: 6px 0; border-radius: 14px; background: $edu-accent; }
+  .edu-ev-badge-month { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; }
+  .edu-ev-badge-day { font-size: 24px; line-height: 1.1; font-weight: 600; }
+  .edu-ev-body { display: grid; gap: 4px; min-width: 0; }
+  .edu-ev-title { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+  .edu-ev-meta, .edu-ev-snippet { font-size: 14px; color: $edu-muted; }
+  .edu-ev-snippet { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .edu-ev-more { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: $edu-ink; }
+  .edu-ev--form { max-width: 640px; .edu-h3 { margin-bottom: 18px; } }
+  .edu-ev__row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; @include edu-phone { grid-template-columns: 1fr 1fr; } }
+  .edu-ev__check { display: flex; align-items: center; gap: 8px; font-size: 15px; color: $edu-muted; }
+}
+
+.edu-ev-dialog {
+  width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); margin: auto; padding: 26px;
+  border: 1px solid $edu-line; border-radius: $edu-radius; background: $edu-bg-2; color: $edu-ink;
+  font-family: $edu-font; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  &::backdrop { background: rgba(8, 8, 14, 0.7); backdrop-filter: blur(4px); }
+}
+.edu-ev-dialog-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+.edu .edu-ev-dialog-title { flex: 1; margin: 0; padding: 0; border: 0; font-family: $edu-font; font-size: 26px; line-height: 1.2; color: $edu-ink; overflow-wrap: anywhere; }
+.edu-ev-dialog-close {
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid $edu-line;
+  background: rgba($edu-ink, 0.05); color: $edu-ink; font: inherit; font-size: 20px; line-height: 1; cursor: pointer;
+  &:hover { background: rgba($edu-ink, 0.12); }
+}
+.edu-ev-dialog-facts { display: grid; gap: 14px; margin: 0 0 24px; }
+.edu-ev-dialog-row {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px;
+  dt { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: $edu-muted; padding-top: 3px; }
+  dd { margin: 0; font-size: 16px; color: $edu-ink; overflow-wrap: anywhere; }
+  &.is-details dd { white-space: pre-wrap; line-height: 1.6; }
+  @include edu-phone { grid-template-columns: 1fr; gap: 2px; }
+}
+.edu-ev-dialog-actions {
+  display: flex; justify-content: flex-end; gap: 10px;
+  button { padding: 10px 20px; border-radius: 999px; border: 1px solid transparent; font: inherit; font-size: 15px; cursor: pointer; }
+}
+.edu-ev-dialog-edit { background: $edu-slate; color: $edu-ink; border-color: $edu-line; }
+.edu-ev-dialog-done { background: $edu-accent; color: $edu-ink; }

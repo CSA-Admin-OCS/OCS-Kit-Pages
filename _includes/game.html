@@ -444,46 +444,4 @@ function updateLeaderboardUI(serverLeaderboard) {
     });
 </script>
 
-<style>
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 768px) {
-  .quiz-container {
-    padding: 1rem !important;
-  }
-  
-  .quiz-login, .active-quiz, .quiz-results {
-    padding: 1.5rem !important;
-  }
-  
-  .btn-lg {
-    padding: 0.75rem 1rem !important;
-  }
-  
-  .countdown-container {
-    width: 60px !important;
-    height: 60px !important;
-  }
-  
-  .countdown-circle {
-    font-size: 1.4rem !important;
-  }
-  
-  .quiz-stats {
-    flex-direction: column !important;
-  }
-  
-  .stats-item {
-    margin: 0.5rem 0 !important;
-  }
-}
-</style>
+<link rel="stylesheet" href="{{ '/assets/css/includes/game.css' | relative_url }}">

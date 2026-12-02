@@ -1,0 +1,116 @@
+// "OCS in a Kit: Choose a kit": the kits in _data/ocs_kit.json as stickers, each with a small emblem drawn in Vanilla's
+// own palette (ripples, an orbit, a scoop). Business and Education open their own websites. Vanilla, the starter, is
+// marked and described but not offered. Below it, "What's next": the roadmap from the same file, one numbered sticker per
+// step with its date and priority.
+.ocs__vanilla {
+  .ocs__vanilla-kits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+    @include vanilla-tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include vanilla-mobile { grid-template-columns: minmax(0, 1fr); }
+  }
+  .ocs__vanilla-kit {
+    @include vanilla-sticker;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.5rem 1.4rem 1.4rem;
+    h3 { @include vanilla-heading(1.7rem); }
+    > p { margin-bottom: 0.6rem; @include vanilla-tone(var(--vanilla-muted)); font-size: 0.97rem; }
+    &.is-current { background: color-mix(in srgb, var(--vanilla-accent) 14%, var(--vanilla-card)); }
+    &:hover .ocs__vanilla-emblem { transform: rotate(-10deg) scale(1.06); }
+  }
+  .ocs__vanilla-kit-btn { align-self: flex-start; margin-top: auto; }
+  .ocs__vanilla-kit > .ocs__vanilla-kit-meta {
+    margin: -0.2rem 0 0.6rem;
+    font-family: $vanilla-mono;
+    font-size: $text-xs;
+    letter-spacing: 0.04em;
+  }
+  .ocs__vanilla-kit.is-starter { border-style: dashed; box-shadow: none; }
+  .ocs__vanilla-kit-tag {
+    align-self: flex-start;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--vanilla-edge);
+    font-family: $vanilla-mono;
+    font-size: $text-xs;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--vanilla-card);
+  }
+  .ocs__vanilla-kit.is-current .ocs__vanilla-kit-tag { background: var(--vanilla-accent); @include vanilla-tone(var(--vanilla-on-accent)); }
+  .ocs__vanilla-emblem {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 3.6rem;
+    height: 3.6rem;
+    transition: transform 0.5s $vanilla-spring;
+    .is-line { fill: none; stroke: var(--vanilla-edge); stroke-width: 2.5; stroke-linecap: round; }
+    .is-fill-a { fill: var(--vanilla-tangerine); stroke: var(--vanilla-edge); stroke-width: 2.5; }
+    .is-fill-b { fill: var(--vanilla-mint); stroke: var(--vanilla-edge); stroke-width: 2.5; }
+    .is-fill-c { fill: var(--vanilla-blueberry); }
+    .is-fill-d { fill: var(--vanilla-cherry); }
+    .is-fill-e { fill: var(--vanilla-butter); stroke: var(--vanilla-edge); stroke-width: 2.5; }
+  }
+}
+
+.ocs__vanilla {
+  .ocs__vanilla-roadmap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include vanilla-mobile { grid-template-columns: minmax(0, 1fr); }
+  }
+  .ocs__vanilla-step {
+    @include vanilla-sticker;
+    display: flex;
+    gap: 1rem;
+    padding: 1.2rem 1.3rem;
+    h3 { @include vanilla-heading(1.3rem); }
+    p { margin: 0.3rem 0 0; @include vanilla-tone(var(--vanilla-muted)); font-size: 0.95rem; }
+  }
+  .ocs__vanilla-step-num {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--vanilla-edge);
+    background: var(--vanilla-butter);
+    font-family: $vanilla-mono;
+    font-weight: 700;
+    @include vanilla-tone(#{$vanilla-ink});
+  }
+  .ocs__vanilla-step-body { min-width: 0; }
+  .ocs__vanilla-step .ocs__vanilla-step-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.8rem;
+    margin-top: 0.7rem;
+    font-family: $vanilla-mono;
+    font-size: $text-xs;
+    font-weight: 700;
+    @include vanilla-tone(var(--vanilla-ink));
+  }
+  .ocs__vanilla-priority {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--vanilla-edge);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    @include vanilla-tone(#{$vanilla-ink});
+    &.is-high { background: var(--vanilla-cherry); }
+    &.is-medium { background: var(--vanilla-butter); }
+    &.is-low { background: var(--vanilla-mint); }
+  }
+}

@@ -1,0 +1,24 @@
+<section class="edu-intro" data-intro aria-labelledby="edu-intro-title">
+<div class="edu-intro__stage" data-stage>
+<canvas class="edu-intro__gl" aria-hidden="true" data-gl></canvas>
+<div class="edu-intro__hero" id="top" data-edu-hero data-hero>
+<div class="edu-hero__inner">
+<h1 class="edu-hero__title" id="edu-intro-title">Learn it. Build it. Hand it in.</h1>
+<p class="edu-hero__sub">Lessons, code, assignments and grades, together in one classroom workspace.</p>
+<form class="edu-pill" action="{{ site.baseurl }}/education/login/" method="get" data-signup>
+<label class="edu-sr" for="edu-email-hero">Your school email</label>
+<input id="edu-email-hero" type="email" name="email" placeholder="Your school email" autocomplete="email" required>
+<button type="submit" class="edu-btn edu-btn--primary">Create account</button>
+</form>
+<div class="edu-hero__back" data-signed-in hidden>
+<p class="edu-hero__hello" data-hello></p>
+<div class="edu-hero__row">
+<a class="edu-btn edu-btn--primary" href="{{ site.baseurl }}/student" data-edu-cta>Open your toolkit</a>
+<a class="edu-btn edu-btn--ghost" href="{{ site.baseurl }}/lessons/">Browse lessons</a>
+</div>
+</div>
+</div>
+<p class="edu-hero__legal">Accounts are made and managed by your school. Replace this line with your own privacy and safety notice.</p>
+</div>
+</div>
+</section>

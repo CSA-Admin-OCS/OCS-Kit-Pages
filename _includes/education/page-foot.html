@@ -1,0 +1,9 @@
+{%- comment -%} Closes an inner Education page opened by education/page-head.html. Parameter: script (a file in assets/js/education/). {%- endcomment -%}
+</div>
+</main>
+{%- include education/footer.html -%}
+</div>
+<script type="module" src="{{ '/assets/js/education/page.js' | relative_url }}"></script>
+{%- if include.script %}
+<script type="module" src="{{ '/assets/js/education/' | append: include.script | append: '.js' | relative_url }}"></script>
+{%- endif %}

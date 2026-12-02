@@ -1,0 +1,9 @@
+{%- comment -%} Closes an inner Vanilla page opened by vanilla-page-head.html. Parameter: script (as in the head). {%- endcomment -%}
+</div>
+</div>
+{% include vanilla/footer.html %}
+</div>
+<script type="module" src="{{ '/assets/js/vanilla/page.js' | relative_url }}"></script>
+{%- if include.script %}
+<script type="module" src="{{ '/assets/js/vanilla/' | append: include.script | append: '.js' | relative_url }}"></script>
+{%- endif %}

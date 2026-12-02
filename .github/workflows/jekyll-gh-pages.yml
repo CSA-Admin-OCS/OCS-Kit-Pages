@@ -1,6 +1,10 @@
 # Sample workflow for building and deploying a Jekyll site to GitHub Pages
 name: Deploy Jekyll with GitHub Pages dependencies preinstalled
 
+# The title of each run in the Actions list: the note a manual run was started with, else "Deploy <branch>".
+# Runs started by a push to main keep GitHub's default title (the commit message).
+run-name: ${{ inputs.note || (github.event_name == 'workflow_dispatch' && format('Deploy {0}', github.ref_name)) || '' }}
+
 on:
   # Runs on pushes targeting the default branch
   push:
@@ -8,6 +12,11 @@ on:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+    inputs:
+      note:
+        description: What this deploy is for (it becomes the run's title in the Actions list)
+        required: false
+        type: string
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:

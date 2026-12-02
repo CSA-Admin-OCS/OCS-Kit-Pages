@@ -1,0 +1,81 @@
+// The Business sign-in page (/business/login/). Imported after business-inner, so it uses the pearl palette, the glass
+// card, .ocs__biz-form and .ocs__biz-field; it adds the Sign in / Create account tabs, the password and email inputs
+// (business-inner styles text, date and time ones) and the colours of the result message.
+.ocs__biz-auth {
+  max-width: 30rem;
+  margin: 0 auto;
+  // The OCS Login system adds OCS grammar to the form (the password checklist, the Show/Hide button, the Caps Lock
+  // pill), which reads the --pref-* tokens. Here they point at the pearl palette, so that grammar matches the page.
+  --pref-bg-color: #{bg("silver")};
+  --pref-text-color: #{$ink};
+  --pref-accent-color: #{holo("blue")};
+  --ui-border: #{$line};
+  --text-muted: #{$ink-muted};
+}
+.ocs__biz-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  margin-bottom: 1.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba($ink, 0.16);
+  background: rgba(bg("silver"), 0.45);
+  button {
+    padding: 0.65rem 0.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: $ink-muted;
+    font: inherit;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    @include soft(background, color, box-shadow);
+    &:hover { color: $ink; }
+    &[aria-selected="true"] { background: $ink; color: bg("silver"); box-shadow: 0 10px 24px -14px rgba($ink, 0.8); }
+    &:focus-visible { outline: 2px solid holo("blue"); outline-offset: 2px; }
+  }
+}
+.ocs__biz-field input[type="password"],
+.ocs__biz-field input[type="email"] {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba($ink, 0.18);
+  background: rgba(bg("silver"), 0.7);
+  color: $ink;
+  font: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  &:focus-visible { outline: 2px solid holo("blue"); outline-offset: 2px; }
+}
+.ocs__biz-hint { font-size: 0.8rem; letter-spacing: 0; text-transform: none; color: $ink-muted; }
+.ocs__biz-note[data-kind="bad"] { border-color: rgba(holo("pink"), 0.9); background: rgba(holo("pink"), 0.28); }
+.ocs__biz-note[data-kind="good"] { border-color: rgba(holo("aqua"), 0.9); background: rgba(holo("aqua"), 0.25); }
+.ocs__biz-note[data-kind="warn"] { border-color: rgba(holo("gold"), 0.95); background: rgba(holo("gold"), 0.35); }
+.ocs__biz-form[aria-busy="true"] { cursor: progress; }
+
+// The OCS text-input grammar gives every input a drop shadow and paints autofilled ones white-on-dark; inside the pearl
+// forms, inputs keep the glass look, autofilled or not.
+.ocs__biz-field input {
+  filter: none;
+  &:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus {
+    -webkit-background-clip: border-box;
+    -webkit-text-fill-color: $ink;
+    box-shadow: inset 0 0 0 100px rgba(bg("silver"), 0.92);
+  }
+}
+
+// The OCS password checklist (passwordRules.js): a rule that is met gets a solid box with a tick, not just a tint.
+.ocs__biz-auth .ocs__checklist li.done { color: $ink; }
+.ocs__biz-auth .ocs__checklist li.done .ocs__checklist-box {
+  display: grid;
+  place-items: center;
+  background: $ink;
+  border-color: $ink;
+  &::after { content: "\2713"; font-size: 0.75rem; font-weight: 700; line-height: 1; color: bg("silver"); }
+}

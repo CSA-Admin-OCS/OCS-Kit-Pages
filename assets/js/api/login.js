@@ -1,4 +1,9 @@
-import { baseurl, pythonURI, fetchOptions } from './config.js';
+import { baseurl, pythonURI, javaURI, fetchOptions, springEnabled } from './config.js';
+import { createBackends } from '../login/backend.js';
+import { createSession } from '../login/session.js';
+
+// Who is signed in comes from the OCS Login session (assets/js/login/), the same one every sign-in page uses.
+const session = createSession(createBackends({ pythonURI, javaURI, fetchOptions, springEnabled }));
 
 console.log("login.js loaded");
 
@@ -67,26 +72,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function getCredentials(baseurl) {
-    const URL = pythonURI + '/api/id';
-    return fetch(URL, {
-        ...fetchOptions,
-        credentials: 'include' // Add this to include cookies
-    })
-    .then(response => {
-        if (!response.ok) {
-            console.warn("HTTP status code: " + response.status);
-            return null;
-        }
-        return response.json();
-    })
-    .then(data => {
-        if (data === null) return null;
-        console.log("User data:", data);
-        return data;
-    })
-    .catch(err => {
-        console.error("Fetch error: ", err);
-        // Return null instead of throwing to handle the error gracefully
-        return null;
-    });
+    // session.currentUser() is Flask's GET /api/id, and null when nobody is signed in or Flask can't be reached
+    return session.currentUser();
 }

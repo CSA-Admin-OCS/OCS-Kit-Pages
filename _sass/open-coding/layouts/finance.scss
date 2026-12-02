@@ -1,0 +1,35 @@
+// Converted from the <style> block in _layouts/finance.html, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// _layouts/finance.html now links /assets/css/layouts/finance.css (compiled from this partial by assets/css/layouts/finance.scss) at the spot the <style> block was.
+
+.dropdown-menu {
+  background-color: #1c1c1c !important;
+  border: none;
+  z-index: 1;
+}
+
+.dropdown-item {
+  color: #ffffff !important;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #ff9800 !important;
+    color: #1c1c1c !important;
+    transform: translateX(5px);
+  }
+}
+
+/* Balance Styling */
+#navbarBalance {
+  font-weight: 500;
+  transition: color 0.3s ease;
+  font-family: Arial, sans-serif;
+}
+
+.nav-item:hover #navbarBalance {
+  color: #ff9800 !important;
+}
+
+.bi-coin {
+  font-size: 1.2rem;
+  vertical-align: middle;
+}

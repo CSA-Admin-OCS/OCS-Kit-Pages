@@ -21,6 +21,10 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
     javaURI = "{{ site.kit.backend.spring }}";
 }
 
+// Whether this site also runs Spring (kit.spring in _config.yml; true unless set to false). The login system
+// (assets/js/login/) signs in to Flask alone without it, and to Flask and Spring with it.
+export const springEnabled = {% if site.kit.spring == false %}false{% else %}true{% endif %};
+
 export const fetchOptions = {
     method: 'GET',  // Default method is GET
     mode: 'cors', // Enable CORS (Cross-Origin Resource Sharing)

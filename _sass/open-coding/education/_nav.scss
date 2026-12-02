@@ -1,0 +1,76 @@
+.edu {
+  .edu-nav {
+    position: sticky; top: 0; z-index: 60; height: 72px; margin-bottom: -72px;
+    border-bottom: 1px solid transparent; transition: border-color 0.3s;
+    // the glass sits on a pseudo-element: a backdrop filter on the bar itself would trap the full-screen menu inside it
+    &::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.3s; background: rgba(14, 14, 23, 0.78); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    &.is-stuck { border-bottom-color: rgba(255, 255, 255, 0.06); &::before { opacity: 1; } }
+  }
+  .edu-nav__bar { display: flex; align-items: center; gap: 24px; height: 72px; padding: 0 20px; @include edu-desktop { padding: 0 32px; } }
+
+  .edu-brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; color: #fff; }
+  .edu-brand__mark { width: 32px; height: 32px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; }
+  .edu-brand__name { overflow: hidden; max-width: 46vw; font-size: 16px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; text-overflow: ellipsis; white-space: nowrap; }
+
+  // desktop menu
+  .edu-menu { display: none; @include edu-desktop { display: block; flex: 1; } }
+  .edu-menu__list { display: flex; justify-content: center; gap: 4px; }
+  .edu-menu__item { position: relative; }
+  .edu-menu__btn {
+    display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border: 0; border-radius: 10px;
+    background: none; color: $edu-ink; font-size: 15px; cursor: pointer; opacity: 0.92; transition: opacity 0.2s, background 0.2s;
+    &:hover { opacity: 1; background: rgba(255, 255, 255, 0.06); }
+  }
+  .edu-i--chev { width: 14px; height: 14px; transition: transform 0.25s; }
+  .edu-menu__item.is-open .edu-i--chev { transform: rotate(180deg); }
+  .edu-mega {
+    position: absolute; top: calc(100% + 12px); left: 50%; width: 640px; max-width: calc(100vw - 48px);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 28px;
+    border: 1px solid $edu-line; border-radius: 24px; background: rgba(24, 24, 38, 0.97);
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+    opacity: 0; visibility: hidden; transform: translate(-50%, 8px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+    &--one { width: 340px; grid-template-columns: 1fr; }
+  }
+  .edu-menu__item.is-open > .edu-mega { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .edu-mega__col {
+    h3 { font-size: 14px; font-weight: 600; }
+    p { margin: 6px 0 16px; font-size: 13px; line-height: 1.45; color: $edu-muted; }
+    ul { display: grid; gap: 2px; }
+    a { display: flex; align-items: center; gap: 12px; margin: 0 -10px; padding: 8px 10px; border-radius: 10px; font-size: 15px; transition: background 0.2s; &:hover { background: rgba(255, 255, 255, 0.07); } }
+    .edu-i { color: rgba(237, 237, 243, 0.7); }
+  }
+
+  .edu-nav__actions { display: none; align-items: center; gap: 12px; @include edu-desktop { display: flex; } }
+
+  // phones and tablets: a hamburger that opens a full-screen slate panel
+  .edu-burger {
+    display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; margin-left: auto; padding: 0;
+    border: 0; background: none; cursor: pointer;
+    span { display: block; width: 24px; height: 1.5px; border-radius: 2px; background: #fff; }
+    @include edu-desktop { display: none; }
+  }
+  .edu-drawer {
+    position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; overflow-y: auto;
+    padding: 14px 24px 28px; background: $edu-slate;
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+    &.is-open { opacity: 1; visibility: visible; transform: none; }
+    @include edu-desktop { display: none; }
+  }
+  .edu-drawer__top { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .edu-drawer__close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; cursor: pointer; .edu-i { width: 24px; height: 24px; stroke-width: 1.2; } }
+  .edu-drawer__list {
+    margin-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12);
+    > li { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    > li > a, > li > button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 18px 0; border: 0; background: none; color: inherit; font-size: 22px; text-align: left; cursor: pointer; }
+    .edu-i { width: 20px; height: 20px; stroke-width: 1.3; transition: transform 0.25s; }
+    > li.is-open > button .edu-i { transform: rotate(90deg); }
+  }
+  .edu-drawer__sub { display: none; padding: 0 0 14px; a { display: block; padding: 10px 0; font-size: 17px; color: $edu-muted; } }
+  .edu-drawer__list > li.is-open .edu-drawer__sub { display: block; }
+  .edu-drawer__actions { display: flex; gap: 12px; margin-top: auto; padding-top: 32px; .edu-btn { flex: 1; padding: 16px 12px; font-size: 17px; } .edu-btn--slate { background: #3b3b4e; } }
+}
+
+// while the phone menu is open, the page behind it must not scroll (nav.js toggles this class on <html>)
+html.edu-drawer-open { overflow: hidden; }

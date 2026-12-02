@@ -1,0 +1,6 @@
+</main>
+</div>
+<script type="module">import { initShell } from '{{ site.baseurl }}/assets/js/business/app.js'; initShell();</script>
+{%- if include.script %}
+<script type="module" src="{{ site.baseurl }}/assets/js/business/{{ include.script }}.js"></script>
+{%- endif %}

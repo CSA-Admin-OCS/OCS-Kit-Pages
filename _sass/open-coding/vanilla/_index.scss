@@ -1,0 +1,13 @@
+// OCS Vanilla: the baseline site's own look. One partial per component, all built on the tokens and mixins in
+// _tokens.scss. Compiled by assets/css/vanilla.scss for the home page (/ and /vanilla/) and the inner pages.
+@import "tokens";
+@import "base";
+@import "nav";
+@import "buttons";
+@import "hero";
+@import "ribbon";
+@import "theme";
+@import "kits";
+@import "portfolio";
+@import "footer";
+@import "inner";

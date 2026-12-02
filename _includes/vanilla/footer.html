@@ -1,0 +1,29 @@
+{%- comment -%} The Vanilla footer: the portfolio's sections, the kits, and back to top. Styles: _sass/open-coding/vanilla/_footer.scss. {%- endcomment -%}
+{%- assign vn_kit = site.data.kit.kit | default: site.kit.name -%}
+{%- if vn_kit == "business" -%}{%- assign vn_home = "/vanilla/" | prepend: site.baseurl -%}{%- else -%}{%- assign vn_home = "/" | prepend: site.baseurl -%}{%- endif -%}
+<footer class="ocs__vanilla-footer">
+<div class="ocs__vanilla-wrap">
+<div class="ocs__vanilla-footer-grid">
+<p class="ocs__vanilla-footer-line">My portfolio, and the way into OCS in a Kit.</p>
+<div class="ocs__vanilla-footer-col">
+<h3>Portfolio</h3>
+<a href="{{ vn_home }}#portfolio">Development environment</a>
+<a href="{{ vn_home }}#lessons">Lessons and projects</a>
+<a href="{{ site.baseurl }}/vanilla/blog/">Blog</a>
+<a href="{{ vn_home }}#next">What's next</a>
+</div>
+<div class="ocs__vanilla-footer-col">
+<h3>OCS in a Kit</h3>
+<a href="{{ vn_home }}#kits">Choose a kit</a>
+<a href="{{ site.baseurl }}/business/">Business</a>
+<a href="{{ site.baseurl }}/education/">Education</a>
+<a href="{{ site.baseurl }}/admin/" data-feature-admin>Admin dashboard</a>
+</div>
+<button type="button" class="ocs__vanilla-top" data-vanilla-top aria-label="Back to top"><svg aria-hidden="true"><use href="#vanilla-i-up"/></svg></button>
+</div>
+<div class="ocs__vanilla-fineprint">
+<span>{{ site.kit.school_name | default: site.title }}</span>
+<span>Vanilla &middot; Portfolio Home</span>
+</div>
+</div>
+</footer>

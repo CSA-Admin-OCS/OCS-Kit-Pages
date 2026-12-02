@@ -1,0 +1,22 @@
+// Converted from the <style> block in _layouts/tailwind.html, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// _layouts/tailwind.html now links /assets/css/layouts/tailwind.css (compiled from this partial by assets/css/layouts/tailwind.scss) at the spot the <style> block was.
+
+/* Custom Styling for Light and Dark Themes */
+body.dark {
+  background-color: #121212;
+  color: white;
+}
+
+body.light {
+  background-color: white;
+  color: black;
+}
+
+/* Position and z-index for the theme toggle button */
+#theme-toggle {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  border-radius: 50%;
+}

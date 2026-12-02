@@ -1,0 +1,327 @@
+// Inner pages of the Business site (profile, assistant, posts, ...). Imported after business-home, so the
+// palette, the glass mixin, the navigation and the buttons are the home page's own.
+
+.ocs__pearl--inner {
+  min-height: 100vh;
+  padding-bottom: 5rem;
+  // A still pearl backdrop behind the page: the water is only on the home page, so inner pages stay calm and
+  // light on the browser, and tables, chat and feeds stay easy to read.
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(55% 55% at 88% 92%, rgba(251, 233, 222, 0.9), transparent 70%),
+      radial-gradient(55% 50% at 8% 6%, rgba(223, 234, 247, 0.95), transparent 70%),
+      radial-gradient(45% 45% at 62% 32%, rgba(222, 216, 246, 0.7), transparent 75%),
+      linear-gradient(160deg, bg("lavender"), bg("ice") 45%, bg("silver"));
+  }
+  > * { position: relative; z-index: 1; }
+}
+.ocs__biz-nav {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem 0;
+  a[aria-current="page"] { opacity: 1; color: $ink; border-bottom: 1px solid rgba($ink, 0.5); padding-bottom: 3px; }
+}
+.ocs__biz-main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3.2rem 1rem 0;
+  @include mobile { padding-top: 2rem; }
+}
+.ocs__biz-head { margin-bottom: 1.8rem; .ocs__pearl-body { margin-top: 0.9rem; } }
+
+// ---------------------------------------------------------------- shared pieces
+.ocs__biz-card {
+  @include glass(0.5);
+  border-radius: $radius;
+  padding: 1.8rem 1.7rem;
+  margin-bottom: 1.2rem;
+  &[hidden] { display: none; }
+  @include mobile { padding: 1.3rem 1.1rem; }
+}
+.ocs__biz-muted { margin: 0; font-size: 0.85rem; color: $ink-muted; }
+.ocs__biz-lead { margin: 0 0 1.2rem; font-size: 1.05rem; }
+.ocs__biz-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ocs__biz-note {
+  margin: 0 0 1.2rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  color: $ink;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  &[hidden] { display: none; }
+  a { border-bottom: 1px solid $line; }
+}
+.ocs__biz-link {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.8rem;
+  color: $ink-muted;
+  cursor: pointer;
+  &:hover { color: $ink; }
+}
+.ocs__biz-composer {
+  display: grid;
+  gap: 0.9rem;
+  textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 3.2rem;
+    padding: 0.85rem 1rem;
+    border-radius: 16px;
+    border: 1px solid rgba($ink, 0.18);
+    background: rgba(255, 255, 255, 0.7);
+    color: $ink;
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    &::placeholder { color: rgba($ink, 0.45); }
+    &:focus-visible { outline: 2px solid holo("blue"); outline-offset: 2px; }
+  }
+  .ocs__pearl-cta { justify-self: end; border: 0; cursor: pointer; }
+}
+.ocs__biz-composer-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+// ---------------------------------------------------------------- profile
+.ocs__biz-person { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.4rem; }
+.ocs__biz-avatar {
+  flex: 0 0 auto;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: $ink;
+  background: conic-gradient(holo("aqua"), holo("lilac"), holo("pink"), holo("gold"), holo("aqua"));
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.7);
+}
+.ocs__pearl--inner .ocs__biz-name { margin: 0; font-size: 1.3rem; font-weight: 500; letter-spacing: -0.01em; }
+.ocs__biz-facts {
+  margin: 0 0 1.6rem;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.7rem 1.6rem;
+  dt { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: $ink-muted; align-self: center; }
+  dd { margin: 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+}
+.ocs__biz-card > .ocs__pearl-outline { display: inline-block; margin-top: 0.4rem; }
+
+// ---------------------------------------------------------------- assistant
+.ocs__biz-chat { display: grid; gap: 1rem; }
+.ocs__biz-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-height: 14rem;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+}
+.ocs__biz-bubble {
+  max-width: 85%;
+  padding: 0.8rem 1.1rem;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  &.is-bot { align-self: flex-start; background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(255, 255, 255, 0.8); }
+  &.is-me { align-self: flex-end; background: linear-gradient(145deg, rgba(168, 236, 245, 0.55), rgba(187, 167, 246, 0.45)); border: 1px solid rgba(255, 255, 255, 0.6); }
+  &.is-waiting { color: $ink-muted; }
+}
+
+// ---------------------------------------------------------------- posts
+.ocs__biz-feed { display: grid; gap: 1rem; }
+.ocs__biz-post {
+  @include glass(0.5);
+  border-radius: 20px;
+  padding: 1.2rem 1.4rem;
+}
+.ocs__biz-post-top { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.4rem; strong { font-weight: 500; } }
+.ocs__biz-post-text { margin: 0; font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ocs__biz-empty { text-align: center; padding: 2rem 0; }
+
+// ---------------------------------------------------------------- navigation on small screens
+// The home page hides its links on tablets and phones; inner pages show them as a scrolling strip, so every page is reachable.
+.ocs__biz-nav {
+  flex-wrap: wrap;
+  @include tablet {
+    .ocs__pearl-links { display: flex; order: 3; flex: 1 1 100%; justify-content: flex-start; gap: 1.2rem; overflow-x: auto; padding: 0.3rem 2rem 0.4rem 0; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); mask-image: linear-gradient(to right, #000 86%, transparent); &::-webkit-scrollbar { display: none; } a { flex: 0 0 auto; } }
+  }
+}
+
+// ---------------------------------------------------------------- forms, buttons, small pieces
+.ocs__pearl--inner .ocs__biz-h2 { margin: 0 0 1.2rem; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em; }
+.ocs__pearl--inner .ocs__biz-h3 { margin: 1.6rem 0 0.8rem; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: $ink-muted; }
+.ocs__biz-form { display: grid; gap: 1rem; }
+.ocs__pearl--inner .ocs__biz-form .ocs__biz-h3:first-child { margin-top: 0; }
+.ocs__biz-field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $ink-muted;
+  input[type="text"], input[type="date"], input[type="time"], textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: 14px;
+    border: 1px solid rgba($ink, 0.18);
+    background: rgba(255, 255, 255, 0.7);
+    color: $ink;
+    font: inherit;
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+    &:focus-visible { outline: 2px solid holo("blue"); outline-offset: 2px; }
+    &:disabled { opacity: 0.5; }
+  }
+  textarea { resize: vertical; line-height: 1.5; }
+}
+.ocs__biz-check { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; input { width: 1.05rem; height: 1.05rem; accent-color: #7ba4ff; } }
+.ocs__biz-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.9rem;
+  .is-wide { grid-column: 1 / -1; }
+  .is-date { @include mobile { grid-column: 1 / -1; } }
+}
+.ocs__biz-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; .ocs__pearl-cta { border: 0; cursor: pointer; } .ocs__pearl-outline { cursor: pointer; font: inherit; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; } .ocs__biz-link { margin-left: 0; } }
+.ocs__biz-iconbtn {
+  width: 2.3rem; height: 2.3rem; border-radius: 50%;
+  border: 1px solid rgba($ink, 0.22); background: rgba(255, 255, 255, 0.5);
+  color: $ink; font-size: 1.2rem; line-height: 1; cursor: pointer;
+  @include soft(background, transform);
+  &:hover { background: rgba(255, 255, 255, 0.9); transform: translateY(-1px); }
+}
+.ocs__biz-chip {
+  padding: 0.45rem 0.95rem; border-radius: 999px;
+  border: 1px solid rgba($ink, 0.2); background: rgba(255, 255, 255, 0.5);
+  font: inherit; font-size: 12px; letter-spacing: 0.08em; color: $ink; cursor: pointer;
+  &[aria-pressed="true"] { background: $ink; color: #fff; border-color: $ink; }
+  &.is-static { cursor: default; background: rgba(255, 255, 255, 0.7); }
+}
+
+// ---------------------------------------------------------------- events
+// The Events page (/business/events/): upcoming event cards, each opening a dialog with every detail
+// (assets/js/kit-events/events.js builds both with the ocs__biz-ev prefix), then the month grid below.
+.ocs__biz-ev-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.9rem; }
+.ocs__biz-ev-empty { margin: 0; color: $ink-muted; }
+.ocs__biz-ev-card {
+  display: flex; align-items: flex-start; gap: 0.9rem; width: 100%;
+  padding: 1rem; border-radius: 18px; border: 1px solid rgba($ink, 0.08);
+  background: rgba(255, 255, 255, 0.6); font: inherit; color: $ink; text-align: left; cursor: pointer;
+  @include soft(background, border-color, transform);
+  &:hover { background: rgba(255, 255, 255, 0.92); border-color: holo("blue"); transform: translateY(-2px); }
+  &:focus-visible { outline: 2px solid holo("blue"); outline-offset: 2px; }
+  &:hover .ocs__biz-ev-more { text-decoration: underline; }
+}
+.ocs__biz-ev-badge {
+  flex: 0 0 auto; display: grid; place-items: center; width: 3.4rem; padding: 0.4rem 0; border-radius: 14px;
+  background: linear-gradient(145deg, rgba(168, 236, 245, 0.8), rgba(187, 167, 246, 0.65));
+}
+.ocs__biz-ev-badge-month { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; }
+.ocs__biz-ev-badge-day { font-size: 1.5rem; line-height: 1.1; }
+.ocs__biz-ev-body { display: grid; gap: 0.25rem; min-width: 0; }
+.ocs__biz-ev-title { font-weight: 500; overflow-wrap: anywhere; }
+.ocs__biz-ev-meta, .ocs__biz-ev-snippet { font-size: 0.85rem; color: $ink-muted; }
+.ocs__biz-ev-snippet { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ocs__biz-ev-more { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: $ink; }
+.ocs__biz-event-actions { display: flex; gap: 0.2rem; }
+
+.ocs__biz-ev-dialog {
+  width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); margin: auto; padding: 1.5rem; font-family: inherit;
+  border: 1px solid rgba($ink, 0.1); border-radius: 24px; background: #fdfcff; color: $ink;
+  box-shadow: 0 24px 60px rgba(30, 40, 80, 0.25);
+  &::backdrop { background: rgba(20, 28, 48, 0.4); backdrop-filter: blur(4px); }
+}
+.ocs__biz-ev-dialog-head { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+.ocs__pearl .ocs__biz-ev-dialog-title { flex: 1; margin: 0; padding: 0; border: 0; font-family: inherit; color: $ink; font-size: 1.45rem; font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.ocs__biz-ev-dialog-close {
+  flex: 0 0 auto; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid rgba($ink, 0.15);
+  background: #fff; font: inherit; font-size: 1.3rem; line-height: 1; color: $ink; cursor: pointer;
+  &:hover { background: rgba($ink, 0.06); }
+}
+.ocs__biz-ev-dialog-facts { display: grid; gap: 0.75rem; margin: 0 0 1.4rem; }
+.ocs__biz-ev-dialog-row {
+  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem;
+  dt { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: $ink-muted; padding-top: 0.15rem; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  &.is-details dd { white-space: pre-wrap; line-height: 1.6; }
+  @include mobile { grid-template-columns: 1fr; gap: 0.15rem; }
+}
+.ocs__biz-ev-dialog-actions {
+  display: flex; justify-content: flex-end; gap: 0.6rem;
+  button { padding: 0.6rem 1.1rem; border-radius: 999px; border: 1px solid $ink; font: inherit; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+}
+.ocs__pearl .ocs__biz-ev-dialog-edit { background: transparent; color: $ink; }
+.ocs__pearl .ocs__biz-ev-dialog-done { background: $ink; color: #fff; }
+
+// ---------------------------------------------------------------- month grid
+// The main column is narrow for reading; the events and analytics get more room.
+.ocs__biz-main.is-wide { max-width: 62rem; }
+.ocs__biz-cal-bar {
+  display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.1rem;
+  .ocs__pearl-outline { margin-left: auto; cursor: pointer; font: inherit; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
+  @include mobile { gap: 0.4rem; .ocs__pearl-outline { padding: 0.5rem 0.8rem; font-size: 10px; letter-spacing: 0.12em; } }
+}
+.ocs__pearl--inner .ocs__biz-cal-title { margin: 0 0.4rem; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; min-width: 9rem; @include mobile { margin: 0; min-width: 0; flex: 1; font-size: 1.02rem; white-space: nowrap; text-align: center; } }
+.ocs__biz-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.ocs__biz-cal-dow { padding: 0.3rem 0; text-align: center; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: $ink-muted; }
+.ocs__biz-cal-day {
+  display: flex; flex-direction: column; align-items: stretch; gap: 3px;
+  min-height: 5.6rem; padding: 0.4rem 0.4rem 0.3rem; border-radius: 12px;
+  border: 1px solid rgba($ink, 0.08); background: rgba(255, 255, 255, 0.45);
+  font: inherit; color: $ink; text-align: left; cursor: pointer; overflow: hidden;
+  @include soft(background, border-color);
+  &:hover { background: rgba(255, 255, 255, 0.8); }
+  &.is-other { opacity: 0.45; }
+  &.is-today .ocs__biz-cal-num { background: $ink; color: #fff; }
+  &.is-selected { border-color: holo("blue"); background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 2px rgba(123, 164, 255, 0.35); }
+  &:focus-visible { outline: 2px solid holo("blue"); outline-offset: 2px; }
+  @include mobile { min-height: 3.6rem; padding: 0.25rem; }
+}
+.ocs__biz-cal-num { align-self: flex-start; min-width: 1.5rem; height: 1.5rem; padding: 0 0.3rem; border-radius: 999px; display: grid; place-items: center; font-size: 0.8rem; }
+.ocs__biz-cal-chip { display: block; padding: 1px 6px; border-radius: 6px; font-size: 11px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(145deg, rgba(168, 236, 245, 0.7), rgba(187, 167, 246, 0.55)); @include mobile { font-size: 0; padding: 0; height: 6px; width: 6px; border-radius: 50%; display: inline-block; } }
+.ocs__biz-cal-more { font-size: 10px; color: $ink-muted; @include mobile { display: none; } }
+.ocs__biz-events { display: grid; gap: 0.8rem; margin-bottom: 1.6rem; }
+.ocs__biz-event { display: flex; align-items: flex-start; gap: 1rem; padding: 0.9rem 1rem; border-radius: 16px; background: rgba(255, 255, 255, 0.6); > div { display: grid; gap: 0.2rem; flex: 1; min-width: 0; } strong { font-weight: 500; } }
+.ocs__biz-event-note { margin: 0.2rem 0; font-size: 0.9rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+// ---------------------------------------------------------------- analytics
+.ocs__biz-range { display: flex; gap: 0.6rem; margin-bottom: 1.2rem; }
+.ocs__biz-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.2rem; @include mobile { grid-template-columns: 1fr; } }
+.ocs__biz-tile { @include glass(0.5); border-radius: 20px; padding: 1.2rem 1.4rem; display: grid; gap: 0.3rem; }
+.ocs__biz-tile-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: $ink-muted; }
+.ocs__biz-tile-value { font-size: 2rem; font-weight: 400; letter-spacing: -0.02em; }
+.ocs__biz-chart { display: block; width: 100%; height: auto; rect { fill: #8fb4ff; } text { font-size: 11px; fill: $ink-muted; } rect:hover { fill: #6f97f5; } }
+.ocs__biz-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; @include tablet { grid-template-columns: 1fr; } }
+.ocs__biz-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; li { display: grid; gap: 0.35rem; } }
+.ocs__biz-bar-line { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; }
+.ocs__biz-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ocs__biz-bar { height: 6px; border-radius: 999px; background: rgba($ink, 0.08); span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, holo("aqua"), holo("lilac")); } }
+
+// ---------------------------------------------------------------- resumes
+.ocs__biz-resume header { margin-bottom: 0.4rem; }
+.ocs__biz-summary { margin: 0.6rem 0 0; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ocs__biz-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ocs__biz-entry { display: grid; gap: 0.15rem; margin-bottom: 0.9rem; strong { font-weight: 500; } }
+.ocs__biz-links { margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; a { border-bottom: 1px solid $line; } }
+.ocs__biz-section { display: grid; gap: 0.9rem; .ocs__pearl-outline { justify-self: start; cursor: pointer; font: inherit; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; } }
+.ocs__biz-subform[data-kind="experience"] .ocs__biz-row { grid-template-columns: 1.5fr 1.5fr 0.8fr 0.8fr; @include mobile { grid-template-columns: 1fr 1fr; } }
+.ocs__biz-subform[data-kind="education"] .ocs__biz-row { grid-template-columns: 1.6fr 1.4fr 0.8fr 0.8fr; @include mobile { grid-template-columns: 1fr 1fr; } }
+.ocs__biz-subform[data-kind="links"] .ocs__biz-row { grid-template-columns: 1fr 2fr; @include mobile { grid-template-columns: 1fr; } }
+.ocs__biz-subform { display: grid; gap: 0.4rem; padding: 1rem; border-radius: 16px; background: rgba(255, 255, 255, 0.5); .ocs__biz-link { justify-self: end; margin-left: 0; } }
+.ocs__biz-people { display: grid; gap: 0.6rem; }
+.ocs__biz-person-link { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border-radius: 14px; background: rgba(255, 255, 255, 0.55); @include soft(background); &:hover { background: rgba(255, 255, 255, 0.9); } strong { font-weight: 500; } }

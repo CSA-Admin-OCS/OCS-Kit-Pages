@@ -1,0 +1,38 @@
+// Converted from block 2 of 2 <style> blocks in _includes/admin_foundation.html, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// _includes/admin_foundation.html now links /assets/css/includes/admin_foundation-2.css (compiled from this partial by assets/css/includes/admin_foundation-2.scss) at the spot the <style> block was.
+
+body {
+  margin: 0;
+  background-color: #525659;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.header {
+  width: 100%;
+  background: #333;
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-family: sans-serif;
+  position: sticky;
+  top: 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  z-index: 100;
+}
+
+.pdf-page {
+  margin: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  background: white;
+  display: block;
+}
+
+#pdf-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}

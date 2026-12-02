@@ -1,0 +1,53 @@
+// Buttons and chips. Both are stickers: outlined, with an offset shadow, lifting on hover and pressing in on click.
+// OCS grammar buttons (.ocs__btn) placed inside Vanilla also take Vanilla's colours, through the --pref-* tokens
+// that _base.scss points at Vanilla's roles.
+.ocs__vanilla {
+  .ocs__vanilla-btn {
+    @include vanilla-sticker(3px, 999px);
+    @include vanilla-press(3px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.8rem 1.35rem;
+    font-size: $text-lg;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    @include vanilla-tone(var(--vanilla-ink));
+    svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform $transition-slow $vanilla-spring; }
+    &:hover svg { transform: translateX(3px); }
+  }
+  .ocs__vanilla-btn--accent { background: var(--vanilla-accent); @include vanilla-tone(var(--vanilla-on-accent)); }
+  .ocs__vanilla-btn--small { padding: 0.5rem 0.95rem; font-size: $text-md; }
+  .ocs__vanilla-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; }
+
+  // ---- chips: small link stickers, coloured in turn by the sprinkles
+  .ocs__vanilla-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .ocs__vanilla-chip {
+    @include vanilla-sticker(2px, 999px);
+    @include vanilla-press(2px);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    font-size: $text-md;
+    font-weight: 600;
+    &::before {
+      content: "";
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      border: 1.5px solid var(--vanilla-edge);
+      background: var(--vanilla-chip, var(--vanilla-accent));
+      transition: transform $transition-slow $vanilla-spring;
+    }
+    &:hover { background: color-mix(in srgb, var(--vanilla-chip, var(--vanilla-accent)) 22%, var(--vanilla-card)); }
+    &:hover::before { transform: scale(1.5); }
+    svg { width: 0.95rem; height: 0.95rem; fill: currentColor; }
+  }
+  $chip-order: "tangerine", "blueberry", "mint", "cherry", "butter";
+  @for $i from 1 through length($chip-order) {
+    .ocs__vanilla-chips > :nth-child(5n + #{$i}) { --vanilla-chip: var(--vanilla-#{nth($chip-order, $i)}); }
+  }
+}

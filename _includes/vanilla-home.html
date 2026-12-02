@@ -1,0 +1,260 @@
+{%- comment -%}
+  OCS Vanilla: the Portfolio Home and the gateway to the other kits. Vanilla is the starter that Business and Education
+  are built from; it is not a kit we give to, or support for, schools or organizations, so it has no member accounts. Shown at / on every kit except Business (index.md),
+  and always at /vanilla/ (navigation/vanilla/home.md passes force=true), so it can be reached on a Business build too.
+  It keeps id="home-default" and id="home-kits": assets/js/business-home.js hides both when the live kit is Business.
+  The portfolio sections keep the original Portfolio Home's buttons and classes: they are there to show the OCS Sass
+  grammar (OCS buttons, iridescent, alert colours, sizes), which takes Vanilla's palette through the --pref-* tokens.
+  Components: _includes/vanilla/ (boot, icons, nav, footer). Styles: _sass/open-coding/vanilla/. Scripts: assets/js/vanilla/home.js.
+{%- endcomment -%}
+{%- assign vn_kit = site.data.kit.kit | default: site.kit.name -%}
+{%- assign vn_hidden = false -%}
+{%- if vn_kit == "business" and include.force != true -%}{%- assign vn_hidden = true -%}{%- endif -%}
+{% include vanilla/boot.html hidden=vn_hidden %}
+<div class="ocs__vanilla" id="home-default" data-vanilla-root data-base="{{ site.baseurl }}"{% if include.force %} data-forced{% endif %}{% if vn_hidden %} hidden{% endif %}>
+{% include vanilla/icons.html %}
+{% include vanilla/nav.html active="home" %}
+
+{%- comment -%} ---------------------------------------------------------------- hero: whose portfolio this is {%- endcomment %}
+<section class="ocs__vanilla-hero" id="top">
+<div class="ocs__vanilla-wrap ocs__vanilla-hero-grid">
+<div class="ocs__vanilla-hero-copy">
+<p class="ocs__vanilla-brandline"><span>Portfolio Home</span></p>
+<h1 class="ocs__vanilla-hero-title">Hi! My name is<br><em class="ocs__vanilla-squiggle">[Your Full Name]<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13c22-9 40-9 58-2s36 8 56 0 46-9 80-1"/></svg></em></h1>
+<p class="ocs__vanilla-hero-lead">This is my portfolio: the Sass I've learned, the lessons I've worked through and the games I've built. It's also the front door to OCS in a Kit: Vanilla is the starter we build from, and Business and Education are the kits schools and organizations use.</p>
+<div class="ocs__vanilla-cta-row">
+<a class="ocs__vanilla-btn ocs__vanilla-btn--accent" href="#kits">Choose a kit <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
+<a class="ocs__vanilla-btn" href="#portfolio">See my work</a>
+</div>
+<ul class="ocs__vanilla-facts">
+<li>Sass grammar</li>
+<li>Python &amp; Java</li>
+<li>Games</li>
+</ul>
+</div>
+
+<div class="ocs__vanilla-board" data-vanilla-board>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--signin" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span class="ocs__vanilla-piece-row"><svg class="ocs__vanilla-piece-icon"><use href="#vanilla-i-code"/></svg>Sass</span></div></div>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--profile" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span class="ocs__vanilla-piece-row"><span class="ocs__vanilla-avatar">Y</span><span>[Your Full Name]<br><small>portfolio</small></span></span></div></div>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--dot" data-vanilla-piece aria-hidden="true"></div>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--blog" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span>Lessons &amp; guides</span><span class="ocs__vanilla-piece-lines"><i></i><i></i><i></i></span></div></div>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--notebook" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span><b>In [1]:</b> print("hi")</span><span>hi</span></div></div>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--search" data-vanilla-piece aria-hidden="true"><div class="ocs__vanilla-piece-body"><span class="ocs__vanilla-piece-row"><svg class="ocs__vanilla-piece-icon"><use href="#vanilla-i-play"/></svg>Gamify<span class="ocs__vanilla-caret"></span></span></div></div>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--star" data-vanilla-piece aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M30 4l6.5 16.5L53 17l-11 13 11 13-16.5-3.5L30 56l-6.5-16.5L7 43l11-13L7 17l16.5 3.5z"/></svg></div>
+<div class="ocs__vanilla-piece ocs__vanilla-piece--wave" data-vanilla-piece aria-hidden="true"><svg viewBox="0 0 80 24"><path d="M4 14c8-10 16-10 24 0s16 10 24 0 16-10 24 0"/></svg></div>
+<div class="ocs__vanilla-board-bar">
+<span class="ocs__vanilla-board-hint">Drag the pieces around</span>
+<button type="button" class="ocs__vanilla-btn ocs__vanilla-btn--small" data-vanilla-shuffle><svg aria-hidden="true"><use href="#vanilla-i-shuffle"/></svg>Shuffle</button>
+</div>
+</div>
+</div>
+</section>
+
+{%- comment -%} ---------------------------------------------------------------- ribbon {%- endcomment %}
+<div class="ocs__vanilla-ribbon" aria-hidden="true">
+<div class="ocs__vanilla-ribbon-track">
+{%- assign vn_words = "Portfolio,Sass,Python,Java,JavaScript,Games,Guides,GitHub,OCS in a Kit" | split: "," -%}
+{%- comment -%} The words twice over, so the loop scrolls seamlessly (the track moves by half its width). {%- endcomment -%}
+{%- for round in (1..2) -%}
+{%- for word in vn_words -%}<span class="ocs__vanilla-ribbon-item">{{ word }}</span>{%- endfor -%}
+{%- endfor -%}
+</div>
+</div>
+
+{%- comment -%}
+  ---------------------------------------------------------------- OCS in a Kit: choose a kit, and what's next
+  Both read _data/ocs_kit.json (site.data.ocs_kit), the one place the project's facts live. Only kits marked
+  "offered" get a button: Vanilla is the starter Business and Education are built from, and this site's front door,
+  so it is described here but not handed out, and it has no member accounts.
+{%- endcomment %}
+{%- assign ocs_kit = site.data.ocs_kit -%}
+<section class="ocs__vanilla-section" id="kits" aria-labelledby="vanilla-kits-title">
+<div class="ocs__vanilla-wrap" id="home-kits">
+<div class="ocs__vanilla-head is-center" data-vanilla-reveal>
+<p class="ocs__vanilla-eyebrow">{{ ocs_kit.project.name }}</p>
+<h2 class="ocs__vanilla-title" id="vanilla-kits-title">Choose a kit</h2>
+<p class="ocs__vanilla-lead">{{ ocs_kit.project.summary }} Schools pick Education; organizations pick Business.</p>
+</div>
+<div class="ocs__vanilla-kits">
+{%- for kit in ocs_kit.kits %}
+<div class="ocs__vanilla-kit{% unless kit.offered %} is-current is-starter{% endunless %}" data-vanilla-reveal>
+{%- case kit.id -%}
+{%- when "business" %}
+<svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><circle class="is-line" cx="30" cy="30" r="25"/><circle class="is-line" cx="30" cy="30" r="17"/><circle class="is-fill-b" cx="30" cy="30" r="9"/></svg>
+{%- when "education" %}
+<svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><ellipse class="is-line" cx="30" cy="30" rx="26" ry="11" transform="rotate(-25 30 30)"/><circle class="is-fill-e" cx="30" cy="30" r="10"/><circle class="is-fill-d" cx="51" cy="20" r="4"/><circle class="is-fill-c" cx="9" cy="40" r="3"/></svg>
+{%- else %}
+<svg class="ocs__vanilla-emblem" viewBox="0 0 60 60" aria-hidden="true"><path class="is-fill-e" d="M18 32h24L30 56z"/><circle class="is-fill-a" cx="30" cy="24" r="15"/><circle class="is-fill-c" cx="24" cy="19" r="2"/><circle class="is-fill-d" cx="35" cy="22" r="2"/><circle class="is-fill-c" cx="31" cy="30" r="2"/></svg>
+{%- endcase %}
+<span class="ocs__vanilla-kit-tag">{{ kit.tag }}</span>
+<h3>{{ kit.name }}</h3>
+<p>{{ kit.description }}</p>
+{%- if kit.offered %}
+<p class="ocs__vanilla-kit-meta">Roles: {{ kit.roles | join: ", " }} &middot; {{ kit.backends | join: " + " }}</p>
+<a class="ocs__vanilla-btn ocs__vanilla-btn--accent ocs__vanilla-btn--small ocs__vanilla-kit-btn" href="{{ kit.url | relative_url }}">{{ kit.cta }} <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
+{%- else %}
+<p class="ocs__vanilla-kit-meta">Not offered to schools or organizations, and not supported for them.</p>
+<a class="ocs__vanilla-btn ocs__vanilla-btn--small ocs__vanilla-kit-btn" href="#portfolio">{{ kit.cta }} <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
+{%- endif %}
+</div>
+{%- endfor %}
+</div>
+</div>
+</section>
+
+<section class="ocs__vanilla-section" id="next" aria-labelledby="vanilla-next-title">
+<div class="ocs__vanilla-wrap">
+<div class="ocs__vanilla-head" data-vanilla-reveal>
+<p class="ocs__vanilla-eyebrow">What's next</p>
+<h2 class="ocs__vanilla-title" id="vanilla-next-title">The road to v1</h2>
+<p class="ocs__vanilla-lead">Every step has a target date and a priority. Updated {{ ocs_kit.updated | date: "%b %-d, %Y" }}.</p>
+</div>
+<ol class="ocs__vanilla-roadmap">
+{%- for step in ocs_kit.roadmap %}
+<li class="ocs__vanilla-step" data-vanilla-reveal>
+<span class="ocs__vanilla-step-num" aria-hidden="true">{{ step.step }}</span>
+<div class="ocs__vanilla-step-body">
+<h3>{{ step.title }}</h3>
+<p>{{ step.detail }}</p>
+<p class="ocs__vanilla-step-meta"><time datetime="{{ step.due }}">{{ step.due | date: "%b %-d, %Y" }}</time><span class="ocs__vanilla-priority is-{{ step.priority }}">{{ step.priority | capitalize }} priority</span></p>
+</div>
+</li>
+{%- endfor %}
+</ol>
+</div>
+</section>
+
+{%- comment -%}
+  ---------------------------------------------------------------- the portfolio
+  The original Portfolio Home's sections, descriptions, links and button classes. Feature links go through
+  kit/link.html, so they disappear when their feature is off; a card whose feature links are all off hides itself
+  (data-kit-group, assets/js/kit-features.js).
+{%- endcomment %}
+<section class="ocs__vanilla-section" id="portfolio" aria-labelledby="vanilla-portfolio-title">
+<div class="ocs__vanilla-wrap">
+<div class="ocs__vanilla-head" data-vanilla-reveal>
+<p class="ocs__vanilla-eyebrow">Portfolio</p>
+<h2 class="ocs__vanilla-title" id="vanilla-portfolio-title">Development environment</h2>
+<p class="ocs__vanilla-lead">The Sass grammar this site is built from, the mixins behind it, and the tools I code with.</p>
+</div>
+<div class="ocs__vanilla-projects ocs__vanilla-projects--two" data-vanilla-tilt>
+<div class="ocs__vanilla-project ocs__vanilla-project--wide" data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">01</p>
+<h3>Sass grammar</h3>
+<p>The Sass grammar every page here is made of: buttons, grids and containers.</p>
+{% include sass-nav.html %}
+</div>
+<div class="ocs__vanilla-project" data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">02</p>
+<h3>Learning Buttons</h3>
+<p>SASS Mixins examples and code, explore these topics by clicking standard Sass buttons.</p>
+<div class="ocs__links" data-kit-group>
+{% include kit/link.html url="/navigation/sass/buttons/" text="Buttons Lesson" class="ocs__btn" %}
+<a class="ocs__btn" href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}/blob/main/_sass/open-coding/mixins/_buttons.scss">Button Mixins</a>
+<a class="ocs__btn" href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}/blob/main/_sass/open-coding/mixins/_container.scss">Container Mixins</a>
+</div>
+</div>
+<div class="ocs__vanilla-project" data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">03</p>
+<h3>Development tools</h3>
+<p>Coding starts with tools, explore these tools clicking SASS buttons with SVG.</p>
+<div class="ocs__links ocs__links--wide">
+<a class="ocs__btn ocs__btn--icon alert-green" href="{{ site.baseurl }}/">
+<span class="ocs__btn-icon" aria-hidden="true"><img src="{{ '/favicon.ico' | relative_url }}" alt=""></span>
+<span>{{ site.kit.school_name }}</span>
+</a>
+<a class="ocs__btn ocs__btn--icon alert-yellow" href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}">
+<span class="ocs__btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span>
+<span>GitHub</span>
+</a>
+<a class="ocs__btn ocs__btn--icon alert-red" href="https://vscode.dev/">
+<span class="ocs__btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.34 0L5.66 5.39l-2.4-1.8L1.19 4.82v6.36l2.07 1.23 2.4-1.8L11.34 16 15 14.23V1.77L11.34 0zm.59 11.57l-3.86-3.54 3.86-3.54v7.08z"/></svg></span>
+<span>VSCode.dev</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ocs__vanilla-section" id="lessons" aria-labelledby="vanilla-lessons-title">
+<div class="ocs__vanilla-wrap">
+<div class="ocs__vanilla-head" data-vanilla-reveal>
+<p class="ocs__vanilla-eyebrow">Lessons and projects</p>
+<h2 class="ocs__vanilla-title" id="vanilla-lessons-title">What I've learned and built</h2>
+<p class="ocs__vanilla-lead">Courses, runnable lessons and the games from class, all one click away.</p>
+</div>
+<div class="ocs__vanilla-projects" data-vanilla-tilt>
+<div class="ocs__vanilla-project" data-kit-group data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">04</p>
+<h3>Lessons and Guides</h3>
+<p>Full courses in Python and Java, plus setup guides for your tools.</p>
+<div class="ocs__links">
+{% include kit/link.html url="/lessons/python/" text="Python" class="ocs__btn iridescent" %}
+{% include kit/link.html url="/lessons/java/" text="Java" class="ocs__btn alert-green iridescent" %}
+{% include kit/link.html url="/guides/" text="Guides" class="ocs__btn alert-yellow iridescent" %}
+</div>
+</div>
+<div class="ocs__vanilla-project" data-kit-group data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">05</p>
+<h3>Code Runner Lessons</h3>
+<p>Foundations in Tech are essential, click my iridescent buttons to see some of my lesson creations.</p>
+<div class="ocs__links">
+{% include kit/link.html url="/code/javascript" text="JS Basics" class="ocs__btn iridescent" %}
+{% include kit/link.html url="/game/essentials/variables" text="JS Variables" class="ocs__btn alert-green iridescent" %}
+{% include kit/link.html url="/navigation/sass" text="SASS" class="ocs__btn alert-yellow iridescent" %}
+{% include kit/link.html url="/gamerunner" text="Gamerunner" class="ocs__btn alert-yellow iridescent" %}
+{% include kit/link.html url="/network/stack" text="Networking" class="ocs__btn alert-red iridescent" %}
+</div>
+</div>
+<div class="ocs__vanilla-project" data-kit-group data-vanilla-reveal>
+<p class="ocs__vanilla-project-num">06</p>
+<h3>Class Progress</h3>
+<p>Here is my game progress through coding, click multicolor and size buttons to see these in the browser.</p>
+<div class="ocs__links">
+{% include kit/link.html url="/snake" text="Snake" class="ocs__btn pill alert-green fill" %}
+{% include kit/link.html url="/gamify/parallax" text="Fish" class="ocs__btn small alert-yellow fill" %}
+{% include kit/link.html url="/gamify" text="Gamify" class="ocs__btn alert-red fill" %}
+</div>
+</div>
+</div>
+</div>
+</section>
+
+{%- comment -%} ---------------------------------------------------------------- make it yours {%- endcomment %}
+<section class="ocs__vanilla-section" id="yours" aria-labelledby="vanilla-yours-title">
+<div class="ocs__vanilla-wrap ocs__vanilla-yours">
+<div data-vanilla-reveal>
+<p class="ocs__vanilla-eyebrow">Make it yours</p>
+<h2 class="ocs__vanilla-title" id="vanilla-yours-title">Your theme, your colours.</h2>
+<p class="ocs__vanilla-lead">This portfolio follows your site theme. Save an accent colour and a background in Preferences and it picks them up, in paper or espresso.</p>
+<div class="ocs__vanilla-cta-row ocs__vanilla-yours-cta">
+<a class="ocs__vanilla-btn" href="{{ site.baseurl }}/dashboard">Open Preferences <svg aria-hidden="true"><use href="#vanilla-i-arrow"/></svg></a>
+</div>
+</div>
+<div class="ocs__vanilla-palette" data-vanilla-palette data-vanilla-reveal>
+<div>
+<p class="ocs__vanilla-label" id="vanilla-accent-label">Try an accent</p>
+<div class="ocs__vanilla-swatches" role="group" aria-labelledby="vanilla-accent-label" data-vanilla-swatches></div>
+</div>
+<div>
+<p class="ocs__vanilla-label" id="vanilla-mode-label">Mode</p>
+<div class="ocs__vanilla-switch" role="group" aria-labelledby="vanilla-mode-label" data-vanilla-switch data-pick="theme">
+<button type="button" data-mode="light" aria-pressed="false">Paper</button>
+<button type="button" data-mode="dark" aria-pressed="false">Espresso</button>
+<button type="button" data-mode="theme" aria-pressed="true">My theme</button>
+</div>
+</div>
+<div class="ocs__vanilla-sample" aria-hidden="true">
+<span class="ocs__vanilla-avatar">Y</span>
+<strong>A page that looks like you</strong>
+<span class="ocs__vanilla-chips"><span class="ocs__vanilla-chip">Sass</span><span class="ocs__vanilla-chip">Lessons</span><span class="ocs__vanilla-chip">Games</span></span>
+</div>
+<p class="ocs__vanilla-note">Accent picks are a preview on this page. To keep one everywhere, save it in <a href="{{ site.baseurl }}/dashboard">Preferences</a>.</p>
+</div>
+</div>
+</section>
+
+{% include vanilla/footer.html %}
+</div>
+<script type="module" src="{{ '/assets/js/vanilla/home.js' | relative_url }}"></script>

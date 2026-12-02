@@ -1,0 +1,27 @@
+// Converted from the <style> block in _layouts/lesson.html, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// _layouts/lesson.html now links /assets/css/layouts/lesson.css (compiled from this partial by assets/css/layouts/lesson.scss) at the spot the <style> block was.
+
+#lesson-content {
+  user-select: text !important;
+  /* ensure text is selectable */
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  pointer-events: auto !important;
+  /* make sure it accepts pointer events */
+  margin: auto;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+pre {
+  background-color: #f4f4f4;
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+code {
+  font-family: "Courier New", Courier, monospace;
+  color: #c7254e;
+}

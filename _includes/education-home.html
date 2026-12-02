@@ -1,0 +1,23 @@
+{%- comment -%}
+  The Education kit's home page: a dark, scroll-driven landing page that adapts to who is signed in (student,
+  teacher or admin). Components live in _includes/education/, styles in _sass/open-coding/education/ (compiled by
+  assets/css/education-home.scss) and behaviour in assets/js/education/ (entry: home.js).
+  Included by education.html (the page at /education/).
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/css/education-home.css' | relative_url }}">
+<script>document.documentElement.setAttribute('data-edu-home', '');</script>
+<div class="edu" id="education-home" data-base="{{ site.baseurl }}">
+{%- include education/icons.html -%}
+{%- include education/navbar.html -%}
+<main id="edu-main">
+{%- include education/intro.html -%}
+{%- include education/scene.html -%}
+{%- include education/accordion.html -%}
+{%- include education/cloud-marquee.html -%}
+{%- include education/feature-rows.html -%}
+{%- include education/go-further.html -%}
+{%- include education/final-cta.html -%}
+</main>
+{%- include education/footer.html -%}
+</div>
+<script type="module" src="{{ site.baseurl }}/assets/js/education/home.js"></script>

@@ -1,0 +1,72 @@
+// Converted from the <style> block in navigation/authentication/login.md, where it was inline CSS. The rules and their order are unchanged, so the page looks exactly as before.
+// navigation/authentication/login.md now links /assets/css/pages/navigation/authentication/login.css (compiled from this partial by assets/css/pages/navigation/authentication/login.scss) at the spot the <style> block was.
+
+.submit-button {
+  width: 100%;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.login-container {
+  display: flex;
+  /* Use flexbox for side-by-side layout */
+  justify-content: space-between;
+  /* Add space between the cards */
+  align-items: flex-start;
+  /* Align items to the top */
+  gap: 20px;
+  /* Add spacing between the cards */
+  flex-wrap: nowrap;
+  /* Prevent wrapping of the cards */
+}
+
+.login-card,
+.signup-card {
+  flex: 1 1 calc(50% - 20px);
+  max-width: 45%;
+  box-sizing: border-box;
+  background: #1e1e1e;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  color: white;
+  overflow: hidden;
+}
+
+.login-card h1 {
+  margin-bottom: 20px;
+}
+
+.signup-card h1 {
+  margin-bottom: 20px;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+// Sign-in and sign-up results, written by the OCS Login page script (assets/js/login/kit-login-page.js sets data-kind).
+// They replace the old inline red and green text, in the theme's own semantic colours (as .ocs__btn alert-* use).
+.login-message {
+  margin: 0 0 1rem;
+  &[data-kind="bad"] { color: var(--red); }
+  &[data-kind="good"] { color: var(--green); }
+  &[data-kind="warn"] { color: var(--warn); }
+  a { color: inherit; text-decoration: underline; }
+}
+.login-signed-in .ocs__btn + .ocs__btn { margin-left: 0.6rem; }
+
+// The OCS password checklist (passwordRules.js): a rule that is met gets a solid box with a tick, not just a tint.
+.login-container .ocs__checklist li.done { color: var(--pref-text-color); }
+.login-container .ocs__checklist li.done .ocs__checklist-box {
+  display: grid;
+  place-items: center;
+  background: var(--pref-accent-color);
+  &::after { content: "\2713"; font-size: 0.75rem; font-weight: 700; line-height: 1; color: var(--pref-bg-color); }
+}

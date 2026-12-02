@@ -39,13 +39,7 @@ permalink: /gamebuilder
 -->
 
 <!-- Minimal page-specific overrides only -->
-<style>
-/* Remove default page wrapper constraints for full-width layout */
-.page-content .wrapper {
-  max-width: 100% !important;
-  padding: 0 !important;
-}
-</style>
+<link rel="stylesheet" href="{{ '/assets/css/pages/game-builder.css' | relative_url }}">
 
 <!-- title banner for the GameBuilder page -->
 <div class="gamebuilder-title">

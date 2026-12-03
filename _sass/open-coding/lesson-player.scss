@@ -464,7 +464,7 @@ body:has(.lesson-player) {
 .self-assessment-grid {
   display: grid;
   gap: 0 16px;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
 .file-upload-area {
@@ -549,7 +549,21 @@ body:has(.lesson-player) {
 
 .submit-btn {
   @include emphasized-icon-button;
+  // A text button: the mixin makes a 38px square for an icon alone, which squashes "Submit Link"
+  align-items: center;
+  display: inline-flex;
   font-size: 14px;
+  gap: 8px;
+  height: auto;
+  justify-content: center;
+  margin-left: 0;
+  padding: 10px 20px;
+  width: auto;
+
+  @media (max-width: 768px) {
+    margin-left: 0;
+    width: auto;
+  }
 }
 
 .submit-btn:disabled {

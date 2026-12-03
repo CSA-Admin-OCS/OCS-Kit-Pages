@@ -123,6 +123,7 @@ Check if this is a course lesson and determine which course context to use
 
 <script type="module">
   import { pythonURI, fetchOptions, javaURI } from '{{ site.baseurl }}/assets/js/api/config.js';
+  import { readSelfAssessment, appendSelfAssessment } from '{{ site.baseurl }}/assets/js/assignments/self-assessment.js';
 
   /**
    * ============================================
@@ -137,7 +138,7 @@ Check if this is a course lesson and determine which course context to use
   const STATUS_AUTO_HIDE_MS = 5000;
   const FILE_SIZE_LIMIT_MB = 10;
   const ASSIGNMENT_ID = {{ page.assignment_id | default: 'null' }};
-  const ASSIGNMENT_NAME = {{ page.assignment_name | default: 'null' | jsonify }};
+  const ASSIGNMENT_NAME = {{ page.assignment_name | jsonify }};
 
   /**
    * ============================================
@@ -488,7 +489,7 @@ Check if this is a course lesson and determine which course context to use
     return await res.text();
   }
 
-  async function submitLinkToBackend(link, description) {
+  async function submitLinkToBackend(link, description, assessment) {
     if (!ASSIGNMENT_ID) throw new Error("Assignment ID not configured. Add assignment_id to this page's frontmatter.");
     const { uid, personId } = await resolveCurrentUser();
     const content = { type: 'link', url: link, notes: description };
@@ -501,7 +502,8 @@ Check if this is a course lesson and determine which course context to use
         isGroupSubmission: false,
         content,
         comment: description,
-        isLate: false
+        isLate: false,
+        ...assessment
       })
     });
     if (!res.ok) {
@@ -517,7 +519,7 @@ Check if this is a course lesson and determine which course context to use
     }).catch(() => {}); // non-blocking — don't fail submission if grades write fails
   }
 
-  async function submitFilesToBackend(files, notes) {
+  async function submitFilesToBackend(files, notes, assessment) {
     if (!ASSIGNMENT_ID) throw new Error("Assignment ID not configured. Add assignment_id to this page's frontmatter.");
     const { uid, personId } = await resolveCurrentUser();
     const assignmentName = await resolveAssignmentName();
@@ -525,10 +527,12 @@ Check if this is a course lesson and determine which course context to use
       const content = { type: 'file', filename: file.name, notes: notes || '' };
       const fd = new FormData();
       fd.append('assignmentName', assignmentName);
+      fd.append('assignmentId', ASSIGNMENT_ID);
       fd.append('userId', personId);
       fd.append('username', uid);
       fd.append('file', file);
       if (notes) fd.append('notes', notes);
+      appendSelfAssessment(fd, assessment);
       const r = await fetch(`${javaURI}/api/assignment-submissions/upload`, {
         method: 'POST',
         mode: fetchOptions.mode,
@@ -685,7 +689,7 @@ Check if this is a course lesson and determine which course context to use
         submitBtn.disabled = true;
         showStatus('loading', 'Submitting...');
         try {
-          await submitLinkToBackend(link, description);
+          await submitLinkToBackend(link, description, readSelfAssessment(linkForm));
           saveSubmissionLocally('link', { link, description });
           showStatus('success', 'Link submitted successfully!');
           this.reset();
@@ -712,7 +716,7 @@ Check if this is a course lesson and determine which course context to use
               throw new Error(`${file.name} exceeds ${FILE_SIZE_LIMIT_MB}MB limit.`);
             }
           }
-          await submitFilesToBackend(Array.from(fileInput.files), notes);
+          await submitFilesToBackend(Array.from(fileInput.files), notes, readSelfAssessment(fileForm));
           saveSubmissionLocally('file', { files: Array.from(fileInput.files).map(f => f.name), notes });
           showStatus('success', `${fileInput.files.length} file(s) submitted successfully!`);
           fileInput.value = '';
@@ -892,6 +896,7 @@ Check if this is a course lesson and determine which course context to use
           <label for="link-description-blog">Description</label>
           <textarea id="link-description-blog" placeholder="Describe what you're submitting..." required></textarea>
         </div>
+        {% include self-assessment-fields.html suffix="-link-blog" %}
         <button type="submit" class="submit-btn">
           <i class="fas fa-check"></i>
           Submit Link
@@ -916,6 +921,7 @@ Check if this is a course lesson and determine which course context to use
           <label for="file-notes-blog">Notes (Optional)</label>
           <textarea id="file-notes-blog" placeholder="Add any additional comments..."></textarea>
         </div>
+        {% include self-assessment-fields.html suffix="-file-blog" %}
         <button type="submit" class="submit-btn" id="file-submit-btn-blog" disabled>
           <i class="fas fa-check"></i>
           Submit Files
@@ -925,9 +931,16 @@ Check if this is a course lesson and determine which course context to use
       <div class="submission-status" id="submission-status-blog"></div>
     </div>
 
-    <script>
+    <script type="module">
+      import { pythonURI, fetchOptions, javaURI } from '{{ site.baseurl }}/assets/js/api/config.js';
+      import { readSelfAssessment, appendSelfAssessment } from '{{ site.baseurl }}/assets/js/assignments/self-assessment.js';
+
       const ASSIGNMENT_ID = {{ page.assignment_id | default: 'null' }};
-      const ASSIGNMENT_NAME = {{ page.assignment_name | default: 'null' | jsonify }};
+      const ASSIGNMENT_NAME = {{ page.assignment_name | jsonify }};
+
+      // The buttons below call these from inline onclick attributes, which can only see globals
+      window.switchSubmissionType = switchSubmissionType;
+      window.removeFileBlog = removeFileBlog;
 
       // Submission type switching
       function switchSubmissionType(type) {
@@ -1045,6 +1058,7 @@ Check if this is a course lesson and determine which course context to use
         btn.disabled = true;
         showStatusBlog('loading', 'Submitting...');
         try {
+          const assessment = readSelfAssessment(this);
           const { uid, personId } = await resolveCurrentUserBlog();
           const content = { type: 'link', url: link, notes: description };
           const res = await fetch(`${javaURI}/api/submissions/${ASSIGNMENT_ID}`, {
@@ -1056,7 +1070,8 @@ Check if this is a course lesson and determine which course context to use
               isGroupSubmission: false,
               content,
               comment: description,
-              isLate: false
+              isLate: false,
+              ...assessment
             })
           });
           if (!res.ok) {
@@ -1095,6 +1110,7 @@ Check if this is a course lesson and determine which course context to use
         btn.disabled = true;
         showStatusBlog('loading', 'Uploading...');
         try {
+          const assessment = readSelfAssessment(this);
           const { uid, personId } = await resolveCurrentUserBlog();
           // Resolve assignment name for the file upload endpoint
           let assignmentName = (typeof ASSIGNMENT_NAME === 'string' && ASSIGNMENT_NAME) ? ASSIGNMENT_NAME : null;
@@ -1108,10 +1124,12 @@ Check if this is a course lesson and determine which course context to use
             const content = { type: 'file', filename: file.name, notes: notes || '' };
             const fd = new FormData();
             fd.append('assignmentName', assignmentName);
+            fd.append('assignmentId', ASSIGNMENT_ID);
             fd.append('userId', personId);
             fd.append('username', uid);
             fd.append('file', file);
             if (notes) fd.append('notes', notes);
+            appendSelfAssessment(fd, assessment);
             const r = await fetch(`${javaURI}/api/assignment-submissions/upload`, {
               method: 'POST',
               mode: fetchOptions.mode,

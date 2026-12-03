@@ -30,6 +30,7 @@
       <label for="link-description">Description</label>
       <textarea id="link-description" placeholder="Describe what you're submitting..." required></textarea>
     </div>
+    {% include self-assessment-fields.html suffix="-link" %}
     <button type="submit" class="submit-btn">
       <i class="fas fa-check"></i>
       Submit Link
@@ -54,6 +55,7 @@
       <label for="file-notes">Notes (Optional)</label>
       <textarea id="file-notes" placeholder="Add any additional comments..."></textarea>
     </div>
+    {% include self-assessment-fields.html suffix="-file" %}
     <button type="submit" class="submit-btn" id="file-submit-btn" disabled>
       <i class="fas fa-check"></i>
       Submit Files

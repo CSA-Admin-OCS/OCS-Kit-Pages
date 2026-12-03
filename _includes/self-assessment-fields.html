@@ -1,0 +1,33 @@
+{%- comment -%}
+  The self-assessment every submission carries: four ratings from 1 to 5 and a short reflection.
+  Spring requires them on a file upload and stores them with a link submission, so each submission form includes this block.
+  Parameter: suffix, added to the field ids so each form on the page keeps unique ids (for example "-file" or "-link-blog").
+  The names (technicalExcellence, communication, workHabits, aiOrchestration, selfAssessmentReflection) are the field names
+  Spring reads; assets/js/assignments/self-assessment.js reads them back out of the form.
+{%- endcomment -%}
+{%- assign sa_suffix = include.suffix | default: '' -%}
+{%- assign sa_ratings = "technicalExcellence|Technical excellence,communication|Communication,workHabits|Work habits,aiOrchestration|AI orchestration" | split: "," -%}
+<fieldset class="self-assessment">
+  <legend>Rate your own work</legend>
+  <p class="self-assessment-hint">1 is needs work and 5 is excellent. Your teacher sees this with your submission.</p>
+  <div class="self-assessment-grid">
+    {%- for rating in sa_ratings -%}
+    {%- assign sa_parts = rating | split: "|" %}
+    <div class="form-group">
+      <label for="self-{{ sa_parts[0] }}{{ sa_suffix }}">{{ sa_parts[1] }}</label>
+      <select id="self-{{ sa_parts[0] }}{{ sa_suffix }}" name="{{ sa_parts[0] }}" required>
+        <option value="" selected disabled>Choose&hellip;</option>
+        <option value="1">1 &ndash; needs work</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5 &ndash; excellent</option>
+      </select>
+    </div>
+    {%- endfor %}
+  </div>
+  <div class="form-group">
+    <label for="self-reflection{{ sa_suffix }}">Reflection</label>
+    <textarea id="self-reflection{{ sa_suffix }}" name="selfAssessmentReflection" placeholder="What went well, and what would you do differently?" required></textarea>
+  </div>
+</fieldset>

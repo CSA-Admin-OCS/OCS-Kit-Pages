@@ -246,7 +246,8 @@ permalink: /studytracker
     window.addEventListener('DOMContentLoaded', async () => {
       try {
         // Attempt to get records from the server
-        const response = await fetch('http://127.0.0.1:8101/api/study');
+        const { pythonURI, fetchOptions } = await import('{{ site.baseurl }}/assets/js/api/config.js');
+        const response = await fetch(`${pythonURI}/api/study`, fetchOptions);
         
         if (response.ok) {
           const studyRecords = await response.json();
@@ -425,11 +426,10 @@ permalink: /studytracker
 
           // First try to send to server
           try {
-            const res = await fetch('http://127.0.0.1:8101/api/study', {
+            const { pythonURI, fetchOptions } = await import('{{ site.baseurl }}/assets/js/api/config.js');
+            const res = await fetch(`${pythonURI}/api/study`, {
+              ...fetchOptions,
               method: 'POST',
-              headers: {
-                'Content-Type': 'application/json'
-              },
               body: JSON.stringify(studyRecord)
             });
 

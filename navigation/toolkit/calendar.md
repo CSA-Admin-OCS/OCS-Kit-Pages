@@ -54,7 +54,7 @@ active_tab: calendar
                 });
         }
         function getAssignments() {
-            return fetch(`${javaURI}/api/assignments/`)
+            return fetch(`${javaURI}/api/assignments/`, fetchOptions)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);

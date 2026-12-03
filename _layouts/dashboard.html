@@ -370,7 +370,7 @@ active_tab: dashboard
 
         // Check admin status and gate UI
         try {
-            const userRes = await fetch(`${javaURI}/api/user/info`, fetchOptions);
+            const userRes = await fetch(`${javaURI}/api/person/get`, fetchOptions);
             if (userRes.ok) {
                 // Guard: make sure the response is actually JSON before parsing
                 const contentType = userRes.headers.get('content-type') || '';
@@ -378,7 +378,8 @@ active_tab: dashboard
                     console.warn('Admin check: expected JSON but got', contentType);
                 } else {
                     const user = await userRes.json();
-                    const isAdmin = user?.role === "admin";
+                    // Spring lists the roles as objects: [{ id: 4, name: "ROLE_ADMIN" }, ...]
+                    const isAdmin = Array.isArray(user?.roles) && user.roles.some((role) => (role?.name ?? role) === "ROLE_ADMIN");
                     if (isAdmin) {
                         document.getElementById("admin-only").style.display = "block";
                         // Trigger admin evaluation fetch

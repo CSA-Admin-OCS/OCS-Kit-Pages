@@ -36,7 +36,13 @@ export class CodeExecutor {
 
     try {
       const res = await fetch(runURL, options);
-      const result = await res.json();
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        // The backends answer a visitor who is not signed in (401) or not allowed (403) with a JSON message, not with output
+        throw new Error(res.status === 401
+          ? 'Sign in to run code, then try again.'
+          : (result.message || result.error || `${res.status} ${res.statusText}`));
+      }
       const output = result.output || '[no output]';
 
       if (lang === 'javascript' && isLocalhost && output.includes("No such file or directory: 'node'")) {

@@ -31,7 +31,7 @@ kit:
   backend:
     flask: "https://flask.example.com"
     spring: "https://spring.example.com"
-    flask_local: "http://localhost:8587"
+    flask_local: "http://localhost:8785"
     spring_local: "http://localhost:8585"
   # Does this site run Spring? true (default): sign-in and sign-up use Flask and Spring.
   # false: Flask only (as OCS for Business). See assets/js/login/README.md.

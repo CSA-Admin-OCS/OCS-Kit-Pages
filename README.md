@@ -34,7 +34,7 @@ kit:
   backend:
     flask: "https://flask.example.com"     # deployed Flask backend
     spring: "https://spring.example.com"   # deployed Spring backend
-    flask_local: "http://localhost:8587"   # used when the site runs on localhost
+    flask_local: "http://localhost:8785"   # used when the site runs on localhost
     spring_local: "http://localhost:8585"
   name: education         # vanilla | education | business
   features: []            # [] = the preset; see "Choosing a kit"

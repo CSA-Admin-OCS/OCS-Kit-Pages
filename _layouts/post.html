@@ -124,6 +124,7 @@ Check if this is a course lesson and determine which course context to use
 <script type="module">
   import { pythonURI, fetchOptions, javaURI } from '{{ site.baseurl }}/assets/js/api/config.js';
   import { readSelfAssessment, appendSelfAssessment } from '{{ site.baseurl }}/assets/js/assignments/self-assessment.js';
+  import { fetchAssignmentType, linkContentType, showAllowedSubmission } from '{{ site.baseurl }}/assets/js/assignments/assignment-type.js';
 
   /**
    * ============================================
@@ -482,6 +483,15 @@ Check if this is a course lesson and determine which course context to use
     return { uid, personId: person.id };
   }
 
+  // What Spring says this assignment is submitted as (file, link, github_issue or code). The submit area then offers
+  // only that form. A lookup that could not tell is tried again at submit time, and meanwhile both tabs stay.
+  let assignmentType = '';
+  async function loadAssignmentType() {
+    if (!assignmentType) assignmentType = await fetchAssignmentType(javaURI, fetchOptions, ASSIGNMENT_ID);
+    showAllowedSubmission(document.querySelector('.assignment-submission'), assignmentType);
+    return assignmentType;
+  }
+
   async function resolveAssignmentName() {
     if (typeof ASSIGNMENT_NAME === 'string' && ASSIGNMENT_NAME) return ASSIGNMENT_NAME;
     const res = await fetch(`${javaURI}/api/assignments/${ASSIGNMENT_ID}`, fetchOptions);
@@ -492,7 +502,7 @@ Check if this is a course lesson and determine which course context to use
   async function submitLinkToBackend(link, description, assessment) {
     if (!ASSIGNMENT_ID) throw new Error("Assignment ID not configured. Add assignment_id to this page's frontmatter.");
     const { uid, personId } = await resolveCurrentUser();
-    const content = { type: 'link', url: link, notes: description };
+    const content = { type: linkContentType(await loadAssignmentType()), url: link, notes: description };
     const res = await fetch(`${javaURI}/api/submissions/${ASSIGNMENT_ID}`, {
       ...fetchOptions,
       method: 'POST',
@@ -749,6 +759,7 @@ Check if this is a course lesson and determine which course context to use
     
     // Assignment submission
     setupSubmissionForms();
+    loadAssignmentType();
     
     // File upload handling
     const fileUploadArea = document.getElementById('file-upload-area');
@@ -877,17 +888,17 @@ Check if this is a course lesson and determine which course context to use
       </h3>
 
       <div class="submission-options">
-        <button class="submission-tab" onclick="switchSubmissionType('link')">
+        <button class="submission-tab" data-submission-type="link" onclick="switchSubmissionType('link')">
           <i class="fas fa-link"></i> Link Submission
         </button>
-        <button class="submission-tab" onclick="switchSubmissionType('file')">
+        <button class="submission-tab" data-submission-type="file" onclick="switchSubmissionType('file')">
           <i class="fas fa-file-upload"></i> File Upload
         </button>
       </div>
 
 
       <!-- Link Submission Form -->
-      <form class="submission-form" id="link-form-blog">
+      <form class="submission-form" id="link-form-blog" data-submission-type="link">
         <div class="form-group">
           <label for="submission-link-blog">Submission Link</label>
           <input type="url" id="submission-link-blog" placeholder="https://..." required>
@@ -904,7 +915,7 @@ Check if this is a course lesson and determine which course context to use
       </form>
 
       <!-- File Upload Form -->
-      <form class="submission-form" id="file-form-blog">
+      <form class="submission-form" id="file-form-blog" data-submission-type="file">
         <div class="form-group">
           <label>Upload Files</label>
           <div class="file-upload-area" id="file-upload-area-blog">
@@ -934,9 +945,20 @@ Check if this is a course lesson and determine which course context to use
     <script type="module">
       import { pythonURI, fetchOptions, javaURI } from '{{ site.baseurl }}/assets/js/api/config.js';
       import { readSelfAssessment, appendSelfAssessment } from '{{ site.baseurl }}/assets/js/assignments/self-assessment.js';
+      import { fetchAssignmentType, linkContentType, showAllowedSubmission } from '{{ site.baseurl }}/assets/js/assignments/assignment-type.js';
 
       const ASSIGNMENT_ID = {{ page.assignment_id | default: 'null' }};
       const ASSIGNMENT_NAME = {{ page.assignment_name | jsonify }};
+
+      // What Spring says this assignment is submitted as (file, link, github_issue or code). The submit area then offers
+      // only that form. A lookup that could not tell is tried again at submit time, and meanwhile both tabs stay.
+      let assignmentType = '';
+      async function loadAssignmentType() {
+        if (!assignmentType) assignmentType = await fetchAssignmentType(javaURI, fetchOptions, ASSIGNMENT_ID);
+        showAllowedSubmission(document.querySelector('.assignment-submission'), assignmentType);
+        return assignmentType;
+      }
+      loadAssignmentType();
 
       // The buttons below call these from inline onclick attributes, which can only see globals
       window.switchSubmissionType = switchSubmissionType;
@@ -1060,7 +1082,7 @@ Check if this is a course lesson and determine which course context to use
         try {
           const assessment = readSelfAssessment(this);
           const { uid, personId } = await resolveCurrentUserBlog();
-          const content = { type: 'link', url: link, notes: description };
+          const content = { type: linkContentType(await loadAssignmentType()), url: link, notes: description };
           const res = await fetch(`${javaURI}/api/submissions/${ASSIGNMENT_ID}`, {
             ...fetchOptions,
             method: 'POST',

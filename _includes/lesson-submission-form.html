@@ -12,16 +12,16 @@
   </h3>
 
   <div class="submission-options">
-    <button class="submission-tab" onclick="switchSubmissionType('link')" type="button">
+    <button class="submission-tab" data-submission-type="link" onclick="switchSubmissionType('link')" type="button">
       <i class="fas fa-link"></i> Link Submission
     </button>
-    <button class="submission-tab" onclick="switchSubmissionType('file')" type="button">
+    <button class="submission-tab" data-submission-type="file" onclick="switchSubmissionType('file')" type="button">
       <i class="fas fa-file-upload"></i> File Upload
     </button>
   </div>
 
   <!-- Link Submission Form -->
-  <form class="submission-form" id="link-form">
+  <form class="submission-form" id="link-form" data-submission-type="link">
     <div class="form-group">
       <label for="submission-link">Submission Link</label>
       <input type="url" id="submission-link" placeholder="https://..." required>
@@ -38,7 +38,7 @@
   </form>
 
   <!-- File Upload Form -->
-  <form class="submission-form hidden" id="file-form">
+  <form class="submission-form hidden" id="file-form" data-submission-type="file">
     <div class="form-group">
       <label>Upload Files</label>
       <div class="file-upload-area" id="file-upload-area">

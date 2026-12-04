@@ -404,6 +404,12 @@ body:has(.lesson-player) {
   display: block;
 }
 
+// A submission tab or form that the assignment's type rules out is hidden with the hidden attribute
+// (assets/js/assignments/assignment-type.js). The display rules above would win over it without this.
+.assignment-submission [hidden] {
+  display: none !important;
+}
+
 .form-group {
   margin-bottom: 16px;
 }

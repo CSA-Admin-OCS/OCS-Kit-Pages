@@ -92,7 +92,7 @@ permalink: /exam-predictor
               </div>
               <div class="breakdown-card">
                   <h4>FRQ Score</h4>
-                  <div class="breakdown-value" id="frqScore">-</div>
+                  <div class="breakdown-value" id="practiceFrqScore">-</div>
               </div>
               <div class="breakdown-card">
                   <h4>Overall Strength</h4>
@@ -206,7 +206,7 @@ permalink: /exam-predictor
           document.getElementById("confidenceLevel").textContent = "Confidence: Low";
           document.getElementById("avgMCQ").textContent = "-";
           document.getElementById("mcqPercent").textContent = "-";
-          document.getElementById("frqScore").textContent = "-";
+          document.getElementById("practiceFrqScore").textContent = "-";
           document.getElementById("overallStrength").textContent = "-";
           return;
       }
@@ -259,7 +259,7 @@ permalink: /exam-predictor
       document.getElementById("confidenceLevel").textContent = `Confidence: ${confidence}`;
       document.getElementById("avgMCQ").textContent = mcqCount > 0 ? Math.round(avgMCQ) : "-";
       document.getElementById("mcqPercent").textContent = mcqCount > 0 ? Math.round(mcqPercentage) + "%" : "-";
-      document.getElementById("frqScore").textContent = frqCount > 0 ? adjustedFRQ + "/6" : "-";
+      document.getElementById("practiceFrqScore").textContent = frqCount > 0 ? adjustedFRQ + "/6" : "-";
       document.getElementById("overallStrength").textContent = strengthAssessment;
   }
 
@@ -315,7 +315,7 @@ permalink: /exam-predictor
 </script>
 
 <script type="module">
-  import { pythonURI } from '{{site.baseurl}}/assets/js/api/config.js';
+  import { pythonURI, fetchOptions } from '{{site.baseurl}}/assets/js/api/config.js';
 
   document.addEventListener('DOMContentLoaded', () => {
     const saveButton = document.getElementById('savePredictionBtn');
@@ -323,20 +323,19 @@ permalink: /exam-predictor
     const manualInputs = ['mcqScore', 'frqScore'];
     let currentUser = null;
 
-    // Fetch current user data
+    // Fetch current user data. /api/id answers with the signed-in user's own record; /api/user lists every user.
     async function fetchCurrentUser() {
       try {
-        const response = await fetch(`${pythonURI}/api/user`, {
-          method: 'GET',
-          credentials: 'include',
-        });
+        const response = await fetch(`${pythonURI}/api/id`, fetchOptions);
         if (response.ok) {
           currentUser = await response.json();
-          console.log('Fetched current user:', currentUser);
           loadUserData(currentUser);
+        } else if (response.status === 401) {
+          // Not signed in: both calculators still work, only saving needs an account (the save button says so)
+          console.info('Not signed in: saved predictions are not loaded.');
         } else {
           console.warn('Could not fetch current user. Status:', response.status);
-          alert('You must be logged in to use this feature.');
+          alert('Your saved predictions could not be loaded just now.');
         }
       } catch (error) {
         console.error('Error fetching current user:', error);
@@ -406,11 +405,8 @@ permalink: /exam-predictor
       try {
         // Send the PUT request to update the user data
         const response = await fetch(`${pythonURI}/api/user`, {
+          ...fetchOptions, // sends the sign-in cookie
           method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          credentials: 'include', // Ensure cookies are sent for authentication
           body: JSON.stringify({ ap_exam: apExamData }), // Send the ap_exam field
         });
 

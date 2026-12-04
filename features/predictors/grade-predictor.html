@@ -338,6 +338,11 @@ permalink: /grade-predictor
           })
         });
 
+        if (mlResponse.status === 404) {
+          // Flask keeps the prediction route off until its machine-learning packages and dataset are set up
+          alert('The grade prediction service is not turned on for this site yet, so there is no prediction to show.');
+          return;
+        }
         if (!mlResponse.ok) {
           throw new Error(`ML API error: ${mlResponse.status}`);
         }
@@ -409,31 +414,22 @@ permalink: /grade-predictor
         await fetchCurrentUser();
         if (!currentUser) return; // Exit if not logged in
 
-        // Prepare full user update payload
+        // Save only the grade data. Sending the profile fields along would write them back (pfp, name, uid)
         const updatedUser = {
-          uid: currentUser.uid,
-          name: currentUser.name,
-          pfp: currentUser.pfp || "default.png",
-          car: currentUser.car || "defaultcar.png",
-          role: currentUser.role || "Student",
           grade_data: {
             grade: grade,
             ...gradeData
           }
         };
 
-        // PUT request to update user
+        // PUT request to update the signed-in user
         try {
           const response = await fetch(`${pythonURI}/api/user`, {
+            ...fetchOptions, // sends the sign-in cookie
             method: 'PUT',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            credentials: "include",
             body: JSON.stringify(updatedUser)
           });
-          const result = await response.json();
-          console.log('Update successful:', result);
+          if (!response.ok) throw new Error(`Saving failed: ${response.status}`);
         } catch (error) {
           console.error('Error updating user:', error);
         }
@@ -443,18 +439,17 @@ permalink: /grade-predictor
         alert('Error calculating grade prediction. Please try again.');
       }
 
+      // /api/id answers with the signed-in user's own record; /api/user lists every user
       async function fetchCurrentUser() {
           try {
-              const response = await fetch(`${pythonURI}/api/user`, {
-                  method: 'GET',
-                  credentials: 'include',
-              });
+              const response = await fetch(`${pythonURI}/api/id`, fetchOptions);
               if (response.ok) {
                   currentUser = await response.json();
-                  console.log("Fetched current user:", currentUser);
+              } else if (response.status === 401) {
+                  alert("Sign in to save your results to your profile.");
               } else {
                   console.warn('Could not fetch current user. Status:', response.status);
-                  alert("You must be logged in to use this feature.");
+                  alert("Your results could not be saved just now.");
               }
           } catch (error) {
               console.error('Error fetching current user:', error);

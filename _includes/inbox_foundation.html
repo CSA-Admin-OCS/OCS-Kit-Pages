@@ -17,11 +17,12 @@
 
     <div id="announcements-content">
       <div id="inbox-app" class="inbox-app">
-      <!-- Admin-only form - hidden by default, shown via JS for admins -->
+      <!-- Staff-only form (admins and teachers) - hidden by default, shown by the script -->
       <form id="inbox-form" class="microblog-form" aria-label="Inbox announcement form" style="display:none;">
         <div class="microblog-form-group">
           <label class="microblog-form-label" for="inbox-title">Title <span class="required">*</span></label>
-          <input id="inbox-title" name="title" type="text" required class="microblog-input" style="width:100%;" />
+          <input id="inbox-title" name="title" type="text" required maxlength="120" class="microblog-input" style="width:100%;" />
+          <p id="inbox-edit-note" class="inbox-edit-note" hidden>An announcement's title cannot change once it is posted.</p>
         </div>
         <div class="microblog-form-group">
           <label class="microblog-form-label" for="inbox-content">Content <span class="required">*</span></label>
@@ -41,7 +42,7 @@
       <hr id="inbox-form-divider" style="border-color: rgba(255,255,255,0.08); margin:0.75rem 0; display:none;" />
 
       <div id="inbox-messages" class="inbox-messages">
-        <em style="color:var(--white); padding:0.5rem; display:block;">No announcements yet.</em>
+        <em style="color:var(--white); padding:0.5rem; display:block;">Loading announcements...</em>
       </div>
       </div>
 
@@ -49,86 +50,143 @@
 </aside>
 
 <script type="module">
-import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
+// Announcements are kept by Spring (/api/announcements); who may post them comes from Flask (/api/id).
+import { javaURI, pythonURI, springEnabled, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
 
-// Store admin status globally for use in message rendering
-window.inboxUserIsAdmin = false;
-
-// Check if user is Admin and show inbox form
-async function checkInboxAdminAccess() {
-  try {
-    const res = await fetch(`${pythonURI}/api/id`, fetchOptions);
-    if (!res.ok) return;
-    
-    const user = await res.json();
-    const isAdmin = user.role === "Admin";
-    window.inboxUserIsAdmin = isAdmin;
-    
-    if (isAdmin) {
-      const inboxForm = document.getElementById('inbox-form');
-      const inboxDivider = document.getElementById('inbox-form-divider');
-      
-      if (inboxForm) inboxForm.style.display = 'block';
-      if (inboxDivider) inboxDivider.style.display = 'block';
-      
-      // Show admin controls on existing messages
-      document.querySelectorAll('.inbox-admin-controls').forEach(ctrl => {
-        ctrl.style.display = 'flex';
-      });
-    }
-  } catch (err) {
-    console.error("Error checking inbox admin access:", err);
-  }
-}
-
-// Run admin check on load
-checkInboxAdminAccess();
-
-// Inbox toggle (small FAB)
 const inboxToggle = document.getElementById('inbox-toggle-btn');
 const inboxPanel = document.getElementById('inbox-panel');
 const inboxCloseBtn = document.getElementById('inbox-close-btn');
+const form = document.getElementById('inbox-form');
+const titleInput = document.getElementById('inbox-title');
+const contentInput = document.getElementById('inbox-content');
+const editNote = document.getElementById('inbox-edit-note');
+const linksContainer = document.getElementById('inbox-links-container');
+const addLinkBtn = document.getElementById('add-link-btn');
+const clearBtn = document.getElementById('inbox-clear-btn');
+const divider = document.getElementById('inbox-form-divider');
+const messagesEl = document.getElementById('inbox-messages');
+const badge = document.getElementById('inbox-badge');
+const submitBtn = form.querySelector('button[type=submit]');
 
-function openInboxPanel() {
-  inboxPanel.classList.add('open');
+if (!springEnabled) {
+  // A site that runs without Spring has no announcements to show, so it has no inbox either
+  inboxToggle.remove();
+  inboxPanel.remove();
+} else {
+  startInbox();
 }
-function closeInboxPanel() {
-  inboxPanel.classList.remove('open');
-}
-if (inboxToggle) {
+
+function startInbox() {
+  let me = null;            // the signed-in user from Flask, or null
+  let canManage = false;    // admins and teachers post, edit and delete announcements
+  let announcements = [];   // newest first
+  let readIds = new Set();  // ids this user has marked as read (kept in this browser)
+  let editingTitle = null;  // the title of the announcement being edited; Spring finds announcements by title
+
+  // ---- read marks: which announcements this person has already seen (per browser, per user) ----
+  const readKey = () => `ocs-inbox-read:${me ? me.uid : 'guest'}`;
+  function loadReadIds() {
+    try { return new Set(JSON.parse(localStorage.getItem(readKey()) || '[]').map(String)); } catch (_) { return new Set(); }
+  }
+  function saveReadIds() {
+    try { localStorage.setItem(readKey(), JSON.stringify([...readIds])); } catch (_) { /* storage is off: marks last until the page closes */ }
+  }
+
+  // ---- panel open/close ----
+  function openInboxPanel() {
+    inboxPanel.classList.add('open');
+    loadAnnouncements(); // pick up anything posted since the page opened
+  }
+  function closeInboxPanel() {
+    inboxPanel.classList.remove('open');
+  }
   inboxToggle.onclick = function(e) {
     e.stopPropagation();
-    // toggle the compact inbox panel
     if (inboxPanel.classList.contains('open')) closeInboxPanel(); else openInboxPanel();
   };
-}
-if (inboxCloseBtn) inboxCloseBtn.onclick = closeInboxPanel;
+  inboxCloseBtn.onclick = closeInboxPanel;
+  // Close the inbox when clicking outside the panel
+  document.addEventListener('click', (e) => {
+    if (!inboxPanel.classList.contains('open')) return;
+    if (e.target === inboxPanel || inboxPanel.contains(e.target)) return;
+    if (e.target === inboxToggle || inboxToggle.contains(e.target)) return;
+    closeInboxPanel();
+  });
 
-// Close inbox when clicking outside the panel
-document.addEventListener('click', (e) => {
-  if (!inboxPanel) return;
-  if (!inboxPanel.classList.contains('open')) return;
-  if (e.target === inboxPanel || inboxPanel.contains(e.target)) return;
-  if (inboxToggle && e.target === inboxToggle) return;
-  closeInboxPanel();
-});
-</script>
+  // ---- talking to Spring ----
+  async function spring(path, options) {
+    const res = await fetch(`${javaURI}${path}`, { ...fetchOptions, ...options });
+    if (!res.ok) {
+      const failure = new Error(`HTTP ${res.status}`);
+      failure.status = res.status;
+      throw failure;
+    }
+    return res;
+  }
+  const FORM_HEADERS = { ...fetchOptions.headers, 'Content-Type': 'application/x-www-form-urlencoded' };
+  const TEXT_HEADERS = { ...fetchOptions.headers, 'Content-Type': 'text/plain' };
 
-<script>
-// Inbox form behavior (no persistence)
-;(function(){
-  const form = document.getElementById('inbox-form');
-  const linksContainer = document.getElementById('inbox-links-container');
-  const addLinkBtn = document.getElementById('add-link-btn');
-  const messagesEl = document.getElementById('inbox-messages');
-  const clearBtn = document.getElementById('inbox-clear-btn');
-  const badge = document.getElementById('inbox-badge');
+  // Spring reads these as form fields; tags is required, so announcements from here are tagged "inbox"
+  const createAnnouncement = (title, body) => spring('/api/announcements/create', {
+    method: 'POST', headers: FORM_HEADERS,
+    body: new URLSearchParams({ author: (me && (me.name || me.uid)) || '', title, body, tags: 'inbox' })
+  });
+  // Spring finds an announcement by its title and replaces only its body
+  const editAnnouncement = (title, body) => spring(`/api/announcements/edit/${encodeURIComponent(title)}`, {
+    method: 'POST', headers: TEXT_HEADERS, body
+  });
+  const removeAnnouncement = (title) => spring(`/api/announcements/delete/${encodeURIComponent(title)}`, { method: 'POST' });
 
-  // Update badge visibility based on unread messages
+  function describeFailure(err, doing) {
+    if (err.status === 401 || err.status === 403) return `Sign in again to ${doing}.`;
+    return `Could not ${doing} just now (${err.message}).`;
+  }
+
+  // ---- what an announcement says: text, with links ----
+  // Links travel inside the text, because Spring keeps only a title and a body: [label](https://...) or a bare https:// address.
+  const LINK = /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>()]+)/g;
+  function appendText(parent, text) {
+    text.split('\n').forEach((line, i) => {
+      if (i) parent.appendChild(document.createElement('br'));
+      let last = 0;
+      let m;
+      LINK.lastIndex = 0;
+      while ((m = LINK.exec(line))) {
+        let url = m[2] || m[3];
+        let end = m.index + m[0].length;
+        if (!m[2]) { // a bare address: leave a closing . , ; : ! ? to the sentence
+          const trail = url.match(/[.,;:!?]+$/);
+          if (trail) { url = url.slice(0, -trail[0].length); end -= trail[0].length; }
+        }
+        if (m.index > last) parent.appendChild(document.createTextNode(line.slice(last, m.index)));
+        const a = document.createElement('a');
+        a.href = url;
+        a.textContent = m[1] || url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.style.color = 'var(--white)';
+        a.style.textDecoration = 'underline';
+        parent.appendChild(a);
+        last = end;
+        LINK.lastIndex = end;
+      }
+      if (last < line.length) parent.appendChild(document.createTextNode(line.slice(last)));
+    });
+  }
+  function bodyWithLinks(content, links) {
+    if (!links.length) return content;
+    return content + '\n\n' + links.map(l => l.label ? `[${l.label.replace(/[\[\]]/g, '')}](${l.url})` : l.url).join('\n');
+  }
+
+  // ---- the list ----
+  function showNote(text) {
+    const note = document.createElement('em');
+    note.style.cssText = 'color:var(--white); padding:0.5rem; display:block;';
+    note.textContent = text;
+    messagesEl.replaceChildren(note);
+  }
   function updateBadge() {
-    const unreadMessages = messagesEl.querySelectorAll('.inbox-message.unread');
-    const unreadCount = unreadMessages.length;
-    
+    const unreadCount = announcements.filter(a => !readIds.has(String(a.id))).length;
     if (unreadCount > 0) {
       badge.textContent = unreadCount > 9 ? '!' : unreadCount;
       badge.classList.remove('hidden');
@@ -137,7 +195,125 @@ document.addEventListener('click', (e) => {
     }
   }
 
-  function createLinkRow(url='', label=''){
+  function buildMessageElement(a) {
+    const isRead = () => readIds.has(String(a.id));
+    const el = document.createElement('div');
+    el.className = 'inbox-message' + (isRead() ? ' inbox-done' : ' unread');
+    el.dataset.annId = a.id;
+
+    const header = document.createElement('div');
+    header.style.display = 'flex';
+    header.style.justifyContent = 'space-between';
+    header.style.alignItems = 'center';
+
+    const h = document.createElement('div');
+    h.style.fontWeight = '700';
+    h.style.marginBottom = '0.25rem';
+    h.textContent = a.title;
+
+    const controls = document.createElement('div');
+    controls.className = 'inbox-admin-controls';
+    controls.style.display = 'flex';
+    controls.style.gap = '0.5rem';
+    controls.style.alignItems = 'center';
+
+    if (canManage) {
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'microblog-btn';
+      editBtn.textContent = 'Edit';
+      editBtn.onclick = () => {
+        resetForm();
+        editingTitle = a.title;
+        titleInput.value = a.title;
+        titleInput.readOnly = true;
+        editNote.hidden = false;
+        contentInput.value = a.body || '';
+        submitBtn.textContent = 'Save changes';
+        form.scrollIntoView({ block: 'nearest' });
+      };
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'microblog-btn-cancel';
+      delBtn.textContent = 'Delete';
+      delBtn.onclick = async () => {
+        if (!confirm('Delete this announcement?')) return;
+        try {
+          await removeAnnouncement(a.title);
+          if (editingTitle === a.title) resetForm();
+          await loadAnnouncements();
+        } catch (err) {
+          alert(describeFailure(err, 'delete the announcement'));
+        }
+      };
+      controls.appendChild(editBtn);
+      controls.appendChild(delBtn);
+    }
+
+    const markDoneBtn = document.createElement('button');
+    markDoneBtn.type = 'button';
+    markDoneBtn.className = 'microblog-btn-done' + (isRead() ? ' done' : '');
+    markDoneBtn.title = 'Mark as read';
+    markDoneBtn.setAttribute('aria-label', 'Mark as read');
+    markDoneBtn.innerHTML = '&#10003;';
+    markDoneBtn.onclick = () => {
+      if (isRead()) readIds.delete(String(a.id)); else readIds.add(String(a.id));
+      saveReadIds();
+      el.classList.toggle('unread', !isRead());
+      el.classList.toggle('inbox-done', isRead());
+      markDoneBtn.classList.toggle('done', isRead());
+      updateBadge();
+    };
+    controls.appendChild(markDoneBtn);
+
+    header.appendChild(h);
+    header.appendChild(controls);
+
+    const meta = document.createElement('div');
+    meta.className = 'inbox-meta';
+    meta.textContent = [a.author, a.timestamp].filter(Boolean).join(' · ');
+
+    const c = document.createElement('div');
+    c.style.marginBottom = '0.5rem';
+    appendText(c, a.body || '');
+
+    el.appendChild(header);
+    el.appendChild(meta);
+    el.appendChild(c);
+    return el;
+  }
+
+  function render() {
+    if (!announcements.length) {
+      showNote('No announcements yet.');
+    } else {
+      messagesEl.replaceChildren(...announcements.map(buildMessageElement));
+    }
+    updateBadge();
+  }
+
+  async function loadAnnouncements() {
+    if (!me) {
+      announcements = [];
+      showNote('Sign in to see announcements.');
+      updateBadge();
+      return;
+    }
+    try {
+      const res = await spring('/api/announcements/orderedByTime');
+      const list = await res.json();
+      announcements = Array.isArray(list) ? list : [];
+      render();
+    } catch (err) {
+      announcements = [];
+      showNote(err.status === 401 || err.status === 403 ? 'Sign in to see announcements.' : 'Announcements could not be loaded just now.');
+      updateBadge();
+    }
+  }
+
+  // ---- the staff form ----
+  function createLinkRow(url = '', label = '') {
     const row = document.createElement('div');
     row.className = 'inbox-link-row';
     row.style.display = 'flex';
@@ -170,172 +346,70 @@ document.addEventListener('click', (e) => {
     return row;
   }
 
-  addLinkBtn && addLinkBtn.addEventListener('click', () => {
-    linksContainer.appendChild(createLinkRow());
-  });
-
-  clearBtn && clearBtn.addEventListener('click', () => {
+  function resetForm() {
     form.reset();
     linksContainer.innerHTML = '';
-  });
+    editingTitle = null;
+    titleInput.readOnly = false;
+    editNote.hidden = true;
+    submitBtn.textContent = 'Post to Inbox';
+  }
 
-  form && form.addEventListener('submit', (e) => {
+  addLinkBtn.addEventListener('click', () => linksContainer.appendChild(createLinkRow()));
+  clearBtn.addEventListener('click', resetForm);
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const title = document.getElementById('inbox-title').value.trim();
-    const content = document.getElementById('inbox-content').value.trim();
+    const title = titleInput.value.trim();
+    const content = contentInput.value.trim();
     if (!title || !content) return alert('Please provide title and content.');
 
-    const linkRows = Array.from(linksContainer.querySelectorAll('.inbox-link-row'));
-    const links = linkRows.map(r => {
+    const links = Array.from(linksContainer.querySelectorAll('.inbox-link-row')).map(r => {
       const inputs = r.getElementsByTagName('input');
       return { url: inputs[0].value.trim(), label: inputs[1].value.trim() };
     }).filter(l => l.url);
+    if (links.some(l => !/^https?:\/\//i.test(l.url))) return alert('Links must start with http:// or https://.');
 
-    // Build announcement object
-    const ann = { id: 'ann-' + Date.now() + '-' + Math.floor(Math.random()*1000), title, content, links, unread: true };
-
-    function buildMessageElement(announcement){
-      const el = document.createElement('div');
-      el.className = 'inbox-message' + (announcement.unread ? ' unread' : '');
-      el.dataset.annId = announcement.id;
-      el.dataset.unread = announcement.unread ? 'true' : 'false';
-      el.style.padding = '0.75rem';
-      el.style.border = '1px solid rgba(255,255,255,0.06)';
-      el.style.borderRadius = '6px';
-      el.style.marginBottom = '0.5rem';
-
-      const header = document.createElement('div');
-      header.style.display = 'flex';
-      header.style.justifyContent = 'space-between';
-      header.style.alignItems = 'center';
-
-      const h = document.createElement('div');
-      h.style.fontWeight = '700';
-      h.style.marginBottom = '0.25rem';
-      h.textContent = announcement.title;
-
-      const controls = document.createElement('div');
-      controls.className = 'inbox-admin-controls';
-      controls.style.display = 'none'; // Hidden by default, shown for admins
-      controls.style.gap = '0.5rem';
-      controls.style.alignItems = 'center';
-
-      const editBtn = document.createElement('button');
-      editBtn.type = 'button';
-      editBtn.className = 'microblog-btn';
-      editBtn.textContent = 'Edit';
-      editBtn.onclick = () => {
-        // populate form for editing
-        document.getElementById('inbox-title').value = announcement.title;
-        document.getElementById('inbox-content').value = announcement.content;
-        linksContainer.innerHTML = '';
-        (announcement.links || []).forEach(l => linksContainer.appendChild(createLinkRow(l.url, l.label)));
-        form.dataset.editingId = announcement.id;
-        // change submit label
-        const submitBtn = form.querySelector('button[type=submit]');
-        if (submitBtn) submitBtn.textContent = 'Save changes';
-        // open panel
-        openInboxPanel();
-      };
-
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'microblog-btn-cancel';
-      delBtn.textContent = 'Delete';
-      delBtn.onclick = () => {
-        if (confirm('Delete this announcement?')) {
-          el.remove();
-          updateBadge();
-        }
-      };
-
-      const markDoneBtn = document.createElement('button');
-      markDoneBtn.type = 'button';
-      markDoneBtn.className = 'microblog-btn-done';
-      markDoneBtn.title = 'Mark as read';
-      markDoneBtn.setAttribute('aria-label', 'Mark as read');
-      markDoneBtn.innerHTML = '&#10003;';
-      markDoneBtn.onclick = () => {
-        // Mark as read: remove unread class and update dataset
-        const wasUnread = el.dataset.unread === 'true';
-        el.classList.remove('unread');
-        el.dataset.unread = 'false';
-        // visual toggle for done state
-        el.classList.toggle('inbox-done');
-        markDoneBtn.classList.toggle('done');
-        // Update badge if there are no more unread messages
-        if (wasUnread) updateBadge();
-      };
-
-      controls.appendChild(editBtn);
-      controls.appendChild(delBtn);
-      controls.appendChild(markDoneBtn);
-      
-      // Show controls if user is admin
-      if (window.inboxUserIsAdmin) {
-        controls.style.display = 'flex';
+    const editing = editingTitle !== null;
+    if (!editing) {
+      // Spring finds an announcement by its title, so a title must be new and fit in a web address
+      if (/[\/\\;%]/.test(title)) return alert('A title cannot contain / \\ ; or %.');
+      if (announcements.some(a => String(a.title).toLowerCase() === title.toLowerCase())) {
+        return alert('An announcement with this title already exists. Titles tell announcements apart, so use a different one.');
       }
-
-      header.appendChild(h);
-      header.appendChild(controls);
-
-      const c = document.createElement('div');
-      c.style.marginBottom = '0.5rem';
-      c.innerHTML = announcement.content.replace(/\n/g, '<br>');
-
-      el.appendChild(header);
-      el.appendChild(c);
-
-      if ((announcement.links || []).length > 0) {
-        const ul = document.createElement('ul');
-        ul.style.margin = '0';
-        ul.style.paddingLeft = '1rem';
-        (announcement.links || []).forEach(l => {
-          const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = l.url;
-          a.textContent = l.label || l.url;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.style.color = 'var(--white)';
-          a.style.textDecoration = 'underline';
-          li.appendChild(a);
-          ul.appendChild(li);
-        });
-        el.appendChild(ul);
-      }
-
-      return el;
     }
 
-    // If editing existing announcement, update it
-    const editingId = form.dataset.editingId;
-    if (editingId) {
-      const existing = messagesEl.querySelector(`[data-ann-id="${editingId}"]`);
-      if (existing) {
-        const newEl = buildMessageElement(ann);
-        existing.replaceWith(newEl);
-      }
-      delete form.dataset.editingId;
-      const submitBtn = form.querySelector('button[type=submit]');
-      if (submitBtn) submitBtn.textContent = 'Post to Inbox';
-    } else {
-      // Prepend new message
-      const msgEl = buildMessageElement(ann);
-      if (messagesEl) {
-        const placeholder = messagesEl.querySelector('em');
-        if (placeholder) placeholder.remove();
-        // Prepend to ensure newest announcements appear first
-        if (messagesEl.prepend) messagesEl.prepend(msgEl); else messagesEl.insertBefore(msgEl, messagesEl.firstChild);
-      }
-      // Update badge with new unread count
-      updateBadge();
+    submitBtn.disabled = true;
+    try {
+      const body = bodyWithLinks(content, links);
+      if (editing) await editAnnouncement(editingTitle, body); else await createAnnouncement(title, body);
+      resetForm();
+      await loadAnnouncements();
+    } catch (err) {
+      alert(describeFailure(err, editing ? 'save the changes' : 'post the announcement'));
+    } finally {
+      submitBtn.disabled = false;
     }
-
-    // reset form
-    form.reset();
-    linksContainer.innerHTML = '';
   });
 
-})();
+  // ---- start: who is this, may they post, what is there to read ----
+  async function init() {
+    me = null;
+    try {
+      const res = await fetch(`${pythonURI}/api/id`, fetchOptions);
+      if (res.ok) me = await res.json();
+    } catch (err) {
+      // Flask is not reachable: treated as signed out
+    }
+    canManage = !!me && !!(me.is_admin || me.is_teacher);
+    form.style.display = canManage ? 'block' : 'none';
+    divider.style.display = canManage ? 'block' : 'none';
+    readIds = loadReadIds();
+    await loadAnnouncements();
+  }
+  init();
+
+  // A guest signing up in the microblog panel is signed in from then on
+  window.addEventListener('microblog:signed-in', init);
+}
 </script>

@@ -25,8 +25,7 @@
 </div>
 
 <script type="module">
-  import { javaURI } from '{{ site.baseurl }}/assets/js/api/config.js';
-  import { pythonURI } from '{{ site.baseurl }}/assets/js/api/config.js';
+  import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
 
   const btn = document.getElementById("feedback-btn");
   const modal = document.getElementById("feedback-modal");
@@ -111,6 +110,17 @@
     modal.style.display = "none";
   };
 
+  // Who is sending this: the signed-in user's id from Flask (/api/id), or Anonymous when nobody is signed in
+  async function signedInUid() {
+    try {
+      const res = await fetch(`${pythonURI}/api/id`, fetchOptions);
+      if (res.ok) return (await res.json()).uid || "Anonymous";
+    } catch (err) {
+      // Flask not reachable: the feedback itself will say so below
+    }
+    return "Anonymous";
+  }
+
   submitBtn.onclick = async () => {
     const title = document.getElementById("feedback-title").value.trim();
     const body = document.getElementById("feedback-body").value.trim();
@@ -122,7 +132,7 @@
       return;
     }
 
-    const githubUsername = window.user?.uid || "Anonymous"; // fallback if not logged in
+    const githubUsername = window.user?.uid || await signedInUid();
     
     // Build payload with optional hack category
     const payload = { 

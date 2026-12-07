@@ -2,123 +2,84 @@ import { pythonURI, fetchOptions } from '../js/api/config.js';
 
 /**
  * Microblog API Module
- * Provides reusable functions for interacting with the microblog API
+ * Provides reusable functions for interacting with the Flask microblog API.
+ *
+ * Every function throws an Error when the request fails. error.status is the HTTP status (401 when nobody is
+ * signed in, 403 for somebody else's post) and error.message is the message Flask sent, when it sent one
+ * ("Content must be 280 characters or less", "Permission denied", ...).
  */
 
+async function request(path, options) {
+    const response = await fetch(pythonURI + path, { ...fetchOptions, ...options });
+    let body = null;
+    try {
+        body = await response.json();
+    } catch (error) {
+        // the response has no JSON body; the status below says what happened
+    }
+    if (!response.ok) {
+        const failure = new Error((body && body.message) || `HTTP error! status: ${response.status}`);
+        failure.status = response.status;
+        throw failure;
+    }
+    return body;
+}
+
 /**
- * Fetch all microblog posts
- * @returns {Promise<Array>} - Resolves to an array of posts or an error
- */
-/**
- * Fetch microblog posts, optionally filtered by page
- * @param {string} [page] - Optional page filter
- * @returns {Promise<Array>} - Resolves to an array of posts or an error
+ * Fetch microblog posts, optionally only those written on one page
+ * @param {string} [pagePath] - The page the posts were written on (their topic path)
+ * @returns {Promise<Object>} - { microblogs: [...], count }
  */
 export async function fetchPosts(pagePath) {
-    let apiUrl = pythonURI + '/api/microblog';
-    if (pagePath) {
-        // Encode pagePath as a query parameter
-        const param = encodeURIComponent(pagePath);
-        apiUrl += `?pagePath=${param}`;
-    }
-    try {
-        const response = await fetch(apiUrl, fetchOptions);
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        const data = await response.json();
-        console.log('Microblog posts retrieved:', data);
-        return data;
-    } catch (error) {
-        throw error;
-    }
+    const query = pagePath ? `?pagePath=${encodeURIComponent(pagePath)}` : '';
+    return request(`/api/microblog${query}`);
 }
 
 /**
  * Create a new microblog post
- * @param {Object} postData - { content, topicId, ... }
- * @returns {Promise<Object>} - Created post or error
+ * @param {Object} postData - { content, topicPath }
+ * @returns {Promise<Object>} - The created post
  */
 export async function createPost(postData) {
-    const apiUrl = pythonURI + '/api/microblog';
-    const options = {
-        ...fetchOptions,
-        method: 'POST',
-        body: JSON.stringify(postData)
-    };
-    try {
-        const response = await fetch(apiUrl, options);
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return await response.json();
-    } catch (error) {
-        throw error;
-    }
+    return request('/api/microblog', { method: 'POST', body: JSON.stringify(postData) });
 }
 
 /**
- * Update an existing microblog post
- * @param {number|string} id - Post ID
- * @param {Object} postData - Fields to update
- * @returns {Promise<Object>} - Updated post or error
+ * Update an existing microblog post (its writer or an admin)
+ * @param {Object} postData - { id, content }
+ * @returns {Promise<Object>} - The updated post
  */
 export async function updatePost(postData) {
-    const apiUrl = pythonURI + `/api/microblog`;
-    const options = {
-        ...fetchOptions,
-        method: 'PUT',
-        body: JSON.stringify(postData)
-    };
-    try {
-        const response = await fetch(apiUrl, options);
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return await response.json();
-    } catch (error) {
-        throw error;
-    }
+    return request('/api/microblog', { method: 'PUT', body: JSON.stringify(postData) });
 }
 
 /**
  * Create a reply to a microblog post
- * @param {Object} replyData - { postId, content, topicPath }
- * @returns {Promise<Object>} - Created reply or error
+ * @param {Object} replyData - { postId, content }
+ * @returns {Promise<Object>} - { message, reply, microblog }
  */
 export async function createReply(replyData) {
-    const apiUrl = pythonURI + '/api/microblog/reply';
-    const options = {
-        ...fetchOptions,
-        method: 'POST',
-        body: JSON.stringify(replyData)
-    };
-    try {
-        const response = await fetch(apiUrl, options);
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return await response.json();
-    } catch (error) {
-        throw error;
-    }
+    return request('/api/microblog/reply', { method: 'POST', body: JSON.stringify(replyData) });
 }
 
 /**
  * Fetch replies for a specific post
  * @param {number|string} postId - Post ID to fetch replies for
- * @returns {Promise<Array>} - Array of replies or error
+ * @returns {Promise<Object>} - { replies: [...], count }
  */
 export async function fetchReplies(postId) {
-    const apiUrl = pythonURI + `/api/microblog/reply?postId=${postId}`;
+    return request(`/api/microblog/reply?postId=${encodeURIComponent(postId)}`);
+}
+
+/**
+ * The signed-in user (uid, name, is_admin, ...) from Flask's /api/id, or null when nobody is signed in
+ * @returns {Promise<Object|null>}
+ */
+export async function fetchCurrentUser() {
     try {
-        const response = await fetch(apiUrl, fetchOptions);
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        const data = await response.json();
-        return data;
+        return await request('/api/id');
     } catch (error) {
+        if (error.status === 401) return null;
         throw error;
     }
 }

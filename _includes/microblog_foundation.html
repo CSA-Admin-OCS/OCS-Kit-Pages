@@ -92,34 +92,33 @@ window.handleGuestSignup = async function(event) {
     // Step 1: Try to create guest account using Flask backend
     statusMessage.textContent = 'Creating guest account...';
     const signupResponse = await fetch(`${pythonURI}/api/user/guest`, {
+      ...fetchOptions,
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
       body: JSON.stringify(signupData)
     });
 
+    // What Flask said about the new account (for example its password rule), in case signing in fails too
+    let signupProblem = '';
     if (!signupResponse.ok) {
       // Account might already exist, so we'll try to login instead
       accountExists = true;
       statusMessage.textContent = 'Account exists, logging in...';
+      try { signupProblem = (await signupResponse.json()).message || ''; } catch (_) { /* no message */ }
     } else {
       await signupResponse.json();
       statusMessage.textContent = 'Account created! Logging in...';
     }
 
-    // Step 2: Login with the credentials (whether account was just created or already existed)
-    const loginResponse = await fetch(`${pythonURI}/authenticate`, {
+    // Step 2: Login with the credentials (whether account was just created or already existed).
+    // Flask's sign-in route is /api/authenticate; it answers with the sign-in cookie, which fetchOptions lets the browser keep.
+    const loginResponse = await fetch(`${pythonURI}/api/authenticate`, {
+      ...fetchOptions,
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      credentials: 'include',
       body: JSON.stringify(signupData)
     });
 
     if (!loginResponse.ok) {
-      throw new Error('Login failed - please check your credentials');
+      throw new Error(signupProblem || 'Login failed - please check your credentials');
     }
 
     await loginResponse.json();
@@ -127,6 +126,9 @@ window.handleGuestSignup = async function(event) {
     // Success - stay on current page
     statusMessage.textContent = 'Success! You are now logged in.';
     statusMessage.style.color = 'green';
+
+    // Tell the posts list (a separate script below) that someone is signed in now
+    window.dispatchEvent(new CustomEvent('microblog:signed-in'));
 
     // Hide the form after successful signup/login
     setTimeout(() => {
@@ -163,7 +165,7 @@ window.handleGuestSignup = async function(event) {
       </div>
       <div class="microblog-form-group">
         <label for="content" class="microblog-form-label">Content <span class="required">*</span></label>
-        <textarea id="content" name="content" required class=""></textarea>
+        <textarea id="content" name="content" required maxlength="280" class=""></textarea>
       </div>
       <div class="flex justify-end space-x-2">
         <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Save</button>
@@ -196,17 +198,38 @@ window.handleGuestSignup = async function(event) {
 <!--JavaScript Logic for MicroBlog -->
 <script type="module">
 // Imports for APIs used on this page
-import { fetchPosts, createPost, updatePost, createReply, fetchReplies } from '/assets/js/api/microblog.js';
+import { fetchPosts, createPost, updatePost, createReply, fetchReplies, fetchCurrentUser } from '{{ site.baseurl }}/assets/api/microblog.js';
 
-// Default Key for New MicroBlog Posts
-const pagePermalink = '{{page.permalink}}';
+// Posts belong to the page they were written on. The page's own address (its permalink, else its URL) is the key for
+// both writing and reading, so a page with no permalink, or one opened with a base URL or a .html ending, still finds its posts.
+const pageKey = {{ page.permalink | default: page.url | jsonify }};
+
+// The signed-in user (null when nobody is), so Edit is offered only on posts the user may change
+let me = null;
+async function loadMe() {
+  try { me = await fetchCurrentUser(); } catch (_) { me = null; }
+}
+let meLoaded = loadMe();
+
+// A person signing up as a guest in the panel above: show the posts they can now read
+window.addEventListener('microblog:signed-in', () => {
+  meLoaded = loadMe();
+  renderMicroblogTable();
+});
+
+// A short, plain sentence for a failed request
+function describeFailure(err, doing) {
+  if (err.status === 401) return 'Sign in to ' + doing + '.';
+  if (err.status === 403) return 'You can only change your own posts.';
+  return 'Could not ' + doing + ': ' + err.message;
+}
 
 // Create/Edit Modal Functions
 function openModal({ mode, post = {} }) {
   document.getElementById('microblog-modal').classList.remove('hidden');
   document.getElementById('modal-title').textContent = mode === 'edit' ? 'Edit Microblog Post' : 'Create Microblog Post';
   document.getElementById('post-id').value = post.id || '';
-  document.getElementById('topic-id').value = post.topicPath || pagePermalink;
+  document.getElementById('topic-id').value = post.topicPath || pageKey;
   document.getElementById('content').value = post.content || '';
 }
 function closeModal() {
@@ -239,14 +262,13 @@ document.getElementById('reply-form').onsubmit = async function(e) {
   e.preventDefault();
   const postId = document.getElementById('reply-post-id').value;
   const content = document.getElementById('reply-content').value;
-  const topicPath = pagePermalink || (window.location ? window.location.pathname : 'default');
-  
+
   try {
-    await createReply({ postId, content, topicPath });
+    await createReply({ postId, content, topicPath: pageKey });
     closeReplyModal();
     renderMicroblogTable(); // Refresh to show new reply
   } catch (err) {
-    alert('Error posting reply: ' + err.message);
+    alert(describeFailure(err, 'post your reply'));
   }
 };
 
@@ -275,7 +297,7 @@ async function loadRepliesForPost(postId) {
           return `
             <div class="reply-item ml-4 mt-2 p-2 rounded border-l-4 border-green-500">
               <div class="text-sm text-gray-600">
-                ${reply.userName || 'Anonymous'} - ${replyDate}
+                ${escapeHtml(reply.userName || 'Anonymous')} - ${replyDate}
               </div>
               <div class="mt-1">${escapeHtml(reply.content || '')}</div>
             </div>
@@ -320,7 +342,7 @@ document.getElementById('microblog-form').onsubmit = async function(e) {
     closeModal();
     renderMicroblogTable();
   } catch (err) {
-    alert('Error saving post: ' + err.message);
+    alert(describeFailure(err, 'save your post'));
   }
 };
 
@@ -331,10 +353,11 @@ async function renderMicroblogTable() {
         // Determine filter mode and pass page if needed
         let pageArg = undefined;
         if (window.__microblogFilterMode === undefined || window.__microblogFilterMode === 'page') {
-          // Use current page as filter; fallback to location.pathname or a default string
-          pageArg = window.location ? window.location.pathname : 'default';
+          // Use this page's key as the filter, the same key new posts are written with
+          pageArg = pageKey;
         }
         // API call to Read former Posts
+        await meLoaded;
         const data = await fetchPosts(pageArg);
         // SVG icons for Create (+) and Edit (pencil)
         const createIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="microblog-filter-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>`;
@@ -383,20 +406,22 @@ async function renderMicroblogTable() {
         // Table: rows; generated from microblog data
         let genBody = '';
         (data.microblogs || []).forEach(post => {
+            // Everything a person typed (name, topic, text) is shown as text, never as markup
             const analyticsCell = analytics.map(f => {
               let value = post[f.key] ?? '';
               if (f.format) value = f.format(value);
-              return `<div>${value}</div>`;
+              return `<div>${escapeHtml(String(value))}</div>`;
             }).join('');
-            // Edit and Reply buttons inline with Topic
+            // Edit (the writer's own posts, or any post for an admin) and Reply buttons inline with Topic
+            const canEdit = me && (post.userUid === me.uid || me.is_admin);
             const messageCell = message.map(f => {
               let value = post[f.key] ?? '';
               if (f.key === 'topicPath') {
-                value = (f.format ? f.format(value) : value) +
-                  ` <button class='edit-btn ml-2' data-id='${post.id}' title='Edit'>${editIcon}</button>` +
+                value = escapeHtml(String(f.format ? f.format(value) : value)) +
+                  (canEdit ? ` <button class='edit-btn ml-2' data-id='${post.id}' title='Edit'>${editIcon}</button>` : '') +
                   ` <button class='reply-btn ml-2' data-id='${post.id}' title='Reply'>${replyIcon}</button>`;
-              } else if (f.format) {
-                value = f.format(value);
+              } else {
+                value = escapeHtml(String(f.format ? f.format(value) : value));
               }
               return `<div>${value}</div>`;
             }).join('');
@@ -508,7 +533,9 @@ async function renderMicroblogTable() {
         }
         }, 0);
     } catch (error) {
-        container.innerHTML = `<div style="color:red;">Failed to load microblog posts: ${error.message}</div>`;
+        container.innerHTML = error.status === 401
+            ? '<em>Sign in to read and write posts. No account yet? Use Guest Signup above.</em>'
+            : `<div style="color:red;">Failed to load microblog posts: ${escapeHtml(error.message)}</div>`;
     }
 }
 renderMicroblogTable();

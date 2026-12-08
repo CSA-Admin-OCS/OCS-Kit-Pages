@@ -23,6 +23,13 @@
           <template data-kit-load="social">{% include feedback_foundation.html %}</template>
         {% endif %}
 
+        {%- comment -%} The floating AI helper stays inert in a <template> until kit-features.js confirms ai-chatbot is on. A page opts out with chatbot: false {%- endcomment -%}
+        {%- assign kit_chatbot = true -%}
+        {%- if site.data.kit.disabled contains 'ai-chatbot' or page.chatbot == false -%}{%- assign kit_chatbot = false -%}{%- endif %}
+        {% if kit_chatbot %}
+          <template data-kit-load="ai-chatbot">{% include chatbot_foundation.html %}</template>
+        {% endif %}
+
         {% if page.admin %}
           {% include admin_foundation.html %}
         {% endif %}

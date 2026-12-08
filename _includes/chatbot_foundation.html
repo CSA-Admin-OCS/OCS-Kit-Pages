@@ -1,0 +1,114 @@
+<!-- Floating AI helper: a small button at the bottom left that opens a chat panel. It asks Flask's AI proxy (see assets/api/ai.js),
+     so it works with a Gemini or a Groq key on the backend. Loaded from a <template data-kit-load="ai-chatbot"> in base.html. -->
+<button id="ai-chat-fab" class="ai-chat-fab" type="button" aria-label="Open the AI helper" aria-expanded="false" aria-controls="ai-chat-panel">💬</button>
+<section id="ai-chat-panel" class="ai-chat-panel" role="dialog" aria-label="AI helper" hidden>
+  <header class="ai-chat-head">
+    <strong>AI helper</strong>
+    <span>
+      <button type="button" id="ai-chat-clear" class="ai-chat-link">Clear</button>
+      <button type="button" id="ai-chat-close" class="ai-chat-link" aria-label="Close the AI helper">✕</button>
+    </span>
+  </header>
+  <div id="ai-chat-log" class="ai-chat-log" aria-live="polite"></div>
+  <p id="ai-chat-note" class="ai-chat-note" hidden></p>
+  <form id="ai-chat-form" class="ai-chat-form">
+    <textarea id="ai-chat-input" rows="1" maxlength="1000" placeholder="Ask a question…" aria-label="Your question"></textarea>
+    <button type="submit" id="ai-chat-send">Send</button>
+  </form>
+  <p class="ai-chat-foot">AI can be wrong. What you type is sent to an AI service.</p>
+</section>
+
+<script type="module">
+  import { askAI } from '{{ site.baseurl }}/assets/api/ai.js';
+  import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
+
+  const fab = document.getElementById('ai-chat-fab');
+  const panel = document.getElementById('ai-chat-panel');
+  const log = document.getElementById('ai-chat-log');
+  const note = document.getElementById('ai-chat-note');
+  const form = document.getElementById('ai-chat-form');
+  const input = document.getElementById('ai-chat-input');
+  const send = document.getElementById('ai-chat-send');
+  const pageTitle = {{ page.title | default: '' | jsonify }};
+  // Change this to change how the helper behaves for everyone.
+  const SYSTEM = 'You are a friendly, patient tutor for students learning to program. Explain step by step in a few short paragraphs, ' +
+    'use small code examples when they help, and encourage the student to try things before handing over a full solution. ' +
+    'Use the conversation so far for context and reply only with your answer to the last message.' +
+    (pageTitle ? ` The student is currently reading a page titled "${pageTitle.replace(/"/g, "'")}".` : '');
+  const MAX_TURNS = 6;
+  let history = [];   // [{ role, content }]
+  let who = 'guest';  // whose conversation this is (kept in sessionStorage so it survives moving between pages)
+  let me = null;
+  let busy = false;
+
+  const key = () => `ocs-ai-chat:${who}`;
+  const save = () => { try { sessionStorage.setItem(key(), JSON.stringify(history.slice(-40))); } catch (e) { /* storage blocked */ } };
+  const load = () => { try { history = JSON.parse(sessionStorage.getItem(key())) || []; } catch (e) { history = []; } };
+
+  function bubble(role, text) {
+    const b = document.createElement('div');
+    b.className = `ai-chat-bubble is-${role}`;
+    const p = document.createElement('p');
+    p.textContent = text;
+    b.append(p);
+    log.append(b);
+    log.scrollTop = log.scrollHeight;
+    return b;
+  }
+  function say(message) { note.hidden = !message; note.textContent = message || ''; }
+  function draw() {
+    log.replaceChildren();
+    bubble('bot', 'Hi! Ask me anything about what you are learning.');
+    history.forEach(m => bubble(m.role === 'user' ? 'me' : 'bot', m.content));
+  }
+  async function loadMe() {
+    try {
+      const res = await fetch(`${pythonURI}/api/id`, fetchOptions);
+      me = res.ok ? await res.json() : null;
+    } catch (e) { me = null; }
+    who = me && me.uid ? me.uid : 'guest';
+    load(); draw();
+    say(me ? '' : 'Sign in to use the AI helper.');
+    send.disabled = !me;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    fab.setAttribute('aria-expanded', String(show));
+    if (show) { loadMe(); input.focus(); }
+  }
+  const messages = {
+    signin: 'Sign in to use the AI helper.',
+    forbidden: 'Your account cannot use the AI helper.',
+    unconfigured: 'The AI helper is not set up yet. An Admin needs to add an AI key to the backend.',
+    busy: 'The AI helper is busy right now. Please try again in a moment.',
+    failed: 'The AI helper could not answer just now. Please try again in a moment.'
+  };
+
+  fab.addEventListener('click', () => open(panel.hidden));
+  document.getElementById('ai-chat-close').addEventListener('click', () => open(false));
+  document.getElementById('ai-chat-clear').addEventListener('click', () => { history = []; save(); draw(); say(''); });
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { open(false); fab.focus(); } });
+  window.addEventListener('microblog:signed-in', () => { if (!panel.hidden) loadMe(); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const question = input.value.trim();
+    if (!question || busy || !me) return;
+    busy = true; send.disabled = true; say('');
+    input.value = '';
+    bubble('me', question);
+    const waiting = bubble('bot', 'Thinking…');
+    waiting.classList.add('is-waiting');
+    const result = await askAI({ system: SYSTEM, history: history.slice(-MAX_TURNS * 2), question });
+    waiting.remove();
+    if (result.ok) {
+      history.push({ role: 'user', content: question }, { role: 'assistant', content: result.text });
+      save(); bubble('bot', result.text);
+    } else {
+      if (result.reason === 'signin') { me = null; send.disabled = true; }
+      say(messages[result.reason] || messages.failed);
+    }
+    busy = false; send.disabled = !me;
+  });
+</script>

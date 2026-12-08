@@ -1,0 +1,123 @@
+// The floating AI helper (_includes/chatbot_foundation.html): a small round button at the bottom left and a chat panel above it.
+.ai-chat-fab {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover { background: #1d4ed8; }
+}
+
+.ai-chat-panel {
+  position: fixed;
+  left: 1rem;
+  bottom: 4.25rem;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100vw - 2rem));
+  max-height: min(520px, calc(100vh - 6rem));
+  border-radius: 0.75rem;
+  background: #111827;
+  color: #f9fafb;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+
+  &[hidden] { display: none; }
+}
+
+.ai-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.8rem;
+  background: #1f2937;
+}
+
+.ai-chat-link {
+  border: none;
+  background: none;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  &:hover { color: #fff; }
+}
+
+.ai-chat-log {
+  flex: 1 1 auto;
+  min-height: 120px;
+  padding: 0.6rem;
+  overflow-y: auto;
+}
+
+.ai-chat-bubble {
+  max-width: 88%;
+  margin: 0 0 0.5rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.6rem;
+  background: #374151;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+
+  p { margin: 0; white-space: pre-wrap; }
+  &.is-me { margin-left: auto; background: #2563eb; }
+  &.is-waiting { opacity: 0.65; font-style: italic; }
+}
+
+.ai-chat-note {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  background: #7c2d12;
+  font-size: 0.85rem;
+
+  &[hidden] { display: none; }
+}
+
+.ai-chat-form {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  background: #1f2937;
+
+  textarea {
+    flex: 1;
+    resize: none;
+    padding: 0.4rem;
+    border: none;
+    border-radius: 0.4rem;
+    font: inherit;
+    font-size: 0.9rem;
+  }
+
+  button {
+    padding: 0 0.8rem;
+    border: none;
+    border-radius: 0.4rem;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+
+    &:disabled { opacity: 0.5; cursor: default; }
+  }
+}
+
+.ai-chat-foot {
+  margin: 0;
+  padding: 0.25rem 0.8rem 0.5rem;
+  background: #1f2937;
+  color: #9ca3af;
+  font-size: 0.7rem;
+}

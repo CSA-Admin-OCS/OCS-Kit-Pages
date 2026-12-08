@@ -1,8 +1,9 @@
 ---
 ---
-// AI assistant page: a plain chat with the backend's AI proxy (POST /api/gemini). The conversation lives
+// AI assistant page: a plain chat with the backend's AI proxy (Gemini, or Groq when Gemini has no key; see assets/api/ai.js). The conversation lives
 // only on this page; the last few turns are sent with each question so follow-ups make sense.
-import { $, el, api, currentUser, loginUrl } from '{{ site.baseurl }}/assets/js/business/app.js';
+import { $, el, currentUser, loginUrl } from '{{ site.baseurl }}/assets/js/business/app.js';
+import { askAI } from '{{ site.baseurl }}/assets/api/ai.js';
 
 const log = $('#biz-log');
 const form = $('#biz-form');
@@ -37,16 +38,17 @@ form.addEventListener('submit', async (event) => {
     bubble('me', text);
     const waiting = bubble('bot', 'Thinking…');
     waiting.classList.add('is-waiting');
-    const transcript = history.slice(-6).map(m => `${m.who === 'me' ? 'User' : 'Assistant'}: ${m.text}`).join('\n');
-    const res = await api('/api/gemini', { method: 'POST', body: JSON.stringify({ prompt: PROMPT, text: transcript ? `${transcript}\nUser: ${text}` : text }) });
+    const result = await askAI({ system: PROMPT, history: history.slice(-6).map(m => ({ role: m.who === 'me' ? 'user' : 'assistant', content: m.text })), question: text });
     waiting.remove();
-    if (res.ok && res.body && res.body.success && res.body.text) {
-        history.push({ who: 'me', text }, { who: 'bot', text: res.body.text });
-        bubble('bot', res.body.text);
-    } else if (res.status === 401) {
+    if (result.ok) {
+        history.push({ who: 'me', text }, { who: 'bot', text: result.text });
+        bubble('bot', result.text);
+    } else if (result.reason === 'signin') {
         say('Sign in to use the assistant.', true);
-    } else if (res.body && /not configured/i.test(res.body.message || '')) {
+    } else if (result.reason === 'unconfigured') {
         say('The assistant is not set up yet. An Admin needs to add an AI key to the backend.');
+    } else if (result.reason === 'forbidden') {
+        say('Your account cannot use the assistant.');
     } else {
         say('The assistant could not answer just now. Please try again in a moment.');
     }

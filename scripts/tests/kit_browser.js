@@ -73,7 +73,7 @@ async function open(url, { width = 1280, hold = 1500, backends, delay = 0, origi
 
 function backendOf(u) {
     if (/:8585\/|spring\.example\.com/.test(u)) return 'spring';
-    if (/:8785\/|flask\.example\.com/.test(u)) return 'flask';
+    if (/:8587\/|flask\.example\.com/.test(u)) return 'flask';
     return '';
 }
 
@@ -237,7 +237,7 @@ test('profile: camera blocked and controls hidden when face recognition is off',
     await on.ctx.close();
 });
 
-const LOCAL_SCOPE = '|http://localhost:8585|http://localhost:8785';
+const LOCAL_SCOPE = '|http://localhost:8585|http://localhost:8587';
 const LAST_KEY = `ocs-kit-last-answers|${LOCAL_SCOPE}`;
 function remembered(features, { age = 1000, scope = LOCAL_SCOPE } = {}) {
     const at = Date.now() - age;

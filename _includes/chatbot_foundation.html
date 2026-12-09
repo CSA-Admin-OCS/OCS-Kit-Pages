@@ -19,7 +19,7 @@
 </section>
 
 <script type="module">
-  import { askAI } from '{{ site.baseurl }}/assets/api/ai.js';
+  import { askAI, CHAT_STYLE } from '{{ site.baseurl }}/assets/api/ai.js';
   import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
 
   const fab = document.getElementById('ai-chat-fab');
@@ -30,11 +30,10 @@
   const input = document.getElementById('ai-chat-input');
   const send = document.getElementById('ai-chat-send');
   const pageTitle = {{ page.title | default: '' | jsonify }};
-  // Change this to change how the helper behaves for everyone.
-  const SYSTEM = 'You are a friendly, patient tutor for students learning to program. Explain step by step in a few short paragraphs, ' +
-    'use small code examples when they help, and encourage the student to try things before handing over a full solution. ' +
-    'Use the conversation so far for context and reply only with your answer to the last message.' +
-    (pageTitle ? ` The student is currently reading a page titled "${pageTitle.replace(/"/g, "'")}".` : '');
+  // Change this to change how the helper behaves for everyone. How it talks (short, plain, human) is CHAT_STYLE in assets/api/ai.js.
+  const SYSTEM = 'You are a friendly tutor for students learning to program. ' + CHAT_STYLE +
+    ' Help the student think: give a hint before a full solution, unless they ask for the answer.' +
+    (pageTitle ? ` Background only, never mention it unless the question is about it: the student is on a page titled "${pageTitle.replace(/"/g, "'")}".` : '');
   const MAX_TURNS = 6;
   let history = [];   // [{ role, content }]
   let who = 'guest';  // whose conversation this is (kept in sessionStorage so it survives moving between pages)
@@ -45,12 +44,23 @@
   const save = () => { try { sessionStorage.setItem(key(), JSON.stringify(history.slice(-40))); } catch (e) { /* storage blocked */ } };
   const load = () => { try { history = JSON.parse(sessionStorage.getItem(key())) || []; } catch (e) { history = []; } };
 
+  // The AI answers in plain text with the odd fenced code block: show the prose as paragraphs and each fence as a code box
+  function fill(box, text) {
+    text.split(/```[\w+#-]*\n?/).forEach((part, i) => {
+      const code = i % 2 === 1;
+      const clean = code ? part.replace(/\n$/, '') : part.replace(/\*\*(.+?)\*\*/gs, '$1').trim();
+      if (!clean) return;
+      const node = document.createElement(code ? 'pre' : 'p');
+      if (code) { const c = document.createElement('code'); c.textContent = clean; node.append(c); } else node.textContent = clean;
+      box.append(node);
+    });
+    if (!box.children.length) { const p = document.createElement('p'); p.textContent = text; box.append(p); }
+  }
   function bubble(role, text) {
     const b = document.createElement('div');
     b.className = `ai-chat-bubble is-${role}`;
-    const p = document.createElement('p');
-    p.textContent = text;
-    b.append(p);
+    if (role === 'bot') fill(b, text);
+    else { const p = document.createElement('p'); p.textContent = text; b.append(p); }
     log.append(b);
     log.scrollTop = log.scrollHeight;
     return b;

@@ -73,6 +73,15 @@
   overflow-wrap: anywhere;
 
   p { margin: 0; white-space: pre-wrap; }
+  p + p, p + pre, pre + p { margin-top: 0.4rem; }
+  pre {
+    margin: 0;
+    padding: 0.5rem;
+    border-radius: 0.4rem;
+    background: #0b1220;
+    font-size: 0.8rem;
+    overflow-x: auto;
+  }
   &.is-me { margin-left: auto; background: #2563eb; }
   &.is-waiting { opacity: 0.65; font-style: italic; }
 }

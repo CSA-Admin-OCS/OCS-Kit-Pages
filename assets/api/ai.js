@@ -10,6 +10,17 @@ import { pythonURI, fetchOptions } from '../js/api/config.js';
  *   reason: 'signin' (401 from Flask), 'badkey' (the AI service refused the backend's key), 'forbidden' (403), 'unconfigured' (no key for either provider), 'busy' (429/503), 'failed'
  */
 export const GROQ_MODEL = 'openai/gpt-oss-120b';
+
+/**
+ * How every chatbot should talk. Added to each page's own role line so the helper and the Business assistant sound alike.
+ * Short and human by default; code is the one thing allowed to look like markdown.
+ */
+export const CHAT_STYLE =
+    'Talk like a real person in a quick text conversation. Keep replies short: one to three sentences unless the user asks for more detail, and a greeting gets a one-line reply. ' +
+    'Plain text only: no bold, headings, bullet lists or emojis; the one exception is code, which goes in a fenced code block. ' +
+    'Answer the question first, with a tiny example if it helps. Do not lecture, recap, or repeat the question back. ' +
+    'Ask at most one short follow-up question, and only when you really need it; never end with offers like "let me know if you need anything else". ' +
+    'Use the conversation so far for context and reply only with your answer to the last message.';
 let provider = null; // 'gemini' | 'groq' once one has answered or the other has said it is not configured
 
 async function post(path, body) {
@@ -43,7 +54,7 @@ async function viaGemini(system, history, question) {
 
 async function viaGroq(system, history, question) {
     const messages = [{ role: 'system', content: system }, ...history, { role: 'user', content: question }];
-    const { status, data } = await post('/api/groq/chat', { messages, model: GROQ_MODEL, max_tokens: 2048 });
+    const { status, data } = await post('/api/groq/chat', { messages, model: GROQ_MODEL, temperature: 0.5, max_tokens: 2048 });
     if (status === 200 && data && data.success && data.response) return { ok: true, text: data.response };
     if (notConfigured(data)) return { ok: false, reason: 'unconfigured', status };
     return failure(status, data);

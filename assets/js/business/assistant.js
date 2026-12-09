@@ -3,15 +3,14 @@
 // AI assistant page: a plain chat with the backend's AI proxy (Gemini, or Groq when Gemini has no key; see assets/api/ai.js). The conversation lives
 // only on this page; the last few turns are sent with each question so follow-ups make sense.
 import { $, el, currentUser, loginUrl } from '{{ site.baseurl }}/assets/js/business/app.js';
-import { askAI } from '{{ site.baseurl }}/assets/api/ai.js';
+import { askAI, CHAT_STYLE } from '{{ site.baseurl }}/assets/api/ai.js';
 
 const log = $('#biz-log');
 const form = $('#biz-form');
 const input = $('#biz-input');
 const note = $('#biz-note');
 const history = [];
-const PROMPT = 'You are a calm, concise assistant for a team. Answer clearly in a few short paragraphs at most. ' +
-    'Use the conversation so far for context, and reply only with your answer to the last message.';
+const PROMPT = 'You are a calm, helpful assistant for a team. ' + CHAT_STYLE;
 
 function bubble(who, text) {
     const b = el('div', `ocs__biz-bubble is-${who}`);

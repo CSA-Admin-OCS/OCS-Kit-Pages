@@ -11,6 +11,7 @@ hide: true
     <h1 id="business-name">{{ site.kit.school_name | default: site.title | escape }}</h1>
     <p id="business-intro" hidden></p>
   </header>
+  <a href="{{ '/calendar/' | relative_url }}">Calendar</a>
   <p id="business-status" role="status">Loading events…</p>
   <section id="business-stream" aria-label="Event announcements" hidden>
     <div class="business-stream-row">

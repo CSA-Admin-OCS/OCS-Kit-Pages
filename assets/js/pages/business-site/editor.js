@@ -41,7 +41,9 @@ function addEvent(event = {}) {
         input.dataset.original = event[field] || '';
         input.dataset.local = input.value;
     }
-    row.querySelector('[data-field="published"]').checked = event.published || false;
+    for (const field of ['published', 'shared']) {
+        row.querySelector(`[data-field="${field}"]`).checked = Boolean(event[field]);
+    }
     row.querySelector('[data-action="remove-event"]').onclick = () => row.remove();
     row.querySelector('[data-action="add-photo"]').onclick = () => addPhoto(row)?.querySelector('input').focus();
     for (const photo of event.photos || []) addPhoto(row, photo);
@@ -50,7 +52,8 @@ function addEvent(event = {}) {
 }
 
 function readEvent(row) {
-    const event = { id: row.dataset.id, published: row.querySelector('[data-field="published"]').checked };
+    const event = { id: row.dataset.id };
+    for (const field of ['published', 'shared']) event[field] = row.querySelector(`[data-field="${field}"]`).checked;
     for (const field of textFields) event[field] = row.querySelector(`[data-field="${field}"]`).value;
     for (const field of dateFields) {
         const input = row.querySelector(`[data-field="${field}"]`);

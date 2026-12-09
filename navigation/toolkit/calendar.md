@@ -4,6 +4,7 @@ permalink: /student/calendar
 layout: aesthetihawk
 active_tab: calendar
 ---
+<p><a href="{{ '/calendar/' | relative_url }}">View all kit calendars</a></p>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.css">
 <!-- Tailwind CSS CDN -->
 <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
@@ -54,7 +55,7 @@ active_tab: calendar
                 });
         }
         function getAssignments() {
-            return fetch(`${javaURI}/api/assignments/`)
+            return fetch(`${javaURI}/api/assignments/`, fetchOptions)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);
@@ -96,13 +97,13 @@ active_tab: calendar
                     if (assignments !== null) {
                         assignments.forEach(assignment => {
                             try {
-                                const [month, day, year] = assignment.dueDate.split('/');
-                                const dueDate = new Date(year, month - 1, day).getTime();
+                                const due = parseDueDate(assignment.dueDate);
+                                if (!due) return; // no due date, or one that is not a date
                                 allEvents.push({
                                     id: assignment.id,
                                     title: assignment.name,
                                     description: assignment.description,
-                                    start: formatDate(dueDate),
+                                    start: due,
                                     color: "#FFA500"
                                 });
                             } catch (err) {
@@ -162,6 +163,7 @@ active_tab: calendar
                 },
                 events: events,
                 eventClick: function (info) {
+                    isAddingNewEvent = false;
                     document.getElementById("saveButton").style.display = "none";
                     currentEvent = info.event;
                     document.getElementById('eventTitle').textContent = currentEvent.title;
@@ -186,51 +188,6 @@ active_tab: calendar
                     document.getElementById("deleteButton").style.display = "none";
                     document.getElementById("editButton").style.display = "none";
                     document.getElementById("saveButton").style.display = "inline-block";
-                    document.getElementById("saveButton").onclick = function () {
-                        const updatedTitle = document.getElementById("editTitle").innerHTML.trim();
-                        const updatedDescription = document.getElementById("editDescription").innerHTML;
-                        const updatedDate = document.getElementById("editDate").value;
-                        if (!updatedTitle || !updatedDescription || !updatedDate) {
-                            alert("Title, Description, and Date cannot be empty!");
-                            return;
-                        }
-                        const newEventPayload = {
-                            title: updatedTitle,
-                            description: updatedDescription,
-                            date: updatedDate,
-                            period: currentFilter, // Event class (CSA, CSP, CSSE)
-                        };
-                        const newEvent = {
-                            id: Date.now().toString(), // Generate a unique ID
-                            title: updatedTitle,
-                            description: updatedDescription,
-                            start: updatedDate,
-                            period: currentFilter, // Assign the current filter (CSA, CSP, CSSE)
-                            color: "#808080"
-                        };
-                        allEvents.push(newEvent); // Add to allEvents
-                        displayCalendar(filterEventsByClass(currentFilter)); // Refresh calendar
-                        document.getElementById("eventModal").style.display = "none";
-                        fetch(`${javaURI}/api/calendar/add_event`, {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify(newEventPayload),
-                        })
-                        .then(response => {
-                            if (!response.ok) {
-                                throw new Error(`Failed to add new event: ${response.status} ${response.statusText}`);
-                            }
-                            return response.json();
-                        })
-                        .then(() => {
-                            // Re-fetch events from the backend to ensure the calendar is up-to-date
-                            handleRequest();
-                            document.getElementById("eventModal").style.display = "none";
-                        })
-                        .catch(error => {
-                            console.error("Error adding event:", error);
-                        });
-                    };
                 },
                 eventMouseEnter: function (info) {
                     const tooltip = document.createElement('div');
@@ -247,13 +204,45 @@ active_tab: calendar
             });
             calendar.render();
         }
+        // Put the modal back to its resting state and close it (what the x, Escape and a click outside do too)
+        function closeEventModal() {
+            document.getElementById('editDateDisplay').style.display = 'block';
+            document.getElementById('editDate').style.display = 'none';
+            document.getElementById("saveButton").style.display = "none";
+            document.getElementById("editTitle").contentEditable = false;
+            document.getElementById("editDescription").contentEditable = false;
+            document.getElementById("eventModal").style.display = "none";
+        }
+        // Spring's reason for a refused call: its message or error text, or a plain line for a 401
+        async function describeFailure(response) {
+            if (response.status === 401) return "Your session has ended. Sign in again and retry.";
+            const text = await response.text().catch(() => "");
+            try {
+                const body = JSON.parse(text);
+                return body.message || body.error || `${response.status} ${response.statusText}`;
+            } catch (_) {
+                return text || `${response.status} ${response.statusText}`;
+            }
+        }
         function filterEventsByClass(className) {
             if (!className) return allEvents; // If no filter is applied, return all events
             return allEvents.filter(event => event.period === className);
         }
+        // YYYY-MM-DD of a date or time in the viewer's own time zone (toISOString would give the UTC day, a day off
+        // for anyone east of Greenwich)
         function formatDate(dateString) {
             const date = new Date(dateString);
-            return date.toISOString().split("T")[0];
+            const pad = (n) => String(n).padStart(2, "0");
+            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+        }
+        // An assignment's due date as YYYY-MM-DD. Spring keeps it as text, MM/DD/YYYY from its own screens; an ISO date also works.
+        function parseDueDate(text) {
+            const value = String(text || "").trim();
+            const pad = (n) => String(n).padStart(2, "0");
+            let m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
+            if (m) return `${m[3]}-${pad(m[1])}-${pad(m[2])}`;
+            m = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+            return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
         }
         document.getElementById("closeModal").onclick = function () {
             document.getElementById('editDateDisplay').style.display = 'block';
@@ -269,15 +258,12 @@ active_tab: calendar
             const updatedTitle = document.getElementById("editTitle").innerHTML.trim();
             const updatedDescription = document.getElementById("editDescription").innerHTML;
             const updatedDate = document.getElementById("editDate").value;
-            document.getElementById("saveButton").style.display = "none";
-            document.getElementById('editDateDisplay').style.display = 'block';
-            document.getElementById('editDate').style.display = 'none';
-            document.getElementById('editDateDisplay').textContent = formatDisplayDate(new Date(updatedDate));
-            document.getElementById("editDescription").contentEditable = false;
             if (!updatedTitle || !updatedDescription || !updatedDate) {
                 alert("Title, Description, and Date cannot be empty!");
                 return;
             }
+            // Spring answers a write from a visitor who is not signed in with 401, so every write carries the sign-in
+            // cookie (fetchOptions) like the reads do, and a refusal is shown instead of being passed off as saved.
             if (isAddingNewEvent) {
                 const newEventPayload = {
                     title: updatedTitle,
@@ -286,64 +272,45 @@ active_tab: calendar
                     period: currentFilter, // Event class (CSA, CSP, CSSE)
                 };
                 fetch(`${javaURI}/api/calendar/add_event`, {
+                    ...fetchOptions,
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(newEventPayload),
                 })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`Failed to add new event: ${response.status} ${response.statusText}`);
-                    }
-                    return response.json(); // Parse the response JSON if needed
+                .then(async response => {
+                    if (!response.ok) throw new Error(await describeFailure(response));
+                    return response.json();
                 })
-                .then(newEvent => {
-                    calendar.addEvent({
-                        id: newEvent.id,
-                        title: newEvent.title,
-                        start: newEvent.date,
-                        description: newEvent.description,
-                        color: newEvent.color || "#808080",
-                    });
-                    document.getElementById("eventModal").style.display = "none";
+                .then(() => {
+                    closeEventModal();
+                    handleRequest(); // read the events back, so the calendar shows what was saved
                 })
                 .catch(error => {
-                    console.warn("Error adding event to Slack:", error);
-                    alert("This event has been added to the calendar but could not be updated in Slack.");
-                    calendar.addEvent({
-                        title: updatedTitle,
-                        start: updatedDate,
-                        description: updatedDescription,
-                        color: "#808080"
-                    });
-                    document.getElementById("eventModal").style.display = "none";
+                    console.error("Error adding event:", error);
+                    alert(`The event could not be added: ${error.message}`);
                 });
             } else {
-                const payload = { newTitle: updatedTitle, description: updatedDescription, date: updatedDate };
+                // Spring refuses an edit that has no period, so send the event's own (or the one being viewed)
+                const period = currentEvent.extendedProps.period || currentFilter || "General";
+                const payload = { newTitle: updatedTitle, description: updatedDescription, date: updatedDate, period };
                 const id = currentEvent.id;
                 fetch(`${javaURI}/api/calendar/edit/${id}`, {
+                    ...fetchOptions,
                     method: "PUT",
-                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(payload),
                 })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`Failed to update event: ${response.status} ${response.statusText}`);
-                    }
+                .then(async response => {
+                    if (!response.ok) throw new Error(await describeFailure(response));
                     return response.text();
                 })
                 .then(() => {
                     currentEvent.setProp("title", updatedTitle);
                     currentEvent.setExtendedProp("description", updatedDescription);
                     currentEvent.setStart(updatedDate);
-                    document.getElementById("eventModal").style.display = "none";
+                    closeEventModal();
                 })
                 .catch(error => {
-                    console.warn("Error updating event in Slack:", error);
-                    alert("This event has been updated in the calendar but could not be updated in Slack.");
-                    currentEvent.setProp("title", updatedTitle);
-                    currentEvent.setExtendedProp("description", updatedDescription);
-                    currentEvent.setStart(updatedDate);
-                    document.getElementById("eventModal").style.display = "none";
+                    console.error("Error updating event:", error);
+                    alert(`The event could not be saved: ${error.message}`);
                 });
             }
         };
@@ -363,24 +330,20 @@ active_tab: calendar
             const confirmation = confirm(`Are you sure you want to delete "${currentEvent.title}"?`);
             if (!confirmation) return;
             fetch(`${javaURI}/api/calendar/delete/${id}`, {
-                method: "DELETE",
-                headers: { "Content-Type": "application/json" }
+                ...fetchOptions,
+                method: "DELETE"
             })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`Failed to delete event: ${response.status} ${response.statusText}`);
-                }
+            .then(async response => {
+                if (!response.ok) throw new Error(await describeFailure(response));
                 return response.text();
             })
             .then(() => {
                 currentEvent.remove();
-                document.getElementById("eventModal").style.display = "none";
+                closeEventModal();
             })
             .catch(error => {
                 console.error("Error deleting event:", error);
-                alert("This event has been removed from the calendar but could not be deleted from Slack.");
-                currentEvent.remove();
-                document.getElementById("eventModal").style.display = "none";
+                alert(`The event could not be deleted: ${error.message}`);
             });
         };
         handleRequest();

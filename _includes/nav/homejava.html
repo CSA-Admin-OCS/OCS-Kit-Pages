@@ -31,7 +31,7 @@
                     loginLink.style.display = 'none';
 
                     // Display Toolkits"
-                    {% if site.data.kit_features contains 'calendar' %}calendarLink.innerHTML = `<a href="{{site.baseurl}}/student/calendar">Calendar</a>`;{% endif %}
+                    {% if site.data.kit_features contains 'calendar' %}calendarLink.innerHTML = `<a href="{{site.baseurl}}/calendar/" data-feature="calendar">Calendar</a>`;{% endif %}
                     profileLink.innerHTML = `<a href="{{site.baseurl}}/profile">Profile</a>`;
                     {% if site.data.kit_features contains 'assignments' %}studentToolkitLink.innerHTML = `<a href="{{site.baseurl}}/student">Student Toolkit</a>`;{% endif %}
                     // Check for teacher role to display "Teacher Toolkit"

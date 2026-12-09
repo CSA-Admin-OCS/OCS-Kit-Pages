@@ -10,6 +10,7 @@ search_exclude: true
 <section class="business-site">
   <h1>Edit public site</h1>
   <a href="{{ '/business-site/' | relative_url }}">View public site</a>
+  <a href="{{ '/calendar/' | relative_url }}">Calendar</a>
   <p id="business-editor-status" role="status">Checking access…</p>
   <a id="business-editor-login" href="{{ '/login' | relative_url }}" hidden>Sign in</a>
   <form id="business-editor" hidden>
@@ -40,6 +41,7 @@ search_exclude: true
       <label>Show from <input data-field="publish" type="datetime-local" step="1"></label>
     </div>
     <label><input data-field="published" type="checkbox"> Publish this event</label>
+    <label><input data-field="shared" type="checkbox"> Show on the signed-in shared calendar</label>
     <div class="business-photos"></div>
     <button type="button" data-action="add-photo">Add photo</button>
     <button type="button" data-action="remove-event">Remove event</button>

@@ -12,9 +12,8 @@ function currentUser() {
     return session.currentUser();
 }
 
-export async function initRole(root) {
-    const user = await currentUser();
-    if (!user) return;
+/** Applies the signed-in view to one Education root: the home page, an inner page, or the site's navigation and footer. */
+function applyRole(root, user) {
     const base = (root.dataset.base || '').replace(/\/$/, '');
     const role = user.is_admin ? 'admin' : (user.is_teacher ? 'staff' : 'member');
     root.dataset.role = role;
@@ -38,4 +37,14 @@ export async function initRole(root) {
         const badge = card.querySelector('[data-you]');
         if (badge) badge.hidden = !mine;
     });
+}
+
+/** @param roots one Education root element, or several (the site's navigation and footer are separate elements): the
+ *  signed-in user is looked up once and applied to each. */
+export async function initRole(roots) {
+    const list = roots instanceof Element ? [roots] : Array.from(roots || []);
+    if (!list.length) return;
+    const user = await currentUser();
+    if (!user) return;
+    list.forEach((root) => applyRole(root, user));
 }

@@ -1,0 +1,108 @@
+// The Education look as the whole site's look. _includes/education/chrome-flags.html decides which pages wear it; the layouts
+// then add the navigation bar and the footer (education/site-nav.html, education/site-footer.html).
+//
+//   html[data-edu-site]   the page wears the look: the palette below
+//   .edu--site            the layout's bar and footer. The wrapper draws nothing, so the bar is fixed to the window and the
+//                         footer is part of the page's own flow
+//   body.edu-with-bar     the page is laid out under the fixed bar (layouts that offset themselves, such as the dashboards,
+//                         do not set it)
+//   --site-header-h       the room that pages which sit under a header leave for it (the lesson player, the dashboards'
+//                         sidebar): 80px under the OCS header, 72px under this bar
+//
+// Pages built from the OCS components read their colours from the tokens below (theme/user-preferences.scss). assets/js/user-
+// preferences.js sets the same values from its Education preset as soon as it runs, and recolours what only a script can reach
+// (Tailwind classes, the lesson player), so the first paint already has the final palette.
+
+// the same arithmetic as adjustColor() in assets/js/user-preferences.js, so CSS and script agree to the digit
+@function edu-shift($color, $amount) {
+  @return adjust-color($color, $red: $amount, $green: $amount, $blue: $amount);
+}
+
+html[data-edu-site] {
+  --site-header-h: 72px;
+  --pref-bg-color: #{$edu-bg};
+  --pref-text-color: #{$edu-ink};
+  --pref-font-family: #{$edu-font};
+  --pref-accent-color: #{$edu-accent};
+  --pref-selection-color: #{$edu-accent};
+  --background: #{$edu-bg};
+  --bg-0: #{$edu-bg};
+  --bg-1: #{edu-shift($edu-bg, 8)};
+  --bg-2: #{edu-shift($edu-bg, 16)};
+  --bg-3: #{edu-shift($edu-bg, 24)};
+  --text: #{$edu-ink};
+  --text-strong: #fff;
+  --white1: #{$edu-ink};
+  --theme: dark;                                        // Mermaid charts
+  --panel: #{edu-shift($edu-bg, 25)};
+  --panel-mid: #{edu-shift($edu-bg, 35)};
+  --ui-bg: #{edu-shift($edu-bg, 20)};
+  --ui-border: #{edu-shift($edu-bg, 45)};
+  --text-muted: #{edu-shift($edu-ink, -60)};
+
+  scroll-padding-top: 88px;                             // an anchor lands below the bar, not under it
+  background: $edu-bg;
+  body { margin: 0; background: $edu-bg; color: $edu-ink; font-family: $edu-font; }
+  body.edu-with-bar { padding-top: var(--site-header-h); }
+}
+
+.edu--site {
+  display: contents;
+
+  // the bar: fixed to the window, solid from the first pixel (the home page lets the hero show through until you scroll)
+  .edu-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100000; margin: 0;       // the OCS headers sit above everything too
+    border-bottom-color: $edu-line;
+    &::before { opacity: 1; background: rgba($edu-bg, 0.92); }
+  }
+
+  // the footer
+  .edu-footer { border-top: 1px solid $edu-line; }
+  .edu-pagenav { padding: 28px 0 0; background: $edu-bg-2; }
+  .edu-pagenav__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .edu-pagenav .edu-btn { padding: 10px 18px; font-size: 15px; }
+}
+
+// The microblog and inbox buttons (microblog.scss) sit 5rem down, below an 80px header. On a phone they move up to 1rem, which is
+// behind this bar, so they keep the same small gap under it instead.
+@media (max-width: 600px) {
+  html[data-edu-site] .micro-actions-wrapper { top: calc(var(--site-header-h) + 0.5rem); }
+}
+
+// documentation.scss leaks a green glow and green colour onto every h1 and h2 of the site. Under the Education look a heading is
+// plain ink. :where() leaves these rules at the rank of a bare element selector, so a component's own heading style still wins.
+:where(html[data-edu-site]) {
+  h1, h2 { color: var(--pref-text-color); }
+  h1 { text-shadow: none; }
+}
+
+// Selected tabs and filled buttons that the theme paints in the accent colour carry white text, as the Education buttons do.
+html[data-edu-site] {
+  .jv-nav-link.active, .tab-btn.active, .submission-tab.active, .ocs__btn.accent.fill { color: #fff !important; }
+}
+
+// The assignment submission widget (layouts/post.scss) is drawn as white cards for a light page. In the Education look it is
+// made of the palette's panels: the themed text on it is light, so a white card would hide it.
+html[data-edu-site] {
+  .assignment-submission { background: $edu-bg-2; border-color: $edu-line; }
+  .assignment-submission-icon, .file-upload-icon { color: #8fa0ff; }              // the accent, lightened to read on a dark panel
+  .submission-tab { background: rgba($edu-ink, 0.05); border-color: $edu-line; &:hover { background: rgba($edu-ink, 0.1); } }
+  .form-group {
+    input[type="text"], input[type="url"], select, textarea { background: rgba($edu-field, 0.55); border-color: rgba($edu-ink, 0.2); color: $edu-ink; }
+    input:focus, select:focus, textarea:focus { border-color: $edu-accent; }
+  }
+  .file-upload-area { background: transparent; border-color: rgba($edu-ink, 0.25); &:hover, &.dragover { border-color: $edu-accent; background: rgba($edu-accent, 0.1); } }
+  .file-item { background: rgba($edu-ink, 0.05); border-color: $edu-line; }
+  .remove-file:hover { background: rgba($edu-bad, 0.15); color: $edu-bad; }
+  .submit-btn { background: $edu-accent; color: #fff; &:hover { background: #6577f0; } &:disabled { background: rgba($edu-ink, 0.12); color: $edu-muted; } }
+  .submission-status {
+    &.success { background: rgba($edu-good, 0.12); border-color: rgba($edu-good, 0.6); color: $edu-good; }
+    &.error { background: rgba($edu-bad, 0.12); border-color: rgba($edu-bad, 0.6); color: $edu-bad; }
+    &.loading { background: rgba($edu-accent, 0.14); border-color: rgba($edu-accent, 0.7); color: #aab5ff; }
+  }
+  .self-assessment legend { color: $edu-ink; }                                        // legends are outside the theme's text rule
+  .self-assessment-hint { color: $edu-muted; }
+  .category-tags-link { background: rgba($edu-ink, 0.08); color: $edu-ink; &:hover { background: rgba($edu-ink, 0.14); } }
+  .post-content h2, .post-content h3 { border-bottom-color: $edu-line; }
+  .post-content + div, .post-content + section { border-top-color: $edu-line; }
+}

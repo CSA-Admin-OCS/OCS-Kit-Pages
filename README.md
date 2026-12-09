@@ -30,6 +30,7 @@ Then the `kit:` block, which holds everything school-specific:
 ```yaml
 kit:
   school_name: "Your School"
+  chrome: education      # education | ocs: the Education navigation, footer and palette on every page, or the original OCS header and footer
   schools: []            # profile-page school dropdown; or edit _data/kit_school.yml
   backend:
     flask: "https://flask.example.com"     # deployed Flask backend
@@ -40,6 +41,8 @@ kit:
   features: []            # [] = the preset; see "Choosing a kit"
   build: all              # all | kit; see "Build modes"
 ```
+
+`kit.chrome` is the look of the whole site. With `education` (the default) every page gets the Education bar and footer and the dark indigo palette (see `assets/js/education/README.md`); Vanilla and Business pages keep the look they bring. `ocs` keeps the original OCS header and footer.
 
 `assets/js/api/config.js` reads `kit.backend` at build time, so every page that imports `pythonURI` / `javaURI` uses your servers. Your backends must allow your Pages origin in their CORS settings.
 

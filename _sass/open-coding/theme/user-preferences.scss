@@ -22,6 +22,10 @@
   --navbar-muted: color-mix(in srgb, var(--pref-text-color) 62%, var(--pref-bg-color) 38%);
 }
 
+// Elements the blanket rules below leave alone: the Education navigation and footer (.edu) have a complete look of their own
+// (_sass/open-coding/education/). :where() has no specificity, so the rules keep the rank they had.
+$outside-edu: ":where(:not(.edu):not(.edu *))";
+
 /* Scope the user theme */
 .user-theme-active,
 .user-theme-active.dark {
@@ -139,11 +143,12 @@
     color: var(--pref-text-color) !important;
   }
 
-  /* Links/icons */
-  a, a:visited, a:hover,
+  /* Links/icons. Not inside .edu: the Education navigation and footer colour their own links. :where() keeps the
+     specificity of the rules as it was. */
+  a#{$outside-edu}, a:visited#{$outside-edu}, a:hover#{$outside-edu},
   .module-card a,
   .module-card svg,
-  header a,
+  header a#{$outside-edu},
   .site-header a,
   aside a,
   .sidebar a {
@@ -151,16 +156,20 @@
     fill: currentColor !important;
   }
 
-  /* Selected capstone navigation uses the page background for contrast. */
+  /* Selected capstone navigation, dashboard tab and submission tab use the page background for contrast. */
   .jv-nav-link.active,
+  .tab-btn.active,
+  .submission-tab.active,
   .ocs__btn.accent.fill {
     color: var(--pref-bg-color) !important;
     background-color: var(--pref-accent-color) !important;
     border-color: var(--pref-accent-color) !important;
   }
 
-  /* Force text color for readability */
-  p, span, div, li, td, th, label, h1, h2, h3, h4, h5, h6, small {
+  /* Force text color for readability (not inside .edu, which sets the muted and bright text of its own) */
+  p#{$outside-edu}, span#{$outside-edu}, div#{$outside-edu}, li#{$outside-edu}, td#{$outside-edu}, th#{$outside-edu},
+  label#{$outside-edu}, h1#{$outside-edu}, h2#{$outside-edu}, h3#{$outside-edu}, h4#{$outside-edu}, h5#{$outside-edu},
+  h6#{$outside-edu}, small#{$outside-edu} {
     color: var(--pref-text-color) !important;
   }
 

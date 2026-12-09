@@ -55,6 +55,10 @@
   imports _sass/open-coding/user-preferences.scss via open-coding/_main.scss.
 {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+{%- comment -%} The Education look (navigation bar, footer, palette). The Education pages that draw their own bar and footer load education-home.css, which holds the same rules. {%- endcomment -%}
+{%- if edu_site and edu_own == false %}
+<link rel="stylesheet" href="{{ '/assets/css/education-site.css' | relative_url }}">
+{%- endif %}
 <script src="{{ site.baseurl }}/assets/js/user-preferences.js"></script>
 <!-- Set up backend URIs globally (from _config.yml kit.backend) for non-module scripts -->
 <script>

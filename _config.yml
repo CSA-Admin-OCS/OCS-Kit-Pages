@@ -27,6 +27,10 @@ future: true
 # OCS-in-a-Kit settings: everything school-specific lives here.
 kit:
   school_name: "Your School"
+  # The look of the whole site. education (default): every page gets the Education navigation, footer and dark indigo
+  # palette (_sass/open-coding/education/_site.scss). ocs: the original OCS header and footer. Vanilla and Business pages
+  # keep their own look either way.
+  chrome: education
   schools: []            # optional list for profile dropdown (or use _data/kit_school.yml)
   backend:
     flask: "https://flask.example.com"

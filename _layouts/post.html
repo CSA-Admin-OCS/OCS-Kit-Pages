@@ -301,8 +301,12 @@ Check if this is a course lesson and determine which course context to use
    */
   function initLessonPlayer() {
     if (document.querySelector('.lesson-player')) {
+      // Run the player edge to edge, but leave the top padding alone: the
+      // Education bar is fixed and the stylesheet reserves its height there.
       document.body.style.margin = '0';
-      document.body.style.padding = '0';
+      document.body.style.paddingRight = '0';
+      document.body.style.paddingBottom = '0';
+      document.body.style.paddingLeft = '0';
     }
   }
 

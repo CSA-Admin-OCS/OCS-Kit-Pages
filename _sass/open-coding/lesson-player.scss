@@ -16,12 +16,14 @@ body:has(.lesson-player) {
   padding: 0 !important;
 }
 
+// --site-header-h is the room the page's header takes: 80px under the OCS header, 72px under the Education bar
+// (education/_site.scss sets it).
 .lesson-player {
   display: flex;
-  height: calc(100vh - 80px);
+  height: calc(100vh - var(--site-header-h, 80px));
   width: 100vw;
   position: fixed;
-  top: 80px;
+  top: var(--site-header-h, 80px);
   left: 0;
   z-index: 1000;
 }

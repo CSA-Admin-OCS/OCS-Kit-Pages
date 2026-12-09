@@ -27,6 +27,15 @@
   };
 
   const PRESETS = {
+    // The Education kit's look (_sass/open-coding/education/_tokens.scss): the palette every page of the site wears
+    // unless the site is built with kit.chrome: ocs.
+    Education: {
+      bg: '#0e0e17',
+      text: '#ededf3',
+      font: "Inter, Figtree, 'Helvetica Neue', system-ui, -apple-system, 'Segoe UI', sans-serif",
+      size: 15,
+      accent: '#5266eb',
+    },
     Midnight: {
       bg: '#0b1220',
       text: '#e6eef8',
@@ -197,6 +206,11 @@
       document.head.appendChild(style);
     }
     
+    // The Education navigation and footer (.edu) have a complete look of their own: the blanket rules below, which colour
+    // every div, shape every button and fill every input, must not reach into them. :where() adds no specificity, so the
+    // rules keep the rank they had among the others.
+    const x = ':where(:not(.edu):not(.edu *))';
+
     // Generate button border-radius based on style
     let btnRadius = '0.375rem'; // rounded (default)
     if (buttonStyle === 'square') btnRadius = '0';
@@ -223,11 +237,11 @@
       }
       
       /* Button border-radius based on style */
-      html.user-theme-active button,
-      html.user-theme-active .btn,
-      html.user-theme-active [class*="rounded"] button,
-      html.user-theme-active input[type="submit"],
-      html.user-theme-active input[type="button"] {
+      html.user-theme-active button${x},
+      html.user-theme-active .btn${x},
+      html.user-theme-active [class*="rounded"] button${x},
+      html.user-theme-active input[type="submit"]${x},
+      html.user-theme-active input[type="button"]${x} {
         border-radius: ${btnRadius} !important;
       }
       
@@ -293,9 +307,9 @@
         background-color: ${panel} !important;
       }
       
-      html.user-theme-active input,
-      html.user-theme-active select,
-      html.user-theme-active textarea {
+      html.user-theme-active input${x},
+      html.user-theme-active select${x},
+      html.user-theme-active textarea${x} {
         background-color: ${panel} !important;
         color: ${text} !important;
         border-color: ${uiBorder} !important;
@@ -350,23 +364,23 @@
       }
       
       /* All headings and paragraphs */
-      html.user-theme-active h1,
-      html.user-theme-active h2,
-      html.user-theme-active h3,
-      html.user-theme-active h4,
-      html.user-theme-active h5,
-      html.user-theme-active h6,
-      html.user-theme-active p,
-      html.user-theme-active li,
-      html.user-theme-active span,
-      html.user-theme-active div {
+      html.user-theme-active h1${x},
+      html.user-theme-active h2${x},
+      html.user-theme-active h3${x},
+      html.user-theme-active h4${x},
+      html.user-theme-active h5${x},
+      html.user-theme-active h6${x},
+      html.user-theme-active p${x},
+      html.user-theme-active li${x},
+      html.user-theme-active span${x},
+      html.user-theme-active div${x} {
         color: ${text} !important;
       }
       
       /* Except for buttons and special elements */
-      html.user-theme-active button,
-      html.user-theme-active .btn,
-      html.user-theme-active a.btn {
+      html.user-theme-active button${x},
+      html.user-theme-active .btn${x},
+      html.user-theme-active a.btn${x} {
         color: inherit !important;
       }
     `;
@@ -600,18 +614,42 @@
     }
   }
 
+  /**
+   * The preferences a page applies. A page in the Education look (<html data-edu-site>, set by the layout) always has its
+   * palette and font: a theme saved earlier, or picked on the Preferences page, still brings what is not a colour (language,
+   * text size, button shape, text-to-speech) but no longer recolours the page, so the look is the same on every page.
+   */
+  function effectivePreferences(saved) {
+    if (!document.documentElement.hasAttribute('data-edu-site')) return saved;
+    const edu = PRESETS.Education;
+    return Object.assign({}, saved || {}, {
+      bg: edu.bg,
+      text: edu.text,
+      font: edu.font,
+      accent: edu.accent,
+      selectionColor: edu.accent,
+      size: (saved && saved.size) || edu.size,
+    });
+  }
+
   function init() {
     if (typeof window === 'undefined') return;
-    const prefs = loadStoredPreferences();
+    const prefs = effectivePreferences(loadStoredPreferences());
     if (prefs) {
       applyPreferences(prefs);
     }
   }
 
-  // Expose helpers for dashboard.html to reuse
+  // Expose helpers for dashboard.html to reuse. The Preferences page applies a theme through these two, so they go through
+  // effectivePreferences() as well: on a page in the Education look the palette stays, whatever is picked or reset there.
   window.SitePreferences = {
-    applyPreferences,
-    resetPreferences,
+    applyPreferences: (prefs) => applyPreferences(effectivePreferences(prefs)),
+    resetPreferences: () => {
+      resetPreferences();
+      if (document.documentElement.hasAttribute('data-edu-site')) {
+        applyPreferences(effectivePreferences(null));
+      }
+    },
     applyLanguage,
     PRESETS,
     LANGUAGES,

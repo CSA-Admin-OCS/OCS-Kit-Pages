@@ -1,0 +1,24 @@
+{%- comment -%}
+  Decides how the page being rendered looks. Include it where a layout opens the <html> tag. Sets:
+    edu_site  true: the page wears the Education look (dark indigo palette, the Education navigation and footer;
+              _sass/open-coding/education/_site.scss)
+    edu_own   true: the page opens with education/page-head.html or education-home.html, so it already draws its own
+              Education navigation and footer and the layout must not add a second pair
+    edu_game  true: the page is a game that fills the window (it holds the #gameContainer block the game engine sizes its
+              canvas to). The engine subtracts the height of the page's <footer> from that canvas, so these pages get the
+              bar and no footer
+  Pages that bring a look of their own keep it: Vanilla pages and Business pages mark themselves with data-vanilla-home
+  and data-brand-home (vanilla/boot.html, business-page-head.html), and the Business home is the #home-business block
+  (business-home.html; its script sets data-brand-home only once it runs). kit.chrome: ocs in _config.yml, or chrome: ocs
+  in a page's front matter, keeps the original OCS header and footer.
+{%- endcomment -%}
+{%- assign edu_site = false -%}
+{%- assign edu_own = false -%}
+{%- assign edu_game = false -%}
+{%- if site.kit.chrome != "ocs" and page.chrome != "ocs" -%}
+{%- unless content contains "data-vanilla-home" or content contains "data-brand-home" or content contains 'id="home-business"' -%}
+{%- assign edu_site = true -%}
+{%- if content contains "data-edu-home" -%}{%- assign edu_own = true -%}{%- endif -%}
+{%- if content contains 'id="gameContainer"' or content contains "id='gameContainer'" -%}{%- assign edu_game = true -%}{%- endif -%}
+{%- endunless -%}
+{%- endif -%}

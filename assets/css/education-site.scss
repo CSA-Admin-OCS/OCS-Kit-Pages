@@ -1,0 +1,10 @@
+---
+---
+// Entry point for the Education look on the rest of the site: the navigation bar, the footer and the dark indigo palette that
+// every page gets from its layout (_includes/education/chrome-flags.html, site-nav.html, site-footer.html). The Education home
+// page and its inner pages load education-home.css instead, which carries these rules too.
+@import "open-coding/education/tokens";
+@import "open-coding/education/base";
+@import "open-coding/education/nav";
+@import "open-coding/education/footer";
+@import "open-coding/education/site";

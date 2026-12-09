@@ -1,0 +1,10 @@
+{%- comment -%}
+  The Education navigation as the whole site's navigation: the bar of the Education home page (education/navbar.html), fixed at
+  the top of every page that does not bring its own (see education/chrome-flags.html). Behaviour: assets/js/education/site.js.
+  Styles: _sass/open-coding/education/_site.scss (.edu--site).
+{%- endcomment -%}
+<div class="edu edu--site" data-edu-site-nav data-base="{{ site.baseurl }}">
+{%- include education/icons.html -%}
+{%- include education/navbar.html -%}
+</div>
+<script type="module" src="{{ '/assets/js/education/site.js' | relative_url }}"></script>

@@ -1,11 +1,18 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+{%- comment -%} Which look the page wears (the Education look unless it brings its own): sets edu_site and edu_own, used below and in head-custom.html {%- endcomment -%}
+{%- include education/chrome-flags.html -%}
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}"{% if edu_site %} data-edu-site{% endif %}>
 
 
     {%- include head.html -%}
 
-    <body>
-        {%- include themes/minima/header.html -%}
+    <body{% if edu_site and edu_own == false %} class="edu-with-bar"{% endif %}>
+        {%- comment -%} The Education navigation replaces the OCS header, except on pages that draw their own Education navigation {%- endcomment -%}
+        {%- if edu_site -%}
+            {%- unless edu_own -%}{%- include education/site-nav.html -%}{%- endunless -%}
+        {%- else -%}
+            {%- include themes/minima/header.html -%}
+        {%- endif -%}
 
         {%- comment -%} Social widgets stay inert in a <template> until kit-features.js confirms social is on {%- endcomment -%}
         {%- assign kit_social = true -%}
@@ -35,7 +42,11 @@
             </div>
         </main>
 
-        {%- include themes/minima/footer.html -%}
+        {%- if edu_site -%}
+            {%- unless edu_own or edu_game -%}{%- include education/site-footer.html -%}{%- endunless -%}
+        {%- else -%}
+            {%- include themes/minima/footer.html -%}
+        {%- endif -%}
 
         {%- include mermaid.html -%}
 

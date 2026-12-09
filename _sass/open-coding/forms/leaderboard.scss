@@ -24,13 +24,13 @@
  */
 .leaderboard-embedded {
   position: absolute;
-  top: 80px;
+  top: var(--site-header-h, 80px);
   right: 20px;
 }
 
 .leaderboard-fixed {
   position: fixed;
-  top: 80px;
+  top: var(--site-header-h, 80px);
   right: 20px;
 }
 

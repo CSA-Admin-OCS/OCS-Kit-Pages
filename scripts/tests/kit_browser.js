@@ -30,6 +30,8 @@ const server = http.createServer((req, res) => {
 
 const COMMENTS_PAGE = process.env.COMMENTS_PAGE || '/javascript/json/lesson';
 const FEATURE_PAGE = '/lessons/';
+// The Lessons link of the site's navigation: the Education bar's top-level link, or the OCS header's when the site is built with kit.chrome: ocs.
+const LESSONS_LINK = 'a.edu-menu__btn[data-feature="lessons"], a.page-link[data-feature="lessons"]';
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 let browser;
@@ -334,7 +336,7 @@ test('backends unreachable: the page stays (fail open) and menus follow the sele
     const { ctx, page } = await open(`${FEATURE_PAGE}?mock=1&mockdown=1`);
     assert.strictEqual(await page.locator('#ocs-kit-gate').count(), 0);
     assert(await page.locator('main.page-content').isVisible());
-    assert(await page.locator('a.page-link[data-feature="lessons"]').first().isVisible());
+    assert(await page.locator(LESSONS_LINK).first().isVisible());
     await ctx.close();
 });
 
@@ -346,11 +348,11 @@ test('only Flask answers: its state is used', async () => {
 
 test('header link follows the runtime state', async () => {
     const off = await open('/?mock=1&mockoff=lessons');
-    assert(!(await off.page.locator('a.page-link[data-feature="lessons"]').first().isVisible()));
+    assert(!(await off.page.locator(LESSONS_LINK).first().isVisible()));
     assert(!(await off.page.locator('h2', { hasText: 'Lessons and Guides' }).isVisible()), 'empty home section left behind');
     await off.ctx.close();
     const on = await open('/?mock=1');
-    assert(await on.page.locator('a.page-link[data-feature="lessons"]').first().isVisible());
+    assert(await on.page.locator(LESSONS_LINK).first().isVisible());
     assert(await on.page.locator('h2', { hasText: 'Lessons and Guides' }).isVisible());
     await on.ctx.close();
 });

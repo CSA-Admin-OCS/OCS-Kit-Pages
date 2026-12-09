@@ -23,8 +23,6 @@
           <template data-kit-load="social">{% include feedback_foundation.html %}</template>
         {% endif %}
 
-        {% include chatbot_gate.html %}
-
         {% if page.admin %}
           {% include admin_foundation.html %}
         {% endif %}
@@ -40,5 +38,8 @@
         {%- include themes/minima/footer.html -%}
 
         {%- include mermaid.html -%}
+
+        {%- comment -%} Last in the body, so the helper's button sits above the full-screen lesson player (same z-index, later in the page wins). {%- endcomment -%}
+        {% include chatbot_gate.html %}
     </body>
 </html>

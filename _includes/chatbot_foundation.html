@@ -1,18 +1,23 @@
 <!-- Floating AI helper: a small button at the bottom left that opens a chat panel. It asks Flask's AI proxy (see assets/api/ai.js),
-     so it works with a Gemini or a Groq key on the backend. Loaded from a <template data-kit-load="ai-chatbot"> in base.html. -->
-<button id="ai-chat-fab" class="ai-chat-fab" type="button" aria-label="Open the AI helper" aria-expanded="false" aria-controls="ai-chat-panel">💬</button>
+     so it works with a Gemini or a Groq key on the backend. Loaded from a <template data-kit-load="ai-chatbot"> (see chatbot_gate.html).
+     It links its own stylesheet, so it is styled the same on pages that do not load style.css. -->
+<link rel="stylesheet" href="{{ '/assets/css/ai-helper.css' | relative_url }}">
+<button id="ai-chat-fab" class="ai-chat-fab" type="button" aria-label="Open the AI helper" aria-expanded="false" aria-controls="ai-chat-panel"><svg class="ai-chat-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 20.5 9 6.5l3.4 6.2 3.2-4.6 6.9 12.4Z"/></svg></button>
 <section id="ai-chat-panel" class="ai-chat-panel" role="dialog" aria-label="AI helper" hidden>
   <header class="ai-chat-head">
-    <strong>AI helper</strong>
-    <span>
+    <span class="ai-chat-title">
+      <svg class="ai-chat-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 20.5 9 6.5l3.4 6.2 3.2-4.6 6.9 12.4Z"/></svg>
+      <strong>AI helper</strong>
+    </span>
+    <span class="ai-chat-actions">
       <button type="button" id="ai-chat-clear" class="ai-chat-link">Clear</button>
-      <button type="button" id="ai-chat-close" class="ai-chat-link" aria-label="Close the AI helper">✕</button>
+      <button type="button" id="ai-chat-close" class="ai-chat-link" aria-label="Close the AI helper">&#10005;</button>
     </span>
   </header>
   <div id="ai-chat-log" class="ai-chat-log" aria-live="polite"></div>
   <p id="ai-chat-note" class="ai-chat-note" hidden></p>
   <form id="ai-chat-form" class="ai-chat-form">
-    <textarea id="ai-chat-input" rows="1" maxlength="1000" placeholder="Ask a question…" aria-label="Your question"></textarea>
+    <textarea id="ai-chat-input" rows="1" maxlength="1000" placeholder="Ask a question&hellip;" aria-label="Your question"></textarea>
     <button type="submit" id="ai-chat-send">Send</button>
   </form>
   <p class="ai-chat-foot">AI can be wrong. What you type is sent to an AI service.</p>
@@ -109,7 +114,7 @@
     busy = true; send.disabled = true; say('');
     input.value = '';
     bubble('me', question);
-    const waiting = bubble('bot', 'Thinking…');
+    const waiting = bubble('bot', 'Thinking\u2026');
     waiting.classList.add('is-waiting');
     const result = await askAI({ system: SYSTEM, history: history.slice(-MAX_TURNS * 2), question });
     waiting.remove();

@@ -1,0 +1,5 @@
+---
+---
+// Entry point: compiles the SASS partial below to /assets/css/ai-helper.css. The floating AI helper links this file itself
+// (_includes/chatbot_foundation.html), so it looks the same on pages that bring their own stylesheet (404, score predictor, exercise graphs).
+@import "open-coding/ai-chatbot";

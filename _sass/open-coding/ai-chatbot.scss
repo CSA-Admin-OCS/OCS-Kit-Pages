@@ -1,7 +1,7 @@
 // The floating AI helper (_includes/chatbot_foundation.html): a round button at the bottom left and a chat panel above it.
-// Look: a dusk mountain scene behind frosted-glass bubbles. The scene is assets/images/ai-helper/night-mountains.svg (swap that
-// file to change it). This partial is compiled on its own by assets/css/ai-helper.scss, so the image path below is relative to
-// assets/css/ai-helper.css.
+// Look: a dusk mountain scene behind frosted-glass bubbles. The scene is assets/images/ai-helper/night-mountains.svg and the robot
+// on the button and in the panel header is assets/images/ai-helper/robot.svg (swap either file to change it). This partial is
+// compiled on its own by assets/css/ai-helper.scss, so the image paths below are relative to assets/css/ai-helper.css.
 $ai-ink: #f5f2ff;                       // main text
 $ai-soft: #cfc6f5;                      // lavender: links, hints, placeholder text
 $ai-line: rgba(196, 181, 253, 0.38);    // thin lavender outlines
@@ -37,7 +37,7 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 
-  .ai-chat-icon { width: 24px; height: 24px; }
+  .ai-chat-icon { width: 32px; height: 32px; }
 
   &:hover {
     transform: translateY(-2px) scale(1.04);
@@ -47,9 +47,12 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   &[aria-expanded="true"] { box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.38), 0 6px 20px rgba(20, 12, 70, 0.55); }
 }
 
+// The robot is a picture (assets/images/ai-helper/robot.svg) with its own pink-to-cyan colours, so it is a background, not a coloured shape.
+// The path is relative to the compiled /assets/css/ai-helper.css.
 .ai-chat-icon {
   flex: none;
-  fill: currentColor;
+  display: block;
+  background: url("../images/ai-helper/robot.svg") center / contain no-repeat;
 }
 
 .ai-chat-panel {
@@ -113,7 +116,7 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   letter-spacing: 0.01em;
 
   strong { font-weight: 700; }
-  .ai-chat-icon { width: 1.4rem; height: 1.4rem; }
+  .ai-chat-icon { width: 1.6rem; height: 1.6rem; }
 }
 
 .ai-chat-actions {

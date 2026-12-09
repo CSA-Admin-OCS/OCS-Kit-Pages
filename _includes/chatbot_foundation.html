@@ -2,11 +2,11 @@
      so it works with a Gemini or a Groq key on the backend. Loaded from a <template data-kit-load="ai-chatbot"> (see chatbot_gate.html).
      It links its own stylesheet, so it is styled the same on pages that do not load style.css. -->
 <link rel="stylesheet" href="{{ '/assets/css/ai-helper.css' | relative_url }}">
-<button id="ai-chat-fab" class="ai-chat-fab" type="button" aria-label="Open the AI helper" aria-expanded="false" aria-controls="ai-chat-panel"><svg class="ai-chat-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 20.5 9 6.5l3.4 6.2 3.2-4.6 6.9 12.4Z"/></svg></button>
+<button id="ai-chat-fab" class="ai-chat-fab" type="button" aria-label="Open the AI helper" aria-expanded="false" aria-controls="ai-chat-panel"><span class="ai-chat-icon" aria-hidden="true"></span></button>
 <section id="ai-chat-panel" class="ai-chat-panel" role="dialog" aria-label="AI helper" hidden>
   <header class="ai-chat-head">
     <span class="ai-chat-title">
-      <svg class="ai-chat-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 20.5 9 6.5l3.4 6.2 3.2-4.6 6.9 12.4Z"/></svg>
+      <span class="ai-chat-icon" aria-hidden="true"></span>
       <strong>AI helper</strong>
     </span>
     <span class="ai-chat-actions">

@@ -5,9 +5,10 @@ import { pythonURI, fetchOptions } from '../js/api/config.js';
  * and Groq (POST /api/groq/chat). Gemini is tried first; when the backend says it has no Gemini key the question goes
  * to Groq instead, and the page remembers which one works so later questions go straight there.
  *
- * askAI({ system, history, question }) -> { ok: true, text } or { ok: false, reason, status }
+ * askAI({ system, history, question }) -> { ok: true, text } or { ok: false, reason, status, detail }
  *   history: [{ role: 'user' | 'assistant', content }] (the last few turns), question: the new message
  *   reason: 'signin' (401 from Flask), 'badkey' (the AI service refused the backend's key), 'forbidden' (403), 'unconfigured' (no key for either provider), 'busy' (429/503), 'failed'
+ *   detail: a short, key-free copy of what the backend said, so a failure can be explained instead of guessed at
  */
 export const GROQ_MODEL = 'openai/gpt-oss-120b';
 
@@ -38,10 +39,15 @@ async function post(path, body) {
 const notConfigured = (data) => /not configured/i.test((data && (data.message || data.error)) || '');
 // Flask passes the AI service's own refusal through ('Groq API error: 401'); that is a bad key, not a signed-out person
 const badKey = (data) => /(Groq|Gemini) API error: 40[13]/i.test((data && (data.error || data.message)) || '');
+const detail = (status, data) => {
+    if (status === 0) return 'could not reach the backend';
+    const raw = data && (data.error || data.message);
+    return (typeof raw === 'string' ? raw : '').replace(/\s+/g, ' ').replace(/[A-Za-z0-9_-]{24,}/g, '...').trim().slice(0, 200);
+};
 const failure = (status, data) => {
-    if (badKey(data)) return { ok: false, reason: 'badkey', status };
+    if (badKey(data)) return { ok: false, reason: 'badkey', status, detail: detail(status, data) };
     const reason = status === 401 ? 'signin' : status === 403 ? 'forbidden' : (status === 429 || status === 503) ? 'busy' : 'failed';
-    return { ok: false, reason, status };
+    return { ok: false, reason, status, detail: detail(status, data) };
 };
 
 async function viaGemini(system, history, question) {

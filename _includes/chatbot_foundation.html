@@ -70,7 +70,11 @@
     log.scrollTop = log.scrollHeight;
     return b;
   }
-  function say(message) { note.hidden = !message; note.textContent = message || ''; }
+  function say(message, detail) {
+    note.hidden = !message;
+    note.textContent = message || '';
+    if (message && detail) { const d = document.createElement('span'); d.className = 'ai-chat-detail'; d.textContent = detail; note.append(d); }
+  }
   function draw() {
     log.replaceChildren();
     bubble('bot', 'Hi! Ask me anything about what you are learning.');
@@ -122,7 +126,9 @@
       history.push({ role: 'user', content: question }, { role: 'assistant', content: result.text });
       save(); bubble('bot', result.text);
     } else {
-      say(messages[result.reason] || messages.failed);
+      // When the backend failed in a way nobody planned for, show what it said (no keys, trimmed) so the cause is not a guess
+      const info = result.reason === 'failed' ? [result.status ? `Error ${result.status}` : '', result.detail].filter(Boolean).join(': ') : '';
+      say(messages[result.reason] || messages.failed, info);
     }
     busy = false; send.disabled = !me;
   });

@@ -51,7 +51,8 @@ form.addEventListener('submit', async (event) => {
     } else if (result.reason === 'forbidden') {
         say('Your account cannot use the assistant.');
     } else {
-        say('The assistant could not answer just now. Please try again in a moment.');
+        const info = [result.status ? `Error ${result.status}` : '', result.detail].filter(Boolean).join(': ');
+        say('The assistant could not answer just now. Please try again in a moment.' + (info ? ` (${info})` : ''));
     }
 });
 input.addEventListener('keydown', (event) => {

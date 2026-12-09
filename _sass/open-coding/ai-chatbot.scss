@@ -209,6 +209,14 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   &[hidden] { display: none; }
 }
 
+.ai-chat-detail {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
 .ai-chat-form {
   margin: 0;
   display: flex;

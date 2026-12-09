@@ -79,6 +79,7 @@
   const messages = {
     signin: 'Sign in to use the AI helper.',
     forbidden: 'Your account cannot use the AI helper.',
+    badkey: 'The AI service refused the backend\'s key. An Admin needs to check the AI key.',
     unconfigured: 'The AI helper is not set up yet. An Admin needs to add an AI key to the backend.',
     busy: 'The AI helper is busy right now. Please try again in a moment.',
     failed: 'The AI helper could not answer just now. Please try again in a moment.'
@@ -106,7 +107,6 @@
       history.push({ role: 'user', content: question }, { role: 'assistant', content: result.text });
       save(); bubble('bot', result.text);
     } else {
-      if (result.reason === 'signin') { me = null; send.disabled = true; }
       say(messages[result.reason] || messages.failed);
     }
     busy = false; send.disabled = !me;

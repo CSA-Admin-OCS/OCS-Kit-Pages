@@ -47,6 +47,8 @@ form.addEventListener('submit', async (event) => {
         say('Sign in to use the assistant.', true);
     } else if (result.reason === 'unconfigured') {
         say('The assistant is not set up yet. An Admin needs to add an AI key to the backend.');
+    } else if (result.reason === 'badkey') {
+        say('The AI service refused the backend\'s key. An Admin needs to check the AI key.');
     } else if (result.reason === 'forbidden') {
         say('Your account cannot use the assistant.');
     } else {

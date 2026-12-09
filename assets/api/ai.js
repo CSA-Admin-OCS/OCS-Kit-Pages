@@ -7,7 +7,7 @@ import { pythonURI, fetchOptions } from '../js/api/config.js';
  *
  * askAI({ system, history, question }) -> { ok: true, text } or { ok: false, reason, status }
  *   history: [{ role: 'user' | 'assistant', content }] (the last few turns), question: the new message
- *   reason: 'signin' (401), 'forbidden' (403), 'unconfigured' (no key for either provider), 'busy' (429/503), 'failed'
+ *   reason: 'signin' (401 from Flask), 'badkey' (the AI service refused the backend's key), 'forbidden' (403), 'unconfigured' (no key for either provider), 'busy' (429/503), 'failed'
  */
 export const GROQ_MODEL = 'openai/gpt-oss-120b';
 let provider = null; // 'gemini' | 'groq' once one has answered or the other has said it is not configured
@@ -25,7 +25,10 @@ async function post(path, body) {
 }
 
 const notConfigured = (data) => /not configured/i.test((data && (data.message || data.error)) || '');
+// Flask passes the AI service's own refusal through ('Groq API error: 401'); that is a bad key, not a signed-out person
+const badKey = (data) => /(Groq|Gemini) API error: 40[13]/i.test((data && (data.error || data.message)) || '');
 const failure = (status, data) => {
+    if (badKey(data)) return { ok: false, reason: 'badkey', status };
     const reason = status === 401 ? 'signin' : status === 403 ? 'forbidden' : (status === 429 || status === 503) ? 'busy' : 'failed';
     return { ok: false, reason, status };
 };

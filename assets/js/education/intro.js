@@ -264,7 +264,8 @@ function tourLink(root) {
     const target = root.querySelector('[data-scene]');
     root.querySelectorAll('a[href="#tour"]').forEach((link) => {
         link.addEventListener('click', (event) => {
-            if (!target) return;
+            // role.js turns this link into Sign out once someone is signed in; then the click must follow its new address
+            if (!target || link.getAttribute('href') !== '#tour') return;
             event.preventDefault();
             scrollToY(target.getBoundingClientRect().top + window.scrollY);
         });

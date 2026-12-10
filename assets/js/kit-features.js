@@ -87,7 +87,7 @@
   var realFetch = window.fetch ? window.fetch.bind(window) : null;   // the runtime's own calls skip the guard
 
   // Hidden-state styling lives here so it works on every layout, before first paint.
-  var pageParts = 'body>:not(.site-header):not(.site-footer):not(.edu--site):not(#ocs-kit-gate):not(script):not(style)';   // .edu--site: the Education bar and footer stay
+  var pageParts = 'body>:not(.site-header):not(.site-footer):not(.edu--site):not([data-look-chrome]):not(#ocs-kit-gate):not(script):not(style)';   // .edu--site and [data-look-chrome]: the bar and footer of the site's look stay
   addStyle('[data-kit-off]{display:none!important}' +
     '[data-feature-off][hidden]{display:none!important}' +
     '[data-feature-admin]:not([data-kit-admin]){display:none!important}' +
@@ -236,7 +236,8 @@
         '<div class="ocs-kit-gate-links" id="ocs-kit-gate-links"></div>';
       gate.querySelector('p').textContent = (info.name || 'This feature') +
         ' is turned off on this site, so this page is not available. Ask your site\'s Admin if you need it.';
-      var header = document.querySelector('body > .site-header, body > [data-edu-site-nav]');   // the page's bar: OCS header or Education navigation
+      var bars = document.querySelectorAll('body > .site-header, body > [data-look-nav]');   // the page's bar: OCS header or the bars of the look
+      var header = bars.length ? bars[bars.length - 1] : null;
       document.body.insertBefore(gate, header ? header.nextSibling : document.body.firstChild);
       if (originalTitle === null) originalTitle = document.title;
       document.title = 'This feature is turned off';

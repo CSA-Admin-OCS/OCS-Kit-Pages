@@ -1,0 +1,27 @@
+{%- comment -%}
+  The Business navigation as the site's navigation when the active kit is Business: the pearl bar of the Business pages
+  (the same links), fixed at the top. The brand and who is signed in are filled in by assets/js/look/site.js.
+  Styles: _sass/open-coding/look/_business.scss.
+{%- endcomment -%}
+<header class="look-biz" data-look-biz>
+<div class="look-biz__bar">
+<a class="look-biz__brand" href="{{ site.baseurl }}/business/">
+<img class="look-biz__logo" data-brand="logo" alt="" hidden>
+<span data-brand-placeholder="logo" class="look-biz__mark" aria-hidden="true"></span>
+<span class="look-biz__name" data-brand="name">Your Organization</span>
+</a>
+<nav class="look-biz__links" aria-label="Business">
+<a href="{{ site.baseurl }}/business/">Home</a>
+<a href="{{ site.baseurl }}/business/events/" data-feature="calendar">Events</a>
+<a href="{{ site.baseurl }}/business/analytics/" data-feature="analytics">Analytics</a>
+<a href="{{ site.baseurl }}/business/assistant/" data-feature="ai-chatbot">Assistant</a>
+<a href="{{ site.baseurl }}/business/posts/" data-feature="social">Posts</a>
+<a href="{{ site.baseurl }}/business/resume/" data-feature="resume">Resumes</a>
+<a href="{{ site.baseurl }}/business/profile/">Profile</a>
+</nav>
+<div class="look-biz__actions">
+<a class="look-biz__textlink" href="{{ site.baseurl }}/business/login/" data-biz-signin>Sign in</a>
+<a class="look-biz__pill" href="{{ site.baseurl }}/business/login/#signup" data-biz-action>Get started</a>
+</div>
+</div>
+</header>

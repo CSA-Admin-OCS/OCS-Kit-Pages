@@ -1,0 +1,154 @@
+// The look of the site's active kit on every page that does not bring its own: the palette, as the tokens the OCS components
+// read (theme/user-preferences.scss). _includes/look/flags.html decides which pages wear a look, _includes/look/boot.html puts
+// the kit and the mode on <html> before first paint:
+//
+//   html[data-look="education | business | vanilla"]   the kit the site runs
+//   html[data-look-mode="light | dark"]                 Education: its switch; Vanilla: paper or espresso; Business: light
+//   body.look-with-bar                                  the page is laid out under the fixed bar (layouts that offset
+//                                                       themselves, such as the dashboards, do not set it)
+//   --site-header-h                                     the room that pages which sit under a header leave for it (the lesson
+//                                                       player, the dashboards' sidebar); assets/js/look/site.js measures the real bar
+//
+// assets/js/user-preferences.js sets the same values (its LOOKS table) as soon as it runs and recolours what only a script can
+// reach (Tailwind classes, the lesson player), so the first paint already has the final palette.
+
+// the same arithmetic as adjustColor() in assets/js/user-preferences.js, so CSS and script agree to the digit
+@function look-shift($color, $amount) {
+  @return adjust-color($color, $red: $amount, $green: $amount, $blue: $amount);
+}
+
+$look-edu-font: "Inter", "Figtree", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif;
+$look-vanilla-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+// The tokens of one palette. A light background darkens its surfaces, a dark one lightens them (as applyPreferences does).
+@mixin look-tokens($bg, $ink, $font, $accent, $on-accent, $good, $bad, $link, $surfaces: ()) {
+  $light: lightness($bg) > 50%;
+  $dir: if($light, -1, 1);
+  --pref-bg-color: #{$bg};
+  --pref-text-color: #{$ink};
+  --pref-font-family: #{$font};
+  --pref-accent-color: #{$accent};
+  --pref-selection-color: #{$accent};
+  --background: #{$bg};
+  --bg-0: #{$bg};
+  --bg-1: #{look-shift($bg, 8 * $dir)};
+  --bg-2: #{look-shift($bg, 16 * $dir)};
+  --bg-3: #{look-shift($bg, 24 * $dir)};
+  --text: #{$ink};
+  --text-strong: #{look-shift($ink, if($light, -20, 20))};
+  --white1: #{$ink};
+  --theme: #{if($light, base, dark)};                  // Mermaid charts
+  // surfaces: a look with surfaces of its own (cards, fields) names them; the others derive them from the background
+  --panel: #{map-get($surfaces, panel) or look-shift($bg, 25 * $dir)};
+  --panel-mid: #{map-get($surfaces, panel-mid) or look-shift($bg, 35 * $dir)};
+  --ui-bg: #{map-get($surfaces, ui-bg) or look-shift($bg, 20 * $dir)};
+  --ui-border: #{map-get($surfaces, ui-border) or look-shift($bg, 45 * $dir)};
+  --text-muted: #{if($light, #6b7280, look-shift($ink, -60))};
+  --look-on-accent: #{$on-accent};                     // text on a filled accent
+  --look-good: #{$good};
+  --look-bad: #{$bad};
+  --look-link: #{$link};                               // the accent as text on this background
+  color-scheme: #{if($light, light, dark)};
+}
+
+html[data-look] {
+  --site-header-h: 72px;
+  scroll-padding-top: calc(var(--site-header-h) + 16px);  // an anchor lands below the bar, not under it
+  background: var(--pref-bg-color);
+  body { margin: 0; background: var(--pref-bg-color); color: var(--pref-text-color); font-family: var(--pref-font-family); }
+  body.look-with-bar { padding-top: var(--site-header-h); }
+}
+
+// ---------------------------------------------------------------- Education: indigo, dark or light
+html[data-look="education"][data-look-mode="dark"] {
+  @include look-tokens(#0e0e17, #ededf3, $look-edu-font, #5266eb, #fff, #78dcb4, #ff788c, #8fa0ff);
+}
+html[data-look="education"][data-look-mode="light"] {
+  @include look-tokens(#f6f6fb, #1b1b2b, $look-edu-font, #4357e0, #fff, #0a7a55, #b4233f, #3446b5,
+    (panel: #fff, panel-mid: #eceefa, ui-bg: #f1f2fa, ui-border: rgba(27, 27, 43, 0.18)));
+}
+
+// ---------------------------------------------------------------- Business: pearl
+html[data-look="business"] {
+  --site-header-h: 64px;
+  @include look-tokens(#eef0f7, #1c1d22, $look-vanilla-font, #3f55d6, #fff, #0a7a55, #b4233f, #3347c4,
+    (panel: rgba(255, 255, 255, 0.62), panel-mid: rgba(255, 255, 255, 0.8), ui-bg: rgba(255, 255, 255, 0.72), ui-border: rgba(28, 29, 34, 0.16)));
+  --look-wash: linear-gradient(160deg, #eceaf6, #dfeaf7 45%, #f6f7fb);
+  body { background: var(--look-wash) fixed, var(--pref-bg-color); }
+}
+
+// ---------------------------------------------------------------- Vanilla: paper or espresso
+html[data-look="vanilla"] {
+  --site-header-h: 84px;
+}
+html[data-look="vanilla"][data-look-mode="light"] {
+  @include look-tokens(#fbf5e9, #2a1d14, $look-vanilla-font, #c2410c, #fff, #066049, #9c1d3c, #b03a0a,
+    (panel: #fffdf8, panel-mid: #f3e8d0, ui-bg: #f6edd9, ui-border: rgba(42, 29, 20, 0.22)));
+}
+html[data-look="vanilla"][data-look-mode="dark"] {
+  @include look-tokens(#1b1410, #f7ecdc, $look-vanilla-font, #ff6b3d, #1b1410, #17b393, #ff7a93, #ff8a63,
+    (panel: #261d17, panel-mid: #2f241d, ui-bg: #2b211a, ui-border: rgba(247, 236, 220, 0.22)));
+}
+
+// ---------------------------------------------------------------- the bar that matches the look is the one shown
+[data-look-chrome] { display: none; }
+html[data-look="education"] [data-look-chrome="education"] { display: contents; }
+html[data-look="business"] [data-look-chrome="business"] { display: block; }
+html[data-look="vanilla"] [data-look-chrome="vanilla"] { display: block; }
+html[data-look="business"] [data-look-foot] { display: none; }
+
+// The microblog and inbox buttons (microblog.scss) sit 5rem down, below an 80px header. On a phone they move up to 1rem, which is
+// behind the bar, so they keep the same small gap under it instead.
+@media (max-width: 600px) {
+  html[data-look] .micro-actions-wrapper { top: calc(var(--site-header-h) + 0.5rem); }
+}
+
+// documentation.scss leaks a green glow and green colour onto every h1 and h2 of the site. Under a look a heading is plain ink.
+// :where() leaves these rules at the rank of a bare element selector, so a component's own heading style still wins.
+:where(html[data-look]) {
+  h1, h2 { color: var(--pref-text-color); }
+  h1 { text-shadow: none; }
+}
+
+// Selected tabs and filled buttons that the theme paints in the accent colour carry the look's on-accent text.
+html[data-look] {
+  .jv-nav-link.active, .tab-btn.active, .submission-tab.active, .ocs__btn.accent.fill, .assignment-submission .submit-btn:not(:disabled) { color: var(--look-on-accent) !important; }
+}
+
+// A light page that holds a surface of its own that is dark (a code panel, a dashboard card, a page built for a dark theme):
+// assets/js/look/site.js marks it data-look-dark, and what sits on it keeps light text instead of the page's dark ink.
+html[data-look-mode="light"] [data-look-dark], html[data-look-mode="light"] [data-look-dark] * { color: #ededf3 !important; }
+html[data-look-mode="light"] [data-look-dark] [data-look-light], html[data-look-mode="light"] [data-look-dark] [data-look-light] * { color: var(--pref-text-color) !important; }
+
+// The assignment submission widget (layouts/post.scss) is drawn as white cards for a light page. Under a look it is made of the
+// palette's panels, in either mode: the themed text on it follows the palette, so a white card would hide it.
+html[data-look] {
+  --look-line: color-mix(in srgb, var(--pref-text-color) 14%, transparent);
+  .assignment-submission { background: var(--bg-1); border-color: var(--look-line); }
+  .assignment-submission-icon, .file-upload-icon { color: var(--look-link); }
+  .submission-tab { background: color-mix(in srgb, var(--pref-text-color) 6%, transparent); border-color: var(--look-line); &:hover { background: color-mix(in srgb, var(--pref-text-color) 11%, transparent); } }
+  .form-group {
+    input[type="text"], input[type="url"], select, textarea { background: var(--bg-2); border-color: color-mix(in srgb, var(--pref-text-color) 22%, transparent); color: var(--pref-text-color); }
+    input:focus, select:focus, textarea:focus { border-color: var(--pref-accent-color); }
+  }
+  .file-upload-area { background: transparent; border-color: color-mix(in srgb, var(--pref-text-color) 28%, transparent); &:hover, &.dragover { border-color: var(--pref-accent-color); background: color-mix(in srgb, var(--pref-accent-color) 12%, transparent); } }
+  .file-item { background: color-mix(in srgb, var(--pref-text-color) 6%, transparent); border-color: var(--look-line); }
+  .remove-file:hover { background: color-mix(in srgb, var(--look-bad) 15%, transparent); color: var(--look-bad); }
+  .submit-btn { background: var(--pref-accent-color); color: var(--look-on-accent); &:hover { filter: brightness(1.1); } &:disabled { background: color-mix(in srgb, var(--pref-text-color) 14%, transparent); color: var(--text-muted); filter: none; } }
+  .submission-status {
+    &.success { background: color-mix(in srgb, var(--look-good) 12%, transparent); border-color: color-mix(in srgb, var(--look-good) 60%, transparent); color: var(--look-good); }
+    &.error { background: color-mix(in srgb, var(--look-bad) 12%, transparent); border-color: color-mix(in srgb, var(--look-bad) 60%, transparent); color: var(--look-bad); }
+    &.loading { background: color-mix(in srgb, var(--pref-accent-color) 14%, transparent); border-color: color-mix(in srgb, var(--pref-accent-color) 70%, transparent); color: var(--look-link); }
+  }
+  .self-assessment legend { color: var(--pref-text-color); }                           // legends are outside the theme's text rule
+  .self-assessment-hint { color: var(--text-muted); }
+  .category-tags-link { background: color-mix(in srgb, var(--pref-text-color) 9%, transparent); color: var(--pref-text-color); &:hover { background: color-mix(in srgb, var(--pref-text-color) 15%, transparent); } }
+  .post-content h2, .post-content h3 { border-bottom-color: var(--look-line); }
+  .post-content + div, .post-content + section { border-top-color: var(--look-line); }
+}
+
+// The Aesthetihawk layouts (dashboards, profile, calendar) have a fixed sidebar and a main column; under a look they start below the bar.
+html[data-look] {
+  .look-main { margin-top: var(--site-header-h); }
+  .look-sidebar { top: var(--site-header-h); }
+}

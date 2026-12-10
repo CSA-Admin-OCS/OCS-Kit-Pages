@@ -119,3 +119,17 @@ a {
 .errorcode {
   color: white;
 }
+
+// The bar of the site's look sits over the terminal. The terminal keeps its own black and green, so the look's page colours do not
+// reach this page, and the bar does not inherit the glow and the size of the terminal text.
+html[data-look] body {
+  background-color: #000000;
+  background-image: radial-gradient(#11581E, #041607), url("https://media.giphy.com/media/oEI9uBYSzLpBK/giphy.gif");
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: rgba(128, 255, 128, 0.8);
+  font-family: "Inconsolata", Helvetica, sans-serif;
+}
+html[data-look] body { padding-top: var(--site-header-h); }          // the terminal starts below the bar
+[data-look-chrome] { text-shadow: none; font-size: 16px; }
+[data-look-chrome] a::before, [data-look-chrome] a::after { content: none; }    // the terminal brackets its links; the bar does not

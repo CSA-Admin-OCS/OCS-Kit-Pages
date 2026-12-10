@@ -82,6 +82,12 @@ export async function track() {
     api('/api/usage/track', { method: 'POST', body: JSON.stringify({ path: path || '/' }) });
 }
 
+/** The brand and who is signed in, for the Business bar on the shared pages (look/business-nav.html); no usage ping, no page chrome. */
+export function initChrome() {
+    loadBrand();
+    showSession();
+}
+
 /** Called once by each inner page: the page chrome, the brand, who is signed in, and the usage ping. */
 export function initShell() {
     document.documentElement.setAttribute('data-brand-home', '');

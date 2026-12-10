@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-{%- comment -%} Which look the page wears (the Education look unless it brings its own): sets edu_site and edu_own, used below and in head-custom.html {%- endcomment -%}
-{%- include education/chrome-flags.html -%}
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}"{% if edu_site %} data-edu-site{% endif %}>
+{%- comment -%} Which look the page wears (the Education look unless it brings its own): sets look_site and look_own, used below and in head-custom.html {%- endcomment -%}
+{%- include look/flags.html -%}
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 
 
     {%- include head.html -%}
 
-    <body{% if edu_site and edu_own == false %} class="edu-with-bar"{% endif %}>
-        {%- comment -%} The Education navigation replaces the OCS header, except on pages that draw their own Education navigation {%- endcomment -%}
-        {%- if edu_site -%}
-            {%- unless edu_own -%}{%- include education/site-nav.html -%}{%- endunless -%}
+    <body{% if look_site and look_own == false %} class="look-with-bar"{% endif %}>
+        {%- comment -%} The bar of the site's active kit replaces the OCS header, except on pages that draw their own Education navigation {%- endcomment -%}
+        {%- if look_site -%}
+            {%- unless look_own -%}{%- include look/site-nav.html -%}{%- endunless -%}
         {%- else -%}
             {%- include themes/minima/header.html -%}
         {%- endif -%}
@@ -42,8 +42,8 @@
             </div>
         </main>
 
-        {%- if edu_site -%}
-            {%- unless edu_own or edu_game -%}{%- include education/site-footer.html -%}{%- endunless -%}
+        {%- if look_site -%}
+            {%- unless look_own or look_game -%}{%- include look/site-footer.html -%}{%- endunless -%}
         {%- else -%}
             {%- include themes/minima/footer.html -%}
         {%- endif -%}

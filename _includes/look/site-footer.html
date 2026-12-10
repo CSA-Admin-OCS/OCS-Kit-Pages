@@ -1,10 +1,10 @@
 {%- comment -%}
-  The Education footer as the whole site's footer (see education/chrome-flags.html). A page that sets footer.previous, footer.home or
-  footer.next in its front matter (the lesson-to-lesson buttons the OCS footer carried) keeps them, in a bar above the footer.
-  Styles: _sass/open-coding/education/_site.scss (.edu--site, .edu-pagenav).
+  The page's footer for the look of the site's active kit (look/flags.html). A page that sets footer.previous, footer.home or
+  footer.next in its front matter (the lesson-to-lesson buttons the OCS footer carried) keeps them, in a bar above the footer,
+  in every look. Business has no footer. Styles: _sass/open-coding/look/.
 {%- endcomment -%}
-<div class="edu edu--site" data-edu-site-foot data-base="{{ site.baseurl }}">
 {%- if page.footer.previous or page.footer.home or page.footer.next %}
+<div class="edu edu--site look-pagenav">
 <nav class="edu-pagenav" aria-label="Lesson navigation">
 <div class="edu-wrap edu-pagenav__row">
 <div class="footer-previous">{% if page.footer.previous %}<a class="edu-btn edu-btn--slate footer-navigation footer-previous-link" href="{{ page.footer.previous | relative_url }}">&larr; Previous page</a>{% endif %}</div>
@@ -12,6 +12,7 @@
 <div class="footer-next">{% if page.footer.next %}<a class="edu-btn edu-btn--primary footer-navigation footer-next-link" href="{{ page.footer.next | relative_url }}">Next page &rarr;</a>{% endif %}</div>
 </div>
 </nav>
-{%- endif %}
-{%- include education/footer.html -%}
 </div>
+{%- endif %}
+<div data-look-chrome="education" data-look-foot>{%- include education/chrome-footer.html -%}</div>
+<div data-look-chrome="vanilla" data-look-foot><div class="ocs__vanilla ocs__vanilla--chrome ocs__vanilla--foot" data-vanilla-root>{%- include vanilla/footer.html -%}</div></div>

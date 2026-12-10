@@ -4,7 +4,8 @@
 
 // ---------------------------------------------------------------- colour roles
 // Published as custom properties so the mode switch, the accent preview and the OCS theme can all retune them live.
-html[data-vanilla-home] {
+// The shared pages of the site (look/boot.html) take the same roles when the active kit is Vanilla.
+html[data-vanilla-home], html[data-look="vanilla"] {
   @each $key, $value in $vanilla-sprinkles { --vanilla-#{$key}: #{$value}; }
   --vanilla-paper: #{map-get($vanilla-paper, "cream")};
   --vanilla-sunken: #{map-get($vanilla-paper, "bean")};
@@ -20,7 +21,7 @@ html[data-vanilla-home] {
   color-scheme: light;
 
   // A user who saved an OCS theme keeps their own accent colour here too.
-  &.user-theme-active { --vanilla-accent: var(--pref-accent-color); }
+  &[data-vanilla-home].user-theme-active { --vanilla-accent: var(--pref-accent-color); }
 
   // Espresso: the dark mode. Outlines turn to milk, and the offset shadow takes a deep shade of the accent.
   &[data-vanilla-mode="dark"] {
@@ -37,7 +38,7 @@ html[data-vanilla-home] {
 
   // The rest of the page belongs to Vanilla.
   &, body { overflow-x: clip; }                         // 100vw includes the scrollbar; never scroll sideways
-  body {
+  &[data-vanilla-home] body {
     margin: 0;
     background: var(--vanilla-paper);
     // Inside Vanilla the OCS preference tokens point at Vanilla's roles, so anything that reads them (the OCS button
@@ -53,16 +54,19 @@ html[data-vanilla-home] {
     --warn: #{$vanilla-alert-warn};
     --red: #{$vanilla-alert-red};
   }
-  &[data-vanilla-mode="dark"] body {                    // on espresso the bright sprinkles read well
+  &[data-vanilla-home][data-vanilla-mode="dark"] body {   // on espresso the bright sprinkles read well
     --green: var(--vanilla-mint);
     --warn: var(--vanilla-butter);
     --red: var(--vanilla-cherry);
   }
+  ::selection { background: var(--vanilla-butter); color: #{$vanilla-ink}; }
+}
+// Only Vanilla's own pages hide the theme's chrome and draw their own page: the shared pages keep their content column.
+html[data-vanilla-home] {
   // The theme lays its footer out with #masterFooter { display: flex }, so it is named by id here to win.
   .site-header, .post-header, .site-footer, #masterFooter { display: none; }
   .page-content { padding: 0; background: transparent; }
   .post-content { margin-bottom: 0; }
-  ::selection { background: var(--vanilla-butter); color: #{$vanilla-ink}; }
 }
 
 // ---------------------------------------------------------------- shell

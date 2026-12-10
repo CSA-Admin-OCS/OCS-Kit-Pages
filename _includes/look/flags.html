@@ -1,0 +1,29 @@
+{%- comment -%}
+  Decides how the page being rendered looks. Include it where a layout opens the <html> tag. Sets:
+    look_site   true: the page wears the look of the site's active kit (Education, Business or Vanilla: the palette, the
+                navigation bar and the footer; _sass/open-coding/look/_site.scss)
+    look_own    true: the page opens with education/page-head.html or education-home.html, so it already draws its own
+                Education navigation and footer; it keeps the Education look whatever the kit is, and the layout must not
+                add a second pair
+    look_game   true: the page is a game that fills the window (it holds the #gameContainer block the game engine sizes its
+                canvas to). The engine subtracts the height of the page's <footer> from that canvas, so these pages get the
+                bar and no footer
+    look_build  the look the page is built with: the kit of the build (education | business | vanilla). The live kit is a
+                backend setting an admin can change, so the browser corrects this at run time (look/boot.html)
+  Pages that bring a look of their own keep it: Vanilla pages and Business pages mark themselves with data-vanilla-home
+  and data-brand-home (vanilla/boot.html, business-page-head.html), and the Business home is the #home-business block
+  (business-home.html; its script sets data-brand-home only once it runs). kit.chrome: ocs in _config.yml, or chrome: ocs
+  in a page's front matter, keeps the original OCS header and footer.
+{%- endcomment -%}
+{%- assign look_site = false -%}
+{%- assign look_own = false -%}
+{%- assign look_game = false -%}
+{%- assign look_build = site.data.kit.kit | default: site.kit.name | default: "education" -%}
+{%- unless look_build == "education" or look_build == "business" or look_build == "vanilla" -%}{%- assign look_build = "education" -%}{%- endunless -%}
+{%- if site.kit.chrome != "ocs" and page.chrome != "ocs" -%}
+{%- unless content contains "data-vanilla-home" or content contains "data-brand-home" or content contains 'id="home-business"' -%}
+{%- assign look_site = true -%}
+{%- if content contains "data-edu-home" -%}{%- assign look_own = true -%}{%- endif -%}
+{%- if content contains 'id="gameContainer"' or content contains "id='gameContainer'" -%}{%- assign look_game = true -%}{%- endif -%}
+{%- endunless -%}
+{%- endif -%}

@@ -22,9 +22,9 @@
   --navbar-muted: color-mix(in srgb, var(--pref-text-color) 62%, var(--pref-bg-color) 38%);
 }
 
-// Elements the blanket rules below leave alone: the Education navigation and footer (.edu) have a complete look of their own
-// (_sass/open-coding/education/). :where() has no specificity, so the rules keep the rank they had.
-$outside-edu: ":where(:not(.edu):not(.edu *))";
+// Elements the blanket rules below leave alone: the navigation and footer of the site's look (.edu, [data-look-chrome]) have a
+// complete look of their own (_sass/open-coding/education/, vanilla/, look/). :where() has no specificity, so the rules keep the rank they had.
+$outside-edu: ":where(:not(.edu):not(.edu *):not([data-look-chrome]):not([data-look-chrome] *))";
 
 /* Scope the user theme */
 .user-theme-active,

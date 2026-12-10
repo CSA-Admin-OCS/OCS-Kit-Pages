@@ -358,15 +358,15 @@ export class ThemeRenderer {
         if (!container) return;
         container.innerHTML = '';
 
-        // The layout fixes the colours and font on a page in the Education look, so say what a pick does there.
-        const fixedLook = document.documentElement.hasAttribute('data-edu-site');
+        // The layout fixes the colours and font on a page in the look of the site's kit, so say what a pick does there.
+        const fixedLook = document.documentElement.hasAttribute('data-look');
         const note = container.parentElement.querySelector('[data-edu-theme-note]');
         if (fixedLook && !note) {
             const hint = document.createElement('p');
             hint.setAttribute('data-edu-theme-note', '');
             hint.className = 'text-neutral-400 text-xs mb-3';
-            hint.textContent = 'Every page on this site uses the Education colours and font, so a colour theme will not repaint '
-                + 'these pages. Text size, language and button shape still apply.';
+            hint.textContent = 'Every page on this site uses the colours and font of its kit, so a colour theme will not repaint '
+                + 'these pages. Use the sun or moon button in the top bar for light or dark. Text size, language and button shape still apply.';
             container.before(hint);
         }
 

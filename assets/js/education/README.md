@@ -12,32 +12,42 @@ component), styles in `_sass/open-coding/education/` (one partial per component,
 | `nav.js` | The bar turns solid on scroll, desktop mega-menus open on hover or click, the full-screen menu on phones and tablets. |
 | `role.js` | Asks the backend who is signed in (`GET /api/id`). Greets them, points the main button at their toolkit (student `/student`, teacher `/teacher`, admin `/admin/`) and marks the carousel card that shows their view. Signed out, it changes nothing. |
 | `page.js` | The entry point of an inner page opened with `education/page-head.html` (`/education/events/`, `/education/login/`): `nav.js` and `role.js`. |
-| `site.js` | The entry point of every other page of the site (see below): `nav.js` and `role.js` for the layout's bar and footer, with one lookup of who is signed in. |
+| `../look/site.js` | The entry point of every other page of the site (see below): the bars of the three looks, with one lookup of who is signed in. |
 | `accordion.js` | One open row at a time; the demo window is shown beside the list on desktop and inside the row on phones. |
 | `cloud.js`, `cylinder.js` | The dotted swirl (turns a quarter turn by scroll progress and drifts slower than the text) and the rotating stack of dotted rings. |
 | `sound.js` | A soft ambient pad from the Web Audio API. Off until you press the button. |
 | `reveal.js` | Scroll-linked fade-up (24px, 0.08s stagger) for anything marked `data-reveal`. |
 | `util.js` | Small helpers (easing, seeded random numbers, canvas sizing, run-only-while-visible). |
 
-## The Education look on the rest of the site
+## The look of the active kit on the rest of the site
 
-The Education look is the whole site's look: every page gets the Education bar and footer, and the dark indigo palette, not only `/education/`.
+Every page that does not bring its own look wears the look of the kit the site is running: the Education look on an Education site, the Business look on a Business
+site, the Vanilla look on a Vanilla site. `/education/*`, `/business/*`, `/vanilla/*` and `/` keep their own looks whatever the kit is. The kit is the live one (the
+backends' `/api/kit`, an admin can change it with no rebuild), so the page corrects itself when the answer arrives.
 
-- **Which pages.** `_includes/education/chrome-flags.html` decides for each page and sets `edu_site` and `edu_own`. The layouts that draw the page chrome
-  (`_includes/themes/minima/base.html`, `_layouts/aesthetihawk.html`) include it, put `data-edu-site` on `<html>`, and swap the OCS header and footer for
-  `education/site-nav.html` (the bar of the home page, fixed to the window) and `education/site-footer.html` (the Education footer; a page that sets
-  `footer.previous` / `home` / `next` in its front matter keeps those buttons above it). Pages that open with `education/page-head.html` already draw their own bar and
-  footer (`edu_own`), so they get neither. Vanilla and Business pages (`data-vanilla-home`, `data-brand-home`, the `#home-business` block) keep the look they bring.
-- **Game pages.** A page that holds the `#gameContainer` block of the game engine (the `/gamify/*` pages) gets the bar but no footer (`edu_game`): the engine subtracts the
+- **Which pages.** `_includes/look/flags.html` decides for each page and sets `look_site`, `look_own` (the page opens with `education/page-head.html` or `education-home.html`,
+  so it draws its own Education bar and footer and stays Education, dark) and `look_game`, plus `look_build`, the kit of the build. The layouts that draw the page chrome
+  (`_includes/themes/minima/base.html`, `_layouts/aesthetihawk.html`, `404.html`) include it, and swap the OCS header and footer for `look/site-nav.html` and
+  `look/site-footer.html`. Business and Vanilla pages (`data-brand-home`, `data-vanilla-home`, the `#home-business` block) keep the look they bring.
+- **Which look.** `look/boot.html` runs before first paint and puts `data-look="education | business | vanilla"` and `data-look-mode="light | dark"` on `<html>`: the last answer
+  the backends gave (cached in `localStorage` `ocs-kit-look|<baseurl>`), else the kit of the build. When `kit-features.js` fires `ocs:kit` it moves the page to the live kit and fires
+  `ocs:look`. All three bars are in every page and `look/_palette.scss` shows the one that matches, so a kit change needs no reload.
+- **The bars.** Education: `education/chrome-nav.html` and `chrome-footer.html` (the home page's bar and footer; a page that sets `footer.previous` / `home` / `next` keeps those buttons
+  above the footer in every look). Business: `look/business-nav.html` (the pearl bar, the brand and the session from `business/app.js` `initChrome()`; no footer). Vanilla:
+  `vanilla/nav.html` and `vanilla/footer.html` inside a `.ocs__vanilla--chrome` carrier. `assets/js/look/site.js` starts them, measures the visible bar into `--site-header-h` (the lesson
+  player, the leaderboard and the Aesthetihawk sidebar leave room for it), and marks dark surfaces on light pages (below).
+- **Light and dark.** Education has a sun/moon button in the bar and in the phone menu (`localStorage` `ocs-edu-mode`, dark by default); the bar and footer stay indigo and the page lightens.
+  Vanilla uses its own paper/espresso button (`ocs-vanilla-mode`). Business is light. A page that holds a dark surface of its own on a light page (a code panel, a dashboard card) is
+  marked `data-look-dark` by `look/site.js`, and what is on it keeps light text.
+- **Game pages.** A page that holds the `#gameContainer` block of the game engine (the `/gamify/*` pages) gets the bar but no footer (`look_game`): the engine subtracts the
   height of the page's `<footer>` from its canvas, so a tall footer would shrink the game to a strip.
 - **Turning it off.** `kit.chrome: ocs` in `_config.yml` keeps the original OCS header and footer for the whole site; `chrome: ocs` in one page's front matter does it for that page.
-- **Palette.** `_sass/open-coding/education/_site.scss` (in `assets/css/education-site.css`, or `education-home.css` on the Education pages) sets the tokens the OCS
-  components read (`--pref-bg-color`, `--panel`, `--ui-border`, ...) under `html[data-edu-site]`. `assets/js/user-preferences.js` applies its `Education` preset on those pages
-  with the same values, which also recolours what only a script can reach (Tailwind classes, the lesson player). A theme saved earlier or picked on the Preferences page still brings
-  its language, text size, button shape and text-to-speech settings, but no longer recolours these pages.
-- **Header height.** The bar is 72px. `--site-header-h` (72px here, 80px under the OCS header) is what the lesson player and the leaderboard leave room for; the Aesthetihawk layout
-  offsets its sidebar by the same amount.
-- **Kit features.** `kit-features.js` leaves the bar and footer (`.edu--site`) in place when a page of a turned-off feature is replaced by its message.
+- **Palette.** `_sass/open-coding/look/_palette.scss` (in `assets/css/look-site.css`, or `education-home.css` on the Education pages) sets the tokens the OCS components read
+  (`--pref-bg-color`, `--panel`, `--ui-border`, ...) under `html[data-look]`. `assets/js/user-preferences.js` applies the same values (its `LOOKS` table) on those pages, which also
+  recolours what only a script can reach (Tailwind classes, the lesson player). A theme saved earlier or picked on the Preferences page still brings its language, text size, button
+  shape and text-to-speech settings, but no longer recolours these pages.
+- **Phone menu.** The Education drawer has Sign out (when signed in) and the light/dark button; `role.js` shows them.
+- **Kit features.** `kit-features.js` leaves the bars and footer (`[data-look-chrome]`, `.edu--site`) in place when a page of a turned-off feature is replaced by its message.
 
 ## The intro (`intro.js`, `intro/`)
 

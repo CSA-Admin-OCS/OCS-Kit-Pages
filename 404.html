@@ -3,8 +3,15 @@ permalink: /404.html
 search_exclude: true
 ---
 
+{%- comment -%} A dead end still needs a way out: the bar of the site's active kit (look/), over the terminal. {%- endcomment -%}
+{%- include look/flags.html -%}
+{%- if look_site %}
+{%- include look/boot.html -%}
+<link rel="stylesheet" href="{{ '/assets/css/look-site.css' | relative_url }}">
+{%- endif %}
 <link rel="stylesheet" href="{{ '/assets/css/pages/404.css' | relative_url }}">
 
+{%- if look_site %}{%- include look/site-nav.html -%}{%- endif %}
 <div class="noise"></div>
 <div class="overlay"></div>
 <div class="terminal">

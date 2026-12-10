@@ -1,0 +1,18 @@
+---
+---
+// Entry point for the look of the site's active kit on every page that does not bring its own (_includes/look/): the palettes of
+// the three kits, and the navigation bar and footer of Education, Business and Vanilla. The Education home page and its inner
+// pages load education-home.css instead, which carries the Education rules and the palettes too.
+@import "open-coding/education/tokens";
+@import "open-coding/education/base";
+@import "open-coding/education/nav";
+@import "open-coding/education/footer";
+@import "open-coding/vanilla/tokens";
+@import "open-coding/vanilla/base";
+@import "open-coding/vanilla/nav";
+@import "open-coding/vanilla/buttons";
+@import "open-coding/vanilla/footer";
+@import "open-coding/look/palette";
+@import "open-coding/look/education";
+@import "open-coding/look/business";
+@import "open-coding/look/vanilla";

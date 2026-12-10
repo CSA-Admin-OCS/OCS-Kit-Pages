@@ -1,0 +1,18 @@
+// The Vanilla bar and footer as the site's bar and footer (look/site-nav.html, look/site-footer.html). Vanilla's own pages put
+// everything inside one full-window .ocs__vanilla root; here the root is only a carrier, so it draws no paper of its own: the
+// page's body is the paper, and the bar floats over it.
+.ocs__vanilla--chrome {
+  width: auto; min-height: 0; margin: 0; background: none;
+  &.ocs__vanilla--foot { position: relative; }
+}
+.ocs__vanilla--chrome:not(.ocs__vanilla--foot) {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100000;
+  pointer-events: none;                                    // only the pill takes the pointer; the page beside it stays usable
+  .ocs__vanilla-bar, .ocs__vanilla-sheet { pointer-events: auto; }
+  .ocs__vanilla-nav { position: relative; top: 0; }
+}
+html[data-look="vanilla"] body {
+  background-color: var(--pref-bg-color);
+  background-image: radial-gradient(color-mix(in srgb, var(--pref-text-color) 12%, transparent) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
+}

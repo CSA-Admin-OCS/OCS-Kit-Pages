@@ -156,10 +156,13 @@
     set('--theme', lightBg ? "base" : "dark"); // For Mermaid charts
 
     // Panels contrast with background
-    const panel = adjustColor(bg, 25 * dir);
-    const panelMid = adjustColor(bg, 35 * dir);
-    const uiBg = adjustColor(bg, 20 * dir);
-    const uiBorder = adjustColor(bg, 45 * dir);
+    // A look with surfaces of its own (cards, fields: LOOKS below) names them; the others derive them from the background.
+    const own = (typeof activeLook === 'function' && activeLook()) || null;
+    const surfaces = (own && own.bg === bg && own.surfaces) || {};
+    const panel = surfaces.panel || adjustColor(bg, 25 * dir);
+    const panelMid = surfaces.panelMid || adjustColor(bg, 35 * dir);
+    const uiBg = surfaces.uiBg || adjustColor(bg, 20 * dir);
+    const uiBorder = surfaces.uiBorder || adjustColor(bg, 45 * dir);
 
     set('--panel', panel);
     set('--panel-mid', panelMid);
@@ -209,7 +212,7 @@
     // The Education navigation and footer (.edu) have a complete look of their own: the blanket rules below, which colour
     // every div, shape every button and fill every input, must not reach into them. :where() adds no specificity, so the
     // rules keep the rank they had among the others.
-    const x = ':where(:not(.edu):not(.edu *))';
+    const x = ':where(:not(.edu):not(.edu *):not([data-look-chrome]):not([data-look-chrome] *))';
 
     // Generate button border-radius based on style
     let btnRadius = '0.375rem'; // rounded (default)
@@ -614,21 +617,50 @@
     }
   }
 
+  // The palettes of the looks (_sass/open-coding/look/_palette.scss holds the same values for the first paint).
+  const EDU_FONT = PRESETS.Education.font;
+  const SANS_FONT = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+  const LOOKS = {
+    education: {
+      dark: { bg: '#0e0e17', text: '#ededf3', font: EDU_FONT, accent: '#5266eb' },
+      light: { bg: '#f6f6fb', text: '#1b1b2b', font: EDU_FONT, accent: '#4357e0',
+        surfaces: { panel: '#ffffff', panelMid: '#eceefa', uiBg: '#f1f2fa', uiBorder: 'rgba(27, 27, 43, 0.18)' } },
+    },
+    business: {
+      light: { bg: '#eef0f7', text: '#1c1d22', font: SANS_FONT, accent: '#3f55d6',
+        surfaces: { panel: 'rgba(255, 255, 255, 0.62)', panelMid: 'rgba(255, 255, 255, 0.8)', uiBg: 'rgba(255, 255, 255, 0.72)', uiBorder: 'rgba(28, 29, 34, 0.16)' } },
+    },
+    vanilla: {
+      light: { bg: '#fbf5e9', text: '#2a1d14', font: SANS_FONT, accent: '#c2410c',
+        surfaces: { panel: '#fffdf8', panelMid: '#f3e8d0', uiBg: '#f6edd9', uiBorder: 'rgba(42, 29, 20, 0.22)' } },
+      dark: { bg: '#1b1410', text: '#f7ecdc', font: SANS_FONT, accent: '#ff6b3d',
+        surfaces: { panel: '#261d17', panelMid: '#2f241d', uiBg: '#2b211a', uiBorder: 'rgba(247, 236, 220, 0.22)' } },
+    },
+  };
+
+  /** The palette of the look the page wears (<html data-look>, data-look-mode: look/boot.html), or null on a page without one. */
+  function activeLook() {
+    const root = document.documentElement;
+    const look = LOOKS[root.getAttribute('data-look')];
+    if (!look) return null;
+    return look[root.getAttribute('data-look-mode')] || look.light || look.dark;
+  }
+
   /**
-   * The preferences a page applies. A page in the Education look (<html data-edu-site>, set by the layout) always has its
-   * palette and font: a theme saved earlier, or picked on the Preferences page, still brings what is not a colour (language,
-   * text size, button shape, text-to-speech) but no longer recolours the page, so the look is the same on every page.
+   * The preferences a page applies. A page in a look (<html data-look>, set by the layout) always has that look's palette and
+   * font: a theme saved earlier, or picked on the Preferences page, still brings what is not a colour (language, text size,
+   * button shape, text-to-speech) but no longer recolours the page, so the look is the same on every page.
    */
   function effectivePreferences(saved) {
-    if (!document.documentElement.hasAttribute('data-edu-site')) return saved;
-    const edu = PRESETS.Education;
+    const look = activeLook();
+    if (!look) return saved;
     return Object.assign({}, saved || {}, {
-      bg: edu.bg,
-      text: edu.text,
-      font: edu.font,
-      accent: edu.accent,
-      selectionColor: edu.accent,
-      size: (saved && saved.size) || edu.size,
+      bg: look.bg,
+      text: look.text,
+      font: look.font,
+      accent: look.accent,
+      selectionColor: look.accent,
+      size: (saved && saved.size) || PRESETS.Education.size,
     });
   }
 
@@ -646,7 +678,7 @@
     applyPreferences: (prefs) => applyPreferences(effectivePreferences(prefs)),
     resetPreferences: () => {
       resetPreferences();
-      if (document.documentElement.hasAttribute('data-edu-site')) {
+      if (document.documentElement.hasAttribute('data-look')) {
         applyPreferences(effectivePreferences(null));
       }
     },
@@ -660,6 +692,9 @@
     isSpeaking,
     getTTSSettings,
   };
+
+  // The kit (or the light/dark switch) changed the look: apply its palette.
+  document.addEventListener('ocs:look', () => applyPreferences(effectivePreferences(loadStoredPreferences())));
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
     init();

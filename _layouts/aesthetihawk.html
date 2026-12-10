@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-{%- comment -%} Which look the page wears (the Education look unless it chooses otherwise); see education/chrome-flags.html {%- endcomment -%}
-{%- include education/chrome-flags.html -%}
-<html lang="en"{% if edu_site %} data-edu-site{% endif %}>
+{%- comment -%} Which look the page wears (the Education look unless it chooses otherwise); see look/flags.html {%- endcomment -%}
+{%- include look/flags.html -%}
+<html lang="en">
 
 <head>
     <title>{{ page.title }}</title>
     {% include kit/runtime.html %}
+    {%- if look_site %}{%- include look/boot.html -%}{%- endif %}
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
     <!-- User preferences CSS (must come after Tailwind to override) and JS -->
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    {%- if edu_site %}
+    {%- if look_site %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ '/assets/css/education-site.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/look-site.css' | relative_url }}">
     {%- endif %}
     <script src="{{ site.baseurl }}/assets/js/user-preferences.js"></script>
     <!--Keyboard Shortcuts (Alt+Shift+key navigation)-->
@@ -26,17 +27,17 @@
 
 
 <body class="min-h-screen flex flex-col flex-auto flex-shrink-0 transition-colors user-theme-root">
-    <!-- navbar: the Education bar is 72px tall, the OCS one 53px; both are fixed, so the page is offset by their height -->
-    {%- if edu_site -%}
-        {%- include education/site-nav.html -%}
+    <!-- navbar: the bar of the active kit (its height is --site-header-h) or the OCS one (53px); both are fixed, so the page is offset by their height -->
+    {%- if look_site -%}
+        {%- include look/site-nav.html -%}
     {%- else -%}
         {%- include aesthetihawk/header.html -%}
     {%- endif -%}
 
-    <div class="min-h-screen flex flex-col flex-auto flex-shrink-0 antialiased {% if edu_site %}mt-[72px]{% else %}mt-[53px]{% endif %} theme-inner">
+    <div class="min-h-screen flex flex-col flex-auto flex-shrink-0 antialiased look-main{% unless look_site %} mt-[53px]{% endunless %} theme-inner">
 
         <!-- Sidebar -->
-        <div class="fixed left-0 {% if edu_site %}top-[72px]{% else %}top-[53px]{% endif %} w-64 h-full border-r flex flex-col lesson-sidebar">
+        <div class="fixed left-0 {% unless look_site %}top-[53px]{% endunless %} w-64 h-full border-r flex flex-col lesson-sidebar{% if look_site %} look-sidebar{% endif %}">
 
             <!-- welcome section 
             <div class="p-6 flex flex-col items-center bg-neutral-800">
@@ -60,9 +61,9 @@
             {{ content }}
         </div>
     </div>
-    {%- if edu_site %}
+    {%- if look_site %}
     <!-- the footer sits beside the fixed sidebar, in the main column -->
-    <div class="ml-64">{%- include education/site-footer.html -%}</div>
+    <div class="ml-64">{%- include look/site-footer.html -%}</div>
     {%- endif %}
 {% include chatbot_gate.html %}
 </body>

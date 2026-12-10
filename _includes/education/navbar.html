@@ -65,6 +65,9 @@
 </ul>
 </nav>
 <div class="edu-nav__actions">
+{%- if include.toggle %}
+<button type="button" class="edu-mode" data-edu-mode aria-label="Switch to light mode"><svg class="edu-i edu-mode__sun" aria-hidden="true"><use href="#edu-i-sun"/></svg><svg class="edu-i edu-mode__moon" aria-hidden="true"><use href="#edu-i-moon"/></svg></button>
+{%- endif %}
 <a class="edu-link" href="{{ site.baseurl }}/education/login/" data-edu-login>Log in</a>
 <a class="edu-btn edu-btn--ghost" href="{% if page.url == "/education/" %}#tour{% else %}{{ site.baseurl }}/education/#tour{% endif %}" data-edu-ghost>Take the tour</a>
 <a class="edu-btn edu-btn--primary" href="{{ site.baseurl }}/education/login/#signup" data-edu-cta>Create account</a>
@@ -94,6 +97,10 @@
 <div class="edu-drawer__actions">
 <a class="edu-btn edu-btn--primary" href="{{ site.baseurl }}/education/login/#signup" data-edu-cta>Create account</a>
 <a class="edu-btn edu-btn--slate" href="{{ site.baseurl }}/education/login/" data-edu-login>Log in</a>
+<a class="edu-btn edu-btn--slate" href="{{ site.baseurl }}/logout" data-edu-signout hidden>Sign out</a>
 </div>
+{%- if include.toggle %}
+<button type="button" class="edu-btn edu-btn--slate edu-drawer__mode" data-edu-mode aria-label="Switch to light mode"><svg class="edu-i edu-mode__sun" aria-hidden="true"><use href="#edu-i-sun"/></svg><svg class="edu-i edu-mode__moon" aria-hidden="true"><use href="#edu-i-moon"/></svg><span data-edu-mode-label>Light mode</span></button>
+{%- endif %}
 </div>
 </header>

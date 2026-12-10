@@ -1,0 +1,11 @@
+{%- comment -%}
+  The page's navigation bar for the look of the site's active kit (look/flags.html, look/boot.html). All three bars are in the
+  page and the stylesheet shows the one that matches <html data-look>, so a kit change needs no reload.
+  Behaviour: assets/js/look/site.js. Styles: _sass/open-coding/look/.
+{%- endcomment -%}
+<div data-look-chrome="education" data-look-nav>{%- include education/chrome-nav.html -%}</div>
+<div data-look-chrome="business" data-look-nav>{%- include look/business-nav.html -%}</div>
+<div data-look-chrome="vanilla" data-look-nav>
+<div class="ocs__vanilla ocs__vanilla--chrome" data-vanilla-root>{%- include vanilla/icons.html -%}{%- include vanilla/nav.html active="" -%}</div>
+</div>
+<script type="module" src="{{ '/assets/js/look/site.js' | relative_url }}"></script>

@@ -1,0 +1,66 @@
+{%- comment -%}
+  Before first paint on a page that wears the site's look (look/flags.html): picks the look and the light or dark mode and
+  puts them on <html>, so the first paint already has the right palette. The look is the active kit's:
+    data-look="education | business | vanilla"   the kit (the last answer the backends gave, else the kit of the build)
+    data-look-mode="light | dark"                Education: the switch in its bar (localStorage "ocs-edu-mode", dark by
+                                                 default); Vanilla: paper or espresso, as on its own pages
+                                                 (localStorage "ocs-vanilla-mode"); Business is always light
+  The live kit is a backend setting, so when kit-features.js (assets/js/kit-features.js) hears from a backend it fires ocs:kit
+  and this script moves the page to that kit's look and fires ocs:look. window.OCS_LOOK.setMode(mode) is the Education switch.
+  Pages that draw their own Education bar (look_own) stay Education, dark.
+{%- endcomment -%}
+<script>
+(function () {
+  var root = document.documentElement;
+  var KEY = 'ocs-kit-look|{{ site.baseurl }}';
+  var own = {% if look_own %}true{% else %}false{% endif %};
+  function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function valid(v) { return v === 'education' || v === 'business' || v === 'vanilla'; }
+  function vanillaMode() {
+    var pick = read('ocs-vanilla-mode') || 'theme';
+    if (pick === 'light' || pick === 'dark') return pick;
+    try {
+      var prefs = JSON.parse(read('sitePreferences') || 'null');
+      var hex = prefs && typeof prefs.bg === 'string' ? prefs.bg.replace('#', '') : '';
+      if (hex.length === 3) hex = hex.replace(/(.)/g, '$1$1');
+      if (/^[0-9a-f]{6}$/i.test(hex)) {
+        var n = parseInt(hex, 16);
+        return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255 > 0.5 ? 'light' : 'dark';
+      }
+    } catch (e) { /* unreadable theme: paper */ }
+    return 'light';
+  }
+  function apply(look) {
+    var mode = look === 'education' ? (read('ocs-edu-mode') === 'light' && !own ? 'light' : 'dark') : (look === 'vanilla' ? vanillaMode() : 'light');
+    var changed = root.getAttribute('data-look') !== look || root.getAttribute('data-look-mode') !== mode;
+    root.setAttribute('data-look', look);
+    root.setAttribute('data-look-mode', mode);
+    if (look === 'vanilla') root.setAttribute('data-vanilla-mode', mode); else root.removeAttribute('data-vanilla-mode');
+    return changed;
+  }
+  var look = own ? 'education' : '{{ look_build }}';
+  var cached = read(KEY);
+  if (!own && valid(cached)) look = cached;
+  apply(look);
+  window.OCS_LOOK = {
+    own: own,
+    get: function () { return root.getAttribute('data-look'); },
+    mode: function () { return root.getAttribute('data-look-mode'); },
+    refresh: function () { if (apply(root.getAttribute('data-look'))) document.dispatchEvent(new CustomEvent('ocs:look')); },
+    setMode: function (mode) {
+      try { localStorage.setItem('ocs-edu-mode', mode === 'light' ? 'light' : 'dark'); } catch (e) { /* this page only */ }
+      this.refresh();
+    }
+  };
+  if (own) return;
+  function follow() {
+    var state = window.OCS_KIT && window.OCS_KIT.state;
+    if (!state || !state.known || !valid(state.kit)) return;
+    try { localStorage.setItem(KEY, state.kit); } catch (e) { /* storage blocked */ }
+    if (apply(state.kit)) document.dispatchEvent(new CustomEvent('ocs:look'));
+  }
+  document.addEventListener('ocs:kit', follow);
+  document.addEventListener('DOMContentLoaded', follow);
+  document.addEventListener('vanilla:mode', function () { window.OCS_LOOK.refresh(); });
+})();
+</script>

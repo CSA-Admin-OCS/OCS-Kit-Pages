@@ -20,6 +20,7 @@ function applyRole(root, user) {
 
     root.querySelectorAll('[data-edu-login]').forEach((a) => { a.textContent = 'Profile'; a.href = `${base}/profile`; });
     root.querySelectorAll('[data-edu-ghost]').forEach((a) => { a.textContent = 'Sign out'; a.href = `${base}/logout?returnTo=${encodeURIComponent(`${base}/education/`)}`; });
+    root.querySelectorAll('[data-edu-signout]').forEach((a) => { a.hidden = false; a.href = `${base}/logout?returnTo=${encodeURIComponent(`${base}/education/`)}`; });
     const target = { member: ['Open your toolkit', '/student'], staff: ['Open your toolkit', '/teacher'], admin: ['Open admin dashboard', '/admin/'] }[role];
     root.querySelectorAll('[data-edu-cta]').forEach((a) => { a.textContent = target[0]; a.href = `${base}${target[1]}`; });
 

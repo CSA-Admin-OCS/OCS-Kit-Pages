@@ -43,14 +43,24 @@ layout: opencs
       toggleButton.innerHTML = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
     }
 
-    // Load saved theme
-    const savedTheme = localStorage.getItem("theme") || "light";
-    setTheme(savedTheme);
+    // On a page in the look of the site's kit (look/boot.html) the bar's light/dark mode is the page's theme, so this page's own
+    // switch steps aside; elsewhere it works as before.
+    const lookMode = () => document.documentElement.dataset.lookMode;
+    if (lookMode()) {
+      toggleButton.style.display = "none";
+      const follow = () => { body.classList.remove('light', 'dark'); body.classList.add(lookMode()); };
+      follow();
+      document.addEventListener("ocs:look", follow);
+    } else {
+      // Load saved theme
+      const savedTheme = localStorage.getItem("theme") || "light";
+      setTheme(savedTheme);
 
-    // Toggle theme on button click
-    toggleButton.addEventListener("click", () => {
-      const newTheme = body.classList.contains("dark") ? "light" : "dark";
-      setTheme(newTheme);
-    });
+      // Toggle theme on button click
+      toggleButton.addEventListener("click", () => {
+        const newTheme = body.classList.contains("dark") ? "light" : "dark";
+        setTheme(newTheme);
+      });
+    }
   </script>
 </div>

@@ -46,6 +46,7 @@ backends' `/api/kit`, an admin can change it with no rebuild), so the page corre
   (`--pref-bg-color`, `--panel`, `--ui-border`, ...) under `html[data-look]`. `assets/js/user-preferences.js` applies the same values (its `LOOKS` table) on those pages, which also
   recolours what only a script can reach (Tailwind classes, the lesson player). A theme saved earlier or picked on the Preferences page still brings its language, text size, button
   shape and text-to-speech settings, but no longer recolours these pages.
+- **Content on the palette.** `look/_pages.scss` puts what older pages hard-coded onto the tokens (bare form fields, the teacher and student toolkit cards, sign-up, the blog list, the study tracker's variables); the exam and grade predictors' stylesheets use the tokens directly. A page's own light/dark switch (the Bootstrap and Tailwind layouts, the score predictor) steps aside and follows the bar's mode. The old toolkit menu (`nav/homejava.html`) is not drawn under a look. Every built page gets a bar: pages that had no layout (`exercisegraphs`, `analytics_help`, `scorepredictor`) now use `opencs`.
 - **Phone menu.** The Education drawer has Sign out (when signed in) and the light/dark button; `role.js` shows them.
 - **Kit features.** `kit-features.js` leaves the bars and footer (`[data-look-chrome]`, `.edu--site`) in place when a page of a turned-off feature is replaced by its message.
 

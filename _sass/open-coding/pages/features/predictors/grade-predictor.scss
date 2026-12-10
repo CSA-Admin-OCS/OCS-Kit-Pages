@@ -3,22 +3,22 @@
 
 /* Dark mode theme */
 body {
-  background-color: #0d1117;
-  color: #e6edf3;
+  background-color: var(--pref-bg-color);
+  color: var(--pref-text-color);
 }
 
 .container {
-  background-color: #0d1117;
+  background-color: var(--pref-bg-color);
 }
 
 h2,
 h5,
 h6 {
-  color: #f0f6fc;
+  color: var(--pref-text-color);
 }
 
 p {
-  color: #8b949e;
+  color: var(--text-muted);
 }
 
 #grade-ring-container {
@@ -35,11 +35,11 @@ p {
   transform: translate(-50%, -50%);
   font-size: 1.5rem;
   font-weight: bold;
-  color: #f0f6fc;
+  color: var(--pref-text-color);
 }
 
 svg circle.bg {
-  stroke: #30363d;
+  stroke: var(--ui-border);
 }
 
 .chart-container {
@@ -52,21 +52,21 @@ svg circle.bg {
   margin-bottom: 2rem;
   box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
   border-radius: 0.5rem;
-  border: 1px solid #30363d;
-  background-color: #161b22;
+  border: 1px solid var(--ui-border);
+  background-color: var(--panel);
 }
 
 .card-header {
   border-top-left-radius: 0.5rem !important;
   border-top-right-radius: 0.5rem !important;
-  background-color: #21262d !important;
-  border-bottom: 1px solid #30363d;
-  color: #f0f6fc;
+  background-color: var(--ui-bg) !important;
+  border-bottom: 1px solid var(--ui-border);
+  color: var(--pref-text-color);
 }
 
 .card-body {
-  background-color: #161b22;
-  color: #e6edf3;
+  background-color: var(--panel);
+  color: var(--pref-text-color);
 }
 
 .level-marker {
@@ -83,7 +83,7 @@ svg circle.bg {
   transform: translateY(-50%);
   font-weight: bold;
   font-size: 0.85rem;
-  color: #8b949e;
+  color: var(--text-muted);
 }
 
 .chart-y-labels {
@@ -103,33 +103,33 @@ svg circle.bg {
 
 /* Dark mode table styles */
 .table {
-  color: #e6edf3;
-  background-color: #161b22;
+  color: var(--pref-text-color);
+  background-color: var(--panel);
 
   th {
-    background-color: #21262d;
-    color: #f0f6fc;
-    border-color: #30363d;
+    background-color: var(--ui-bg);
+    color: var(--pref-text-color);
+    border-color: var(--ui-border);
   }
 
   td {
-    border-color: #30363d;
-    background-color: #161b22;
+    border-color: var(--ui-border);
+    background-color: var(--panel);
   }
 }
 
 .table-light {
-  background-color: #21262d !important;
-  color: #f0f6fc !important;
+  background-color: var(--ui-bg) !important;
+  color: var(--pref-text-color) !important;
 }
 
 .table-active {
-  background-color: #21262d !important;
-  color: #f0f6fc !important;
+  background-color: var(--ui-bg) !important;
+  color: var(--pref-text-color) !important;
 }
 
 .table-bordered {
-  border-color: #30363d;
+  border-color: var(--ui-border);
 }
 
 .table th,
@@ -139,47 +139,47 @@ svg circle.bg {
 
 /* Form controls dark mode */
 .form-select {
-  background-color: #21262d;
-  color: #e6edf3;
-  border-color: #30363d;
+  background-color: var(--ui-bg);
+  color: var(--pref-text-color);
+  border-color: var(--ui-border);
 
   &:focus {
-    background-color: #21262d;
-    color: #e6edf3;
-    border-color: #58a6ff;
+    background-color: var(--ui-bg);
+    color: var(--pref-text-color);
+    border-color: var(--look-link);
     box-shadow: 0 0 0 0.25rem rgba(88, 166, 255, 0.25);
   }
 
   option {
-    background-color: #21262d;
-    color: #e6edf3;
+    background-color: var(--ui-bg);
+    color: var(--pref-text-color);
   }
 }
 
 .form-check-input {
-  background-color: #21262d;
-  border-color: #30363d;
+  background-color: var(--ui-bg);
+  border-color: var(--ui-border);
 
   &:checked {
-    background-color: #238636;
-    border-color: #238636;
+    background-color: var(--pref-accent-color);
+    border-color: var(--pref-accent-color);
   }
 
   &:focus {
-    border-color: #58a6ff;
+    border-color: var(--look-link);
     box-shadow: 0 0 0 0.25rem rgba(88, 166, 255, 0.25);
   }
 }
 
 /* Button styles */
 .btn-primary {
-  background-color: #238636;
-  border-color: #238636;
-  color: #ffffff;
+  background-color: var(--pref-accent-color);
+  border-color: var(--pref-accent-color);
+  color: var(--look-on-accent);
 
   &:hover {
-    background-color: #2ea043;
-    border-color: #2ea043;
+    background-color: var(--pref-accent-color);
+    border-color: var(--pref-accent-color);
   }
 
   &:focus {
@@ -188,23 +188,23 @@ svg circle.bg {
 }
 
 .btn-outline-secondary {
-  color: #8b949e;
-  border-color: #30363d;
+  color: var(--text-muted);
+  border-color: var(--ui-border);
 
   &:hover {
-    background-color: #30363d;
-    border-color: #30363d;
-    color: #f0f6fc;
+    background-color: var(--ui-border);
+    border-color: var(--ui-border);
+    color: var(--pref-text-color);
   }
 }
 
 /* Badge styles */
 .badge.bg-primary {
-  background-color: #238636 !important;
+  background-color: var(--pref-accent-color) !important;
 }
 
 .badge.bg-success {
-  background-color: #238636 !important;
+  background-color: var(--pref-accent-color) !important;
 }
 
 .badge.bg-info {
@@ -213,7 +213,7 @@ svg circle.bg {
 
 .badge.bg-warning {
   background-color: #bf8700 !important;
-  color: #ffffff !important;
+  color: var(--look-on-accent) !important;
 }
 
 .badge.bg-danger {
@@ -223,7 +223,7 @@ svg circle.bg {
 .progress-ring-title {
   margin-bottom: 1rem;
   font-weight: 600;
-  color: #f0f6fc;
+  color: var(--pref-text-color);
 }
 
 .chart-area {
@@ -242,7 +242,7 @@ svg circle.bg {
   display: flex;
   align-items: center;
   margin-right: 15px;
-  color: #e6edf3;
+  color: var(--pref-text-color);
 }
 
 .legend-color {
@@ -254,15 +254,15 @@ svg circle.bg {
 
 /* Text colors */
 .text-muted {
-  color: #8b949e !important;
+  color: var(--text-muted) !important;
 }
 
 .fw-bold {
-  color: #f0f6fc;
+  color: var(--pref-text-color);
 }
 
 .small {
-  color: #8b949e;
+  color: var(--text-muted);
 }
 
 /* Scrollbar styling for dark mode */
@@ -271,14 +271,14 @@ svg circle.bg {
 }
 
 ::-webkit-scrollbar-track {
-  background: #161b22;
+  background: var(--panel);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #30363d;
+  background: var(--ui-border);
   border-radius: 4px;
 
   &:hover {
-    background: #484f58;
+    background: var(--text-muted);
   }
 }

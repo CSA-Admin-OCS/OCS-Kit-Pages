@@ -13,8 +13,8 @@
 }
 
 .post-list li {
-  background-color: var(--bg-1); 
-  border: 1px solid var(--accent);
+  background-color: var(--panel, var(--bg-1));
+  border: 1px solid var(--ui-border, var(--accent));
   border-radius: 0.5em;
   margin-bottom: 1.5em;
   padding: 1em;

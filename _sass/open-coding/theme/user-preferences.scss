@@ -152,7 +152,7 @@ $outside-edu: ":where(:not(.edu):not(.edu *):not([data-look-chrome]):not([data-l
   .site-header a,
   aside a,
   .sidebar a {
-    color: var(--pref-accent-color) !important;
+    color: var(--look-link, var(--pref-accent-color)) !important;      // a look names its link colour (readable on its background)
     fill: currentColor !important;
   }
 

@@ -1,9 +1,9 @@
 ---
+layout: opencs
 title: Analytics Help
 permalink: /dashboard/help/analytics
 ---
 
-{% include kit/runtime.html %}
 
 # Analytics Help
 

@@ -1,0 +1,68 @@
+// Content that sits inside the look. The look's bar and palette reach every page, but some pages carry styles of their own from before
+// the kits (their own white cards, a glow on hover, bare form fields, a second theme switch). These put those pieces on the
+// palette's tokens (_palette.scss), so they follow the kit and its light or dark mode. Written under html[data-look] to outrank the
+// pages' single-class rules; nothing here touches the components that style themselves (.ocs__*, .edu).
+
+html[data-look] {
+  // bare form fields (the stats form, search, small tools)
+  .page-content :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):not([class*="ocs__"]):not([class*="edu-"]) {
+    background: var(--ui-bg); color: var(--pref-text-color); border: 1px solid var(--ui-border); border-radius: 8px; padding: 0.35rem 0.6rem;
+    &:focus-visible { outline: 2px solid var(--pref-accent-color); outline-offset: 1px; }
+  }
+  .page-content fieldset { border: 1px solid var(--ui-border); border-radius: 10px; padding: 0.8rem 1rem; margin: 0 0 1rem; }
+  .page-content legend { color: var(--pref-text-color); padding: 0 0.4rem; }
+  .page-content :where(button[type="submit"], input[type="submit"]):not([class]) {
+    background: var(--pref-accent-color); color: var(--look-on-accent) !important; border: 0; border-radius: 999px; padding: 0.5rem 1.2rem; cursor: pointer; font-weight: 600;
+  }
+  .page-content :where(table):not([class*="ocs__"]) { border-color: var(--ui-border); }
+  .page-content :where(th, td):not([class*="ocs__"]) { border-color: var(--ui-border); }
+  .page-content hr { border-color: var(--ui-border); }
+  .page-content :where(pre, code):not([class*="ocs__"]) { background: var(--bg-1); color: var(--pref-text-color); border-color: var(--ui-border); }
+}
+
+// ---------------------------------------------------------------- Teacher toolkit: the Student Management card (navigation/toolkit/teacher.md)
+html[data-look] {
+  .glowOnHover { background: var(--panel); color: var(--pref-text-color); border: 1px solid var(--ui-border); overflow: hidden; transition: border-color 0.2s; }
+  .glowOnHover:hover { border-color: var(--pref-accent-color); }
+  .glowOnHover::before { display: none; }                                       // the rainbow glow
+  .glowOnHover::after { background: var(--panel); }
+  .student-management { grid-template-columns: minmax(96px, 150px) 1fr; }
+  .student-management-image { background: var(--panel-mid); justify-content: center; padding: 12px; border-radius: 10px 0 0 10px; img { max-width: 100%; height: auto; } }
+  .student-management-details { padding: 16px 20px; h3 { margin: 0 0 0.4rem; } ul { margin: 0.4rem 0 0; padding-left: 1.2rem; } }
+}
+@media (max-width: 600px) { html[data-look] .student-management { grid-template-columns: 1fr; } }
+
+// ---------------------------------------------------------------- Student toolkit: the tool buttons (navigation/toolkit/student.md)
+html[data-look] {
+  .toolkit-buttons { height: auto; min-height: 50vh; flex-wrap: wrap; gap: 20px; justify-content: flex-start; }
+  .toolkit-button {
+    width: min(100%, 220px); padding: 14px; background: var(--panel); color: var(--pref-text-color); border: 1px solid var(--ui-border); border-radius: 16px;
+    img { width: 96px; height: 96px; object-fit: contain; filter: none; border-radius: 12px; background: var(--panel-mid); padding: 8px; }
+    .button-name { font-size: 1.05rem; font-weight: 600; }
+    .description { opacity: 1; font-size: 0.85rem; color: var(--text-muted); transform: none; }
+    &:hover { transform: translateY(-2px); border-color: var(--pref-accent-color); img { filter: none; } .description { transform: none; } }
+  }
+}
+
+// ---------------------------------------------------------------- Sign up (navigation/signup.md)
+html[data-look] .signup-card { background: var(--panel); border-color: var(--ui-border); border-radius: 16px; box-shadow: none; }
+@media (max-width: 760px) { html[data-look] .signup-card { width: 100%; } }
+
+// ---------------------------------------------------------------- Study tracker (features/predictors/study-tracker.html): its own dark variables become the palette
+html[data-look] {
+  --dark-bg: var(--pref-bg-color);
+  --card-bg: var(--panel);
+  --text-primary: var(--pref-text-color);
+  --text-secondary: var(--text-muted);
+  --border-color: var(--ui-border);
+  --hover-color: var(--panel-mid);
+  --primary-color: var(--pref-accent-color);
+  --secondary-color: var(--pref-accent-color);
+}
+// the page-wide rules of the predictors' own stylesheets are for their own pages: under a look the page keeps its palette
+
+// A page's own light/dark switch (the Bootstrap and Tailwind layouts, the score predictor) steps aside: the bar's mode is the page's mode.
+html[data-look] #theme-toggle { display: none !important; }
+
+// The old toolkit menu (_includes/nav/homejava.html: a logo and Calendar, Profile, Toolkit and Logout links) is what the bar replaces.
+html[data-look] table:has(tr#navbar) { display: none; }

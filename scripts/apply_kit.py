@@ -9,7 +9,7 @@ under "kits". Everything not claimed by a feature is core and always built.
 _config.yml chooses the kit:
 
     kit:
-      name: education          # vanilla | education | business (the preset)
+      name: education          # website | education | business (the preset; vanilla is website's old name)
       features: []             # [] = use the preset as is
       # features: ["+finance-sim", "-hallpass"]   add/remove relative to the preset
       # features: ["lessons", "code-runner"]      explicit list (core is always on)
@@ -35,7 +35,7 @@ Usage (run from the repo root; `make` does this for you):
                                            the OCS-Kit canonical catalog, keep "pages"
 
 Options: --kit NAME and --features "a,b,-c" override _config.yml and, being a request for that
-exact site (test builds, `make KIT=vanilla`), imply --build kit unless --build all is given.
+exact site (test builds, `make KIT=website`), imply --build kit unless --build all is given.
 --build all|kit overrides kit.build; --root DIR runs against another checkout.
 --no-mock-fixtures leaves the admin pages' sample data out of the site (CI production builds).
 
@@ -186,11 +186,23 @@ def built_features(catalog, enabled, mode):
     return list(catalog["features"]) if mode == "all" else list(enabled)
 
 
+# Kits that were renamed: the old name in _config.yml or --kit still selects the kit, with a note
+KIT_RENAMES = {"vanilla": "website"}
+
+
+def kit_id(name):
+    """A kit's current id: trimmed, lower case, and an old name replaced by the new one."""
+    name = str(name).strip().lower()
+    if name in KIT_RENAMES:
+        print(f"note: kit '{name}' is now called '{KIT_RENAMES[name]}'; change it in _config.yml", file=sys.stderr)
+    return KIT_RENAMES.get(name, name)
+
+
 def selection(args=None):
     """(catalog, kit_name, overrides, enabled) from _config.yml plus CLI overrides."""
     catalog = load_catalog()
     kit_cfg = (load_config().get("kit") or {})
-    kit_name = (getattr(args, "kit", None) or kit_cfg.get("name") or "business").strip()
+    kit_name = kit_id(getattr(args, "kit", None) or kit_cfg.get("name") or "business")
     if getattr(args, "features", None) is not None:
         overrides = [x for x in args.features.split(",")]
     else:

@@ -1,5 +1,5 @@
 // Shared helpers for the admin dashboard pages (/admin/ and /admin/features/).
-import { BACKENDS, BACKEND_IDS, MOCK } from './kit-api.js';
+import { BACKENDS, BACKEND_IDS, MOCK, kitId } from './kit-api.js';
 
 /** Build-time facts about this website, written by the page (never secret values). */
 export const SITE = window.OCS_ADMIN_SITE || { build: 'kit', built: null, config_features: [], kit_configured: {}, baseurl: '' };
@@ -148,7 +148,9 @@ export function kitSourceText(source) {
 export function presetsOf(catalog, admin) {
     for (const b of ['spring', 'flask']) {
         const r = admin && admin[b];
-        if (r && r.ok && r.data.presets && Object.keys(r.data.presets).length) return r.data.presets;
+        if (r && r.ok && r.data.presets && Object.keys(r.data.presets).length) {
+            return Object.fromEntries(Object.entries(r.data.presets).map(([id, preset]) => [kitId(id), preset]));
+        }
     }
     return catalog.kits || {};
 }
@@ -156,7 +158,7 @@ export function presetsOf(catalog, admin) {
 /** The kit state both backends agree on, or how they differ. */
 export function kitStatus(admin) {
     const live = BACKEND_IDS.filter(b => admin[b] && admin[b].ok);
-    const kits = new Set(live.map(b => admin[b].data.kit));
+    const kits = new Set(live.map(b => kitId(admin[b].data.kit)));
     return {
         live,
         agree: kits.size <= 1,

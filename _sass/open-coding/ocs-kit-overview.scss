@@ -138,7 +138,7 @@ $ocskit-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   gap: 0.7rem;
   border-top: 4px solid var(--kit-color);
 
-  &--vanilla { --kit-color: color-mix(in srgb, var(--k-text) 55%, var(--k-bg)); }
+  &--website { --kit-color: color-mix(in srgb, var(--k-text) 55%, var(--k-bg)); }
   &--education { --kit-color: var(--k-accent); }
   &--business { --kit-color: var(--k-warn); }
 

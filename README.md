@@ -36,7 +36,7 @@ kit:
     spring: "https://spring.example.com"   # deployed Spring backend
     flask_local: "http://localhost:8587"   # used when the site runs on localhost
     spring_local: "http://localhost:8585"
-  name: education         # vanilla | education | business
+  name: education         # website | education | business (vanilla is website's old name)
   features: []            # [] = the preset; see "Choosing a kit"
   build: all              # all | kit; see "Build modes"
 ```
@@ -68,7 +68,7 @@ The site ships in three presets. An Admin picks one at **Admin > Manage features
 
 | Kit | For | Features |
 | --- | --- | --- |
-| `vanilla` | Handing the site to students | core |
+| `website` | A free static site, such as a student portfolio (formerly `vanilla`, which still works) | core |
 | `education` | A CS classroom | core, lessons, code-runner, assignments, game-engine, ai-chatbot, ai-grading, calendar, analytics, hallpass, social, resume |
 | `business` | Organizations (no students) | core, ai-chatbot, social, calendar, analytics, resume |
 
@@ -83,9 +83,9 @@ Menus hide links to features that are off and their pages show a "This feature i
 | `all` (default) | Every feature's pages, notebooks and projects | Admins switch kits and features from the website with no rebuild. A larger site. |
 | `kit` | Only the pages of `kit.name` / `kit.features` | A smaller site, but turning on any other feature needs a rebuild (the Feature Manager says so). |
 
-`make KIT=vanilla` and `apply_kit.py --kit vanilla` build exactly that kit, so they imply `kit`; add `KIT_BUILD=all` or `--build all` to keep every page. Hidden pages are public static files in `all` mode: the switch controls what people see, and the backends enforce access.
+`make KIT=website` and `apply_kit.py --kit website` build exactly that kit, so they imply `kit`; add `KIT_BUILD=all` or `--build all` to keep every page. Hidden pages are public static files in `all` mode: the switch controls what people see, and the backends enforce access.
 
-| Feature | Category | Labels | Vanilla | Education | Business | Main paths |
+| Feature | Category | Labels | Website | Education | Business | Main paths |
 | --- | --- | --- | --- | --- | --- | --- |
 | `core` | core | student-safe, personal-data | yes | yes | yes | everything not listed below |
 | `lessons` | education | classroom, student-safe |  | yes |  | `_notebooks/JavaScriptLessons/`, `_notebooks/Foundations/2025-02-05-network_stack.ipynb`, `_notebooks/Foundations/2026-02-16-variables_instructor_hw.ipynb` ... |
@@ -121,7 +121,7 @@ kit:
 
 1. Edit `kit.name` / `kit.features`.
 2. Preview the result: `python scripts/apply_kit.py --list` (or `make kit-list`).
-3. Run `make` (local) or push (GitHub Pages). For a one-off trimmed build: `make KIT=vanilla` or `make FEATURES=+finance-sim,-social`.
+3. Run `make` (local) or push (GitHub Pages). For a one-off trimmed build: `make KIT=website` or `make FEATURES=+finance-sim,-social`.
 
 ### Run time
 

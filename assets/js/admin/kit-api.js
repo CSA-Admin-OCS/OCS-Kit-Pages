@@ -8,7 +8,7 @@
 //                                          setup (this backend's settings with configured: bool) and ready
 //   PUT    /api/kit/admin/features        {"features": {"<id>": true|false}} -> admin payload
 //   DELETE /api/kit/admin/features/<id>   clear the admin override (back to kit/.env default)
-//   PUT    /api/kit/admin/kit             {"kit": "vanilla|education|business"}: apply a preset and clear
+//   PUT    /api/kit/admin/kit             {"kit": "website|education|business"}: apply a preset and clear
 //                                          per-feature overrides -> admin payload
 //   DELETE /api/kit/admin/kit             back to the server's env configuration -> admin payload
 // GET /api/kit and /api/kit/admin also carry kit_source (admin | env | default) and customized (bool);
@@ -176,13 +176,24 @@ export async function resetFeature(id) {
  * Apply a kit preset on the given backends (a retry passes only the ones that failed).
  * A 200 that does not report the requested kit counts as a failure: never claim what did not happen.
  */
+/** A kit's current id: a backend that still reports a renamed kit's old name means the new one. */
+export const KIT_RENAMES = { vanilla: 'website' };
+export const kitId = (name) => KIT_RENAMES[name] || name;
+
+/** PUT one kit on one backend. A backend from before a rename refuses the new name (400): ask it by the old one. */
+async function applyOne(backend, kit) {
+    const answer = await call(backend, 'PUT', '/api/kit/admin/kit', { kit });
+    const old = Object.keys(KIT_RENAMES).find(name => KIT_RENAMES[name] === kit);
+    return answer.status === 400 && old ? call(backend, 'PUT', '/api/kit/admin/kit', { kit: old }) : answer;
+}
+
 export async function applyKit(kit, backends = BACKEND_IDS) {
     const results = MOCK
         ? await mockCall('PUT', (st) => { st.kit = kit; st.kit_source = 'admin'; st.overrides = {}; return null; }, backends)
-        : Object.fromEntries((await Promise.all(backends.map(b => call(b, 'PUT', '/api/kit/admin/kit', { kit })))).map(r => [r.backend, normalize(r)]));
+        : Object.fromEntries((await Promise.all(backends.map(b => applyOne(b, kit)))).map(r => [r.backend, normalize(r)]));
     for (const b of backends) {
         const r = results[b];
-        if (r.ok && r.data.kit !== kit) {
+        if (r.ok && kitId(r.data.kit) !== kitId(kit)) {
             results[b] = { ...r, ok: false, data: { message: `it still reports the ${r.data.kit_name || r.data.kit} kit` } };
         }
     }

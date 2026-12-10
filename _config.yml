@@ -37,7 +37,7 @@ kit:
   voicerss_api_key: ""     # text-to-speech in the lesson sidebar
   alphavantage_api_key: "" # Silicon Valley game level news (falls back to "demo")
   # Kit preset and features (see kits/catalog.json and README "Choosing a kit").
-  #   name: vanilla    baseline site, safe to hand to students (core only)
+  #   name: website    free static site, such as a student portfolio (core only; vanilla is its old name)
   #   name: education  classroom: lessons, code runners, assignments, games, AI, ...
   #   name: business   organizations: AI chatbot, social, calendar, analytics, resume
   name: education

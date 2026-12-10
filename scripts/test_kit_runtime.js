@@ -50,8 +50,16 @@ const tests = {
         assert(/_layouts\/finance/.test(config));
     },
     'an explicit --kit means a trimmed site unless --build all'() {
-        assert.strictEqual(site('all', '--kit', 'vanilla').data.build, 'kit');
-        assert.strictEqual(site('all', '--kit', 'vanilla', '--build', 'all').data.build, 'all');
+        assert.strictEqual(site('all', '--kit', 'website').data.build, 'kit');
+        assert.strictEqual(site('all', '--kit', 'website', '--build', 'all').data.build, 'all');
+    },
+    'vanilla is the old name of website and still selects it'() {
+        assert.deepStrictEqual(Object.keys(catalog.kits), ['website', 'education', 'business']);
+        for (const name of ['vanilla', 'Vanilla']) {
+            const { data } = site('all', '--kit', name);
+            assert.strictEqual(data.kit, 'website');
+            assert.deepStrictEqual(data.enabled, ['core']);
+        }
     },
     '--no-mock-fixtures leaves the sample data out'() {
         assert(!/admin\/mock/.test(site('all').config));
@@ -107,9 +115,14 @@ Object.assign(tests, {
         assert.deepStrictEqual(plain(e.mismatch), { kit: null, springOnly: ['a'], flaskOnly: ['c'] });
     },
     'kits that differ are a mismatch; agreement is not'() {
-        const e = kit.effective({ spring: answer(['core'], { kit: 'vanilla' }), flask: answer(['core']) });
-        assert.deepStrictEqual(plain(e.mismatch.kit), { spring: 'vanilla', flask: 'education' });
+        const e = kit.effective({ spring: answer(['core'], { kit: 'website' }), flask: answer(['core']) });
+        assert.deepStrictEqual(plain(e.mismatch.kit), { spring: 'website', flask: 'education' });
         assert.strictEqual(kit.effective({ spring: answer(['core']), flask: answer(['core']) }).mismatch, null);
+    },
+    'a backend still saying vanilla agrees with one saying website'() {
+        const e = kit.effective({ spring: answer(['core'], { kit: 'vanilla' }), flask: answer(['core'], { kit: 'website' }) });
+        assert.strictEqual(e.mismatch, null);
+        assert.strictEqual(e.kit, 'website');
     },
     'star means every feature'() {
         assert.deepStrictEqual(plain(kit.effective({ spring: answer(['*']), flask: null }).enabled), ['core', 'a', 'b', 'c']);

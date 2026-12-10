@@ -13,7 +13,7 @@ any school or organization can run. One installer sets everything up.
 
 | Kit | For | Roles |
 |---|---|---|
-| **Vanilla** | A simple site you can hand to a student | Admin, Editor, User |
+| **Website** | A free static site, such as a student portfolio | Admin, Editor, User |
 | **Education** | A CS classroom: lessons, code runners, assignments, AI tutor, hall pass | Admin, Teacher, Student |
 | **Business** | An organization serving its own users | Admin, Manager, Member |
 

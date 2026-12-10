@@ -52,9 +52,9 @@ export default {
     "demo": "Sample/teaching code, not needed in production."
   },
   "kits": {
-    "vanilla": {
-      "name": "OCS Vanilla",
-      "description": "Baseline site that can be handed to students: accounts, profile, blog and notebooks. Admins can add features later.",
+    "website": {
+      "name": "OCS Website",
+      "description": "A free static site, such as a student portfolio or an organization's page. It needs no backend; a backend counts a Website caller as core only.",
       "features": [
         "core"
       ],

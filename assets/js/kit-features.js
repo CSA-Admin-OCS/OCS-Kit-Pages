@@ -297,6 +297,10 @@
    * Flask's when Spring has none; with both, a feature is on only if both say on. Pure: tested
    * by scripts/test_kit_runtime.js. Returns null when no backend answered.
    */
+  // A kit that was renamed: a backend that still reports the old name means the same kit.
+  var KIT_RENAMES = { vanilla: 'website' };
+  function kitId(name) { return KIT_RENAMES[name] || name; }
+
   function effective(answers) {
     var spring = listOf(answers.spring), flask = listOf(answers.flask);
     if (!spring && !flask) return null;
@@ -306,17 +310,17 @@
     if (spring && flask) {
       var springOnly = spring.filter(function (id) { return flask.indexOf(id) === -1; });
       var flaskOnly = flask.filter(function (id) { return spring.indexOf(id) === -1; });
-      var kitDiffers = answers.spring.kit !== answers.flask.kit;
+      var kitDiffers = kitId(answers.spring.kit) !== kitId(answers.flask.kit);
       if (springOnly.length || flaskOnly.length || kitDiffers) {
         mismatch = {
-          kit: kitDiffers ? { spring: answers.spring.kit, flask: answers.flask.kit } : null,
+          kit: kitDiffers ? { spring: kitId(answers.spring.kit), flask: kitId(answers.flask.kit) } : null,
           springOnly: springOnly, flaskOnly: flaskOnly
         };
       }
     }
     return {
       enabled: built.filter(function (id) { return id === 'core' || list.indexOf(id) !== -1; }),  // needs its pages too
-      roles: roleLabels(main.roles), kit: main.kit, kit_name: main.kit_name || main.name,
+      roles: roleLabels(main.roles), kit: kitId(main.kit), kit_name: main.kit_name || main.name,
       kit_source: main.kit_source || null, customized: !!main.customized, mismatch: mismatch
     };
   }

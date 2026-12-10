@@ -388,7 +388,7 @@ test('kit cards show the presets, the current kit and role labels', async () => 
     assert.strictEqual(await page.locator('#kit-cards .ocs__admin-kit').count(), 3);
     assert(/Current kit/.test(await card(page, 'OCS Education').innerText()));
     assert(/Manager/.test(await card(page, 'OCS Business').innerText()));
-    assert(/Editor/.test(await card(page, 'OCS Vanilla').innerText()));
+    assert(/Editor/.test(await card(page, 'OCS Website').innerText()));
     assert(!/Website rebuild needed/.test(await page.locator('#admin-features').innerText()), 'rebuild text in all mode');
     await ctx.close();
 });
@@ -444,7 +444,7 @@ test('applying a kit changes both backends, labels and site state; switches stil
 
 test('partial failure is reported per backend, never as success, and retry fixes it', async () => {
     const { ctx, page } = await openFm('&mockfail=spring&mockfailonce=1');
-    await choose(page, 'OCS Vanilla');
+    await choose(page, 'OCS Website');
     await page.locator('#kit-dialog-ok').click();
     const box = page.locator('#kit-result.ocs__admin-result--warn');
     await box.waitFor();
@@ -456,7 +456,7 @@ test('partial failure is reported per backend, never as success, and retry fixes
     await page.locator('[data-kit-retry]', { hasText: 'Retry on Spring' }).click();
     await page.locator('#kit-result.ocs__admin-result--ok', { hasText: 'on both backends' }).waitFor();
     assert(await page.locator('#admin-mismatch').isHidden());
-    assert(/Current kit/.test(await card(page, 'OCS Vanilla').innerText()));
+    assert(/Current kit/.test(await card(page, 'OCS Website').innerText()));
     await ctx.close();
 });
 
@@ -465,7 +465,7 @@ test('total failure says nothing changed; a 403 offers sign-in, not retry', asyn
     assert(/not reachable/.test(await a.page.locator('#kit-source').innerText()));
     await a.ctx.close();
     const { ctx, page } = await openFm('&mockfail=403');
-    await choose(page, 'OCS Vanilla');
+    await choose(page, 'OCS Website');
     await page.locator('#kit-dialog-ok').click();
     const box = page.locator('#kit-result.ocs__admin-result--error');
     await box.waitFor();

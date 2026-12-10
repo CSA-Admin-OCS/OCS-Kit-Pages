@@ -1,0 +1,4 @@
+<div class="js-sprintbar" data-sprint-stats="{{ include.sprint.number }}" data-chapters="{{ include.sprint.chapters | join: ' ' }}" data-days="{{ include.sprint.days | map: 'day' | join: ' ' }}">
+  <div class="progress js-xp"><div class="progress-bar" data-bar></div></div>
+  <p><span data-quizzes>0</span> of {{ include.sprint.chapters.size }} quizzes at 100% · <span data-missions>0</span> of {{ include.sprint.days.size }} missions done</p>
+</div>

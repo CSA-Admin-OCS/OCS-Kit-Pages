@@ -1,0 +1,64 @@
+---
+layout: jumpstart
+title: "Models and migrations"
+chapter: models
+permalink: /jumpstart/models/
+---
+<div class="js-short"><strong>Summary.</strong>
+A <b>model</b> is a Python class for one table. The models also hold the rules that must be true however data arrives, such as the password rule. Every model is loaded whatever the kit, so every table always exists, and every change to a model needs a migration.
+</div>
+
+<h2 class="js-topic">The usual shape</h2>
+
+<section class="js-section">
+    <h3>Fields and methods</h3>
+    <div class="js-body">
+<p>Most models keep a column in an underscored attribute and expose it through a property, and offer <code>create</code>, <code>read</code>, <code>update</code> and <code>delete</code>. <code>create</code> commits and returns the object, or rolls back and returns nothing when the database refuses it, for example for a duplicate. <code>read</code> returns what the API sends, so a private column is simply left out of it.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Names that differ from columns</h3>
+    <div class="js-body">
+<p>A column's stored name can differ from the attribute, which is how names changed from <i>school</i> to <i>organization</i> without touching existing data. Look at the first argument of the column before assuming a column name.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Related records</h3>
+    <div class="js-body">
+<p>Foreign keys tie records to accounts. MySQL enforces them, which is why an account that owns posts or classrooms cannot be deleted. SQLite does not by default, so test deletions against MySQL when production uses it.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Adding or changing one</h2>
+
+<section class="js-section">
+    <h3>A new table</h3>
+    <div class="js-body">
+<ol>
+    <li>Write the class in <code class="file">model/</code>.</li>
+    <li>List its module under the feature's <code>models</code> in <code class="file">kits/catalog.json</code>.</li>
+    <li>Write the migration: <code class="cmd">python scripts/db_upgrade.py new "add the greeting table"</code>.</li>
+    <li>Add it to the export and import if the data must survive a move (see <a href="{{ '/jumpstart/data/' | relative_url }}">Data and storage</a>).</li>
+</ol>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>A new column</h3>
+    <div class="js-body">
+<p>A column added to a table that already has rows must allow empty values or have a server default, or the migration fails on real data. A renamed column appears in a generated migration as one dropped and one added: edit it to rename, or the data is lost.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Checking the result</h3>
+    <div class="js-body">
+<p>The test suite builds a database from the migrations and compares it with the models, so a missing migration fails. Run <code class="cmd">python -m pytest tests/test_upgrade.py</code>.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">model/user.py</code>, <code class="file">model/post.py</code>, <code class="file">model/classroom.py</code>, <code class="file">db_schema.py</code>, <code class="file">tests/test_upgrade.py</code>
+</p>

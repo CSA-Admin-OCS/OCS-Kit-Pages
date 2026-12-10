@@ -1,0 +1,2404 @@
+{
+  "sprints": [
+    {
+      "number": 1,
+      "name": "Get oriented",
+      "goal": "The backend runs on a laptop, and a request can be followed from the browser to the code.",
+      "done": "Every part of the system can be named and found in the repository.",
+      "days": [
+        {
+          "day": 1,
+          "focus": "Get it running",
+          "chapters": [
+            "big-picture",
+            "first-day"
+          ],
+          "practice": [
+            "In a fresh Flask checkout, set <code>KIT=education</code> in <code>.env</code>, run <code>python scripts/db_init.py</code>, then run <code>python main.py</code>.",
+            "Sign in as the admin and read the home page."
+          ],
+          "done": "The backend runs and the admin can sign in.",
+          "requires": [
+            "big-picture",
+            "first-day"
+          ]
+        },
+        {
+          "day": 2,
+          "focus": "Find the code",
+          "chapters": [
+            "code-tour"
+          ],
+          "practice": [
+            "Open <code>api/section.py</code> and the Section model in <code>model/user.py</code>.",
+            "Trace <code>GET /api/section</code> from <code>permissions.json</code> to the code."
+          ],
+          "done": "The module behind a given request can be found without searching the whole repository.",
+          "requires": [
+            "code-tour"
+          ]
+        },
+        {
+          "day": 3,
+          "focus": "Follow a request",
+          "chapters": [
+            "request-life"
+          ],
+          "practice": [
+            "Call <code>GET /api/kit</code> without signing in, then call <code>GET /api/id</code> the same way.",
+            "Match each answer to the step that gave it."
+          ],
+          "done": "The difference between a 401, a 403 and a 404 can be explained.",
+          "requires": [
+            "request-life"
+          ]
+        },
+        {
+          "day": 4,
+          "focus": "Sign-in",
+          "chapters": [
+            "sign-in"
+          ],
+          "practice": [
+            "Sign in with <code>POST /api/authenticate</code>, then call <code>GET /api/id</code> with the cookie it returns.",
+            "Change a test account&#x27;s password and see the old cookie stop working."
+          ],
+          "done": "It is clear what a session and a token are, and what ends each.",
+          "requires": [
+            "sign-in"
+          ]
+        },
+        {
+          "day": 5,
+          "focus": "Sprint review",
+          "chapters": [],
+          "practice": [
+            "Explain to a colleague what the backend does and where each kind of state lives.",
+            "Write down the three questions still open."
+          ],
+          "done": "A colleague can follow the explanation.",
+          "requires": [
+            "big-picture",
+            "first-day",
+            "code-tour",
+            "request-life",
+            "sign-in"
+          ]
+        }
+      ],
+      "chapters": [
+        "big-picture",
+        "first-day",
+        "code-tour",
+        "request-life",
+        "sign-in"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Control who does what",
+      "goal": "It is clear who may make each request, and how to change that safely.",
+      "done": "A permission, a role and a classroom have each been changed and put back.",
+      "days": [
+        {
+          "day": 6,
+          "focus": "Permissions",
+          "chapters": [
+            "permissions"
+          ],
+          "practice": [
+            "On <code>/permissions/</code>, raise <code>GET /api/study</code> to the member level, call it signed out, then press Reset."
+          ],
+          "done": "The change was seen to take effect and is reverted.",
+          "requires": [
+            "permissions"
+          ]
+        },
+        {
+          "day": 7,
+          "focus": "The permission file",
+          "chapters": [
+            "permissions-file"
+          ],
+          "practice": [
+            "Run <code>python -m permissions --check</code>.",
+            "Find the pinned requests in <code>permissions.json</code>."
+          ],
+          "done": "The check passes, and the reason some requests are pinned can be given.",
+          "requires": [
+            "permissions-file"
+          ]
+        },
+        {
+          "day": 8,
+          "focus": "Roles and tiers",
+          "chapters": [
+            "roles"
+          ],
+          "practice": [
+            "On <code>/roles/</code>, add a role at L2, give it to a test account, give the account its old role back and delete the new role."
+          ],
+          "done": "The account gained and lost staff access.",
+          "requires": [
+            "roles"
+          ]
+        },
+        {
+          "day": 9,
+          "focus": "People and classrooms",
+          "chapters": [
+            "people"
+          ],
+          "practice": [
+            "Create a test account with <code>POST /api/user</code>.",
+            "Add a section on <code>/sections/</code> and a classroom with <code>POST /api/classrooms/</code>, then add the account to it."
+          ],
+          "done": "The account appears in the classroom, and the test records are removed.",
+          "requires": [
+            "people"
+          ]
+        },
+        {
+          "day": 10,
+          "focus": "Sprint review",
+          "chapters": [],
+          "practice": [
+            "Write the organization&#x27;s own table of who may do what.",
+            "List the member-level abilities that should be raised."
+          ],
+          "done": "The table is agreed with whoever owns the data.",
+          "requires": [
+            "permissions",
+            "permissions-file",
+            "roles",
+            "people"
+          ]
+        }
+      ],
+      "chapters": [
+        "permissions",
+        "permissions-file",
+        "roles",
+        "people"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Shape the product",
+      "goal": "The right features are on, under the organization's name, reachable from its website.",
+      "done": "A website on an allowed origin can sign in and sees only the features that are on.",
+      "days": [
+        {
+          "day": 11,
+          "focus": "Kits and features",
+          "chapters": [
+            "kits"
+          ],
+          "practice": [
+            "Run <code>python -m features --list</code>.",
+            "Turn one feature off with <code>PUT /api/kit/admin/features</code>, call one of its requests, then turn it on again."
+          ],
+          "done": "A disabled feature answered 404 and came back with its data.",
+          "requires": [
+            "kits"
+          ]
+        },
+        {
+          "day": 12,
+          "focus": "The catalog file",
+          "chapters": [
+            "catalog-file"
+          ],
+          "practice": [
+            "Run <code>python -m features --check</code>.",
+            "Find the chosen kit in <code>kits/catalog.json</code>."
+          ],
+          "done": "It is clear what a kit contains and which kit fits.",
+          "requires": [
+            "catalog-file"
+          ]
+        },
+        {
+          "day": 13,
+          "focus": "Configuration",
+          "chapters": [
+            "settings"
+          ],
+          "practice": [
+            "Copy <code>.env.example</code> to <code>.env</code> and set <code>ORG_NAME</code>, <code>SECRET_KEY</code>, the passwords and <code>KIT</code>."
+          ],
+          "done": "The backend starts under the organization's name with the chosen kit.",
+          "requires": [
+            "settings"
+          ]
+        },
+        {
+          "day": 14,
+          "focus": "A website",
+          "chapters": [
+            "cors",
+            "web-clients"
+          ],
+          "practice": [
+            "On <code>/cors/</code>, add the website&#x27;s address.",
+            "From that website, sign in and call <code>GET /api/id</code>."
+          ],
+          "done": "The website shows who is signed in.",
+          "requires": [
+            "cors",
+            "web-clients"
+          ]
+        },
+        {
+          "day": 15,
+          "focus": "Sprint review",
+          "chapters": [],
+          "practice": [
+            "Demonstrate sign-in from the website to the team.",
+            "Record the settings used, without their secret values."
+          ],
+          "done": "Another person could repeat the setup from the record.",
+          "requires": [
+            "kits",
+            "catalog-file",
+            "settings",
+            "cors",
+            "web-clients"
+          ]
+        }
+      ],
+      "chapters": [
+        "kits",
+        "catalog-file",
+        "settings",
+        "cors",
+        "web-clients"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "The features",
+      "goal": "Each feature that will be used is understood, including its limits.",
+      "done": "Every feature left on has an owner and a decision about its limits.",
+      "days": [
+        {
+          "day": 16,
+          "focus": "Social",
+          "chapters": [
+            "social"
+          ],
+          "practice": [
+            "Post with <code>POST /api/microblog</code>, then delete the message as the admin."
+          ],
+          "done": "It is clear who can moderate each kind of message.",
+          "requires": [
+            "social"
+          ]
+        },
+        {
+          "day": 17,
+          "focus": "Games and study",
+          "chapters": [
+            "games"
+          ],
+          "practice": [
+            "Read a leaderboard with <code>GET /api/dynamic/leaderboard</code>.",
+            "Decide the level of the study requests on <code>/permissions/</code>."
+          ],
+          "done": "The study requests have a deliberate level.",
+          "requires": [
+            "games"
+          ]
+        },
+        {
+          "day": 18,
+          "focus": "AI",
+          "chapters": [
+            "ai"
+          ],
+          "practice": [
+            "Call <code>GET /api/gemini/health</code> and <code>GET /api/groq/health</code>.",
+            "Decide whether the features stay on and what spending limit applies."
+          ],
+          "done": "Each AI key has a limit set with its provider, or the feature is off.",
+          "requires": [
+            "ai"
+          ]
+        },
+        {
+          "day": 19,
+          "focus": "Running code",
+          "chapters": [
+            "code-runner"
+          ],
+          "practice": [
+            "Run a one-line program with <code>POST /run/python</code>.",
+            "Confirm where it ran."
+          ],
+          "done": "It is certain that submitted code runs only in the runner container.",
+          "requires": [
+            "code-runner"
+          ]
+        },
+        {
+          "day": 20,
+          "focus": "Analytics, and the sprint review",
+          "chapters": [
+            "analytics"
+          ],
+          "practice": [
+            "Read <code>GET /api/user/skill-passport</code>.",
+            "Turn off every feature that will not be used."
+          ],
+          "done": "Only features somebody owns are left on.",
+          "requires": [
+            "analytics"
+          ]
+        }
+      ],
+      "chapters": [
+        "social",
+        "games",
+        "ai",
+        "code-runner",
+        "analytics"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Data",
+      "goal": "The data can be found, moved, changed in shape and brought back.",
+      "done": "A backup has been restored.",
+      "days": [
+        {
+          "day": 21,
+          "focus": "Storage",
+          "chapters": [
+            "data"
+          ],
+          "practice": [
+            "Find the database and uploads under <code>instance/</code>.",
+            "Call <code>GET /api/export/counts</code> as the admin."
+          ],
+          "done": "It is clear what must be backed up and what an export leaves out.",
+          "requires": [
+            "data"
+          ]
+        },
+        {
+          "day": 22,
+          "focus": "Models and migrations",
+          "chapters": [
+            "models"
+          ],
+          "practice": [
+            "Read <code>model/post.py</code> and <code>migrations/versions/0001_baseline.py</code>.",
+            "Run <code>python -m pytest tests/test_upgrade.py</code>."
+          ],
+          "done": "It is clear why a model change needs a migration.",
+          "requires": [
+            "models"
+          ]
+        },
+        {
+          "day": 23,
+          "focus": "Releases and upgrades",
+          "chapters": [
+            "upgrades"
+          ],
+          "practice": [
+            "Run <code>python scripts/db_upgrade.py status</code>.",
+            "Read <code>/changelog/</code>."
+          ],
+          "done": "The upgrade routine is written into the team's runbook.",
+          "requires": [
+            "upgrades"
+          ]
+        },
+        {
+          "day": 24,
+          "focus": "The API",
+          "chapters": [
+            "api"
+          ],
+          "practice": [
+            "Write a short script that signs in with <code>POST /api/authenticate</code> and reads <code>GET /api/id</code>."
+          ],
+          "done": "The script receives a 200 and its own account.",
+          "requires": [
+            "api"
+          ]
+        },
+        {
+          "day": 25,
+          "focus": "Restore drill, and the sprint review",
+          "chapters": [],
+          "practice": [
+            "Back up <code>instance/</code>, change some test data, then restore the backup.",
+            "Record how long the restore took."
+          ],
+          "done": "The changed data is gone and the original is back.",
+          "requires": [
+            "data",
+            "models",
+            "upgrades",
+            "api"
+          ]
+        }
+      ],
+      "chapters": [
+        "data",
+        "models",
+        "upgrades",
+        "api"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Build on it",
+      "goal": "One change made for the organization is written, tested and reviewed.",
+      "done": "The change has a permission entry, a test and a migration if it needs one.",
+      "days": [
+        {
+          "day": 26,
+          "focus": "Adding a feature",
+          "chapters": [
+            "extend"
+          ],
+          "practice": [
+            "Choose a small route the organization needs and write down who may call it."
+          ],
+          "done": "The route and its level are agreed.",
+          "requires": [
+            "extend"
+          ]
+        },
+        {
+          "day": 27,
+          "focus": "Command-line tools",
+          "chapters": [
+            "commands"
+          ],
+          "practice": [
+            "Run <code>python -m features --check</code> and <code>python -m permissions --check</code>."
+          ],
+          "done": "Both checks pass before any change is made.",
+          "requires": [
+            "commands"
+          ]
+        },
+        {
+          "day": 28,
+          "focus": "Testing",
+          "chapters": [
+            "testing"
+          ],
+          "practice": [
+            "Install the test runner with <code>pip install pytest</code> and run <code>python -m pytest tests</code>."
+          ],
+          "done": "The suite passes, or every failure is explained.",
+          "requires": [
+            "testing"
+          ]
+        },
+        {
+          "day": 29,
+          "focus": "Build day",
+          "chapters": [],
+          "practice": [
+            "Add the route, with its entry in <code>permissions.json</code> and a test.",
+            "If a model changed, write its migration with <code>python scripts/db_upgrade.py new &quot;what changed&quot;</code>."
+          ],
+          "done": "The new route answers the callers it should and refuses the others, and the tests pass.",
+          "requires": [
+            "extend",
+            "commands",
+            "testing"
+          ]
+        },
+        {
+          "day": 30,
+          "focus": "Sprint review",
+          "chapters": [],
+          "practice": [
+            "Have a second person review the change and try it.",
+            "Add the change to the team&#x27;s own notes."
+          ],
+          "done": "The review comments are resolved.",
+          "requires": [
+            "extend",
+            "commands",
+            "testing"
+          ]
+        }
+      ],
+      "chapters": [
+        "extend",
+        "commands",
+        "testing"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Run it",
+      "goal": "The backend is deployed, secured and looked after.",
+      "done": "The deployment is healthy, a restore has been rehearsed and someone is responsible for it.",
+      "days": [
+        {
+          "day": 31,
+          "focus": "Deploying",
+          "chapters": [
+            "deploy"
+          ],
+          "practice": [
+            "Start the containers with <code>docker compose up -d --build</code>.",
+            "Check them with <code>docker compose ps</code>."
+          ],
+          "done": "Every container reports healthy.",
+          "requires": [
+            "deploy"
+          ]
+        },
+        {
+          "day": 32,
+          "focus": "Security",
+          "chapters": [
+            "security"
+          ],
+          "practice": [
+            "Work through the checklist, with HTTPS and rate limiting at the web server.",
+            "Review the unreviewed requests on <code>/permissions/</code>."
+          ],
+          "done": "Every checklist item is done or has a written reason.",
+          "requires": [
+            "security"
+          ]
+        },
+        {
+          "day": 33,
+          "focus": "Operations",
+          "chapters": [
+            "operations"
+          ],
+          "practice": [
+            "Schedule the backups.",
+            "Set an alert for a degraded answer from <code>GET /api/kit</code> and for a restarting container."
+          ],
+          "done": "A test alert reached the person responsible.",
+          "requires": [
+            "operations"
+          ]
+        },
+        {
+          "day": 34,
+          "focus": "Troubleshooting",
+          "chapters": [
+            "troubleshooting"
+          ],
+          "practice": [
+            "Stop the database on a test installation and watch what the backend answers."
+          ],
+          "done": "The signals were recognized and the service recovered.",
+          "requires": [
+            "troubleshooting"
+          ]
+        },
+        {
+          "day": 35,
+          "focus": "Handover",
+          "chapters": [],
+          "practice": [
+            "Hand the runbook, the backups and the accounts to whoever will run it.",
+            "Agree when the next release will be reviewed."
+          ],
+          "done": "The new owner has signed in and restored a backup unaided.",
+          "requires": [
+            "deploy",
+            "security",
+            "operations",
+            "troubleshooting"
+          ]
+        }
+      ],
+      "chapters": [
+        "deploy",
+        "security",
+        "operations",
+        "troubleshooting"
+      ]
+    }
+  ],
+  "chapters": {
+    "big-picture": {
+      "slug": "big-picture",
+      "title": "Overview",
+      "summary": "The parts of the system, the words used for them, and where every piece of state lives.",
+      "sprint_index": 0,
+      "day_index": 0,
+      "cards": [
+        [
+          "🧠 This backend",
+          "Knows who people are, decides what they may do and stores the data."
+        ],
+        [
+          "🧩 Feature",
+          "A switchable part of the product."
+        ],
+        [
+          "🎒 Kit",
+          "A ready-made list of features."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "A website needs to know who is signed in. Who does it ask?",
+          "choices": [
+            "This backend",
+            "nginx",
+            "The code runner"
+          ],
+          "answer": 0,
+          "why": "Identity lives in the backend. The other services are helpers around it.",
+          "ref": "\"Overview\" in Docs mode"
+        },
+        {
+          "q": "An admin changes a permission. When do the other workers see it?",
+          "choices": [
+            "After an hour",
+            "After a restart",
+            "On their next request"
+          ],
+          "answer": 2,
+          "why": "Admin settings are read from the database on every request.",
+          "ref": "\"Overview\" in Docs mode"
+        },
+        {
+          "q": "Where do the settings an admin changes on the pages live?",
+          "choices": [
+            "In each browser",
+            "In .env",
+            "In the database"
+          ],
+          "answer": 2,
+          "why": "The database is shared by every worker. .env is read only at startup.",
+          "ref": "\"Overview\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": null,
+      "following": "first-day"
+    },
+    "first-day": {
+      "slug": "first-day",
+      "title": "Getting started",
+      "summary": "Running the backend, signing in, inspecting it, making three safe changes and running the tests.",
+      "sprint_index": 0,
+      "day_index": 0,
+      "cards": [
+        [
+          "🏗️ Build",
+          "<code>python scripts/db_init.py</code> creates the tables and one account per role."
+        ],
+        [
+          "▶️ Run",
+          "<code>python main.py</code> serves on port 8587."
+        ],
+        [
+          "🧪 Check",
+          "<code>python -m pytest tests</code> uses a throwaway database."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "The database already holds real data. What does python scripts/db_init.py do?",
+          "choices": [
+            "Adds only missing tables",
+            "Warns, then drops every table if confirmed",
+            "Nothing"
+          ],
+          "answer": 1,
+          "why": "It rebuilds from scratch. To keep data, upgrade instead.",
+          "ref": "\"Getting started\" in Docs mode"
+        },
+        {
+          "q": "Python code was edited but nothing changed. Why?",
+          "choices": [
+            "The browser cache",
+            "The development server needs a restart",
+            "The tests were not run"
+          ],
+          "answer": 1,
+          "why": "It does not reload itself.",
+          "ref": "\"Getting started\" in Docs mode"
+        },
+        {
+          "q": "Accounts sign out at every restart. What is missing?",
+          "choices": [
+            "A fixed SECRET_KEY",
+            "A kit",
+            "nginx"
+          ],
+          "answer": 0,
+          "why": "Without one, a random key is made at each start.",
+          "ref": "\"Getting started\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "big-picture",
+      "following": "code-tour"
+    },
+    "code-tour": {
+      "slug": "code-tour",
+      "title": "A tour of the code",
+      "summary": "Which module does what, which folder holds what, and how to get from a web address to the code.",
+      "sprint_index": 0,
+      "day_index": 1,
+      "cards": [
+        [
+          "📁 api/",
+          "One module per area of the API."
+        ],
+        [
+          "🗄️ model/",
+          "Tables and the rules that go with them."
+        ],
+        [
+          "🚦 permissions.py",
+          "The check that runs before every request."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "Where is the code for GET /api/section?",
+          "choices": [
+            "scripts/",
+            "api/section.py",
+            "templates/"
+          ],
+          "answer": 1,
+          "why": "Each area of the API has its module in api/.",
+          "ref": "\"A tour of the code\" in Docs mode"
+        },
+        {
+          "q": "Which file lists each feature's blueprints?",
+          "choices": [
+            "requirements.txt",
+            "kits/catalog.json",
+            "permissions.json"
+          ],
+          "answer": 1,
+          "why": "The catalog assigns code to features.",
+          "ref": "\"A tour of the code\" in Docs mode"
+        },
+        {
+          "q": "The calendar feature is switched on. What new backend code runs?",
+          "choices": [
+            "A calendar API",
+            "A new table",
+            "None"
+          ],
+          "answer": 2,
+          "why": "Some features exist only elsewhere in the kit.",
+          "ref": "\"A tour of the code\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "first-day",
+      "following": "request-life"
+    },
+    "request-life": {
+      "slug": "request-life",
+      "title": "The life of a request",
+      "summary": "What happens, in order, between a browser sending a request and getting an answer.",
+      "sprint_index": 0,
+      "day_index": 2,
+      "cards": [
+        [
+          "1️⃣ Feature gate",
+          "Is the feature on? If not: 404."
+        ],
+        [
+          "2️⃣ Permission check",
+          "May this caller? If not: 401 or 403."
+        ],
+        [
+          "3️⃣ The route",
+          "Does the work, then CORS headers go on."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "A signed-out visitor calls a member request. What comes back?",
+          "choices": [
+            "401",
+            "403",
+            "404"
+          ],
+          "answer": 0,
+          "why": "Nobody is identified, so they are asked to sign in.",
+          "ref": "\"The life of a request\" in Docs mode"
+        },
+        {
+          "q": "A feature is off and a visitor calls it. What comes back?",
+          "choices": [
+            "403",
+            "404",
+            "401"
+          ],
+          "answer": 1,
+          "why": "The feature gate runs first, so it does not even reveal the route.",
+          "ref": "\"The life of a request\" in Docs mode"
+        },
+        {
+          "q": "A member calls an admin request. What comes back?",
+          "choices": [
+            "404",
+            "401",
+            "403"
+          ],
+          "answer": 2,
+          "why": "Known caller, not enough rank.",
+          "ref": "\"The life of a request\" in Docs mode"
+        }
+      ],
+      "widget": "live",
+      "previous": "code-tour",
+      "following": "sign-in"
+    },
+    "sign-in": {
+      "slug": "sign-in",
+      "title": "Accounts and authentication",
+      "summary": "Sessions, tokens, cookies, passwords, sign-up and resets: how a caller becomes identified.",
+      "sprint_index": 0,
+      "day_index": 3,
+      "cards": [
+        [
+          "🍪 Session",
+          "Made by the /login form, used by the admin pages."
+        ],
+        [
+          "🎟️ Token",
+          "Made by the authenticate request, used by websites and scripts."
+        ],
+        [
+          "🔑 Password change",
+          "Signs the account out everywhere."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "A script has a token and opens an admin page. What happens?",
+          "choices": [
+            "It works",
+            "It is not accepted: pages need a session",
+            "The token is deleted"
+          ],
+          "answer": 1,
+          "why": "The API takes either; pages take only the session.",
+          "ref": "\"Accounts and authentication\" in Docs mode"
+        },
+        {
+          "q": "Someone may have stolen a token. What ends it?",
+          "choices": [
+            "Changing the password",
+            "Restarting nginx",
+            "Closing the browser"
+          ],
+          "answer": 0,
+          "why": "A password change makes older tokens invalid.",
+          "ref": "\"Accounts and authentication\" in Docs mode"
+        },
+        {
+          "q": "What stops password guessing today?",
+          "choices": [
+            "Nothing in the backend: add a limit in nginx",
+            "A lockout after 5 tries",
+            "A captcha"
+          ],
+          "answer": 0,
+          "why": "There is no rate limit or lockout.",
+          "ref": "\"Accounts and authentication\" in Docs mode"
+        }
+      ],
+      "widget": "live",
+      "previous": "request-life",
+      "following": "permissions"
+    },
+    "permissions": {
+      "slug": "permissions",
+      "title": "Authorization",
+      "summary": "The permission levels, the file and the page that decide whether a request is allowed, and what happens when they cannot.",
+      "sprint_index": 1,
+      "day_index": 0,
+      "cards": [
+        [
+          "📶 Level",
+          "What a request needs: public, member, staff or admin."
+        ],
+        [
+          "🏅 Rank",
+          "What a caller has, from their role&#x27;s tier."
+        ],
+        [
+          "🚫 Not listed",
+          "Refused for everyone."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "A new route was added but not listed anywhere. Who may call it?",
+          "choices": [
+            "Admins",
+            "Everyone",
+            "Nobody"
+          ],
+          "answer": 2,
+          "why": "Closed until someone decides.",
+          "ref": "\"Authorization\" in Docs mode"
+        },
+        {
+          "q": "Where are the default levels kept?",
+          "choices": [
+            "The browser",
+            "permissions.json",
+            ".env"
+          ],
+          "answer": 1,
+          "why": "Admins can then change a level on the Permissions page.",
+          "ref": "\"Authorization\" in Docs mode"
+        },
+        {
+          "q": "A request was made public on the page but still answers 401. Why?",
+          "choices": [
+            "CORS",
+            "The page is broken",
+            "The route has its own sign-in check"
+          ],
+          "answer": 2,
+          "why": "A route can always ask for more than the file.",
+          "ref": "\"Authorization\" in Docs mode"
+        }
+      ],
+      "widget": "access",
+      "previous": "sign-in",
+      "following": "permissions-file"
+    },
+    "permissions-file": {
+      "slug": "permissions-file",
+      "title": "permissions.json",
+      "summary": "The format of the permission file: every list, every rule, every error.",
+      "sprint_index": 1,
+      "day_index": 1,
+      "cards": [
+        [
+          "✍️ An entry",
+          "Written as METHOD, a space, then the route."
+        ],
+        [
+          "📌 pinned",
+          "Cannot be changed from the page, so nobody locks everyone out."
+        ],
+        [
+          "❔ unreviewed",
+          "Open to anyone until somebody decides."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "The same request is in two lists. What happens?",
+          "choices": [
+            "The stricter wins",
+            "The app refuses to start and names it",
+            "The first wins"
+          ],
+          "answer": 1,
+          "why": "A bad file stops the app at startup.",
+          "ref": "\"permissions.json\" in Docs mode"
+        },
+        {
+          "q": "A route answers GET and DELETE. How many entries does it need?",
+          "choices": [
+            "One",
+            "None",
+            "Two"
+          ],
+          "answer": 2,
+          "why": "One per method, each with its own level.",
+          "ref": "\"permissions.json\" in Docs mode"
+        },
+        {
+          "q": "How is the file checked against the real routes?",
+          "choices": [
+            "python -m permissions --check",
+            "python main.py --lint",
+            "By hand only"
+          ],
+          "answer": 0,
+          "why": "It reports missing and extra entries.",
+          "ref": "\"permissions.json\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "permissions",
+      "following": "roles"
+    },
+    "roles": {
+      "slug": "roles",
+      "title": "Roles and tiers",
+      "summary": "How an account's role becomes a tier from L1 to L4, and how that tier reaches every check in the code.",
+      "sprint_index": 1,
+      "day_index": 2,
+      "cards": [
+        [
+          "🥇 L1",
+          "Reaches the admin level."
+        ],
+        [
+          "🥈 L2 and L3",
+          "Staff level, and member level."
+        ],
+        [
+          "🥉 L4",
+          "No more than a visitor."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "An admin adds a role called Mentor at L2. What can it do?",
+          "choices": [
+            "Nothing until coded",
+            "Whatever staff can",
+            "Everything"
+          ],
+          "answer": 1,
+          "why": "Every check asks the tier, not the name.",
+          "ref": "\"Roles and tiers\" in Docs mode"
+        },
+        {
+          "q": "Can an admin change their own role?",
+          "choices": [
+            "No, another admin must",
+            "Yes",
+            "Only on Sundays"
+          ],
+          "answer": 0,
+          "why": "That keeps admins from locking themselves out.",
+          "ref": "\"Roles and tiers\" in Docs mode"
+        },
+        {
+          "q": "A role is still held by accounts. Deleting it?",
+          "choices": [
+            "Is refused",
+            "Makes them admins",
+            "Deletes the accounts"
+          ],
+          "answer": 0,
+          "why": "Give those accounts another role first.",
+          "ref": "\"Roles and tiers\" in Docs mode"
+        }
+      ],
+      "widget": "access",
+      "previous": "permissions-file",
+      "following": "people"
+    },
+    "people": {
+      "slug": "people",
+      "title": "People and classrooms",
+      "summary": "Creating and managing accounts, sections and classrooms, profile pictures and feedback.",
+      "sprint_index": 1,
+      "day_index": 3,
+      "cards": [
+        [
+          "🗂️ Section",
+          "A group that an admin creates."
+        ],
+        [
+          "🏫 Classroom",
+          "Run by staff, bounded by organization."
+        ],
+        [
+          "📥 Bulk create",
+          "Admin only, and everyone gets the default password."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "A teacher cannot see a classroom. What is worth checking first?",
+          "choices": [
+            "The browser version",
+            "Their profile picture",
+            "That their organization matches it"
+          ],
+          "answer": 2,
+          "why": "Only admins see across organizations.",
+          "ref": "\"People and classrooms\" in Docs mode"
+        },
+        {
+          "q": "Who can list every account's details?",
+          "choices": [
+            "Any signed-in account",
+            "Only admins",
+            "Nobody"
+          ],
+          "answer": 0,
+          "why": "Raise the level if that is too open.",
+          "ref": "\"People and classrooms\" in Docs mode"
+        },
+        {
+          "q": "A GitHub token is configured. What changes at sign-up?",
+          "choices": [
+            "Sign-up closes",
+            "Usernames must be real GitHub accounts",
+            "Passwords are optional"
+          ],
+          "answer": 1,
+          "why": "Leave the token unset if accounts are not tied to GitHub.",
+          "ref": "\"People and classrooms\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "roles",
+      "following": "kits"
+    },
+    "kits": {
+      "slug": "kits",
+      "title": "Kits and features",
+      "summary": "How the backend decides which features are on, how admins change that without a restart, and what a disabled feature does.",
+      "sprint_index": 2,
+      "day_index": 0,
+      "cards": [
+        [
+          "🎒 Kit",
+          "A preset list of features."
+        ],
+        [
+          "🔌 Off",
+          "Answers 404 and keeps its data."
+        ],
+        [
+          "⭐ core",
+          "Always on."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "A feature is turned off and on again. Its data?",
+          "choices": [
+            "Still there",
+            "Reset to samples",
+            "Deleted"
+          ],
+          "answer": 0,
+          "why": "Switching never deletes data.",
+          "ref": "\"Kits and features\" in Docs mode"
+        },
+        {
+          "q": "An admin applied a kit, and KIT in the environment differs. Which wins?",
+          "choices": [
+            "The admin's kit",
+            "The environment",
+            "Neither"
+          ],
+          "answer": 0,
+          "why": "Environment settings apply only when no kit was applied.",
+          "ref": "\"Kits and features\" in Docs mode"
+        },
+        {
+          "q": "Saved settings cannot be read. What runs?",
+          "choices": [
+            "Every feature",
+            "Only core features",
+            "Nothing at all"
+          ],
+          "answer": 1,
+          "why": "It allows less rather than guessing.",
+          "ref": "\"Kits and features\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "people",
+      "following": "catalog-file"
+    },
+    "catalog-file": {
+      "slug": "catalog-file",
+      "title": "catalog.json",
+      "summary": "The format of the kit catalog: features, kits, roles and what each key does.",
+      "sprint_index": 2,
+      "day_index": 1,
+      "cards": [
+        [
+          "📖 Source of truth",
+          "What features and kits exist."
+        ],
+        [
+          "🧩 flask block",
+          "This backend&#x27;s code for a feature."
+        ],
+        [
+          "🌱 seed_accounts",
+          "Only db_init runs it, never the live site."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "Most of the catalog is copied from where?",
+          "choices": [
+            "The database",
+            "The canonical catalog shared with the website and Spring",
+            ".env"
+          ],
+          "answer": 1,
+          "why": "Only the description and flask blocks are this backend's own.",
+          "ref": "\"catalog.json\" in Docs mode"
+        },
+        {
+          "q": "How is the catalog validated against the code?",
+          "choices": [
+            "It is not",
+            "python -m permissions",
+            "python -m features --check"
+          ],
+          "answer": 2,
+          "why": "It exits with an error when something is wrong.",
+          "ref": "\"catalog.json\" in Docs mode"
+        },
+        {
+          "q": "A feature has empty flask lists. What does that mean?",
+          "choices": [
+            "No backend code for it",
+            "It is broken",
+            "It is secret"
+          ],
+          "answer": 0,
+          "why": "It exists elsewhere in the kit.",
+          "ref": "\"catalog.json\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "kits",
+      "following": "settings"
+    },
+    "settings": {
+      "slug": "settings",
+      "title": "Configuration settings",
+      "summary": "Each environment variable: what it is, its default, and what reads it.",
+      "sprint_index": 2,
+      "day_index": 2,
+      "cards": [
+        [
+          "📄 .env",
+          "Where settings usually live."
+        ],
+        [
+          "🔁 Read once",
+          "At startup: changing one needs a restart."
+        ],
+        [
+          "🏭 IS_PRODUCTION",
+          "Demands real secrets."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": ".env was edited and nothing changed. Why?",
+          "choices": [
+            "It needs a new browser",
+            "It needs a migration",
+            "It needs a restart"
+          ],
+          "answer": 2,
+          "why": "Settings are read at startup.",
+          "ref": "\"Configuration settings\" in Docs mode"
+        },
+        {
+          "q": "What does changing SECRET_KEY do?",
+          "choices": [
+            "Signs everyone out",
+            "Deletes accounts",
+            "Changes passwords"
+          ],
+          "answer": 0,
+          "why": "Old sessions and tokens no longer verify.",
+          "ref": "\"Configuration settings\" in Docs mode"
+        },
+        {
+          "q": "Which setting names the organization?",
+          "choices": [
+            "ORG_NAME",
+            "KIT",
+            "SITE_DOMAIN"
+          ],
+          "answer": 0,
+          "why": "It shows in the navbar and titles.",
+          "ref": "\"Configuration settings\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "catalog-file",
+      "following": "cors"
+    },
+    "cors": {
+      "slug": "cors",
+      "title": "Browsers and CORS",
+      "summary": "Why a browser refuses a call, how the allowed websites are decided, and what is sent back.",
+      "sprint_index": 2,
+      "day_index": 3,
+      "cards": [
+        [
+          "🌐 Origin",
+          "Scheme, host and port of a web page."
+        ],
+        [
+          "📋 One list",
+          "Saved on the page, else the environment, else local sites."
+        ],
+        [
+          "⚡ Instant",
+          "Changes apply on the next request."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "Which is an origin?",
+          "choices": [
+            "https://pages.example.org/profile",
+            "pages.example.org",
+            "https://pages.example.org"
+          ],
+          "answer": 2,
+          "why": "No path, and the scheme is included.",
+          "ref": "\"Browsers and CORS\" in Docs mode"
+        },
+        {
+          "q": "curl works but the website is blocked. Likely cause?",
+          "choices": [
+            "The database is down",
+            "The wrong kit",
+            "Its origin is not allowed"
+          ],
+          "answer": 2,
+          "why": "Only browsers enforce CORS.",
+          "ref": "\"Browsers and CORS\" in Docs mode"
+        },
+        {
+          "q": "The saved list cannot be read. Who is allowed?",
+          "choices": [
+            "Only localhost",
+            "No origin",
+            "Every origin"
+          ],
+          "answer": 1,
+          "why": "It fails closed.",
+          "ref": "\"Browsers and CORS\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "settings",
+      "following": "web-clients"
+    },
+    "web-clients": {
+      "slug": "web-clients",
+      "title": "Connecting a website",
+      "summary": "What a website must do to sign people in and call the backend, and the real-time service.",
+      "sprint_index": 2,
+      "day_index": 3,
+      "cards": [
+        [
+          "🔗 Allow",
+          "Add the website&#x27;s origin."
+        ],
+        [
+          "🍪 Include",
+          "The browser must send cookies with each call."
+        ],
+        [
+          "🗺️ Ask first",
+          "GET /api/kit says what is on."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "Sign-in works but the next call is 401. What is likely missing?",
+          "choices": [
+            "credentials: \"include\" on the call",
+            "A new password",
+            "A bigger server"
+          ],
+          "answer": 0,
+          "why": "Without it the cookie is not sent.",
+          "ref": "\"Connecting a website\" in Docs mode"
+        },
+        {
+          "q": "The website gets a 503. A sensible response?",
+          "choices": [
+            "Sign the person out",
+            "Delete cookies",
+            "Try again later"
+          ],
+          "answer": 2,
+          "why": "The backend cannot read its settings for now.",
+          "ref": "\"Connecting a website\" in Docs mode"
+        },
+        {
+          "q": "Who does the socket service identify?",
+          "choices": [
+            "Admins only",
+            "Every player",
+            "Nobody"
+          ],
+          "answer": 2,
+          "why": "Any connected page can send it events.",
+          "ref": "\"Connecting a website\" in Docs mode"
+        }
+      ],
+      "widget": "live",
+      "previous": "cors",
+      "following": "social"
+    },
+    "social": {
+      "slug": "social",
+      "title": "Social features",
+      "summary": "Microblogs, topics, comments and personas: who may write, change and moderate.",
+      "sprint_index": 3,
+      "day_index": 0,
+      "cards": [
+        [
+          "💬 Microblog",
+          "Up to 280 characters, grouped by topic."
+        ],
+        [
+          "📝 Post",
+          "A comment on a page, with replies."
+        ],
+        [
+          "🎭 Persona",
+          "Chosen by people, used by staff to form groups."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "Who can delete someone else's microblog?",
+          "choices": [
+            "An admin",
+            "Any member",
+            "Nobody"
+          ],
+          "answer": 0,
+          "why": "Authors and admins.",
+          "ref": "\"Social features\" in Docs mode"
+        },
+        {
+          "q": "Who can delete someone else's post through the post API?",
+          "choices": [
+            "Nobody, not even an admin",
+            "Staff",
+            "An admin"
+          ],
+          "answer": 0,
+          "why": "Posts are author-only. Plan moderation for that.",
+          "ref": "\"Social features\" in Docs mode"
+        },
+        {
+          "q": "A disabled discussion topic answers with?",
+          "choices": [
+            "200",
+            "404",
+            "403"
+          ],
+          "answer": 2,
+          "why": "The topic exists but is closed.",
+          "ref": "\"Social features\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "web-clients",
+      "following": "games"
+    },
+    "games": {
+      "slug": "games",
+      "title": "Games and study records",
+      "summary": "Score events, game profiles, talking characters and study progress.",
+      "sprint_index": 3,
+      "day_index": 1,
+      "cards": [
+        [
+          "🏆 Scores",
+          "Sent by the browser: claims, not proof."
+        ],
+        [
+          "🎮 Profile",
+          "One JSON save per account."
+        ],
+        [
+          "🗣️ Characters",
+          "Their memory lives in one worker."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "Is a leaderboard score safe to grade from?",
+          "choices": [
+            "Only on weekdays",
+            "No, the browser can send anything",
+            "Yes"
+          ],
+          "answer": 1,
+          "why": "Add checks before rewarding anything.",
+          "ref": "\"Games and study records\" in Docs mode"
+        },
+        {
+          "q": "A character forgets the conversation. Why might that be?",
+          "choices": [
+            "CORS",
+            "The player is too fast",
+            "Another worker answered, or a restart"
+          ],
+          "answer": 2,
+          "why": "History is kept in memory per worker.",
+          "ref": "\"Games and study records\" in Docs mode"
+        },
+        {
+          "q": "Study requests are unreviewed. What can a signed-out visitor read?",
+          "choices": [
+            "Nothing",
+            "Every study record",
+            "Only their own"
+          ],
+          "answer": 1,
+          "why": "Set them to member before storing anything personal.",
+          "ref": "\"Games and study records\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "social",
+      "following": "ai"
+    },
+    "ai": {
+      "slug": "ai",
+      "title": "AI features",
+      "summary": "The Gemini and Groq proxies: setting them up, what they accept, and their cost and privacy.",
+      "sprint_index": 3,
+      "day_index": 2,
+      "cards": [
+        [
+          "🔐 Key",
+          "Stays on the server."
+        ],
+        [
+          "💸 Cost",
+          "Every call spends quota or money."
+        ],
+        [
+          "📤 Privacy",
+          "What is typed goes to the provider."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "How often may one account call the AI?",
+          "choices": [
+            "Once",
+            "10 a day",
+            "No per-person limit exists"
+          ],
+          "answer": 2,
+          "why": "Limit it at the web server or raise the level.",
+          "ref": "\"AI features\" in Docs mode"
+        },
+        {
+          "q": "Which check shows whether Gemini is configured?",
+          "choices": [
+            "There is none",
+            "GET /api/gemini/health",
+            "GET /api/kit/ai"
+          ],
+          "answer": 1,
+          "why": "Groq has one too.",
+          "ref": "\"AI features\" in Docs mode"
+        },
+        {
+          "q": "A busy Gemini call is tried up to how many times?",
+          "choices": [
+            "Three",
+            "Forever",
+            "Ten"
+          ],
+          "answer": 0,
+          "why": "Then it asks to try later.",
+          "ref": "\"AI features\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "games",
+      "following": "code-runner"
+    },
+    "code-runner": {
+      "slug": "code-runner",
+      "title": "Running submitted code",
+      "summary": "Where submitted Python and JavaScript runs, what limits it and what does not.",
+      "sprint_index": 3,
+      "day_index": 3,
+      "cards": [
+        [
+          "📦 Docker",
+          "Code runs in its own container."
+        ],
+        [
+          "⚠️ No Docker",
+          "Code runs on your machine."
+        ],
+        [
+          "⏱️ 5 seconds",
+          "Then the run is stopped."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "Without Docker, what can a signed-in account do through the runner?",
+          "choices": [
+            "Only print text",
+            "Nothing",
+            "Run commands on the machine"
+          ],
+          "answer": 2,
+          "why": "Never expose local execution to others.",
+          "ref": "\"Running submitted code\" in Docs mode"
+        },
+        {
+          "q": "The runner container is down. The answer is?",
+          "choices": [
+            "200",
+            "502",
+            "401"
+          ],
+          "answer": 1,
+          "why": "The backend cannot reach it.",
+          "ref": "\"Running submitted code\" in Docs mode"
+        },
+        {
+          "q": "Does compose cut the runner off from the network?",
+          "choices": [
+            "No",
+            "Only at night",
+            "Yes"
+          ],
+          "answer": 0,
+          "why": "Add a network restriction if code is untrusted.",
+          "ref": "\"Running submitted code\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "ai",
+      "following": "analytics"
+    },
+    "analytics": {
+      "slug": "analytics",
+      "title": "Analytics and skills",
+      "summary": "GitHub activity, the skill passport and database snapshots.",
+      "sprint_index": 3,
+      "day_index": 4,
+      "cards": [
+        [
+          "🐙 GitHub",
+          "Needs a token; usernames must match."
+        ],
+        [
+          "🛂 Skill passport",
+          "Four self-scored skills, 1 to 6."
+        ],
+        [
+          "📸 Snapshots",
+          "Forwarded to a separate service."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "A skill score of 9 is sent. What is stored?",
+          "choices": [
+            "Nothing",
+            "6",
+            "9"
+          ],
+          "answer": 1,
+          "why": "Scores are brought into 1 to 6.",
+          "ref": "\"Analytics and skills\" in Docs mode"
+        },
+        {
+          "q": "Who enters the skill scores?",
+          "choices": [
+            "A teacher",
+            "The account itself",
+            "The AI"
+          ],
+          "answer": 1,
+          "why": "It is self-assessment.",
+          "ref": "\"Analytics and skills\" in Docs mode"
+        },
+        {
+          "q": "No dates are sent to a GitHub request. What range is used?",
+          "choices": [
+            "Today",
+            "All time",
+            "The current school trimester"
+          ],
+          "answer": 2,
+          "why": "Send both dates if the organization's year differs.",
+          "ref": "\"Analytics and skills\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "code-runner",
+      "following": "data"
+    },
+    "data": {
+      "slug": "data",
+      "title": "Data and storage",
+      "summary": "The database, every table, the files, what survives a rebuild and what a backup does and does not carry.",
+      "sprint_index": 4,
+      "day_index": 0,
+      "cards": [
+        [
+          "🗃️ Database",
+          "SQLite while developing, MySQL in production."
+        ],
+        [
+          "📂 instance/",
+          "Uploads and local files."
+        ],
+        [
+          "⚠️ Export",
+          "Carries data, not admin settings."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "After restoring an export into a new database, what is missing?",
+          "choices": [
+            "What admins set on the pages",
+            "All posts",
+            "All accounts"
+          ],
+          "answer": 0,
+          "why": "Re-apply kits, permissions, CORS and roles.",
+          "ref": "\"Data and storage\" in Docs mode"
+        },
+        {
+          "q": "A user still owns posts. Deleting them on MySQL gives?",
+          "choices": [
+            "200",
+            "404",
+            "409"
+          ],
+          "answer": 2,
+          "why": "The records are kept.",
+          "ref": "\"Data and storage\" in Docs mode"
+        },
+        {
+          "q": "What brings an old database up to new code without a rebuild?",
+          "choices": [
+            "Deleting it",
+            "python scripts/db_upgrade.py",
+            "python scripts/db_init.py"
+          ],
+          "answer": 1,
+          "why": "db_init drops everything; db_upgrade keeps it.",
+          "ref": "\"Data and storage\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "analytics",
+      "following": "models"
+    },
+    "models": {
+      "slug": "models",
+      "title": "Models and migrations",
+      "summary": "How a table is written, and how a change to one reaches servers that hold data.",
+      "sprint_index": 4,
+      "day_index": 1,
+      "cards": [
+        [
+          "🧱 Model",
+          "A Python class for one table."
+        ],
+        [
+          "🔁 create/read/update/delete",
+          "The usual four methods."
+        ],
+        [
+          "📜 Migration",
+          "How a change reaches servers with data."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "A model changed with no migration. What happens?",
+          "choices": [
+            "A test fails",
+            "The server rewrites itself",
+            "Nothing ever"
+          ],
+          "answer": 0,
+          "why": "The suite compares migrations with models.",
+          "ref": "\"Models and migrations\" in Docs mode"
+        },
+        {
+          "q": "A column is renamed. What must be checked in the migration?",
+          "choices": [
+            "Its font",
+            "Nothing",
+            "It does not drop the old column and add a new one"
+          ],
+          "answer": 2,
+          "why": "Drop and add would lose the data.",
+          "ref": "\"Models and migrations\" in Docs mode"
+        },
+        {
+          "q": "A new column on a full table must?",
+          "choices": [
+            "Allow empty values or have a server default",
+            "Be unique",
+            "Be a number"
+          ],
+          "answer": 0,
+          "why": "Existing rows need a value.",
+          "ref": "\"Models and migrations\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "data",
+      "following": "upgrades"
+    },
+    "upgrades": {
+      "slug": "upgrades",
+      "title": "Releases and upgrades",
+      "summary": "Taking a new release safely, and keeping local changes while doing it.",
+      "sprint_index": 4,
+      "day_index": 2,
+      "cards": [
+        [
+          "📰 Read first",
+          "The Changelog, Breaking items first."
+        ],
+        [
+          "💾 Back up",
+          "Always, before updating."
+        ],
+        [
+          "🚧 UPGRADE_FAILED",
+          "Blocks retries until you restore."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "An upgrade failed. How are downgrades done?",
+          "choices": [
+            "Edit tables by hand",
+            "Run a downgrade command",
+            "Restore the backup"
+          ],
+          "answer": 2,
+          "why": "There are no downgrades.",
+          "ref": "\"Releases and upgrades\" in Docs mode"
+        },
+        {
+          "q": "MySQL in Docker, and tables change. What is needed?",
+          "choices": [
+            "Nothing",
+            "DB_INIT",
+            "Your own snapshot and ALLOW_NO_BACKUP"
+          ],
+          "answer": 2,
+          "why": "The image has no mysqldump.",
+          "ref": "\"Releases and upgrades\" in Docs mode"
+        },
+        {
+          "q": "Where do local changes most often conflict with a release?",
+          "choices": [
+            "The logo",
+            "README.md only",
+            "permissions.json and kits/catalog.json"
+          ],
+          "answer": 2,
+          "why": "Keep local routes in new modules.",
+          "ref": "\"Releases and upgrades\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "models",
+      "following": "api"
+    },
+    "api": {
+      "slug": "api",
+      "title": "The API",
+      "summary": "Conventions every endpoint follows, the shape of errors, and a live map of what each feature serves.",
+      "sprint_index": 4,
+      "day_index": 3,
+      "cards": [
+        [
+          "📨 JSON",
+          "In and out."
+        ],
+        [
+          "🍪 Cookies",
+          "How the caller is known."
+        ],
+        [
+          "🚥 Status",
+          "Read it first."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "An unknown route answers with?",
+          "choices": [
+            "A JSON 200",
+            "An HTML 404 page",
+            "Nothing"
+          ],
+          "answer": 1,
+          "why": "So check the status before parsing.",
+          "ref": "\"The API\" in Docs mode"
+        },
+        {
+          "q": "A missing or badly formed field usually gives?",
+          "choices": [
+            "401",
+            "503",
+            "400"
+          ],
+          "answer": 2,
+          "why": "A validation problem.",
+          "ref": "\"The API\" in Docs mode"
+        },
+        {
+          "q": "503 means?",
+          "choices": [
+            "Wrong password",
+            "Something the answer depends on cannot be read now",
+            "Not found"
+          ],
+          "answer": 1,
+          "why": "Try again later.",
+          "ref": "\"The API\" in Docs mode"
+        }
+      ],
+      "widget": "live",
+      "previous": "upgrades",
+      "following": "extend"
+    },
+    "extend": {
+      "slug": "extend",
+      "title": "Adding a feature",
+      "summary": "Every place that changes when a feature is added: code, catalog, permissions, documentation and tests.",
+      "sprint_index": 5,
+      "day_index": 0,
+      "cards": [
+        [
+          "1️⃣ Function",
+          "The route itself."
+        ],
+        [
+          "2️⃣ Permission",
+          "Its line in the file."
+        ],
+        [
+          "3️⃣ Test",
+          "And a guide section if the feature is new."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "The permission line was forgotten. The new route answers?",
+          "choices": [
+            "403, naming the line to add",
+            "200",
+            "500"
+          ],
+          "answer": 0,
+          "why": "Forgetting fails loudly.",
+          "ref": "\"Adding a feature\" in Docs mode"
+        },
+        {
+          "q": "A rule like \"only your own record\" belongs where?",
+          "choices": [
+            "In the route's code",
+            "In the browser",
+            "In nginx"
+          ],
+          "answer": 0,
+          "why": "The file decides levels, not per-record rules.",
+          "ref": "\"Adding a feature\" in Docs mode"
+        },
+        {
+          "q": "A new feature is added to?",
+          "choices": [
+            "The catalog",
+            "The database by hand",
+            "Only README.md"
+          ],
+          "answer": 0,
+          "why": "The catalog is what knows features.",
+          "ref": "\"Adding a feature\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "api",
+      "following": "commands"
+    },
+    "commands": {
+      "slug": "commands",
+      "title": "Command-line tools",
+      "summary": "Every command and script: what it does, what it changes, and when to use it.",
+      "sprint_index": 5,
+      "day_index": 1,
+      "cards": [
+        [
+          "👀 Read only",
+          "<code>python -m features --list</code> and <code>python -m permissions</code>."
+        ],
+        [
+          "💣 Destructive",
+          "db_init says so first."
+        ],
+        [
+          "⬆️ Safe",
+          "db_upgrade keeps data."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "Which command can erase data?",
+          "choices": [
+            "python -m features --list",
+            "python scripts/db_init.py",
+            "python -m permissions"
+          ],
+          "answer": 1,
+          "why": "It drops every table after asking.",
+          "ref": "\"Command-line tools\" in Docs mode"
+        },
+        {
+          "q": "Where should commands be run from?",
+          "choices": [
+            "instance/",
+            "The repository root",
+            "Anywhere"
+          ],
+          "answer": 1,
+          "why": "With the virtual environment active.",
+          "ref": "\"Command-line tools\" in Docs mode"
+        },
+        {
+          "q": "What writes a new migration?",
+          "choices": [
+            "An editor only",
+            "python scripts/db_upgrade.py new \"what changed\"",
+            "python main.py"
+          ],
+          "answer": 1,
+          "why": "Then read it before committing.",
+          "ref": "\"Command-line tools\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "extend",
+      "following": "testing"
+    },
+    "testing": {
+      "slug": "testing",
+      "title": "Testing and documentation accuracy",
+      "summary": "How the tests are set up, what they cover, and how this guide is checked against the code.",
+      "sprint_index": 5,
+      "day_index": 2,
+      "cards": [
+        [
+          "🧪 Throwaway",
+          "Never your .env or instance/."
+        ],
+        [
+          "🔗 Honest docs",
+          "This guide is tested too."
+        ],
+        [
+          "🧨 Break it",
+          "A good test fails when the code is wrong."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "A chapter names a file that was deleted. What happens?",
+          "choices": [
+            "The page hides",
+            "Nothing",
+            "A test fails"
+          ],
+          "answer": 2,
+          "why": "The guide is checked against the code.",
+          "ref": "\"Testing and documentation accuracy\" in Docs mode"
+        },
+        {
+          "q": "Do tests touch your real data?",
+          "choices": [
+            "Yes",
+            "No",
+            "Only reads"
+          ],
+          "answer": 1,
+          "why": "They use a temporary database.",
+          "ref": "\"Testing and documentation accuracy\" in Docs mode"
+        },
+        {
+          "q": "How is a test shown to be useful?",
+          "choices": [
+            "Run it twice",
+            "Count its lines",
+            "Break the code and see it fail"
+          ],
+          "answer": 2,
+          "why": "A test that cannot fail proves nothing.",
+          "ref": "\"Testing and documentation accuracy\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "commands",
+      "following": "deploy"
+    },
+    "deploy": {
+      "slug": "deploy",
+      "title": "Deploying",
+      "summary": "Docker, workers, nginx, the production checklist, and what running several workers changes.",
+      "sprint_index": 6,
+      "day_index": 0,
+      "cards": [
+        [
+          "🐳 Three containers",
+          "Backend, socket service, code runner."
+        ],
+        [
+          "🔒 IS_PRODUCTION",
+          "Refuses to start without secrets."
+        ],
+        [
+          "👥 Many workers",
+          "Memory is not shared."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "Why do admin changes live in the database?",
+          "choices": [
+            "Every worker must see them",
+            "To save disk",
+            "It is faster"
+          ],
+          "answer": 0,
+          "why": "Memory belongs to one worker.",
+          "ref": "\"Deploying\" in Docs mode"
+        },
+        {
+          "q": "On MySQL, how long should DB_INIT stay true?",
+          "choices": [
+            "Weekly",
+            "For the first boot only",
+            "Always"
+          ],
+          "answer": 1,
+          "why": "Left on, the next restart destroys the data.",
+          "ref": "\"Deploying\" in Docs mode"
+        },
+        {
+          "q": "Who adds HTTPS?",
+          "choices": [
+            "nginx in front",
+            "The browser",
+            "The code runner"
+          ],
+          "answer": 0,
+          "why": "There is a template for it.",
+          "ref": "\"Deploying\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "testing",
+      "following": "security"
+    },
+    "security": {
+      "slug": "security",
+      "title": "Security",
+      "summary": "What is protected, what is not, and what to decide before the internet can reach it.",
+      "sprint_index": 6,
+      "day_index": 1,
+      "cards": [
+        [
+          "✅ Does",
+          "Hashes passwords and refuses unlisted requests."
+        ],
+        [
+          "❌ Does not",
+          "Limit sign-in attempts or add a second factor."
+        ],
+        [
+          "🎯 Your job",
+          "Decide what members may do."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "Should python main.py serve the internet?",
+          "choices": [
+            "No: use Docker",
+            "Yes",
+            "Only at night"
+          ],
+          "answer": 0,
+          "why": "It is the development server, with debugging on.",
+          "ref": "\"Security\" in Docs mode"
+        },
+        {
+          "q": "What closes self sign-up fully?",
+          "choices": [
+            "Changing the logo",
+            "Raising both sign-up requests' levels",
+            "Setting ALLOWED_EMAIL_DOMAINS"
+          ],
+          "answer": 1,
+          "why": "Guest accounts ignore the email limit.",
+          "ref": "\"Security\" in Docs mode"
+        },
+        {
+          "q": "Why guard backups carefully?",
+          "choices": [
+            "They expire",
+            "They are large",
+            "They hold password hashes"
+          ],
+          "answer": 2,
+          "why": "Treat them like the database.",
+          "ref": "\"Security\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "deploy",
+      "following": "operations"
+    },
+    "operations": {
+      "slug": "operations",
+      "title": "Operations",
+      "summary": "Health checks, logs, signals, backups and what happens when something fails.",
+      "sprint_index": 6,
+      "day_index": 2,
+      "cards": [
+        [
+          "❤️ Health check",
+          "Proves the process answers."
+        ],
+        [
+          "📢 degraded: true",
+          "Saved settings cannot be read."
+        ],
+        [
+          "♻️ Restore drill",
+          "A backup counts once restored."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "A container keeps restarting after an update. Look for?",
+          "choices": [
+            "A refused upgrade or unreachable database in the log",
+            "A new logo",
+            "CORS"
+          ],
+          "answer": 0,
+          "why": "The log says why.",
+          "ref": "\"Operations\" in Docs mode"
+        },
+        {
+          "q": "Does a passing health check prove features work?",
+          "choices": [
+            "No",
+            "Only AI",
+            "Yes"
+          ],
+          "answer": 0,
+          "why": "It only shows the process answers.",
+          "ref": "\"Operations\" in Docs mode"
+        },
+        {
+          "q": "What is missing from the API export?",
+          "choices": [
+            "Posts",
+            "What admins set on the pages",
+            "Users"
+          ],
+          "answer": 1,
+          "why": "Back up the database itself.",
+          "ref": "\"Operations\" in Docs mode"
+        }
+      ],
+      "widget": null,
+      "previous": "security",
+      "following": "troubleshooting"
+    },
+    "troubleshooting": {
+      "slug": "troubleshooting",
+      "title": "Troubleshooting",
+      "summary": "Symptoms, the meaning of each, and the corrective action.",
+      "sprint_index": 6,
+      "day_index": 3,
+      "cards": [
+        [
+          "4️⃣0️⃣4️⃣",
+          "Feature off, or wrong address."
+        ],
+        [
+          "4️⃣0️⃣3️⃣",
+          "Known caller, not allowed."
+        ],
+        [
+          "5️⃣0️⃣3️⃣",
+          "Settings cannot be read."
+        ]
+      ],
+      "mcq": [
+        {
+          "q": "A route that exists answers 404. First check?",
+          "choices": [
+            "The password",
+            "The logo",
+            "Is its feature on?"
+          ],
+          "answer": 2,
+          "why": "GET /api/kit lists what is on.",
+          "ref": "\"Troubleshooting\" in Docs mode"
+        },
+        {
+          "q": "403 \"is not in permissions.json\". The fix?",
+          "choices": [
+            "Add the entry and restart",
+            "Clear cookies",
+            "Sign in again"
+          ],
+          "answer": 0,
+          "why": "Nobody can call an unlisted route.",
+          "ref": "\"Troubleshooting\" in Docs mode"
+        },
+        {
+          "q": "No admin can sign in. Where is the fix done?",
+          "choices": [
+            "In the browser",
+            "On the server itself",
+            "By email"
+          ],
+          "answer": 1,
+          "why": "The chapter gives the command to run there.",
+          "ref": "\"Troubleshooting\" in Docs mode"
+        }
+      ],
+      "widget": "live",
+      "previous": "operations",
+      "following": null
+    }
+  },
+  "day_count": 35
+}

@@ -1,0 +1,31 @@
+{% include jumpstart/hud.html %}
+<div class="js-tabs" role="group" aria-label="Sprints">
+  {% for sprint in course.sprints %}
+    <button type="button" class="js-tab" data-sprint-tab="{{ sprint.number }}" aria-controls="level-{{ sprint.number }}" aria-pressed="false">Sprint {{ sprint.number }} <span data-badge="{{ sprint.number }}"></span></button>
+  {% endfor %}
+</div>
+{% for sprint in course.sprints %}
+  <section class="js-level" id="level-{{ sprint.number }}" data-sprint-panel="{{ sprint.number }}" hidden>
+    <h2>Sprint {{ sprint.number }}: {{ sprint.name | escape }}</h2>
+    <p>{{ sprint.goal | escape }}</p>
+    {% include jumpstart/sprintbar.html sprint=sprint %}
+    <div class="js-path">
+      {% for day in sprint.days %}
+        <button type="button" class="js-node" data-node="{{ day.day }}" aria-expanded="false" aria-controls="stop-{{ day.day }}">
+          <span class="js-dot">{{ day.day }}</span>
+          <span class="js-node-name">{{ day.focus | escape }}</span>
+        </button>
+      {% endfor %}
+    </div>
+    {% for day in sprint.days %}
+      <div class="js-stop" id="stop-{{ day.day }}" data-stop="{{ day.day }}" hidden>
+        {% if day.chapters.size > 0 %}
+          <div class="js-choices">
+            {% for slug in day.chapters %}{% include jumpstart/chapter-link.html slug=slug class="js-chip" star=true %}{% endfor %}
+          </div>
+        {% endif %}
+        {% include jumpstart/mission.html day=day %}
+      </div>
+    {% endfor %}
+  </section>
+{% endfor %}

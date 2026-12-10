@@ -12,6 +12,7 @@
 <div class="edu-mega" id="edu-m-students">
 <div class="edu-mega__col"><h3>Learn</h3><p>Lessons and practice, at your own pace.</p><ul>
 <li><a href="{{ site.baseurl }}/lessons/"><svg class="edu-i" aria-hidden="true"><use href="#edu-i-book"/></svg>Lessons</a></li>
+{% unless site.data.kit.disabled contains 'lessons' %}<li><a href="{{ '/jumpstart/' | relative_url }}" data-feature="lessons">OCS JumpStart</a></li>{% endunless %}
 <li><a href="{{ site.baseurl }}/code"><svg class="edu-i" aria-hidden="true"><use href="#edu-i-code"/></svg>Code runner</a></li>
 <li><a href="{{ site.baseurl }}/gamify"><svg class="edu-i" aria-hidden="true"><use href="#edu-i-game"/></svg>Games</a></li>
 </ul></div>
@@ -83,6 +84,7 @@
 <li data-drawer-group><button type="button" aria-expanded="false">Students<svg class="edu-i" aria-hidden="true"><use href="#edu-i-chev-r"/></svg></button>
 <div class="edu-drawer__sub"><a href="{{ site.baseurl }}/lessons/">Lessons</a><a href="{{ site.baseurl }}/code">Code runner</a><a href="{{ site.baseurl }}/gamify">Games</a><a href="{{ site.baseurl }}/student">Student toolkit</a></div></li>
 <li><a href="{{ site.baseurl }}/lessons/">Lessons</a></li>
+{% unless site.data.kit.disabled contains 'lessons' %}<li><a href="{{ '/jumpstart/' | relative_url }}" data-feature="lessons">OCS JumpStart</a></li>{% endunless %}
 <li data-drawer-group><button type="button" aria-expanded="false">Teachers<svg class="edu-i" aria-hidden="true"><use href="#edu-i-chev-r"/></svg></button>
 <div class="edu-drawer__sub"><a href="{{ site.baseurl }}/teacher">Teacher toolkit</a><a href="{{ site.baseurl }}/analytics-dashboard">Analytics dashboard</a><a href="{{ site.baseurl }}/guides/">Guides</a></div></li>
 <li data-drawer-group><button type="button" aria-expanded="false">Resources<svg class="edu-i" aria-hidden="true"><use href="#edu-i-chev-r"/></svg></button>

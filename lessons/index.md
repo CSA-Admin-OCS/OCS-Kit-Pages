@@ -9,6 +9,10 @@ search_exclude: true
 Hands-on lessons built as Jupyter notebooks. Each lesson has a reference guide, worked examples you can run in the browser, practice hacks, and a short self-check.
 
 <div class="ocs__hub-grid">
+  <a class="ocs__hub-card" href="{{ '/jumpstart/' | relative_url }}" data-feature="lessons">
+    <span class="ocs__hub-card-title">OCS JumpStart</span>
+    <p>Learn how the Education Flask backend works through seven sprints of reading, quizzes, and hands-on practice.</p>
+  </a>
   <a class="ocs__hub-card" href="{{ site.baseurl }}/lessons/python/">
     <span class="ocs__badge">Python</span>
     <span class="ocs__hub-card-title">Python: Algorithms and Programming</span>

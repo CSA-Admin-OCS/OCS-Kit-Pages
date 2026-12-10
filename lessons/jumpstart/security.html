@@ -1,0 +1,74 @@
+---
+layout: jumpstart
+title: "Security"
+chapter: security
+permalink: /jumpstart/security/
+---
+<div class="js-short"><strong>Summary.</strong>
+The backend hashes passwords, checks every request against the permission list and refuses what is not listed. It does <b>not</b> limit sign-in attempts, offer a second factor or limit how much one account may use. Those, and several member-level abilities, are for the installer to decide on.
+</div>
+
+<h2 class="js-topic">Before the internet</h2>
+
+<section class="js-section">
+    <h3>The checklist</h3>
+    <div class="js-body">
+<ul>
+    <li>Run it with Docker. <code class="cmd">python main.py</code> is the development server: it listens on every network interface with debugging on, and runs submitted code on the machine.</li>
+    <li><code class="env">IS_PRODUCTION</code>=true, a long random <code class="env">SECRET_KEY</code>, and real values for <code class="env">ADMIN_PASSWORD</code> and <code class="env">DEFAULT_PASSWORD</code>.</li>
+    <li>HTTPS in front, and a rate limit on <code class="route">POST /api/authenticate</code> and <code class="route">POST /login</code>.</li>
+    <li>Only the website's own origins on the CORS page.</li>
+    <li>Turn off every feature that is not used.</li>
+</ul>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Change the seeded accounts</h3>
+    <div class="js-body">
+<p>The first start creates one account per role. Give each a strong password, delete the ones not needed, and remember that an admin's password reset sets <code class="env">DEFAULT_PASSWORD</code>, which several people may know.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Decide on these</h2>
+
+<section class="js-section">
+    <h3>What any member can do</h3>
+    <div class="js-body">
+<table>
+    <tr><th>Ability</th><th>Request</th></tr>
+    <tr><td>list every account's details</td><td><code class="route">GET /api/user</code></td></tr>
+    <tr><td>list the feedback sent under any username</td><td><code class="route">GET /api/feedback/user/&lt;string:uid&gt;</code></td></tr>
+    <tr><td>delete elementary leaderboard events</td><td><code class="route">DELETE /api/events/ELEMENTARY_LEADERBOARD/&lt;int:event_id&gt;</code></td></tr>
+    <tr><td>spend AI quota without a per-person limit</td><td><code class="route">POST /api/gemini</code>, <code class="route">POST /api/groq</code></td></tr>
+</table>
+<p>Raise a level on the Permissions page where the default does not suit.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Open without signing in</h3>
+    <div class="js-body">
+<p>The <i>unreviewed</i> requests, such as <code class="route">GET /api/study</code>, are open to anyone until somebody decides. Review them on the Permissions page. Sign-up is open too. <code class="env">ALLOWED_EMAIL_DOMAINS</code> limits <code class="route">POST /api/user</code> but not guest accounts (<code class="route">POST /api/user/guest</code>), so to close sign-up, raise the level of both.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>State that is per worker</h3>
+    <div class="js-body">
+<p>A used password-reset token is remembered only in the worker that used it, until restart; the token also expires. The socket service identifies nobody.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Keeping it safe</h2>
+
+<section class="js-section">
+    <h3>Secrets and backups</h3>
+    <div class="js-body">
+<p>Keep <code class="file">.env</code> out of version control. Backups and exports contain password hashes: store them as carefully as the database. Changing <code class="env">SECRET_KEY</code> signs everyone out, which is also the way to end every session at once.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">api/authorize.py</code>, <code class="file">permissions.py</code>, <code class="file">permissions.json</code>, <code class="file">__init__.py</code>
+</p>

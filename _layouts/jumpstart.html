@@ -1,0 +1,65 @@
+---
+layout: opencs
+---
+<link rel="stylesheet" href="{{ '/assets/css/jumpstart.css' | relative_url }}">
+{% assign course = site.data.jumpstart %}
+{% assign chapter = course.chapters[page.chapter] %}
+<article class="js-wrap" data-jumpstart-scope="{{ '/jumpstart/' | relative_url }}">
+  {% include jumpstart/mode.html %}
+  {% if page.chapter %}
+    {% assign sprint = course.sprints[chapter.sprint_index] %}
+    {% assign day = sprint.days[chapter.day_index] %}
+    <div class="js-layout">
+      <nav class="js-side" aria-label="JumpStart chapters">
+        <a class="js-brand" href="{{ '/jumpstart/' | relative_url }}">OCS JumpStart</a>
+        {% for group in course.sprints %}
+          <details class="js-sprint"{% if group.number == sprint.number %} open{% endif %}>
+            <summary class="js-group">Sprint {{ group.number }}: {{ group.name | escape }}</summary>
+            <ul>
+              {% for section in group.days %}
+                <li class="js-side-day">Day {{ section.day }} <span data-tick="{{ section.day }}" hidden>✓ done</span></li>
+                {% for slug in section.chapters %}
+                  <li>{% include jumpstart/chapter-link.html slug=slug active=page.chapter star=true %}</li>
+                {% endfor %}
+                {% if section.chapters == empty %}
+                  <li><a href="{{ '/jumpstart/' | relative_url }}#day-{{ section.day }}">{{ section.focus | escape }}</a></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </details>
+        {% endfor %}
+      </nav>
+      <div class="js-main">
+        <p class="js-crumbs">Sprint {{ sprint.number }} / Day {{ day.day }}</p>
+        <h1>{{ page.title | escape }}</h1>
+        <p class="js-lead">{{ chapter.summary | escape }}</p>
+        <div class="js-docs">
+          {{ content }}
+          {% if day.chapters.last == page.chapter %}
+            <aside class="js-day js-day-end" aria-label="Day {{ day.day }} practice">
+              {% include jumpstart/practice.html day=day %}
+              {% assign next_number = day.day | plus: 1 %}
+              {% assign next_index = chapter.day_index | plus: 1 %}
+              {% assign next_day = sprint.days[next_index] %}
+              {% if next_day and next_day.chapters.size == 0 %}
+                <p>Then: <a href="{{ '/jumpstart/' | relative_url }}#day-{{ next_number }}">Day {{ next_number }}: {{ next_day.focus | escape }}</a></p>
+              {% endif %}
+            </aside>
+          {% endif %}
+        </div>
+        <div class="js-play">{% include jumpstart/play.html %}</div>
+        <nav class="js-pager" aria-label="Adjacent chapters">
+          {% if chapter.previous %}{% include jumpstart/chapter-link.html slug=chapter.previous prefix="← " %}{% else %}<span></span>{% endif %}
+          {% if chapter.following %}{% include jumpstart/chapter-link.html slug=chapter.following suffix=" →" %}{% endif %}
+        </nav>
+      </div>
+    </div>
+  {% else %}
+    {{ content }}
+    {% include jumpstart/plan.html %}
+    <div class="js-play">{% include jumpstart/quest.html %}</div>
+  {% endif %}
+  <footer class="js-source"><a href="https://github.com/CSA-Admin-OCS/OCS-Kit-Flask/tree/c0620892c3bc6518c6895072f0ab33fa8aec93e1/templates/jumpstart">Flask curriculum source</a> · <a href="{{ '/assets/js/jumpstart/LICENSE.txt' | relative_url }}">MIT license</a></footer>
+</article>
+<script defer src="{{ '/assets/js/jumpstart/progress.js' | relative_url }}"></script>
+{% if page.chapter %}<script type="module" src="{{ '/assets/js/jumpstart/quiz.js' | relative_url }}"></script>{% endif %}

@@ -1,0 +1,58 @@
+---
+layout: jumpstart
+title: "Releases and upgrades"
+chapter: upgrades
+permalink: /jumpstart/upgrades/
+---
+<div class="js-short"><strong>Summary.</strong>
+Taking a new release means reading what changed, backing up, updating the code and letting the database be upgraded in place. An organization that has changed the code keeps its changes in its own copy and merges releases into it.
+</div>
+
+<h2 class="js-topic">Taking a release</h2>
+
+<section class="js-section">
+    <h3>The routine</h3>
+    <div class="js-body">
+<ol>
+    <li>Read the Changelog, starting with the entries marked <b>Breaking</b>. A running backend shows its own at <code class="route">GET /changelog/</code>; the notes for a release not yet installed are in <code class="file">CHANGELOG.md</code> in the repository.</li>
+    <li>Back up <code class="file">instance/</code> and, if used, the MySQL database.</li>
+    <li>Try the release on a copy of the data first.</li>
+    <li>Update the code, then <code class="cmd">docker compose up -d --build</code>. Without Docker, install the requirements and run <code class="cmd">python scripts/db_upgrade.py</code>.</li>
+    <li>Check the log, sign in, and check <code class="route">GET /api/kit</code>.</li>
+</ol>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>If the upgrade fails</h3>
+    <div class="js-body">
+<p>Nothing further is upgraded while <code class="file">instance/</code> <code>backups/UPGRADE_FAILED</code> exists. Restore the backup the message names, remove that file, and try again after the cause is fixed. There are no downgrades. <a href="{{ '/jumpstart/troubleshooting/' | relative_url }}">Troubleshooting</a> explains each refusal.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>MySQL</h3>
+    <div class="js-body">
+<p>The Docker image has no <code>mysqldump</code>. When a release changes tables, take a snapshot with the database service and set <code class="env">ALLOW_NO_BACKUP</code>=true for that one start, then remove it.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Keeping local changes</h2>
+
+<section class="js-section">
+    <h3>Where conflicts happen</h3>
+    <div class="js-body">
+<p>Releases and local work most often meet in <code class="file">permissions.json</code>, <code class="file">kits/catalog.json</code> and <code class="file">requirements.txt</code>. Keep local routes in new modules rather than editing existing ones, and keep a test for each, so a merge that breaks one is noticed.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Two lines of migrations</h3>
+    <div class="js-body">
+<p>If a release and a local change each add a migration, both follow the same earlier one and the suite fails. Make the local migration follow the release's by editing its <code>down_revision</code>, and give it a later number. Try the result on a copy of the database.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">db_schema.py</code>, <code class="file">scripts/db_upgrade.py</code>, <code class="file">entrypoint.sh</code>, <code class="file">CHANGELOG.md</code>
+</p>

@@ -1,0 +1,53 @@
+---
+layout: jumpstart
+title: "Running submitted code"
+chapter: code-runner
+permalink: /jumpstart/code-runner/
+---
+<div class="js-short"><strong>Summary.</strong>
+The <code>code-runner</code> feature runs a short piece of Python or JavaScript and returns what it printed. In Docker the code runs in a separate, locked-down container. <b>Without Docker it runs on the machine itself</b>, so it must not be exposed that way.
+</div>
+
+<h2 class="js-topic">Using it</h2>
+
+<section class="js-section">
+    <h3>The two requests</h3>
+    <div class="js-body">
+<p><code class="route">POST /run/python</code> and <code class="route">POST /run/javascript</code> take <code>{"code": "..."}</code> and return <code>{"output": "..."}</code> with both normal output and errors. A run is stopped after 5 seconds. Both need a signed-in account.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Answers when the runner is unavailable</h3>
+    <div class="js-body">
+<p>If the runner container cannot be reached the answer is 502, and if it does not reply in time, 504. Check that the <code>code_runner</code> service is running.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Where the code runs</h2>
+
+<section class="js-section">
+    <h3>Deciding between local and remote</h3>
+    <div class="js-body">
+<p>The backend sends code to the runner when <code class="env">IS_PRODUCTION</code>=true or <code class="env">CODE_RUNNER</code>=remote. The Docker image sets the second, so a Docker installation never runs submitted code inside the web container. <code class="env">RUNNER_PORT</code> is the runner's port.</p>
+<p><b>Otherwise the code runs as a process of the backend,</b> with the same access to files as the person running it. Any signed-in account can therefore run commands on that machine. Use local execution only on a computer that others cannot reach.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>What the runner restricts</h3>
+    <div class="js-body">
+<p>The runner image contains Python and Node and nothing else of this backend. Compose removes all Linux capabilities and limits it to 512 MB of memory, one processor and 128 processes; it runs as an ordinary user.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>What it does not restrict</h3>
+    <div class="js-body">
+<p>The compose file does not cut the runner off from the network, and runs share one container, so one run can affect another. If submitted code is untrusted, add a network restriction, and consider turning the feature off where it is not needed.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">api/python_exec_api.py</code>, <code class="file">api/javascript_exec_api.py</code>, <code class="file">runner/runner.py</code>, <code class="file">runner/Dockerfile</code>, <code class="file">docker-compose.yml</code>
+</p>

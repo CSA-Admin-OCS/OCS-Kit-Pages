@@ -156,6 +156,8 @@
         "images/notebooks/",
         "images/javaml/",
         "lessons/",
+        "assets/js/jumpstart/",
+        "assets/css/jumpstart.scss",
         "_notebooks/Lessons/",
         "_notebooks/Guides/",
         "_posts/Guides/",

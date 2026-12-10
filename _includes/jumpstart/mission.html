@@ -1,0 +1,16 @@
+<div class="js-mission" data-mission="{{ include.day.day }}" data-requires="{{ include.day.requires | join: ' ' }}">
+  <h3>Mission: Day {{ include.day.day }}</h3>
+  <div class="js-locked">
+    <p>Score 100% on the required {% if include.day.requires.size == 1 %}quiz{% else %}quizzes{% endif %} to unlock:</p>
+    <div class="js-choices">
+      {% for slug in include.day.requires %}{% include jumpstart/chapter-link.html slug=slug class="js-chip" star=true %}{% endfor %}
+    </div>
+  </div>
+  <div class="js-open" hidden>
+    {% for task in include.day.practice %}
+      <label class="js-task"><input type="checkbox" data-task="{{ include.day.day }}:{{ forloop.index0 }}"><span>{{ task }}</span></label>
+    {% endfor %}
+    <p class="js-goal"><strong>Done when:</strong> {{ include.day.done | escape }}</p>
+    <p class="js-won" role="status" hidden>Day {{ include.day.day }} complete!</p>
+  </div>
+</div>

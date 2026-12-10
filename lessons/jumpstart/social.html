@@ -1,0 +1,56 @@
+---
+layout: jumpstart
+title: "Social features"
+chapter: social
+permalink: /jumpstart/social/
+---
+<div class="js-short"><strong>Summary.</strong>
+The <code>social</code> feature has three parts: <b>microblogs</b> (short messages grouped by topic, one topic per web page), <b>posts</b> (comments with replies on a page) and <b>personas</b> (descriptions people choose, which staff use to form groups). With the feature off, all of them answer 404.
+</div>
+
+<h2 class="js-topic">Microblogs</h2>
+
+<section class="js-section">
+    <h3>Messages, replies and reactions</h3>
+    <div class="js-body">
+<p><code class="route">POST /api/microblog</code> publishes a message of at most 280 characters, optionally in a topic. <code class="route">GET /api/microblog</code> filters by topic, user, page or search text. Replies use <code class="route">POST /api/microblog/reply</code> and reactions <code class="route">POST /api/microblog/reaction</code>. A message is changed or deleted by its author or an admin.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Topics</h3>
+    <div class="js-body">
+<p>A topic ties a discussion to a web page. An admin creates (<code class="route">POST /api/microblog/topics</code>) and changes (<code class="route">PUT /api/microblog/topics</code>) topics, including whether one is active: a disabled discussion answers 403. A signed-in account can create the topic for a page on first use with <code class="route">POST /api/microblog/topics/auto-create</code>.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Posts</h2>
+
+<section class="js-section">
+    <h3>Comments on a page</h3>
+    <div class="js-body">
+<p><code class="route">POST /api/post</code> writes a comment for a page address, <code class="route">GET /api/post/page</code> reads a page's comments, and <code class="route">POST /api/post/reply</code> answers one.</p>
+<p><b>Only the author</b> can change or delete a post through this API, admins included. Microblogs differ: there an admin may moderate. Plan moderation accordingly.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Personas</h2>
+
+<section class="js-section">
+    <h3>Choosing and grouping</h3>
+    <div class="js-body">
+<p>A member chooses personas (<code class="route">POST /api/user/persona</code>) and reads their own (<code class="route">GET /api/user/personas</code>). An admin creates and edits the list (<code class="route">POST /api/persona/create</code>) and has a page for it at <code class="route">GET /persona/</code>.</p>
+<p>Staff can ask how well a group fits (<code class="route">POST /api/persona/evaluate-group</code>) or ask for groups to be formed from a list of usernames (<code class="route">POST /api/persona/form-groups</code>).</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Starting data</h3>
+    <div class="js-body">
+<p>Turning the feature on while its tables are empty creates sample topics and personas. Sample <i>accounts</i> are made only by <code class="cmd">python scripts/db_init.py</code> on an empty database, never while the site is running.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">api/microblog_api.py</code>, <code class="file">api/post.py</code>, <code class="file">api/persona_api.py</code>, <code class="file">model/microblog.py</code>, <code class="file">model/persona.py</code>
+</p>

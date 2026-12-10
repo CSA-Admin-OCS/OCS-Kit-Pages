@@ -1,0 +1,199 @@
+---
+layout: jumpstart
+title: "Kits and features"
+chapter: kits
+permalink: /jumpstart/kits/
+---
+<p class="js-snapshot">Flask reference: route, account, and feature tables in this chapter are a snapshot of the Education preset, not live data from your backend.</p>
+
+<div class="js-short"><strong>Summary.</strong>
+A <b>feature</b> is a switchable part of the product; a <b>kit</b> is a preset list of features. The backend works out which are on from the kit an admin applied, or else the environment, then admin overrides.
+A feature that is off answers <b>404</b> and keeps its data. <code>core</code> is always on. Admins change all of this without a restart.
+</div>
+
+<h2 class="js-topic">What exists</h2>
+
+<section class="js-section">
+    <h3>Kits and features</h3>
+    <div class="js-body">
+<p><b>Kits.</b> There are three presets, and "no kit set" turns everything on (how the system worked before kits existed).</p>
+<table>
+    <tr><th>Kit</th><th>Name</th><th>Features</th></tr>
+
+    <tr><td><code>vanilla</code></td><td>OCS Vanilla</td><td>core</td></tr>
+
+    <tr><td><code>education</code></td><td>OCS Education</td><td>core, lessons, code-runner, assignments, game-engine, ai-chatbot, ai-grading, calendar, analytics, hallpass, social, resume</td></tr>
+
+    <tr><td><code>business</code></td><td>OCS Business</td><td>core, ai-chatbot, social, calendar, analytics, resume</td></tr>
+
+</table>
+<p><b>Features</b>, in the Education preset: whether each is on by default, how many requests it serves, and the modules of its own routes.</p>
+<table>
+    <tr><th>Feature</th><th>Category</th><th>On by default</th><th>Requests</th><th>Route modules</th></tr>
+
+    <tr><td><code>core</code> Core platform</td><td>core</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>108</td><td><code>api.changelog</code>, <code>api.classroom_api</code>, <code>api.cors_admin</code>, <code>api.data_export_import_api</code>, <code>api.feedback_api</code>, <code>api.jumpstart</code>, <code>api.kit_api</code>, <code>api.permissions_admin</code>, <code>api.pfp</code>, <code>api.roles_admin</code>, <code>api.section</code>, <code>api.user</code></td></tr>
+
+    <tr><td><code>lessons</code> Lessons</td><td>education</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>0</td><td></td></tr>
+
+    <tr><td><code>code-runner</code> Code runners</td><td>general</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>2</td><td><code>api.javascript_exec_api</code>, <code>api.python_exec_api</code></td></tr>
+
+    <tr><td><code>assignments</code> Assignments and grading</td><td>education</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>4</td><td><code>api.study</code></td></tr>
+
+    <tr><td><code>game-engine</code> Game engine</td><td>general</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>14</td><td><code>api.ainpc_api</code>, <code>api.leaderboard</code>, <code>api.profile_game</code></td></tr>
+
+    <tr><td><code>ai-chatbot</code> AI chatbot</td><td>general</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>11</td><td><code>api.gemini_api</code>, <code>api.groq_api</code></td></tr>
+
+    <tr><td><code>ai-grading</code> AI grading</td><td>education</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>0</td><td></td></tr>
+
+    <tr><td><code>social</code> Social</td><td>general</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>32</td><td><code>api.microblog_api</code>, <code>api.persona_admin</code>, <code>api.persona_api</code>, <code>api.post</code></td></tr>
+
+    <tr><td><code>calendar</code> Calendar</td><td>general</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>4</td><td><code>api.calendar_api</code></td></tr>
+
+    <tr><td><code>analytics</code> Analytics</td><td>general</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>18</td><td><code>api.analytics</code>, <code>api.skill_snapshot_api</code>, <code>api.snapshot_proxy</code>, <code>api.usage_api</code></td></tr>
+
+    <tr><td><code>hallpass</code> Hall pass</td><td>education</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>0</td><td></td></tr>
+
+    <tr><td><code>finance-sim</code> Finance simulation</td><td>general</td>
+        <td><span class="js-badge-off">off</span></td>
+        <td>0</td><td></td></tr>
+
+    <tr><td><code>resume</code> Resume builder</td><td>general</td>
+        <td><span class="js-badge-on">on</span></td>
+        <td>5</td><td><code>api.resume_api</code></td></tr>
+
+    <tr><td><code>kasm</code> Kasm virtual desktops</td><td>general</td>
+        <td><span class="js-badge-off">off</span></td>
+        <td>0</td><td></td></tr>
+
+    <tr><td><code>face-recognition</code> Face recognition</td><td>general</td>
+        <td><span class="js-badge-off">off</span></td>
+        <td>0</td><td></td></tr>
+
+    <tr><td><code>examples</code> Teaching examples</td><td>general</td>
+        <td><span class="js-badge-off">off</span></td>
+        <td>19</td><td><code>api.congrats_api</code>, <code>api.student</code>, <code>hacks.joke</code></td></tr>
+
+</table>
+<p>217 requests in all. A feature with no route modules is served by another piece of the system, or reuses another feature's routes.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Categories and labels</h3>
+    <div class="js-body">
+<p>They are descriptions in the catalog, so a person choosing features can see what they are getting. <b>Categories</b> group features:</p>
+<ul><li><b>core</b>: Always on in every kit.</li><li><b>general</b>: Useful to any organization; included in Business and available to every kit.</li><li><b>education</b>: Classroom-specific features (lessons, grading, hall pass). Included in the Education kit only; other kits can still opt in explicitly.</li></ul>
+<p><b>Labels</b> are tags that say what to check before turning a feature on:</p>
+<ul><li><code>student-safe</code>: Fine to give to students without extra setup or supervision.</li><li><code>classroom</code>: Built for running a class (teacher/student roles, periods, courses).</li><li><code>teacher-tools</code>: Mainly used by teachers or admins.</li><li><code>needs-api-key</code>: Needs a third-party API key in the backend .env to work.</li><li><code>third-party-data</code>: Sends user content to an outside service (e.g. an AI provider).</li><li><code>needs-external-service</code>: Needs a separate server or account you run yourself.</li><li><code>user-content</code>: Users post content others can see; plan for moderation.</li><li><code>personal-data</code>: Stores personal information about users.</li><li><code>privacy-sensitive</code>: Handles sensitive data (e.g. biometrics); check your privacy policy first.</li><li><code>runs-code</code>: Executes user code in sandboxed containers.</li><li><code>simulation</code>: Simulated money/markets/games, no real transactions.</li><li><code>demo</code>: Sample/teaching code, not needed in production.</li></ul>
+</div>
+</section>
+
+<h2 class="js-topic">Deciding what is on</h2>
+
+<section class="js-section">
+    <h3>Deciding which features are on</h3>
+    <div class="js-body">
+<ol>
+    <li><b>A kit an admin applied</b> at runtime wins. It is stored in the database; its preset applies, then admin overrides. <code class="env">KIT</code> and <code class="env">FEATURES</code> are ignored while it is stored.</li>
+    <li>Otherwise <b>the environment</b>: <code>KIT</code> picks a preset (unset means everything), <code>FEATURES</code> adjusts it. This is worked out once per process, at startup. Then admin overrides apply.</li>
+    <li><b>Admin overrides</b> (one feature on or off) always apply last and win over both.</li>
+    <li>If the stored kit and overrides <b>cannot be read</b>, only the always-on features run until they can. It does <i>not</i> fall back to the environment, because that would bring back a feature an admin had switched off.</li>
+</ol>
+<p><code class="route">GET /api/kit</code> reports the result, including <code>kit_source</code> (<code>admin</code>, <code>env</code> or <code>default</code>), whether it is <code>customized</code> from the preset, and whether it is <code>degraded</code>.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>The FEATURES setting</h3>
+    <div class="js-body">
+<table>
+    <tr><th>Value</th><th>Meaning</th></tr>
+    <tr><td><code>+hallpass,-resume</code></td><td>the kit, plus hallpass, minus resume</td></tr>
+    <tr><td><code>+*</code></td><td>the kit plus every other feature</td></tr>
+    <tr><td><code>ai-chatbot,social</code></td><td>an explicit list that replaces the kit (core is added)</td></tr>
+    <tr><td><code>*</code> or <code>*,-kasm</code></td><td>every feature, or every feature except one</td></tr>
+</table>
+<p>An unknown kit or feature id stops the app at startup with an error that lists the valid ones, so a typo cannot silently turn a feature off.</p>
+</div>
+</section>
+
+<h2 class="js-topic">What a switch does</h2>
+
+<section class="js-section">
+    <h3>A disabled feature</h3>
+    <div class="js-body">
+<p>Every request to one of its blueprints answers <b>404</b>, including the wrong-method case that would normally be a 405, so it does not reveal itself. Its admin links vanish from the menus. <b>Nothing is deleted</b>: every feature's tables
+are always created, whatever the kit, because all models are always imported, so turning a feature on again needs no migration and finds its data intact. Blueprints shared by two features (the Gemini routes, used by ai-chatbot and ai-grading) stay on while either is.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Turning a feature on</h3>
+    <div class="js-body">
+<p>Its <b>startup</b> functions run (for example the jokes file for <i>examples</i>), and its <b>seed</b> functions run <i>only if the feature's tables are empty</i>, so reference data (the personas for <i>social</i>) is created once and never duplicated by
+turning a feature off and on. Seed functions never create accounts. Functions that create accounts with known passwords are listed separately (<code>seed_accounts</code>), and only <code class="cmd">python scripts/db_init.py</code> runs them, on a database with no users.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Changing features and kits at runtime</h3>
+    <div class="js-body">
+<table>
+    <tr><th>Request</th><th>Effect</th></tr>
+    <tr><td><code class="route">GET /api/kit/admin</code></td><td>everything in <code>/api/kit</code>, plus each feature's source (<code>kit</code>, <code>env</code> or <code>admin</code>), its setup guide, whether its required settings are set, and the recent changes</td></tr>
+    <tr><td><code class="route">PUT /api/kit/admin/features</code></td><td><code>{"features": {"social": false}}</code> sets overrides; unknown ids and disabling <code>core</code> are 400</td></tr>
+    <tr><td><code class="route">DELETE /api/kit/admin/features/&lt;feature_id&gt;</code></td><td>clears one override, so the kit decides again</td></tr>
+    <tr><td><code class="route">PUT /api/kit/admin/kit</code></td><td><code>{"kit": "business"}</code> applies a preset and clears all overrides</td></tr>
+    <tr><td><code class="route">DELETE /api/kit/admin/kit</code></td><td>forgets the stored kit and overrides, going back to <code>KIT</code> and <code>FEATURES</code></td></tr>
+    <tr><td><code class="route">GET /api/kit/brand</code></td><td>public: the site's brand (<code>name</code>, <code>tagline</code>, <code>hero_text</code>, <code>logo_url</code>, <code>hero_image_url</code>), <code>''</code> where not set; the Business site shows it</td></tr>
+    <tr><td><code class="route">PUT /api/kit/admin/brand</code></td><td>sets any of those fields (<code>''</code> clears one); unknown fields, non-text, too long, or an address that is not <code>https://</code> or a site path are 400</td></tr>
+    <tr><td><code class="route">DELETE /api/kit/admin/brand</code></td><td>back to unbranded</td></tr>
+</table>
+<p>All are admin-only. A kit switch never touches accounts or data: stored roles, uids and logins stay as they are, and only labels and the role of <i>new</i> sign-ups follow the new kit. Every change is logged in <code>feature_audit</code> with who made it.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Degraded mode</h3>
+    <div class="js-body">
+<p>It is what the system does when it cannot read what admins saved (a database failure, as opposed to nothing being saved). <code class="route">GET /api/kit</code> then says <code>degraded: true</code> (the reason is in the admin payload), the home page shows a notice,
+only always-on features answer, and every attempt to change features answers 503. Every request tries to read again, so it recovers by itself the moment the database answers, and the error is logged once per outage rather than once per request.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Checking it</h2>
+
+<section class="js-section">
+    <h3>Inspecting the feature setup</h3>
+    <div class="js-body">
+<p><code class="cmd">python -m features --list</code> prints the kits, the categories and every feature with whether it is on. <code class="cmd">python -m features --check</code> validates the catalog against the code and exits non-zero on a problem:
+unknown categories or labels, a blueprint or model that does not import, a blueprint claimed by two features, a blueprint in <code class="file">api/</code> that no feature lists (so new code cannot skip gating), an admin link that points
+into another feature's blueprint, and drift from the canonical catalog when that is present. The format of the file is in <a href="{{ '/jumpstart/catalog-file/' | relative_url }}">catalog.json</a>.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">features.py</code>, <code class="file">kits/catalog.json</code>, <code class="file">model/feature_override.py</code>, <code class="file">api/kit_api.py</code>
+</p>

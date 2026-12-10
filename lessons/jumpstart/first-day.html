@@ -1,0 +1,122 @@
+---
+layout: jumpstart
+title: "Getting started"
+chapter: first-day
+permalink: /jumpstart/first-day/
+---
+<p class="js-snapshot">Flask reference: route, account, and feature tables in this chapter are a snapshot of the Education preset, not live data from your backend.</p>
+
+<div class="js-short"><strong>Summary.</strong>
+Copy the settings file, build the database, start the server, sign in as the admin, and try three changes that are safe to undo. Then run the tests. About fifteen minutes.
+</div>
+
+<h2 class="js-topic">Run it</h2>
+
+<section class="js-section">
+    <h3>Running locally</h3>
+    <div class="js-body">
+
+<pre class="js-code"><code>python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+# Set KIT=education in .env before initializing a new database.
+python scripts/db_init.py         # creates the tables and one account per role
+python main.py                    # http://localhost:8587</code></pre>
+
+<p>Python 3.10 or newer is needed. In development an unset password is <code>123Qwerty!</code> and an unset <code class="env">SECRET_KEY</code> becomes a random one, so every account is signed out
+at each restart; set a fixed one in <code class="file">.env</code> to stay signed in. <code class="cmd">python scripts/db_init.py</code> drops every table first and asks before doing so; on a
+folder with no database it has nothing to drop. After updating the code later, run <code class="cmd">python scripts/db_upgrade.py</code> instead, which keeps the data.</p>
+<p><b>Restart after changing Python code.</b> The development server does not reload itself, so a page can show new template changes with old route code until it is restarted.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Running with Docker</h3>
+    <div class="js-body">
+
+<pre class="js-code"><code>cp .env.example .env
+# Set KIT=education, ORG_NAME, SECRET_KEY, ADMIN_PASSWORD and DEFAULT_PASSWORD.
+docker compose up -d --build</code></pre>
+
+<p>The first boot creates the database by itself when there is none. The compose file also starts the socket service (port 8500) and the code runner. Data lives in
+<code class="file">instance/</code> on the host, so back that folder up. See <a href="{{ '/jumpstart/deploy/' | relative_url }}">Deploying</a>.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Sign in and look around</h2>
+
+<section class="js-section">
+    <h3>Seeded accounts</h3>
+    <div class="js-body">
+<p>One account is created per role. The usernames depend on the kit; <code class="env">ADMIN_UID</code>, <code class="env">TEACHER_UID</code> and <code class="env">USER_UID</code>
+(and the matching passwords) override them. In development every password is <code>123Qwerty!</code> unless another is set.</p>
+<table>
+    <tr><th>Kit</th><th>Admin</th><th>Staff</th><th>Member</th></tr>
+    <tr><td>no kit set (everything on)</td><td>Admin (<code>admin</code>)</td><td>Teacher (<code>teacher</code>)</td><td>User (<code>user</code>)</td></tr>
+
+    <tr><td>vanilla</td><td>Admin (<code>admin</code>)</td><td>Editor (<code>editor</code>)</td><td>User (<code>user</code>)</td></tr>
+
+    <tr><th scope="row">education</th><td>Admin (<code>admin</code>)</td><td>Teacher (<code>teacher</code>)</td><td>Student (<code>student</code>)</td></tr>
+
+    <tr><td>business</td><td>Admin (<code>admin</code>)</td><td>Manager (<code>manager</code>)</td><td>Member (<code>member</code>)</td></tr>
+
+</table>
+<p>Accounts are created only when the database is created, so changing a name or password in <code class="file">.env</code> later needs <code class="cmd">python scripts/db_init.py</code> again, which wipes the database.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Initial inspection as an administrator</h3>
+    <div class="js-body">
+<p>Sign in at <a href="{{ site.kit.backend.flask_local | default: 'http://localhost:8587' | append: '/login' | escape }}">/login</a>, then open the <b>Data</b> menu:</p>
+<ul>
+    <li><b>User Management</b>: every account; the Edit menu goes to the Roles page or Sections for that account.</li>
+    <li><b>Web Security</b>: <a href="{{ site.kit.backend.flask_local | default: 'http://localhost:8587' | append: '/permissions/' | escape }}">Permissions</a> (who may make each request), <a href="{{ site.kit.backend.flask_local | default: 'http://localhost:8587' | append: '/cors/' | escape }}">CORS</a> (which websites may call the backend) and <a href="{{ site.kit.backend.flask_local | default: 'http://localhost:8587' | append: '/roles/' | escape }}">Roles</a> (the tiers L1 to L4).</li>
+    <li>The home page lists what is on, and the <a href="{{ site.kit.backend.flask_local | default: 'http://localhost:8587' | append: '/help/' | escape }}">Q&amp;A guide</a> answers how to do each thing.</li>
+</ul>
+</div>
+</section>
+
+<h2 class="js-topic">Three safe changes</h2>
+
+<section class="js-section">
+    <h3>Safe changes and how to revert them</h3>
+    <div class="js-body">
+<ol>
+    <li><b>Tighten a request.</b> On the Permissions page, set <code>GET /api/study</code> (an unreviewed request, open to anyone) to the member level and Save. In another window, call it without signing in: it now answers 401. Press <b>Reset</b> and it is open again.
+        This is the permission check at work: see <a href="{{ '/jumpstart/permissions/' | relative_url }}">Authorization</a>.</li>
+    <li><b>Add a role.</b> On the Roles page add <code>Coach</code> at L2, then give it to an account with <i>Give an account a role</i>. That account can now open the user table, because L2 reaches the staff level.
+        Change the role to L3 and it cannot. See <a href="{{ '/jumpstart/roles/' | relative_url }}">Roles and tiers</a>.</li>
+    <li><b>Allow a website.</b> On the CORS page add <code>https://pages.example.org</code> and Save. A request carrying that <code>Origin</code> header now gets the CORS headers back. Reset and it is gone. See <a href="{{ '/jumpstart/cors/' | relative_url }}">Browsers and CORS</a>.</li>
+</ol>
+<p>Each change is logged on its page under <i>Recent changes</i>, with who made it.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Run the tests</h2>
+
+<section class="js-section">
+    <h3>Running the tests</h3>
+    <div class="js-body">
+
+<pre class="js-code"><code>pip install pytest
+python -m pytest tests</code></pre>
+
+<p><code>pytest</code> is not in <code class="file">requirements.txt</code>, because the running app does not need it. The tests use a throwaway database and a fixed settings set, never the
+<code class="file">.env</code> or <code class="file">instance/</code>. One test (<code>test_catalog_matches_code</code>) imports the grading module, which needs <code>pandas</code> and <code>scikit-learn</code>. Both are in
+<code class="file">requirements.txt</code>, so <code class="cmd">pip install -r requirements.txt</code> installs them; in an environment set up before they were added, that single test fails and everything else passes. More in <a href="{{ '/jumpstart/testing/' | relative_url }}">Testing and documentation accuracy</a>.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>A first code change</h3>
+    <div class="js-body">
+<p>The smallest real change is a new route. <a href="{{ '/jumpstart/extend/' | relative_url }}">Adding a feature</a> walks through it end to end: the function, the entry in <code class="file">permissions.json</code>, the Q&amp;A section and the test, and what each
+check reports any that is omitted.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">scripts/db_init.py</code>, <code class="file">.env.example</code>, <code class="file">tests/conftest.py</code>
+</p>

@@ -1,0 +1,75 @@
+---
+layout: jumpstart
+title: "Connecting a website"
+chapter: web-clients
+permalink: /jumpstart/web-clients/
+---
+<div class="js-short"><strong>Summary.</strong>
+A website uses the backend from the browser: it signs people in, receives a cookie and sends that cookie with later calls. For this to work the website's origin must be allowed, the browser must be told to send cookies, and in production both sides must use HTTPS.
+</div>
+
+<h2 class="js-topic">Calling from a browser</h2>
+
+<section class="js-section">
+    <h3>The sequence</h3>
+    <div class="js-body">
+<ol>
+    <li>Add the website's origin on the CORS page or in <code class="env">CORS_ORIGINS</code> (see <a href="{{ '/jumpstart/cors/' | relative_url }}">Browsers and CORS</a>).</li>
+    <li>Sign in with <code class="route">POST /api/authenticate</code>, sending <code>uid</code> and <code>password</code> as JSON.</li>
+    <li>Send every later call with cookies included, then confirm who is signed in with <code class="route">GET /api/id</code>.</li>
+    <li>Sign out with <code class="route">DELETE /api/authenticate</code>.</li>
+</ol>
+
+<pre class="js-code"><code>const api = "https://flask.example.org";
+await fetch(api + "/api/authenticate", {
+  method: "POST", credentials: "include",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ uid: "ada", password: "..." })
+});
+const me = await fetch(api + "/api/id", { credentials: "include" });</code></pre>
+
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Cookies across subdomains</h3>
+    <div class="js-body">
+<p>When the website and the backend are on different subdomains of one domain, set <code class="env">COOKIE_DOMAIN</code>. With <code class="env">IS_PRODUCTION</code>=true the token cookie is Secure, HttpOnly and cross-site, so a website served over plain HTTP will not receive it. <a href="{{ '/jumpstart/sign-in/' | relative_url }}">Accounts and authentication</a> lists the cookie settings.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Showing only what exists</h3>
+    <div class="js-body">
+<p><code class="route">GET /api/kit</code> is open to anyone and reports the kit, the features that are on and the role labels. A website should read it and show only what is on, because a feature that is off answers 404.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Handling answers</h2>
+
+<section class="js-section">
+    <h3>What a website should do with each status</h3>
+    <div class="js-body">
+<table>
+    <tr><th>Status</th><th>Sensible response</th></tr>
+    <tr><td>401</td><td>offer to sign in again</td></tr>
+    <tr><td>403</td><td>say that the account may not do this; retrying will not help</td></tr>
+    <tr><td>404</td><td>check <code class="route">GET /api/kit</code>: the feature may be off</td></tr>
+    <tr><td>503</td><td>try again later: the backend cannot read its saved settings</td></tr>
+</table>
+</div>
+</section>
+
+<h2 class="js-topic">Real time</h2>
+
+<section class="js-section">
+    <h3>The socket service</h3>
+    <div class="js-body">
+<p>The separate service in <code class="file">socket/</code> listens on port 8500 and, behind nginx, is reached under <code>/socket.io/</code>. It keeps a live leaderboard in memory with the events <code>player_join</code>, <code>player_score</code>, <code>get_leaderboard</code>, <code>clear_leaderboard</code> and <code>leaderboard_update</code>.</p>
+<p><b>It does not identify anyone:</b> any connected page can add scores or clear the board, and a restart empties it. It reads <code class="env">CORS_ORIGINS</code> from its environment only, not the list saved on the CORS page.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">cors.py</code>, <code class="file">api/authorize.py</code>, <code class="file">socket/socket_server.py</code>, <code class="file">deploy/nginx.conf.template</code>
+</p>

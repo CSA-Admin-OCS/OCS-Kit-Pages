@@ -1,0 +1,18 @@
+---
+layout: jumpstart
+title: OCS JumpStart
+description: Learn how the Flask backend works in the OCS Education kit.
+permalink: /jumpstart/
+---
+<header class="js-intro">
+  <a href="{{ '/lessons/' | relative_url }}">Education lessons</a>
+  <h1>OCS JumpStart</h1>
+  <p class="js-lead">Learn how the OCS Education Flask backend works, from first run to deployment: {{ site.data.jumpstart.chapters.size }} chapters in {{ site.data.jumpstart.sprints.size }} sprints over {{ site.data.jumpstart.day_count }} days.</p>
+  <p>Start with <code>KIT=education</code> in a local checkout of <a href="https://github.com/CSA-Admin-OCS/OCS-Kit-Flask">OCS-Kit-Flask</a>. The reading, flashcards, quizzes, and progress tracking work here without a backend or sign-in; hands-on exercises use your own local backend.</p>
+  <div class="js-docs">
+    <p id="js-today" hidden></p>
+    {% assign first = site.data.jumpstart.sprints.first.days.first.chapters.first %}
+    <a class="js-chip" id="js-start" href="{{ '/jumpstart/' | append: first | append: '/' | relative_url }}">Begin Day 1</a>
+  </div>
+  <p class="js-play">Pass each required quiz at 100% to unlock that day’s mission. Docs and Interactive progress are saved separately in this browser.</p>
+</header>

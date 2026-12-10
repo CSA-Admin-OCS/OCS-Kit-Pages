@@ -1,0 +1,56 @@
+---
+layout: jumpstart
+title: "Analytics and skills"
+chapter: analytics
+permalink: /jumpstart/analytics/
+---
+<div class="js-short"><strong>Summary.</strong>
+The <code>analytics</code> feature reports GitHub activity for the signed-in account, keeps a <b>skill passport</b> of scored snapshots, and lets an admin ask a separate service to take database snapshots. Each part needs its own configuration.
+</div>
+
+<h2 class="js-topic">GitHub activity</h2>
+
+<section class="js-section">
+    <h3>What it needs</h3>
+    <div class="js-body">
+<p><code class="env">GITHUB_TOKEN</code> lets the backend ask GitHub. The account's username is used as the GitHub username, so the two must match. <code class="env">GITHUB_TARGET_TYPE</code> and <code class="env">GITHUB_TARGET_NAME</code> name the organization or user that analytics reports on.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>The requests</h3>
+    <div class="js-body">
+<p>A member reads their own commits (<code class="route">GET /api/analytics/github/user/commits</code>), pull requests (<code class="route">GET /api/analytics/github/user/prs</code>) and issues (<code class="route">GET /api/analytics/github/user/issues</code>). Staff read an organization's members and repositories. An admin reads any account's commits (<code class="route">GET /api/analytics/commits/&lt;string:uid&gt;</code>).</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Date ranges</h3>
+    <div class="js-body">
+<p>Without <code>start_date</code> and <code>end_date</code>, the range is the current school trimester as coded in <code class="file">api/analytics.py</code>. An organization with a different year should always send both dates.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Skill passport</h2>
+
+<section class="js-section">
+    <h3>Snapshots</h3>
+    <div class="js-body">
+<p><code class="route">POST /api/user/skill-snapshot</code> records a project name and four scores: coding ability, collaboration, problem solving and initiative. A score outside 1 to 6 is brought to the nearest limit. <code class="route">GET /api/user/skill-passport</code> returns the latest and the history; an admin reads another account's with <code class="route">GET /api/admin/skill-passport/&lt;int:user_id&gt;</code>.</p>
+<p>The scores are entered by the account itself: they are self-assessment.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Database snapshots</h2>
+
+<section class="js-section">
+    <h3>The separate automator</h3>
+    <div class="js-body">
+<p><code class="route">POST /api/snapshot/sqlite</code> and <code class="route">POST /api/snapshot/aurora</code> are admin only and forward the request to a separate service at <code class="env">AUTOMATOR_URL</code> with <code class="env">AUTOMATOR_API_KEY</code>. That service is not part of this repository. Without the key the answer says it is not configured.</p>
+<p>This is not the backup taken before an upgrade; see <a href="{{ '/jumpstart/upgrades/' | relative_url }}">Releases and upgrades</a> for that one.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">api/analytics.py</code>, <code class="file">api/skill_snapshot_api.py</code>, <code class="file">api/snapshot_proxy.py</code>, <code class="file">model/github.py</code>, <code class="file">model/skill_snapshot.py</code>
+</p>

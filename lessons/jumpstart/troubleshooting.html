@@ -1,0 +1,181 @@
+---
+layout: jumpstart
+title: "Troubleshooting"
+chapter: troubleshooting
+permalink: /jumpstart/troubleshooting/
+---
+<div class="js-short"><strong>Summary.</strong>
+Locate the symptom, read its meaning and apply the corrective action. Most are one of three things: a feature that is off, a request that is not allowed, or a setting that needs a restart. The status code identifies which step refused the request;
+see <a href="{{ '/jumpstart/request-life/' | relative_url }}">The life of a request</a>.
+</div>
+
+<h2 class="js-topic">Requests that are refused</h2>
+
+<section class="js-section">
+    <h3>Route answers 404</h3>
+    <div class="js-body">
+<p>Either the route is wrong, or its <b>feature is off</b>: a disabled feature answers 404 to everyone, with an HTML page. Check <code class="route">GET /api/kit</code> for the feature in <code>features</code>, or the live table in <a href="{{ '/jumpstart/kits/' | relative_url }}">Kits and features</a>. If an admin turned it off it stays off across restarts;
+if the environment was expected to turn it on, a stored kit or override wins over <code>KIT</code> and <code>FEATURES</code> (<code>kit_source</code> says <code>admin</code>).</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>A new route answers 403 &#34;is not in permissions.json&#34;</h3>
+    <div class="js-body">
+<p>It is working as designed: a request in no list is refused for everyone. Add the exact entry the message names to <code class="file">permissions.json</code> at the level that fits and restart. See <a href="{{ '/jumpstart/extend/' | relative_url }}">Adding a feature</a> and <a href="{{ '/jumpstart/permissions-file/' | relative_url }}">permissions.json</a>.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Works with curl but the website receives 401</h3>
+    <div class="js-body">
+<p>The cookie is not being sent. Check, in this order: the website's fetch uses <code>credentials: "include"</code>; the backend is on HTTPS in production, because the token cookie is <code>Secure</code>; <code class="env">COOKIE_DOMAIN</code> is set if the website and backend are on sibling subdomains;
+and the CORS list allows the website's origin. Then look at the response headers of the sign-in call for a <code>Set-Cookie</code>. See <a href="{{ '/jumpstart/sign-in/' | relative_url }}">Accounts and authentication</a>.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>CORS error in the browser</h3>
+    <div class="js-body">
+<p>The origin is not allowed. Compare it character for character with the CORS page: scheme (<code>http</code> or <code>https</code>), host and port all matter, and a trailing slash makes it a different string. A preflight that fails shows as a CORS error even when the real request would have worked.
+Remember a refusal such as a 401 also carries the headers, so a CORS error after a successful sign-in usually means the origin, not the login. If two <code>Access-Control-Allow-Origin</code> headers arrive, nginx is adding its own; remove them. See <a href="{{ '/jumpstart/cors/' | relative_url }}">Browsers and CORS</a>.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Request still refused after being made more open</h3>
+    <div class="js-body">
+<p>The route has a check of its own (<code>@token_required(...)</code> or <code>is_admin()</code>) that the page cannot loosen. The page can always make a request stricter. See <a href="{{ '/jumpstart/permissions/' | relative_url }}">Authorization</a>.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Everything answers 503 &#34;Permissions cannot be read right now&#34;</h3>
+    <div class="js-body">
+<p>The database that holds admins' saved settings cannot be read, so the system fails closed. Look at the backend log (one error per outage) and fix the database connection; it recovers on its own with the next request that can read.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Starting up</h2>
+
+<section class="js-section">
+    <h3>The log says UPGRADE REFUSED</h3>
+    <div class="js-body">
+<p>The database was left as safe as it was found, and the rest of the message states the reason:</p>
+<ul>
+    <li><b>It does not match what the backend expects:</b> the listed columns are missing or in the way. Nothing was changed. Compare the database with the models, or restore the one that belongs to this installation.</li>
+    <li><b>A backup could not be made:</b> take one, then set <code class="env">ALLOW_NO_BACKUP</code>=true for that one start.</li>
+    <li><b>An upgrade failed, or an earlier one did:</b> restore the backup the message names, delete <code>instance/backups/UPGRADE_FAILED</code>, and upgrade again.</li>
+    <li><b>The database is newer than the code:</b> run the newer release, or restore a backup from before it.</li>
+    <li><b>The database could not be used:</b> it is unreachable, does not exist, or the account lacks permission. The message gives the reason. In Docker the container restarts and tries again.</li>
+</ul>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>The log says the database is behind this code</h3>
+    <div class="js-body">
+<p>The code was updated without upgrading the database. Run <code class="cmd">python scripts/db_upgrade.py</code> and restart. Docker does this itself.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Refusal to start in production</h3>
+    <div class="js-body">
+<p>With <code class="env">IS_PRODUCTION</code>=true it needs <code class="env">SECRET_KEY</code>, <code class="env">ADMIN_PASSWORD</code> and <code class="env">DEFAULT_PASSWORD</code>, and says which one is missing. Every password must also follow the rule: 8 or more characters with an uppercase letter, a lowercase letter, a number and one of
+<code>` ~ ! @ # $ % ^ &amp; * ( )</code>. An unknown <code>KIT</code> or <code>FEATURES</code> id also stops it, with the list of valid ones, and so does a malformed pattern in <code>CORS_ORIGINS</code>.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Changes to .env have no effect</h3>
+    <div class="js-body">
+<p>Settings are read once at startup: restart. And some things are not settings: if an admin applied a kit or changed a feature, permission, CORS list or role on a page, that is stored in the database and wins over the file.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Accounts signed out at every restart</h3>
+    <div class="js-body">
+<p><code class="env">SECRET_KEY</code> is unset, so a random one is made on each start in development and the old cookies no longer verify. Put a fixed one in <code class="file">.env</code>. In Docker, the entrypoint generates one per container start for the same reason.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Docker: write failures or an unhealthy container</h3>
+    <div class="js-body">
+<p>The backend runs as uid 1000 and may only write to <code>instance/</code>, so the host's <code>./instance</code> folder must be writable by that user (<code>chown -R 1000:1000 instance</code>). The health check fetches <code>/login</code> and allows 90 seconds to start; see why it fails with
+<code class="cmd">docker compose logs -f web</code>.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>New template with old behaviour</h3>
+    <div class="js-body">
+<p>The development server reloads templates but not Python. Restart <code class="cmd">python main.py</code> after changing code.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Things that look broken but are not</h2>
+
+<section class="js-section">
+    <h3>Only the core features work</h3>
+    <div class="js-body">
+<p>That is <b>degraded mode</b>: the stored kit and overrides could not be read, so only always-on features run, rather than guess. <code class="route">GET /api/kit</code> shows <code>degraded: true</code> and the home page says so. Fix the database; it recovers by itself. See <a href="{{ '/jumpstart/kits/' | relative_url }}">Kits and features</a>.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>A user or role cannot be deleted (409)</h3>
+    <div class="js-body">
+<p>A user who still owns records (posts, classrooms) is kept and the answer says so; reassign or delete those first. An admin cannot delete their own account (400). A role that accounts still hold cannot be deleted until they have another.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Password refused (400)</h3>
+    <div class="js-body">
+<p>It breaks the password rule, quoted in the answer. The same rule applies on sign-up, on profile changes and on seeded accounts in <code>.env</code>.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>The AI or the code runner does not answer</h3>
+    <div class="js-body">
+<p>For the AI, check the key: <code class="route">GET /api/gemini/health</code> and <code class="route">GET /api/groq/health</code> say whether the provider is reachable, and a missing <code>GEMINI_API_KEY</code> or <code>GROQ_API_KEY</code> turns that integration off. For the code runner, "could not connect" (502) means the
+<code>code_runner</code> container is not running or <code class="env">RUNNER_PORT</code> does not match; "timed out" (504) means the code ran over 5 seconds. In development the code runs locally unless <code class="env">CODE_RUNNER</code>=remote.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Getting back in</h2>
+
+<section class="js-section">
+    <h3>Lost admin password, or no admin remains</h3>
+    <div class="js-body">
+<p>If another admin exists, they can reset the password in User Management or give the role to the locked-out account on the Roles page. If not, run this once on the server, in the repository folder with the virtual environment active (it uses your <code class="file">.env</code>, so it reaches the real database; make a backup first):</p>
+
+<pre class="js-code"><code>python - <<'PY'
+from main import app, db
+from model.user import User
+with app.app_context():
+    user = User.query.filter_by(_uid='admin').first()      # the account to recover
+    user.set_password('ANewPassw0rd!')                     # must follow the password rule; signs it out everywhere
+    user.role = 'Admin'                                    # the stored admin role name
+    db.session.commit()
+PY</code></pre>
+
+<p>The admin role is always L1, so an account with that role always has full power; there is no way to lose the ability to administer except by having no account with it. Nothing in a saved setting can lock admins out, because the sign-in routes and the admin pages are pinned.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Identifying the step that refused</h3>
+    <div class="js-body">
+<p>Match the status to the step in <a href="{{ '/jumpstart/request-life/' | relative_url }}">The life of a request</a>: a 404 HTML page is the feature gate or no route; a 403 whose message says "not in permissions.json" or names a level is the permission check; a 401 or a redirect to <code>/login</code> is identification; a 400, 409 or a 403 with a short
+message from inside a record rule is the route; and CORS headers missing on a response is the origin check, which runs last. The log has a warning for each request that is in no list, and an error when the saved settings cannot be read.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">main.py</code>, <code class="file">features.py</code>, <code class="file">permissions.py</code>, <code class="file">entrypoint.sh</code>
+</p>

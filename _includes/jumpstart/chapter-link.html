@@ -1,0 +1,2 @@
+{%- assign linked_chapter = site.data.jumpstart.chapters[include.slug] -%}
+<a href="{{ '/jumpstart/' | append: include.slug | append: '/' | relative_url }}"{% if include.class %} class="{{ include.class }}"{% endif %}{% if include.active == include.slug %} aria-current="page"{% endif %}>{{ include.prefix }}{{ linked_chapter.title | escape }}{{ include.suffix }}{% if include.star %} <span data-star="{{ include.slug }}" hidden>★</span>{% endif %}</a>

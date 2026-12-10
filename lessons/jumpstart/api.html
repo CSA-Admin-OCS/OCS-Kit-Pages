@@ -1,0 +1,131 @@
+---
+layout: jumpstart
+title: "The API"
+chapter: api
+permalink: /jumpstart/api/
+---
+<p class="js-snapshot">Flask reference: route, account, and feature tables in this chapter are a snapshot of the Education preset, not live data from your backend.</p>
+
+<div class="js-short"><strong>Summary.</strong>
+JSON in, JSON out, cookies for sign-in. The same shapes recur: a refusal is <code>{"message", "data", "error"}</code> with 401, 403 or 503; a validation problem is <code>{"message"}</code> with 400; and an unknown or disabled route is an
+<b>HTML</b> 404 page, so read the status code. This backend serves 217 requests; the reference map below shows where they are.
+</div>
+
+<h2 class="js-topic">Conventions</h2>
+
+<section class="js-section">
+    <h3>Calling the API</h3>
+    <div class="js-body">
+<p>Send and expect JSON, with <code>Content-Type: application/json</code> on a body. Sign in once, then send the cookie the answer sets (<code class="route">POST /api/authenticate</code>; <code>curl -c jar</code> saves it, <code>curl -b jar</code> sends it), or
+send the token in an <code>Authorization</code> header. From a browser on another site, the site's origin must be allowed (see <a href="{{ '/jumpstart/cors/' | relative_url }}">Browsers and CORS</a>) and requests must include credentials.</p>
+
+<pre class="js-code"><code>curl -c jar -X POST http://localhost:8587/api/authenticate \
+  -H 'Content-Type: application/json' -d '{"uid": "admin", "password": "123Qwerty!"}'
+curl -b jar http://localhost:8587/api/id</code></pre>
+
+<p>Some scripts and examples also send <code>X-Origin: client</code>. The backend <b>does not require or check it</b>; it is a habit of the migration scripts.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Status codes</h3>
+    <div class="js-body">
+<table>
+    <tr><th>Status</th><th>Meaning</th><th>Said by</th></tr>
+    <tr><td>200, 201</td><td>done; created</td><td>the route</td></tr>
+    <tr><td>400</td><td>the request is wrong: missing or invalid field, weak password, a body that is not a JSON object, a forbidden change</td><td>the route</td></tr>
+    <tr><td>401</td><td>not signed in, or the token is invalid, expired or outdated</td><td>the permission check or <code>@token_required</code></td></tr>
+    <tr><td>403</td><td>signed in but not allowed; or the request is in no list in <code>permissions.json</code></td><td>the permission check, a decorator, or the route</td></tr>
+    <tr><td>404</td><td>no such route, a feature that is off, or no such record</td><td>the feature gate (HTML page), or the route (JSON)</td></tr>
+    <tr><td>409</td><td>a conflict that is not the caller's fault: deleting a user who still owns records, deleting a role accounts still hold</td><td>the route</td></tr>
+    <tr><td>500</td><td>a bug or an unexpected failure</td><td>Flask</td></tr>
+    <tr><td>502, 504</td><td>the code runner could not be reached, or timed out</td><td>the code routes</td></tr>
+    <tr><td>503</td><td>settings an admin saved cannot be read, or cannot be saved</td><td>the permission check, the admin APIs</td></tr>
+</table>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Error format</h3>
+    <div class="js-body">
+
+<pre class="js-code"><code>401 / 403 / 503   {"message": "Insufficient permissions. This needs the staff level or above.", "data": null, "error": "Forbidden"}
+400             {"message": "Password needs 8+ characters with an uppercase letter, ..."}
+404 (record)    {"message": "User ada not found"}
+404 (route)     an HTML page, "Something Went Wrong, 404 Not Found"
+409             {"message": "User ada still owns records (posts, classrooms, ...) and was not deleted."}</code></pre>
+
+<p>The refusals of the permission check and the sign-in decorator share one shape, so a client can handle them in one place. Other errors carry at least a <code>message</code>. Do not parse the 404 body: both "this route does not exist" and "this feature is off" answer the same HTML page on purpose.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Pagination</h3>
+    <div class="js-body">
+<p>Where a list can be long, yes: <code>GET /api/user?page=2&amp;per_page=50</code> returns <code>{"users": [...], "pagination": {"page", "per_page", "total", "has_next", "has_prev"}}</code>, with <code>per_page</code> defaulting to 50 and capped at 200. Without <code>page</code> the whole list is returned as an array.
+Most other lists are small and returned whole.</p>
+</div>
+</section>
+
+<h2 class="js-topic">The reference map</h2>
+
+<section class="js-section">
+    <h3>Requests served per feature</h3>
+    <div class="js-body">
+<table>
+    <tr><th>Feature</th><th>On by default</th><th>Requests</th></tr>
+
+    <tr><td><code>core</code> Core platform</td><td><span class="js-badge-on">on</span></td><td>108</td></tr>
+
+    <tr><td><code>code-runner</code> Code runners</td><td><span class="js-badge-on">on</span></td><td>2</td></tr>
+
+    <tr><td><code>assignments</code> Assignments and grading</td><td><span class="js-badge-on">on</span></td><td>4</td></tr>
+
+    <tr><td><code>game-engine</code> Game engine</td><td><span class="js-badge-on">on</span></td><td>14</td></tr>
+
+    <tr><td><code>ai-chatbot</code> AI chatbot</td><td><span class="js-badge-on">on</span></td><td>11</td></tr>
+
+    <tr><td><code>social</code> Social</td><td><span class="js-badge-on">on</span></td><td>32</td></tr>
+
+    <tr><td><code>calendar</code> Calendar</td><td><span class="js-badge-on">on</span></td><td>4</td></tr>
+
+    <tr><td><code>analytics</code> Analytics</td><td><span class="js-badge-on">on</span></td><td>18</td></tr>
+
+    <tr><td><code>resume</code> Resume builder</td><td><span class="js-badge-on">on</span></td><td>5</td></tr>
+
+    <tr><td><code>examples</code> Teaching examples</td><td><span class="js-badge-off">off</span></td><td>19</td></tr>
+
+    <tr><th>Total</th><th></th><th>217</th></tr>
+</table>
+<p>This is built from the running app, so it includes anything that is added. The same requests, with their levels, are on the Permissions page.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Paths</h3>
+    <div class="js-body">
+<table>
+    <tr><th>Path prefix</th><th>Requests</th></tr>
+    <tr><td><code>/</code></td><td>1</td></tr><tr><td><code>/api/admin</code></td><td>1</td></tr><tr><td><code>/api/ainpc</code></td><td>5</td></tr><tr><td><code>/api/analytics</code></td><td>11</td></tr><tr><td><code>/api/apexam</code></td><td>2</td></tr><tr><td><code>/api/authenticate</code></td><td>2</td></tr><tr><td><code>/api/calendar</code></td><td>4</td></tr><tr><td><code>/api/classrooms</code></td><td>9</td></tr><tr><td><code>/api/congrats</code></td><td>2</td></tr><tr><td><code>/api/cors</code></td><td>3</td></tr><tr><td><code>/api/dynamic</code></td><td>2</td></tr><tr><td><code>/api/events</code></td><td>3</td></tr><tr><td><code>/api/export</code></td><td>29</td></tr><tr><td><code>/api/feedback</code></td><td>3</td></tr><tr><td><code>/api/gemini</code></td><td>6</td></tr><tr><td><code>/api/grade_data</code></td><td>2</td></tr><tr><td><code>/api/groq</code></td><td>5</td></tr><tr><td><code>/api/id</code></td><td>4</td></tr><tr><td><code>/api/jokes</code></td><td>14</td></tr><tr><td><code>/api/kit</code></td><td>9</td></tr><tr><td><code>/api/microblog</code></td><td>13</td></tr><tr><td><code>/api/organization</code></td><td>2</td></tr><tr><td><code>/api/permissions</code></td><td>2</td></tr><tr><td><code>/api/persona</code></td><td>7</td></tr><tr><td><code>/api/post</code></td><td>8</td></tr><tr><td><code>/api/profile</code></td><td>4</td></tr><tr><td><code>/api/reset-password</code></td><td>1</td></tr><tr><td><code>/api/resume</code></td><td>5</td></tr><tr><td><code>/api/roles</code></td><td>4</td></tr><tr><td><code>/api/school</code></td><td>2</td></tr><tr><td><code>/api/section</code></td><td>3</td></tr><tr><td><code>/api/snapshot</code></td><td>2</td></tr><tr><td><code>/api/student</code></td><td>2</td></tr><tr><td><code>/api/students</code></td><td>1</td></tr><tr><td><code>/api/study</code></td><td>4</td></tr><tr><td><code>/api/usage</code></td><td>2</td></tr><tr><td><code>/api/user</code></td><td>18</td></tr><tr><td><code>/api/users</code></td><td>1</td></tr><tr><td><code>/changelog</code></td><td>1</td></tr><tr><td><code>/cors</code></td><td>1</td></tr><tr><td><code>/help</code></td><td>1</td></tr><tr><td><code>/jumpstart</code></td><td>2</td></tr><tr><td><code>/login</code></td><td>2</td></tr><tr><td><code>/logout</code></td><td>1</td></tr><tr><td><code>/permissions</code></td><td>1</td></tr><tr><td><code>/persona</code></td><td>1</td></tr><tr><td><code>/roles</code></td><td>1</td></tr><tr><td><code>/run</code></td><td>2</td></tr><tr><td><code>/sections</code></td><td>1</td></tr><tr><td><code>/update_user</code></td><td>1</td></tr><tr><td><code>/uploads</code></td><td>1</td></tr><tr><td><code>/users</code></td><td>3</td></tr>
+</table>
+<p>Everything under <code>/api/</code> and <code>/run/</code> is the API. The rest are pages rendered by the backend (<code>/login</code>, <code>/users</code>, <code>/sections</code>, the admin pages, this guide) and the file routes: <code class="route">GET /uploads/&lt;path:filename&gt;</code> serves profile pictures, openly, and
+<code>/static/</code> serves the site's own files.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Admin-only API groups</h3>
+    <div class="js-body">
+<ul>
+    <li><code>/api/kit/admin</code>: features and kits (see <a href="{{ '/jumpstart/kits/' | relative_url }}">Kits and features</a>)</li>
+    <li><code>/api/permissions</code>: levels (see <a href="{{ '/jumpstart/permissions/' | relative_url }}">Authorization</a>)</li>
+    <li><code>/api/roles</code> and <code class="route">PUT /api/user/role</code>: roles and tiers (see <a href="{{ '/jumpstart/roles/' | relative_url }}">Roles and tiers</a>)</li>
+    <li><code>/api/cors</code>: allowed websites (see <a href="{{ '/jumpstart/cors/' | relative_url }}">Browsers and CORS</a>)</li>
+    <li><code>/api/export</code>: backups and imports (see <a href="{{ '/jumpstart/data/' | relative_url }}">Data and storage</a>)</li>
+</ul>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">api/</code>, <code class="file">api/authorize.py</code>, <code class="file">api/user.py</code>, <code class="file">api/kit_api.py</code>
+</p>

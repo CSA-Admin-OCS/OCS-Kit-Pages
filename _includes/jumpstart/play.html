@@ -1,0 +1,54 @@
+{% include jumpstart/hud.html %}
+{% include jumpstart/sprintbar.html sprint=sprint %}
+<h2 class="js-play-title">Flashcards</h2>
+<div class="js-cards">
+  {% for card in chapter.cards %}
+    <button type="button" class="js-card-flip" aria-pressed="false">
+      <span class="js-face js-front">{{ card[0] }}</span>
+      <span class="js-face js-back">{{ card[1] }}</span>
+    </button>
+  {% endfor %}
+</div>
+{% if chapter.widget == 'access' %}
+  <h2 class="js-play-title">Who gets in?</h2>
+  <div class="js-widget js-access">
+    <p class="js-label">Caller</p>
+    <div class="js-choices" data-pick="caller">
+      <button type="button" class="js-chip" data-rank="0" data-signed="0">Visitor</button>
+      <button type="button" class="js-chip" data-rank="1" data-signed="1">Student</button>
+      <button type="button" class="js-chip" data-rank="2" data-signed="1">Teacher</button>
+      <button type="button" class="js-chip" data-rank="3" data-signed="1">Admin</button>
+    </div>
+    <p class="js-label">Request requires</p>
+    <div class="js-choices" data-pick="level">
+      <button type="button" class="js-chip" data-rank="0">Public</button>
+      <button type="button" class="js-chip" data-rank="1">Member</button>
+      <button type="button" class="js-chip" data-rank="2">Staff</button>
+      <button type="button" class="js-chip" data-rank="3">Admin</button>
+      <button type="button" class="js-chip" data-rank="">Not listed</button>
+    </div>
+    <p class="js-verdict" role="status">Pick one of each.</p>
+  </div>
+{% elsif chapter.widget == 'live' %}
+  <h2 class="js-play-title">Try the Flask API</h2>
+  <div class="js-widget">
+    <p>With your local Education backend running on port 8587, open an endpoint in a new tab to inspect the response. To compare signed-in behavior, sign in on that backend first.</p>
+    <div class="js-choices">
+      {% assign endpoints = '/api/kit /api/id /api/user /api/no-such-thing' | split: ' ' %}
+      {% for endpoint in endpoints %}
+        <a class="js-chip" href="{{ site.kit.backend.flask_local | default: 'http://localhost:8587' | append: endpoint | escape }}" target="_blank" rel="noopener">GET {{ endpoint }}</a>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+<h2 class="js-play-title">Quiz: score 100% to unlock the mission</h2>
+<div class="js-widget mcq-runner-container" id="quiz-{{ page.chapter }}" data-slug="{{ page.chapter }}" data-storage-key="mcq-{{ page.chapter }}" data-bundled="false">
+  <section data-mcq-root></section>
+  <script type="application/json" data-mcq-questions>{{ chapter.mcq | jsonify | replace: '<', '\u003c' }}</script>
+</div>
+<p class="js-passed" data-passed-for="{{ page.chapter }}" role="status" hidden>100%! Quiz passed.</p>
+{% if day.chapters.last == page.chapter %}
+  {% include jumpstart/mission.html day=day %}
+{% else %}
+  <p>The Day {{ day.day }} mission comes after {% include jumpstart/chapter-link.html slug=day.chapters.last %}.</p>
+{% endif %}

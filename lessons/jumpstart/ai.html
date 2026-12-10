@@ -1,0 +1,68 @@
+---
+layout: jumpstart
+title: "AI features"
+chapter: ai
+permalink: /jumpstart/ai/
+---
+<div class="js-short"><strong>Summary.</strong>
+The AI features forward requests to an outside provider with a key that stays on the server. <code>ai-chatbot</code> serves the Gemini and Groq proxies; <code>ai-grading</code> uses the Gemini ones to summarize submitted work. Every call spends the key's quota or money.
+</div>
+
+<h2 class="js-topic">Setting up</h2>
+
+<section class="js-section">
+    <h3>Keys and addresses</h3>
+    <div class="js-body">
+<table>
+    <tr><th>Setting</th><th>Purpose</th></tr>
+    <tr><td><code class="env">GEMINI_API_KEY</code></td><td>turns the Gemini proxy on</td></tr>
+    <tr><td><code class="env">GEMINI_SERVER</code></td><td>the Gemini model address; there is a default</td></tr>
+    <tr><td><code class="env">GROQ_API_KEY</code></td><td>turns the Groq proxy on</td></tr>
+    <tr><td><code class="env">GROQ_SERVER</code></td><td>the Groq address; there is a default</td></tr>
+</table>
+<p><code class="route">GET /api/gemini/health</code> and <code class="route">GET /api/groq/health</code> report whether each is configured. A key never reaches the browser.</p>
+</div>
+</section>
+
+<h2 class="js-topic">The requests</h2>
+
+<section class="js-section">
+    <h3>General use</h3>
+    <div class="js-body">
+<p><code class="route">POST /api/gemini</code> and <code class="route">POST /api/groq</code> send a prompt. <code class="route">POST /api/gemini/debug</code> and <code class="route">POST /api/gemini/analyze-log</code> explain errors and logs. <code class="route">GET /api/groq/models</code> lists the models, and <code class="route">POST /api/groq/chat</code> holds a conversation.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Summarizing submissions</h3>
+    <div class="js-body">
+<p><code class="route">POST /api/gemini/summarize-submissions</code> is for staff. It reads up to 10 items at a time and takes at most 3,000 characters from each: text, PDF, Word and common code files, and the content behind links to GitHub issues, pull requests and public Google Docs. <code class="route">POST /api/gemini/upload</code> takes one text file and analyses it as a website build log.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>When the provider is busy</h3>
+    <div class="js-body">
+<p>A Gemini call that is refused for rate or availability is tried up to three times with a pause, and then answers with a message to try later.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Cost and privacy</h2>
+
+<section class="js-section">
+    <h3>There is no per-person limit</h3>
+    <div class="js-body">
+<p>Apart from the permission level, the backend does not limit how often an account calls these requests. One account can use the whole quota. Limit them at the web server, set a spending limit with the provider, or raise their level.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>What leaves the backend</h3>
+    <div class="js-body">
+<p>The text of a prompt or submission is sent to the provider under the provider's terms. Decide what people may submit, and tell them, before turning the features on.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">api/gemini_api.py</code>, <code class="file">api/groq_api.py</code>, <code class="file">api/ainpc_api.py</code>
+</p>

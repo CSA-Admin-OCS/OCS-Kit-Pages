@@ -1,0 +1,22 @@
+<div class="js-docs">
+  <nav class="js-choices" aria-label="Sprints">
+    {% for sprint in course.sprints %}<a class="js-chip" href="#sprint-{{ sprint.number }}">Sprint {{ sprint.number }}: {{ sprint.name | escape }}</a>{% endfor %}
+  </nav>
+  {% for sprint in course.sprints %}
+    <section aria-labelledby="sprint-{{ sprint.number }}">
+      <h2 class="js-topic" id="sprint-{{ sprint.number }}">Sprint {{ sprint.number }}: {{ sprint.name | escape }}</h2>
+      <p><strong>Goal:</strong> {{ sprint.goal | escape }}</p>
+      <p><strong>Sprint done when:</strong> {{ sprint.done | escape }}</p>
+      <div class="progress js-progress" hidden><div class="progress-bar" data-sprint="{{ sprint.number }}"></div></div>
+      <p data-count="{{ sprint.number }}" hidden></p>
+      <div class="js-days">
+        {% for day in sprint.days %}
+          <div class="js-day" id="day-{{ day.day }}" data-day="{{ day.day }}" data-in-sprint="{{ sprint.number }}" data-focus="{{ day.focus | escape }}"
+               data-href="{% if day.chapters == empty %}#day-{{ day.day }}{% else %}{{ '/jumpstart/' | append: day.chapters.first | append: '/' | relative_url }}{% endif %}">
+            {% include jumpstart/practice.html day=day show_links=true %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</div>

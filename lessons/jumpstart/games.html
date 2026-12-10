@@ -1,0 +1,62 @@
+---
+layout: jumpstart
+title: "Games and study records"
+chapter: games
+permalink: /jumpstart/games/
+---
+<div class="js-short"><strong>Summary.</strong>
+Two features support learning games and progress. <code>game-engine</code> serves score events, a saved game profile per account and characters that talk through an AI provider. <code>assignments</code> serves study records: which topics have been studied.
+</div>
+
+<h2 class="js-topic">Scores and profiles</h2>
+
+<section class="js-section">
+    <h3>Score events</h3>
+    <div class="js-body">
+<p>There are two lists. <code class="route">POST /api/dynamic/leaderboard</code> needs <code>payload.score</code>; <code class="route">POST /api/events/ELEMENTARY_LEADERBOARD</code> needs <code>payload.user</code> and <code>payload.score</code>. Both are read with a matching GET, filtered by <code>gameName</code>.</p>
+<p><b>Scores are claims, not proof:</b> the browser sends them and the backend stores them. Any signed-in account can also delete an elementary event (<code class="route">DELETE /api/events/ELEMENTARY_LEADERBOARD/&lt;int:event_id&gt;</code>). Do not use these lists for anything that is graded or rewarded without adding checks.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>The game profile</h3>
+    <div class="js-body">
+<p>Each account has one JSON profile. <code class="route">POST /api/profile/game</code> saves it the first time, <code class="route">PUT /api/profile/game</code> merges changes into it, <code class="route">GET /api/profile/game</code> loads it and <code class="route">DELETE /api/profile/game</code> clears progress while keeping the identity fields.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Characters</h2>
+
+<section class="js-section">
+    <h3>How a conversation works</h3>
+    <div class="js-body">
+<p><code class="route">POST /api/ainpc/greeting</code> starts a conversation and <code class="route">POST /api/ainpc/prompt</code> continues it, naming a character type and a <code>session_id</code>. The backend tries Gemini first, then Groq, then a fixed reply (see <a href="{{ '/jumpstart/ai/' | relative_url }}">AI features</a>).</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>Where the history lives</h3>
+    <div class="js-body">
+<p>The history is kept <b>in the memory of the worker</b> that served the request. With several workers a later message may reach one that has no history, a restart forgets everything, and the history grows until it is reset (<code class="route">POST /api/ainpc/reset</code>). The session id is chosen by the website, so it should be unique to a person.</p>
+</div>
+</section>
+
+<h2 class="js-topic">Study records</h2>
+
+<section class="js-section">
+    <h3>What is recorded</h3>
+    <div class="js-body">
+<p><code class="route">POST /api/study</code> stores a topic, a subtopic, whether it was studied and a timestamp. <code class="route">GET /api/study</code> reads records and <code class="route">GET /api/study/stats</code> totals them. The website normally sends a signed-in account's cookie.</p>
+</div>
+</section>
+
+<section class="js-section">
+    <h3>A decision to make before using it</h3>
+    <div class="js-body">
+<p>These three requests are <b>unreviewed</b>, so anyone may call them, and a caller who is not signed in is answered with <b>every</b> record, including account ids. Before storing anything personal, set them to the member level on the Permissions page (see <a href="{{ '/jumpstart/permissions/' | relative_url }}">Authorization</a>) and check what the <code>all=true</code> parameter should be allowed to show.</p>
+</div>
+</section>
+
+<p class="js-files"><strong>Source files:</strong>
+    <code class="file">api/leaderboard.py</code>, <code class="file">api/profile_game.py</code>, <code class="file">api/ainpc_api.py</code>, <code class="file">api/study.py</code>, <code class="file">model/leaderboard.py</code>, <code class="file">model/study.py</code>
+</p>

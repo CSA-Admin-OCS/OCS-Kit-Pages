@@ -1,0 +1,9 @@
+<h3>Day {{ include.day.day }}: {{ include.day.focus | escape }}</h3>
+{% if include.show_links and include.day.chapters.size > 0 %}
+  <p class="js-label">Read</p>
+  <ul>{% for slug in include.day.chapters %}<li>{% include jumpstart/chapter-link.html slug=slug %}</li>{% endfor %}</ul>
+{% endif %}
+<p class="js-label">Practice</p>
+<ul>{% for line in include.day.practice %}<li>{{ line }}</li>{% endfor %}</ul>
+<p><strong>Done when:</strong> {{ include.day.done | escape }}</p>
+<label class="js-check" hidden><input type="checkbox" data-done="{{ include.day.day }}"> Day {{ include.day.day }} done</label>

@@ -290,8 +290,14 @@ async function loadEvents() {
     canScheduleSpring = Boolean(classroom && window.javaURI && hasSpringStaffRole(results.springUser?.data));
     add.hidden = !(canScheduleFlask || canScheduleSpring);
 
-    document.getElementById('kit-calendar-login').hidden = ![401, 403].includes(results.shared?.error?.status)
-        && ![401, 403].includes(results.spring?.error?.status);
+    const signIn = document.getElementById('kit-calendar-login');
+    const needsSharedLogin = results.shared?.error?.status === 401;
+    const needsClassroomLogin = [401, 403].includes(results.spring?.error?.status);
+    signIn.hidden = !(needsSharedLogin || needsClassroomLogin);
+    signIn.textContent = needsSharedLogin ? 'Sign in for shared events' : 'Sign in for classroom events';
+    const loginUrl = new URL(signIn.href);
+    loginUrl.searchParams.set('calendar', needsSharedLogin ? 'shared' : 'classroom');
+    signIn.href = loginUrl.href;
 
     const failed = Object.keys(labels).filter(source => {
         const error = results[source]?.error;

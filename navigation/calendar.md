@@ -29,7 +29,7 @@ hide: true
       <option value="dayGridWeek">Week</option>
       <option value="listMonth">Agenda</option>
     </select></label>
-    <a class="kit-cal-btn kit-cal-btn--ghost" id="kit-calendar-login" href="{{ '/login' | relative_url }}" hidden>Sign in for shared events</a>
+    <a class="kit-cal-btn kit-cal-btn--ghost" id="kit-calendar-login" href="{{ '/login' | relative_url }}?calendar=shared" hidden>Sign in for shared events</a>
   </div>
 
   <div class="kit-calendar-legend" id="kit-calendar-legend" aria-label="Filter by calendar source" hidden></div>

@@ -112,11 +112,15 @@ show_reading_time: false
 </div>
 <script type="module">
     import { login, pythonURI, javaURI, fetchOptions } from '{{site.baseurl}}/assets/js/api/config.js';
-    // Function to handle both Python and Java login simultaneously
+    const calendarLogin = new URLSearchParams(window.location.search).get('calendar');
+    const returnTo = ['shared', 'classroom'].includes(calendarLogin)
+        ? {{ '/calendar/' | relative_url | jsonify }}
+        : {{ '/profile' | relative_url | jsonify }};
+
     window.loginBoth = function () {
-    javaLogin();  // Call Java login
-    pythonLogin();
-};
+        if (calendarLogin !== 'shared') javaLogin();
+        if (calendarLogin !== 'classroom') pythonLogin();
+    };
     // Function to handle Python login
     window.pythonLogin = function () {
         const options = {
@@ -156,7 +160,7 @@ show_reading_time: false
         })
         .then(data => {
             console.log("Login successful!", data);
-            window.location.href = '{{site.baseurl}}/profile';
+            window.location.href = returnTo;
             // Fetch database after login success using fetchOptions
             return fetch(databaseURL, fetchOptions);
         })
@@ -236,7 +240,7 @@ show_reading_time: false
                 return response.json();
             })
             .then(data => {
-                window.location.href = '{{site.baseurl}}/profile';
+                window.location.href = returnTo;
             })
             .catch(error => {
                 document.getElementById("message").textContent = `Error: ${error.message}`;

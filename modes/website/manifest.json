@@ -1,0 +1,54 @@
+{
+  "mode": "website",
+  "kit": "website",
+  "backend": "none",
+  "required": [
+    "index.md",
+    "404.html",
+    "README.md",
+    "_layouts/opencs.html",
+    "_layouts/post.html",
+    "_includes/head-custom.html",
+    "_includes/themes/minima/header.html"
+  ],
+  "remove": [
+    "modes/",
+    "scripts/construct.py",
+    "scripts/test_construct.py",
+    "scripts/tests/",
+    "scripts/test_kit_runtime.js",
+    "ADMIN-DASHBOARD-MERGE.md",
+    "README4YML.md",
+    "_notebooks/OCS-Kit/"
+  ],
+  "tooling": [
+    "kits/",
+    "scripts/",
+    "Makefile",
+    "Gemfile_Patch.rb",
+    "requirements.txt"
+  ],
+  "config": {
+    "set": {
+      "kit.name": "website",
+      "kit.build": "kit",
+      "title": "\"Your Website\"",
+      "description": "\"A website built with OCS-in-a-Kit\"",
+      "owner_name": "\"Your Name\""
+    },
+    "drop": [
+      "google_client_id",
+      "kit.backend"
+    ],
+    "exclude_add": [
+      "scripts/",
+      "Makefile",
+      "Gemfile_Patch.rb",
+      "requirements.txt",
+      "CONSTRUCTION.json"
+    ]
+  },
+  "forbid_files": [
+    "CNAME"
+  ]
+}

@@ -313,6 +313,16 @@ kit-check:
 
 kit-test:
 	@node scripts/test_kit_runtime.js
+
+# Construct one mode as a source tree in a NEW directory (see README "Constructing a mode"):
+#   make construct MODE=website OUT=../construct/website [BUILD=1]
+construct:
+	@test -n "$(MODE)" -a -n "$(OUT)" || { echo "usage: make construct MODE=website OUT=<new directory> [BUILD=1]"; exit 2; }
+	@python3 scripts/construct.py --mode $(MODE) --out $(OUT) $(if $(BUILD),--build)
+
+construct-test:
+	@python3 scripts/test_construct.py
+	@python3 scripts/test_publish_mode.py
 $(DESTINATION_DIRECTORY)/%_IPYNB_2_.md: _notebooks/%.ipynb
 	@$(PYTHON) scripts/convert_notebooks.py "$<"
 
@@ -650,7 +660,7 @@ list-projects:
 		fi; \
 	done || echo "  None found"
 
-.PHONY: list-projects build-registered-projects convert-registered-notebooks build-registered-docs watch-registered-projects clean-registered-projects
+.PHONY: construct construct-test list-projects build-registered-projects convert-registered-notebooks build-registered-docs watch-registered-projects clean-registered-projects
 
 ###########################################
 # Allow unknown targets (project selectors)

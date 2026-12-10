@@ -136,6 +136,30 @@ Every page asks both `{javaURI}/api/kit` and `{pythonURI}/api/kit` and caches th
 
 Tests: `make kit-test` (no dependencies) and `scripts/tests/kit_browser.js` (playwright-core, see its header).
 
+## Constructing a mode
+
+A kit can be built as a separate source tree for each product (`website`, `business`, `education`). This is for
+handing a product to someone as its own repository, or keeping it on its own branch. Only **website** is implemented.
+
+```sh
+make construct MODE=website OUT=../construct/website BUILD=1     # a NEW directory; BUILD=1 also runs Jekyll
+python3 scripts/publish_mode.py --tree ../construct/website --branch website           # preview, writes nothing
+python3 scripts/publish_mode.py --tree ../construct/website --branch website --apply --expect none
+```
+
+`modes/<mode>/manifest.json` says what a mode keeps, removes, replaces and forbids; `modes/<mode>/overlay/` holds its
+replacement files. The constructor stages the repository, applies the kit, **deletes** what the kit leaves out (a hidden
+page is still public), overlays the replacements, edits `_config.yml`, then removes every file that reaches a backend
+and every file that depends on one. It fails if a required file would have to go, or if anything left reaches a backend,
+holds a secret or a forbidden file, or uses a layout that does not exist. With `BUILD=1` it builds with Jekyll and scans
+the published site too. `CONSTRUCTION.json` records the source commit, so a tree can be reproduced.
+
+Publishing writes one commit to a branch with git plumbing only: your checkout is untouched and nothing is pushed.
+`--apply` needs the branch head the preview showed (`--expect`), refuses a branch it did not create, and refuses a tree
+built from uncommitted source. To move a mode into a repository of its own later, commit the same tree there.
+
+Tests: `make construct-test`.
+
 ## Adding a new feature
 
 `kits/catalog.json` is the only file to edit; navigation guards read the generated `site.data.kit`.

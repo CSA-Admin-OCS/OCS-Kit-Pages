@@ -1,0 +1,11 @@
+---
+layout: opencs
+---
+{%- comment -%}
+  Website mode: a page or post with its title and content, and nothing that needs a backend.
+  Replaces the Pages post layout, whose lesson player, assignment submission and grading call Spring.
+{%- endcomment -%}
+<article class="post">
+  {%- unless page.hide -%}<h1>{{ page.title | escape }}</h1>{%- endunless -%}
+  {{ content }}
+</article>

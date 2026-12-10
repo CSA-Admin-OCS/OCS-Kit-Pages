@@ -1,0 +1,22 @@
+{%- comment -%} Website mode: the page frame without the microblog, feedback and admin widgets, which need a backend. {%- endcomment -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+
+    {%- include head.html -%}
+
+    <body>
+        {%- include themes/minima/header.html -%}
+
+        <main class="page-content" aria-label="Content">
+            <div class="wrapper">
+                <div class="opencs_root">
+                    {{ content }}
+                </div>
+            </div>
+        </main>
+
+        {%- include themes/minima/footer.html -%}
+
+        {%- include mermaid.html -%}
+    </body>
+</html>

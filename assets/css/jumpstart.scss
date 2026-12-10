@@ -5,6 +5,13 @@
 @keyframes js-pop { 50% { transform: scale(1.06); } }
 @keyframes js-pulse { 50% { box-shadow: 0 0 0 7px rgba(47, 102, 196, .25); } }
 
+// Override Minima's reading-width wrapper only on JumpStart pages.
+.page-content > .wrapper:has(> .opencs_root > .js-wrap) {
+  box-sizing: border-box;
+  max-width: 74rem;
+  padding-inline: clamp(.75rem, 3vw, 2rem);
+}
+
 .js-wrap {
   .js-side { position: sticky; top: 1rem; align-self: flex-start; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: .93rem; }
   @media (max-width: 991px) { .js-side { position: static; max-height: none; } }
@@ -162,7 +169,7 @@
   button { font: inherit; cursor: pointer; }
   .js-side ul { list-style: none; margin-left: 0; padding-left: 0; }
   .js-intro { margin-bottom: 1.5rem; }
-  .js-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1.5rem; }
+  .js-layout { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); gap: 1.5rem; }
   .js-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   .js-mode button { border-radius: .5rem; padding: .45rem .75rem; background: transparent; }
   .js-chip { display: inline-block; }

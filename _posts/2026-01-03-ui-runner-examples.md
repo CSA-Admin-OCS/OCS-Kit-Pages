@@ -129,14 +129,12 @@ outputElement.innerHTML = '';
 const canvas = document.createElement('canvas');
 canvas.width = 400;
 canvas.height = 400;
-canvas.style.border = '2px solid #3b82f6';
+canvas.classList.add('ocs-2026-01-03-ui-runner-examples-1');
 outputElement.appendChild(canvas);
 
 // Add control hints
 const hint = document.createElement('div');
-hint.style.padding = '12px';
-hint.style.color = '#9ca3af';
-hint.style.fontSize = '14px';
+hint.classList.add('ocs-2026-01-03-ui-runner-examples-2');
 hint.innerHTML = '🎮 <strong>Controls:</strong> Arrow Keys or WASD to move';
 outputElement.appendChild(hint);
 
@@ -205,22 +203,16 @@ outputElement.innerHTML = '';
 // Create a button
 const button = document.createElement('button');
 button.textContent = 'Click Me!';
-button.style.padding = '20px 40px';
-button.style.fontSize = '18px';
-button.style.border = 'none';
-button.style.borderRadius = '8px';
-button.style.cursor = 'pointer';
-button.style.backgroundColor = '#3b82f6';
-button.style.color = 'white';
+button.classList.add('ocs-2026-01-03-ui-runner-examples-3');
 
 // Add click event
 let isBlue = true;
 button.addEventListener('click', () => {
     if (isBlue) {
-        button.style.backgroundColor = '#ef4444';
+        button.classList.add('ocs-2026-01-03-ui-runner-examples-4');
         button.textContent = 'Red!';
     } else {
-        button.style.backgroundColor = '#3b82f6';
+        button.classList.add('ocs-2026-01-03-ui-runner-examples-5');
         button.textContent = 'Blue!';
     }
     isBlue = !isBlue;

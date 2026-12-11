@@ -233,7 +233,7 @@ function animate(canvas, frames, goal, outputDiv, execTimeSpan, startMs) {
           : `⏱ ${frames.length - 1} move(s) · ${Date.now() - startMs}ms`;
       if (last.error) {
         const err = document.createElement('div');
-        err.style.cssText = 'color:#f38ba8;margin-top:6px;font-size:0.85em;';
+        err.classList.add('ocs-robotexecutor-1');
         err.textContent = last.error;
         outputDiv.appendChild(err);
       }
@@ -303,12 +303,12 @@ export class RobotExecutor {
     catch(e) { outputDiv.textContent = e.message; return; }
 
     outputDiv.style.maxHeight = 'none';
-    outputDiv.style.overflowY = 'visible';
+    outputDiv.classList.add('ocs-robotexecutor-3');
 
     const canvas = document.createElement('canvas');
     canvas.width  = SIZE;
     canvas.height = SIZE;
-    canvas.style.cssText = 'display:block;max-width:100%;border-radius:8px;';
+    canvas.classList.add('ocs-robotexecutor-2');
     outputDiv.appendChild(canvas);
 
     animate(canvas, frames, goal, outputDiv, execTimeSpan, Date.now());

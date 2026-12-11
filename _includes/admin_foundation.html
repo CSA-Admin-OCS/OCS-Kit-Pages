@@ -31,12 +31,12 @@
         <input type="hidden" id="user-id" name="id">
 
         <div class="form-group">
-          <label for="username">Username <span style="color: red;">*</span></label>
+          <label for="username">Username <span class="ocs-admin-foundation-4">*</span></label>
           <input type="text" id="username" name="username" required>
         </div>
 
         <div class="form-group">
-          <label for="email">Email <span style="color: red;">*</span></label>
+          <label for="email">Email <span class="ocs-admin-foundation-4">*</span></label>
           <input type="email" id="email" name="email" required>
         </div>
 
@@ -137,7 +137,7 @@
         const container = document.getElementById('admin-container') || document.getElementById('admin-modal-content');
 
         if (!role || String(role) !== 'Admin') {
-          container.innerHTML = '<p style="color:#de1010; font-size:16px;">This admin panel is only available to admin users.</p>';
+          container.innerHTML = '<p class="ocs-admin-foundation-3">This admin panel is only available to admin users.</p>';
           return;
         }
 
@@ -228,11 +228,11 @@
                           }
                         }, function (reason) {
                           console.error(reason);
-                          document.body.innerHTML += '<p style="color:red; text-align:center; background:white; padding:10px;">Error loading PDF: ' + reason + '</p>';
+                          document.body.innerHTML += '<p class="ocs-admin-foundation-2">Error loading PDF: ' + reason + '</p>';
                         });
                     } catch (e) {
                         console.error(e);
-                        document.body.innerHTML += '<p style="color:red; text-align:center; background:white; padding:10px;">Error processing PDF data: ' + e.message + '</p>';
+                        document.body.innerHTML += '<p class="ocs-admin-foundation-2">Error processing PDF data: ' + e.message + '</p>';
                     }
                   <\/script>
                 </body>
@@ -317,7 +317,7 @@
                   }
                 }
 
-                return `<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">${fileDisplay}</div>`;
+                return `<div class="ocs-admin-foundation-1">${fileDisplay}</div>`;
               }).join('');
             }
 

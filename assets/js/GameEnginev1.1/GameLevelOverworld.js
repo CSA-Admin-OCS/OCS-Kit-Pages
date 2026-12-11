@@ -138,23 +138,9 @@ class GameLevelOverworld {
           borderRadius: '10px',
           zIndex: '10000',
           fontFamily: 'Arial, sans-serif',
-          animation: 'fadeInExplosion 0.5s ease-in'
+          animation: 'gameleveloverworld-fadeInExplosion 0.5s ease-in'
         });
         
-        const style = document.createElement('style');
-        style.textContent = `
-          @keyframes fadeInExplosion {
-            from { 
-              opacity: 0; 
-              transform: translate(-50%, -50%) scale(0.5); 
-            }
-            to { 
-              opacity: 1; 
-              transform: translate(-50%, -50%) scale(1); 
-            }
-          }
-        `;
-        document.head.appendChild(style);
         
         const existingMessage = document.getElementById('creeperExplosionMessage');
         if (existingMessage) {
@@ -487,7 +473,7 @@ class GameLevelOverworld {
         // Add death message
         const message = document.createElement('h1');
         message.textContent = 'You have died!';
-        message.style.marginBottom = '20px';
+        message.classList.add('ocs-gameleveloverworld-1');
         deathScreen.appendChild(message);
 
         // Add button to close death screen and resume RPG
@@ -533,13 +519,13 @@ class GameLevelOverworld {
         // Add title
         const titleElement = document.createElement('h1');
         titleElement.textContent = title;
-        titleElement.style.marginBottom = '20px';
+        titleElement.classList.add('ocs-gameleveloverworld-1');
         dialogueOverlay.appendChild(titleElement);
 
         // Add message
         const messageElement = document.createElement('p');
         messageElement.textContent = message;
-        messageElement.style.marginBottom = '20px';
+        messageElement.classList.add('ocs-gameleveloverworld-1');
         dialogueOverlay.appendChild(messageElement);
 
         // Add button to execute callback
@@ -859,7 +845,7 @@ class GameLevelOverworld {
           // Create grey particle elements
           for (let i = 0; i < particleCount; i++) {
             const particle = document.createElement('div');
-            particle.style.position = 'fixed';
+            particle.classList.add('ocs-gamelevelend-4');
             
             // Convert canvas coordinates to screen coordinates
             const canvasRect = this.canvas.getBoundingClientRect();
@@ -874,11 +860,9 @@ class GameLevelOverworld {
             // Grey color variations
             const greyValue = Math.floor(70 + Math.random() * 130); 
             particle.style.backgroundColor = `rgb(${greyValue}, ${greyValue}, ${greyValue})`;
-            particle.style.borderRadius = '50%';
+            particle.classList.add('ocs-gameleveloverworld-2');
             particle.style.zIndex = '10002';
-            particle.style.pointerEvents = 'none';
             particle.style.transition = 'all 1.2s ease-out';
-            particle.style.boxShadow = '0 0 4px rgba(100, 100, 100, 0.8)';
             
             document.body.appendChild(particle);
             particles.push(particle);

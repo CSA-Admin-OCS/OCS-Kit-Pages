@@ -42,10 +42,10 @@ class SplineBarrier extends GameObject {
         // Position canvas to cover the game area
         const container = this.gameEnv?.container;
         if (container) container.appendChild(this.canvas);
-        this.canvas.style.position = 'absolute';
+        this.canvas.classList.add('ocs-bossscythe-1');
         this.canvas.style.left = '0px';
         this.canvas.style.top = `${this.gameEnv?.top || 0}px`;
-        this.canvas.style.pointerEvents = 'none'; // Don't intercept mouse events
+        this.canvas.classList.add('ocs-includes-game-46');
         this.canvas.style.zIndex = '15'; // Above background and other elements
     }
 

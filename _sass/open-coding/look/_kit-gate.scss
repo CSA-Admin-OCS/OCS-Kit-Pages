@@ -1,0 +1,25 @@
+// Hidden states of the kit switch (assets/js/kit-features.js). The script only sets attributes; these rules do the hiding,
+// so they work on every layout before first paint. The bar and footer of the site's look stay when a page is gated.
+$kit-page-parts: "body > :not(.site-header):not(.site-footer):not(.edu--site):not([data-look-chrome]):not(#ocs-kit-gate):not(script):not(style)";
+
+[data-kit-off] { display: none !important; }
+[data-feature-off][hidden] { display: none !important; }
+[data-feature-admin]:not([data-kit-admin]) { display: none !important; }
+html[data-kit-gate] #{$kit-page-parts} { display: none !important; }
+html[data-kit-pending] #{$kit-page-parts} { visibility: hidden !important; }
+
+#ocs-kit-gate {
+  max-width: 40rem;
+  margin: 3rem auto;
+  padding: 1.5rem 16px;
+  text-align: center;
+
+  h1 { font-size: 1.6rem; margin: 0 0 .75rem; }
+  p { margin: 0 0 1rem; }
+  .ocs-kit-gate-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    justify-content: center;
+  }
+}

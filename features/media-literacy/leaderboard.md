@@ -10,7 +10,7 @@ permalink: /media/leaderboard
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-    <table id="leaderboard-table" border="1" style="width: 50%; margin: 0 auto;">
+    <table id="leaderboard-table" border="1" class="ocs-leaderboard-10">
         <thead>
             <tr>
                 <th>Rank</th>

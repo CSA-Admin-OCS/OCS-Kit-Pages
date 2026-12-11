@@ -2,13 +2,9 @@ class Scoreboard {
     static initUI() {
         const statsContainer = document.createElement('div');
         statsContainer.id = 'stats-container';
-        statsContainer.style.position = 'fixed';
+        statsContainer.classList.add('ocs-scoreboard-1');
         statsContainer.style.top = '75px';
         statsContainer.style.right = '10px';
-        statsContainer.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
-        statsContainer.style.color = 'white';
-        statsContainer.style.padding = '10px';
-        statsContainer.style.borderRadius = '5px';
 
         statsContainer.innerHTML = `
             <div>Balance: <span id="balance">0</span></div>

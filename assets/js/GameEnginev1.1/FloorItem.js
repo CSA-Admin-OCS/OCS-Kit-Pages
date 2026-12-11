@@ -11,33 +11,6 @@ class FloorItem {
     }
 
     initialize() {
-        const style = document.createElement('style');
-        style.textContent = `
-            .floor-item {
-                background: rgba(0, 0, 0, 0.7);
-                border: 2px solid gold;
-                border-radius: 8px;
-                padding: 10px;
-                cursor: pointer;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 5px;
-                transition: transform 0.2s;
-            }
-            .floor-item:hover {
-                transform: scale(1.1);
-            }
-            .item-emoji {
-                font-size: 32px;
-            }
-            .item-name {
-                color: white;
-                font-size: 14px;
-                text-align: center;
-            }
-        `;
-        document.head.appendChild(style);
 
         this.element = document.createElement('div');
         this.element.className = 'floor-item';
@@ -48,7 +21,7 @@ class FloorItem {
         
         const gameContainer = document.getElementById('gameContainer');
         if (gameContainer) {
-            this.element.style.position = 'absolute';
+            this.element.classList.add('ocs-bossscythe-1');
             this.element.style.left = `${this.x}px`;
             this.element.style.top = `${this.y}px`;
             this.element.style.zIndex = '1000'; // Make sure it's above other elements

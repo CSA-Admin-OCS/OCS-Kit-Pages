@@ -5,7 +5,7 @@ permalink: /gamify/gamegb
 ---
 
 <div id="gameContainer">
-    <div id="promptDropDown" class="promptDropDown" style="z-index: 9999"></div>
+    <div id="promptDropDown" class="promptDropDown ocs-00-v1-1-parallax-1"></div>
     <!-- GameEnv will create canvas dynamically -->
 </div>
 

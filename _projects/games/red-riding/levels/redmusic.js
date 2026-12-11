@@ -16,22 +16,7 @@ class RedRidingMusic {
     btn.innerHTML = '🎵 Music';
 
     // Styled to match your red theme
-    btn.style.cssText = `
-      position: fixed;
-      top: 10px;
-      right: 10px;
-      z-index: 10000;
-      padding: 10px 20px;
-      font-size: 16px;
-      font-family: 'Courier New', Courier, monospace;
-      font-weight: bold;
-      background: #8b0000;
-      color: white;
-      border: 2px solid #ff4444;
-      border-radius: 5px;
-      cursor: pointer;
-      box-shadow: 0 0 10px rgba(255,0,0,0.5);
-    `;
+    btn.classList.add('ocs-redmusic-1');
 
     btn.addEventListener('click', (e) => {
       e.stopPropagation();

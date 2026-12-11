@@ -148,64 +148,31 @@ class GameLevelSiliconValley {
           if (data.feed && data.feed.length > 0) {
             // Create modal container
             const modalContainer = document.createElement('div');
-            modalContainer.style.cssText = `
-              position: fixed;
-              top: 50%;
-              left: 50%;
-              transform: translate(-50%, -50%);
-              background: rgba(0, 0, 0, 0.95);
-              padding: 20px;
-              border-radius: 10px;
-              color: white;
-              z-index: 1000;
-              max-width: 800px;
-              width: 90%;
-              max-height: 80vh;
-              box-shadow: 0 0 20px rgba(0,0,0,0.5);
-              display: flex;
-              flex-direction: column;
-            `;
+            modalContainer.classList.add('ocs-gamelevelsiliconvalley-8');
 
             // Create header
             const header = document.createElement('div');
-            header.style.cssText = `
-              margin-bottom: 15px;
-              padding-bottom: 10px;
-              border-bottom: 1px solid #4CAF50;
-            `;
+            header.classList.add('ocs-gamelevelsiliconvalley-9');
             header.innerHTML = `
-              <h2 style="color: #4CAF50; margin: 0;">Latest Market News</h2>
-              <p style="color: #888; margin: 5px 0 0 0;">${data.feed.length} articles found</ >
+              <h2 class="ocs-gamelevelsiliconvalley-7">Latest Market News</h2>
+              <p class="ocs-gamelevelsiliconvalley-6">${data.feed.length} articles found</ >
             `;
 
             // Create scrollable news container
             const newsContainer = document.createElement('div');
-            newsContainer.style.cssText = `
-              overflow-y: auto;
-              flex-grow: 1;
-              margin: 0 -10px;
-              padding: 0 10px;
-            `;
+            newsContainer.classList.add('ocs-gamelevelsiliconvalley-10');
 
             // Add all news articles
             const newsContent = data.feed.map((article, index) => `
-              <div style="
-                margin-bottom: 20px;
-                padding-bottom: 20px;
-                border-bottom: ${index !== data.feed.length - 1 ? '1px solid #333' : 'none'};
-              ">
-                <h3 style="color: #2196F3; margin-bottom: 10px; font-size: 1.1em;">${article.title}</h3>
-                <div style="display: flex; gap: 10px; margin-bottom: 8px; font-size: 0.9em; color: #888;">
+              <div class="silicon-news-item${index === data.feed.length - 1 ? ' is-last' : ''}">
+                <h3 class="ocs-gamelevelsiliconvalley-5">${article.title}</h3>
+                <div class="ocs-gamelevelsiliconvalley-4">
                   <span>Source: ${article.source}</span>
                   <span>|</span>
                   <span>${new Date(article.time_published).toLocaleDateString()}</span>
                 </div>
-                <p style="line-height: 1.6; margin-bottom: 10px;">${article.summary}</p>
-                <a href="${article.url}" target="_blank" style="
-                  color: #4CAF50;
-                  text-decoration: none;
-                  font-size: 0.9em;
-                ">Read full article →</a>
+                <p class="ocs-gamelevelsiliconvalley-3">${article.summary}</p>
+                <a href="${article.url}" target="_blank" class="ocs-gamelevelsiliconvalley-2">Read full article →</a>
               </div>
             `).join('');
 
@@ -213,21 +180,9 @@ class GameLevelSiliconValley {
 
             // Create footer with close button
             const footer = document.createElement('div');
-            footer.style.cssText = `
-              margin-top: 15px;
-              padding-top: 15px;
-              border-top: 1px solid #333;
-              text-align: right;
-            `;
+            footer.classList.add('ocs-gamelevelsiliconvalley-11');
             footer.innerHTML = `
-              <button style="
-                background: #4CAF50;
-                border: none;
-                padding: 10px 20px;
-                color: white;
-                border-radius: 5px;
-                cursor: pointer;
-              ">Close</button>
+              <button class="ocs-gamelevelsiliconvalley-1">Close</button>
             `;
 
             // Assemble modal

@@ -1,0 +1,29 @@
+// Moved from inline style attributes (features/media-literacy/media.md).
+body .ocs-media-1 {
+  margin-top: 20px;
+}
+body .ocs-media-2 {
+  width: 80px;
+  height: auto;
+  border: 1px solid black;
+  padding: 5px;
+}
+body .ocs-media-3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+body .ocs-media-4 {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+body .ocs-media-5 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+body .ocs-media-6 {
+  font-size: 18px;
+  margin-top: 10px;
+}

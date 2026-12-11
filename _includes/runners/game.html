@@ -4,10 +4,7 @@
 {%- else -%}
 {%- include runners/fragments/readonly.html feature="game-engine" challenge=include.challenge code=include.code hidden=true %}
 <!-- Reusable Game Runner Component -->
-<div data-feature="game-engine" class="game-runner-container{% if include.hide_edit == 'true' %} hide-editor{% endif %}" id="game-runner-{{ include.runner_id }}" data-storage-key="{{ page.permalink | replace: '/', '_' }}_{{ include.runner_id }}"
-  {% if include.width or include.height or include.editor_height %}
-  style="{% if include.width %}--gr-panel-width: {{ include.width }};{% endif %}{% if include.height %}--gr-canvas-height: {{ include.height }};{% endif %}{% if include.editor_height %}--gr-editor-height: {{ include.editor_height }};{% endif %}"
-  {% endif %}>
+<div data-feature="game-engine" class="game-runner-container{% if include.hide_edit == 'true' %} hide-editor{% endif %}{% if include.width %} gr-width-{{ include.width | replace: '.', '_' | replace: '%', 'pct' }}{% endif %}{% if include.height %} gr-height-{{ include.height | replace: '.', '_' | replace: '%', 'pct' }}{% endif %}{% if include.editor_height %} gr-editor-{{ include.editor_height | replace: '.', '_' | replace: '%', 'pct' }}{% endif %}" id="game-runner-{{ include.runner_id }}" data-storage-key="{{ page.permalink | replace: '/', '_' }}_{{ include.runner_id }}">
   {% if include.hide_edit != 'true' %}
   {% include runners/fragments/challenge-box.html challenge=include.challenge %}
 

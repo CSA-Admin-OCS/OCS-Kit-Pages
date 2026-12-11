@@ -27,7 +27,7 @@
       <span>UI Output</span>
       <button type="button" class="ocs__btn utility reset" data-hook="reset" title="Reset" aria-label="Reset"></button>
     </div>
-    <div class="ui-output" id="ui-output-{{ include.runner_id }}"></div>
+    <div class="ui-output{% if include.output_height %} ui-h-{{ include.output_height | replace: '.', '_' | replace: '%', 'pct' }}{% endif %}" id="ui-output-{{ include.runner_id }}"></div>
   </div>
 </div>
 
@@ -41,7 +41,6 @@ import { BaseRunner, UiExecutor } from '{{ site.baseurl }}/assets/js/pages/runne
   const defaultCode = `{{ include.code }}`.trim();
   const autostart = "{{ include.autostart | default: 'false' }}" === "true";
   const editorHeight = "{{ include.height }}";
-  const outputHeight = "{{ include.output_height }}";
   const storageKey = container.dataset.storageKey;
   const runner = new BaseRunner(container, { storageKey });
 
@@ -58,10 +57,6 @@ import { BaseRunner, UiExecutor } from '{{ site.baseurl }}/assets/js/pages/runne
       styleSelectedText: true
     }
   });
-
-  if (outputHeight) {
-    runner.applyScopedStyle(`#ui-output-{{ include.runner_id }} { min-height: ${outputHeight}; max-height: ${outputHeight}; height: ${outputHeight}; }`);
-  }
 
   const uiOutput = container.querySelector('.ui-output');
   const uiExecutor = new UiExecutor({

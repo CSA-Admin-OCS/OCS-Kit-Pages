@@ -1,0 +1,62 @@
+
+// injected by WaypointArrow.js
+        @keyframes waypointarrow-arrowFloat {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        
+        @keyframes waypointarrow-arrowGlow {
+          0% { 
+            filter: drop-shadow(0 0 10px #ff4444) drop-shadow(0 0 20px #ff0000);
+          }
+          100% { 
+            filter: drop-shadow(0 0 15px #ff6666) drop-shadow(0 0 30px #ff2222) drop-shadow(0 0 40px #ff0000);
+          }
+        }
+        
+        @keyframes waypointarrow-arrowAdvance {
+          0% { 
+            transform: translateY(0px) scale(1) rotate(0deg);
+            filter: drop-shadow(0 0 10px #ff4444) drop-shadow(0 0 20px #ff0000);
+          }
+          50% { 
+            transform: translateY(-15px) scale(1.3) rotate(5deg);
+            filter: drop-shadow(0 0 25px #00ff00) drop-shadow(0 0 40px #00aa00);
+          }
+          100% { 
+            transform: translateY(0px) scale(1) rotate(0deg);
+            filter: drop-shadow(0 0 10px #ff4444) drop-shadow(0 0 20px #ff0000);
+          }
+        }
+        
+        .arrow-trail {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          background: radial-gradient(circle, #ff4444, transparent);
+          border-radius: 50%;
+          pointer-events: none;
+          animation: waypointarrow-trailFade 1s linear forwards;
+        }
+        
+        @keyframes waypointarrow-trailFade {
+          0% { opacity: 0.8; transform: scale(1); }
+          100% { opacity: 0; transform: scale(0.3); }
+        }
+      
+
+body .ocs-waypointarrow-1 {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(45deg, #00ff00, #ffff00);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2001;
+  box-shadow: 0 0 8px #00ff00;
+}
+
+body .ocs-waypointarrow-2 {
+  position: absolute;
+  pointer-events: none;
+}

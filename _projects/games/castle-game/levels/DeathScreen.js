@@ -23,10 +23,9 @@ function showDeathScreen(player, message="The Scythes have claimed another soul!
     const gameContainer = player.gameEnv.canvasContainer || player.gameEnv.container || document.body;
     for (let i = 0; i < 20; i++) {
         const particle = document.createElement('div');
-        particle.style.position = 'absolute';
+        particle.classList.add('ocs-deathscreen-4');
         particle.style.width = '5px';
         particle.style.height = '5px';
-        particle.style.backgroundColor = 'red';
         particle.style.left = `${playerX + player.width/2}px`;
         particle.style.top = `${playerY + player.height/2}px`;
         particle.style.zIndex = '9999';
@@ -62,25 +61,16 @@ function showDeathScreen(player, message="The Scythes have claimed another soul!
     
     // 2. Show death message dialog
     const deathMessage = document.createElement('div');
-    deathMessage.style.position = 'fixed';
+    deathMessage.classList.add('ocs-deathscreen-5');
     deathMessage.style.top = '50%';
     deathMessage.style.left = '50%';
     deathMessage.style.transform = 'translate(-50%, -50%)';
-    deathMessage.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
-    deathMessage.style.color = '#761fa1ff';
-    deathMessage.style.padding = '30px';
-    deathMessage.style.borderRadius = '10px';
-    deathMessage.style.fontFamily = "'Press Start 2P', sans-serif";
-    deathMessage.style.fontSize = '24px';
-    deathMessage.style.textAlign = 'center';
     deathMessage.style.zIndex = '10000';
-    deathMessage.style.border = '3px solid #761fa1ff';
-    deathMessage.style.boxShadow = '0 0 20px rgba(118, 31, 161, 0.5)';
     deathMessage.style.width = '400px';
     deathMessage.innerHTML = `
-        <div style="margin-bottom: 20px;">☠️ YOU DIED ☠️</div>
-        <div style="font-size: 16px; margin-bottom: 20px;">${message}</div>
-        <div style="font-size: 14px;">Restarting in 3 seconds...</div>
+        <div class="ocs-deathscreen-3">☠️ YOU DIED ☠️</div>
+        <div class="ocs-deathscreen-2">${message}</div>
+        <div class="ocs-deathscreen-1">Restarting in 3 seconds...</div>
     `;
     
     document.body.appendChild(deathMessage);

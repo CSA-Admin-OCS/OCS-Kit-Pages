@@ -11,13 +11,13 @@ show_reading_time: false
 <div class="login-container">
     <h1>Facial Recognition Login</h1>
     <video id="video" width="320" height="240" autoplay></video>
-    <canvas id="canvas" width="320" height="240" style="display: none;"></canvas>
+    <canvas id="canvas" width="320" height="240" class="ocs-feedback-foundation-1"></canvas>
 
-    <img id="capturedImage" style="display: none;" width="320" height="240">
+    <img id="capturedImage" class="ocs-feedback-foundation-1" width="320" height="240">
 
-    <div id="imagePreviewContainer" style="margin-top: 10px;">
-        <h3 style="margin-bottom: 5px;">Captured Image:</h3>
-        <img id="previewImage" src="" style="display: none;" width="320" height="240">
+    <div id="imagePreviewContainer" class="ocs-facial-recognition-2">
+        <h3 class="ocs-facial-recognition-1">Captured Image:</h3>
+        <img id="previewImage" src="" class="ocs-feedback-foundation-1" width="320" height="240">
     </div>
 
     <button class="capture-button" onclick="captureImage()">Capture Image</button>

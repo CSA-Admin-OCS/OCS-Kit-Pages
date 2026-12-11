@@ -198,196 +198,13 @@
     applyLanguage(lang);
   }
 
+  // The look of a saved theme is Sass (_sass/open-coding/theme/_user-theme-overrides.scss): it reads these properties.
   function injectThemeOverrideCSS(opts) {
-    const { bg, text, font, size, accent, panel, uiBorder, textMuted,
-            selectionColor, buttonStyle } = opts;
-    
-    const styleId = 'user-theme-override-css';
-    let style = document.getElementById(styleId);
-    if (!style) {
-      style = document.createElement('style');
-      style.id = styleId;
-      document.head.appendChild(style);
-    }
-    
-    // The Education navigation and footer (.edu) have a complete look of their own: the blanket rules below, which colour
-    // every div, shape every button and fill every input, must not reach into them. :where() adds no specificity, so the
-    // rules keep the rank they had among the others.
-    const x = ':where(:not(.edu):not(.edu *):not([data-look-chrome]):not([data-look-chrome] *))';
-
-    // Generate button border-radius based on style
+    const { buttonStyle } = opts;
     let btnRadius = '0.375rem'; // rounded (default)
     if (buttonStyle === 'square') btnRadius = '0';
     else if (buttonStyle === 'pill') btnRadius = '9999px';
-    
-    // Override Tailwind's neutral background classes when theme is active
-    style.textContent = `
-      html.user-theme-active,
-      html.user-theme-active body {
-        background-color: ${bg} !important;
-        color: ${text} !important;
-        font-family: ${font} !important;
-        font-size: ${size}px !important;
-      }
-      
-      /* Selection highlight color */
-      html.user-theme-active ::selection {
-        background-color: ${selectionColor} !important;
-        color: white !important;
-      }
-      html.user-theme-active ::-moz-selection {
-        background-color: ${selectionColor} !important;
-        color: white !important;
-      }
-      
-      /* Button border-radius based on style */
-      html.user-theme-active button${x},
-      html.user-theme-active .btn${x},
-      html.user-theme-active [class*="rounded"] button${x},
-      html.user-theme-active input[type="submit"]${x},
-      html.user-theme-active input[type="button"]${x} {
-        border-radius: ${btnRadius} !important;
-      }
-      
-      /* Main content areas */
-      html.user-theme-active .bg-neutral-900,
-      html.user-theme-active .bg-neutral-800 {
-        background-color: ${bg} !important;
-      }
-      
-      /* Sidebar and panels - slightly different shade */
-      html.user-theme-active .fixed.left-0.bg-neutral-800,
-      html.user-theme-active div[class*="bg-neutral-800"].border {
-        background-color: ${panel} !important;
-      }
-      
-      /* Cards and content blocks */
-      html.user-theme-active .rounded-lg.bg-neutral-800,
-      html.user-theme-active .p-4.rounded-lg.bg-neutral-800 {
-        background-color: ${panel} !important;
-      }
-      
-      /* Text colors */
-      html.user-theme-active .text-neutral-100,
-      html.user-theme-active .text-neutral-50,
-      html.user-theme-active .text-white {
-        color: ${text} !important;
-      }
-      
-      html.user-theme-active .text-neutral-400,
-      html.user-theme-active .text-neutral-500 {
-        color: ${textMuted} !important;
-      }
-      
-      /* Gray text classes - common for descriptions */
-      html.user-theme-active .text-gray-300,
-      html.user-theme-active .text-gray-400,
-      html.user-theme-active .text-gray-500,
-      html.user-theme-active .text-gray-600 {
-        color: ${textMuted} !important;
-      }
-      
-      /* Blog post meta and descriptions - these have hardcoded colors in themes */
-      html.user-theme-active .post-meta,
-      html.user-theme-active .post-meta-description {
-        color: ${textMuted} !important;
-      }
-      
-      /* Borders */
-      html.user-theme-active .border-neutral-700,
-      html.user-theme-active .border-neutral-600 {
-        border-color: ${uiBorder} !important;
-      }
-      
-      /* Accent colors for links and active states */
-      html.user-theme-active .text-blue-500,
-      html.user-theme-active .border-blue-500 {
-        color: ${accent} !important;
-        border-color: ${accent} !important;
-      }
-      
-      /* Input fields */
-      html.user-theme-active .bg-neutral-700 {
-        background-color: ${panel} !important;
-      }
-      
-      html.user-theme-active input${x},
-      html.user-theme-active select${x},
-      html.user-theme-active textarea${x} {
-        background-color: ${panel} !important;
-        color: ${text} !important;
-        border-color: ${uiBorder} !important;
-      }
-      
-      /* Lesson player overrides - these have hardcoded dark colors */
-      html.user-theme-active .lesson-player {
-        background-color: ${bg} !important;
-      }
-      
-      html.user-theme-active .lesson-sidebar {
-        background-color: ${panel} !important;
-        border-color: ${uiBorder} !important;
-      }
-      
-      html.user-theme-active .lesson-sidebar,
-      html.user-theme-active .sidebar-header,
-      html.user-theme-active .sprint-nav,
-      html.user-theme-active .sprint-section,
-      html.user-theme-active .lesson-item {
-        background-color: ${panel} !important;
-        color: ${text} !important;
-      }
-      
-      html.user-theme-active .lesson-main,
-      html.user-theme-active .main-content,
-      html.user-theme-active .lesson-content,
-      html.user-theme-active .content-wrapper {
-        background-color: ${bg} !important;
-        color: ${text} !important;
-      }
-      
-      html.user-theme-active .sidebar-header h2,
-      html.user-theme-active .sidebar-header p,
-      html.user-theme-active .sprint-toggle,
-      html.user-theme-active .lesson-title {
-        color: ${text} !important;
-      }
-      
-      html.user-theme-active .progress-bar-sidebar {
-        background-color: ${uiBorder} !important;
-      }
-      
-      /* Module cards in lesson player */
-      html.user-theme-active .module-card,
-      html.user-theme-active [class*="bg-neutral"],
-      html.user-theme-active [class*="bg-gray"],
-      html.user-theme-active [class*="bg-slate"],
-      html.user-theme-active [class*="bg-zinc"] {
-        background-color: ${panel} !important;
-        color: ${text} !important;
-      }
-      
-      /* All headings and paragraphs */
-      html.user-theme-active h1${x},
-      html.user-theme-active h2${x},
-      html.user-theme-active h3${x},
-      html.user-theme-active h4${x},
-      html.user-theme-active h5${x},
-      html.user-theme-active h6${x},
-      html.user-theme-active p${x},
-      html.user-theme-active li${x},
-      html.user-theme-active span${x},
-      html.user-theme-active div${x} {
-        color: ${text} !important;
-      }
-      
-      /* Except for buttons and special elements */
-      html.user-theme-active button${x},
-      html.user-theme-active .btn${x},
-      html.user-theme-active a.btn${x} {
-        color: inherit !important;
-      }
-    `;
+    document.documentElement.style.setProperty('--pref-button-radius', btnRadius);
   }
 
   // Google Translate integration
@@ -395,19 +212,6 @@
     // Store the selected language
     document.documentElement.setAttribute('data-translate-lang', langCode);
     
-    // Add CSS to hide Google Translate bar (injected once)
-    if (!document.getElementById('google-translate-hide-css')) {
-      const style = document.createElement('style');
-      style.id = 'google-translate-hide-css';
-      style.textContent = `
-        .goog-te-banner-frame, .goog-te-balloon-frame { display: none !important; }
-        body { top: 0 !important; position: static !important; }
-        .skiptranslate { display: none !important; }
-        .goog-te-gadget { display: none !important; }
-        #google_translate_element { display: none !important; }
-      `;
-      document.head.appendChild(style);
-    }
     
     // Clear any existing Google Translate cookies first
     clearGoogleTranslateCookies();
@@ -440,7 +244,7 @@
     if (!document.getElementById('google_translate_element')) {
       const container = document.createElement('div');
       container.id = 'google_translate_element';
-      container.style.cssText = 'position: fixed; top: -9999px; left: -9999px; visibility: hidden;';
+      container.classList.add('ocs-user-preferences-1');
       document.body.appendChild(container);
     }
 

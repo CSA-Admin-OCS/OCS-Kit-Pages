@@ -1,0 +1,113 @@
+
+// from the <style> inside TouchControls.js
+                .touch-controls {
+                    position: fixed;
+                    bottom: 20px;
+                    z-index: 1000;
+                    display: none;
+                    user-select: none;
+                    -webkit-user-select: none;
+                    -moz-user-select: none;
+                    -ms-user-select: none;
+                }
+                .dpad-container {
+                    position: relative;
+                    width: 150px;
+                    height: 150px;
+                }
+                .dpad-button {
+                    position: absolute;
+                    width: 45px;
+                    height: 45px;
+                    background: rgba(255, 255, 255, 0.8);
+                    border: 2px solid rgba(0, 0, 0, 0.3);
+                    border-radius: 8px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 18px;
+                    font-weight: bold;
+                    color: #333;
+                    cursor: pointer;
+                    transition: all 0.1s ease;
+                    touch-action: none;
+                }
+                .interact-button {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    width: 45px;
+                    height: 45px;
+                    background: rgba(100, 255, 100, 0.8);
+                    border: 2px solid rgba(0, 100, 0, 0.5);
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 18px;
+                    font-weight: bold;
+                    color: #004d00;
+                    cursor: pointer;
+                    transition: all 0.1s ease;
+                    touch-action: none;
+                }
+                @keyframes touchcontrols-pulse {
+                    0% { box-shadow: 0 0 0 0 rgba(100, 255, 100, 0.7); }
+                    70% { box-shadow: 0 0 0 10px rgba(100, 255, 100, 0); }
+                    100% { box-shadow: 0 0 0 0 rgba(100, 255, 100, 0); }
+                }
+                .interact-button.touchcontrols-pulse {
+                    animation: touchcontrols-pulse 2s infinite;
+                }
+                .dpad-button:active, .dpad-button.pressed {
+                    background: rgba(100, 150, 255, 0.9);
+                    color: white;
+                    transform: scale(0.95);
+                }
+                .interact-button:active, .interact-button.pressed {
+                    background: rgba(50, 200, 50, 0.9);
+                    color: white;
+                    transform: scale(0.95);
+                }
+                .dpad-up {
+                    top: 0;
+                    left: 52px;
+                }
+                .dpad-left {
+                    top: 52px;
+                    left: 0;
+                }
+                .dpad-right {
+                    top: 52px;
+                    right: 0;
+                }
+                .dpad-down {
+                    bottom: 0;
+                    left: 52px;
+                }
+                @media (max-width: 480px) {
+                    .dpad-container {
+                        width: 120px;
+                        height: 120px;
+                    }
+                    .dpad-button {
+                        width: 36px;
+                        height: 36px;
+                        font-size: 14px;
+                    }
+                    .interact-button {
+                        width: 45px;
+                        height: 45px;
+                        font-size: 14px;
+                    }
+                    .dpad-up, .dpad-down {
+                        left: 42px;
+                    }
+                    .dpad-left, .dpad-right {
+                        top: 42px;
+                    }
+                }
+            
+body .touch-controls--right { right: 20px; left: auto; }
+body .touch-controls--left { left: 20px; right: auto; }

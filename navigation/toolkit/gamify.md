@@ -31,28 +31,20 @@ menu: nav/home.html
       } else {
         // Create a blurred background overlay
         const overlay = document.createElement('div');
-        overlay.style.position = 'fixed';
+        overlay.classList.add('ocs-gamify-1');
         overlay.style.top = '0';
         overlay.style.left = '0';
         overlay.style.width = '100%';
         overlay.style.height = '100%';
-        overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)'; // Semi-transparent black
-        overlay.style.backdropFilter = 'blur(10px)'; // Blur effect
         overlay.style.zIndex = '999'; // Ensure it appears above other elements
         document.body.appendChild(overlay);
 
         // Create the "Please login" message box
         const message = document.createElement('div');
-        message.style.position = 'absolute';
+        message.classList.add('ocs-gamify-2');
         message.style.top = '50%';
         message.style.left = '50%';
         message.style.transform = 'translate(-50%, -50%)';
-        message.style.backgroundColor = 'black'; // Solid black background
-        message.style.padding = '20px';
-        message.style.fontSize = '20px';
-        message.style.color = '#fff'; // White text color
-        message.style.borderRadius = '10px';
-        message.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.2)'; // Optional shadow for better visibility
         message.style.zIndex = '1000'; // Ensure it appears above the overlay
         message.innerHTML = 'Please login';
         

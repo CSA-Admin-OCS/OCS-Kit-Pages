@@ -1,0 +1,47 @@
+
+// The typed-out characters of the dialogue box pop in one by one.
+@keyframes dialoguesystem-char-pop {
+  0% { opacity: 0; transform: scale(0.5) translateY(-10px); }
+  50% { transform: scale(1.1) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.dialogue-char {
+  display: inline-block;
+  animation: dialoguesystem-char-pop 0.3s ease-out;
+}
+
+body .ocs-dialoguesystem-1 {
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+body .ocs-dialoguesystem-2 {
+  flex-grow: 1;
+}
+body .ocs-dialoguesystem-3 {
+  justify-content: space-between;
+  margin-top: 10px;
+}
+body .ocs-dialoguesystem-4 {
+  padding: 8px 15px;
+}
+body .ocs-dialoguesystem-5 {
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+body .ocs-dialoguesystem-6 {
+  background-size: contain;
+}
+body .ocs-dialoguesystem-7 {
+  margin-right: 0;
+  margin-left: 0;
+  float: none;
+}
+body .ocs-dialoguesystem-8 {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

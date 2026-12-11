@@ -14,15 +14,12 @@ export default function showEndScreen(gameEnv, filepath='/images/sorcerers/arche
 
     const overlay = document.createElement('div');
     overlay.id = 'archery-victory-overlay';
-    overlay.style.position = 'absolute';
+    overlay.classList.add('ocs-archeryendscreen-1');
     overlay.style.top = '0';
     overlay.style.left = '0';
     overlay.style.width = '100%';
     overlay.style.height = '100%';
     overlay.style.display = 'flex';
-    overlay.style.alignItems = 'center';
-    overlay.style.justifyContent = 'center';
-    overlay.style.backgroundColor = 'rgba(0,0,0,0.85)';
     overlay.style.zIndex = '10000';
 
     const img = document.createElement('img');
@@ -31,7 +28,7 @@ export default function showEndScreen(gameEnv, filepath='/images/sorcerers/arche
     img.alt = 'Victory';
     img.style.maxWidth = '95%';
     img.style.maxHeight = '95%';
-    img.style.boxShadow = '0 0 40px rgba(255,255,255,0.2)';
+    img.classList.add('ocs-archeryendscreen-2');
     overlay.appendChild(img);
 
     // Disable click-to-close: keep overlay visible until game control/timeout handles the transition.

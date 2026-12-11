@@ -1,0 +1,133 @@
+
+// injected by DialogBox.js
+  @keyframes dialogbox-dialogAppear {
+    0% { transform: translate(-50%, -40%) scale(0.9); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  }
+  @keyframes dialogbox-textType {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  @keyframes dialogbox-buttonPulse {
+    0% { transform: scale(1) translateX(0); }
+    100% { transform: scale(1.03) translateX(3px); }
+  }
+  @keyframes dialogbox-glowBorder {
+    0% { box-shadow: 0 0 5px #fff, inset 0 0 5px #fff; }
+    100% { box-shadow: 0 0 15px #fff, inset 0 0 8px #fff; }
+  }
+  @keyframes dialogbox-scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  .dialog-text {
+    overflow: hidden;
+    white-space: pre-wrap;
+    position: relative;
+    text-shadow: 2px 2px #000;
+  }
+  .dialog-text.typing {
+    border-right: 4px solid #fff;
+    animation: dialogbox-textBlink 0.7s infinite;
+  }
+  @keyframes dialogbox-textBlink {
+    0%, 100% { border-color: transparent; }
+    50% { border-color: #fff; }
+  }
+  .dialog-button {
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .dialog-button:hover {
+    animation: dialogbox-buttonPulse 1s infinite;
+    text-shadow: 0 0 5px #fff;
+  }
+  .dialog-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.5);
+    animation: dialogbox-scanline 2s linear infinite;
+  }
+  .pixel-corners {
+    clip-path: polygon(
+      0 4px, 4px 4px, 4px 0,
+      calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+      100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+      4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+    );
+  }
+// injected by DialogBox.js
+      @keyframes dialogbox-buttonAppear {
+        0% { opacity: 0; transform: translateX(-20px); }
+        100% { opacity: 1; transform: translateX(0); }
+      }
+    
+
+body .ocs-dialogbox-1 {
+  position: fixed;
+  background-color: #000;
+  padding: 4px;
+  border: 4px solid #fff;
+  outline: 4px solid #000;
+  box-shadow: 0 0 0 8px #fff, inset 0 0 0 2px #000;
+  text-align: left;
+  font-family: "Press Start 2P", cursive;
+  color: #fff;
+  image-rendering: pixelated;
+}
+body .ocs-dialogbox-2 {
+  background-color: #000;
+  padding: 20px;
+  border: 2px solid #fff;
+}
+body .ocs-dialogbox-3 {
+  position: absolute;
+  background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.5) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+body .ocs-dialogbox-4 {
+  margin-bottom: 20px;
+  color: #ffeb3b;
+  font-size: 16px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px #000, -2px -2px #000, 2px -2px #000, -2px 2px #000;
+  text-align: center;
+}
+body .ocs-dialogbox-5 {
+  margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 1px;
+}
+body .ocs-dialogbox-6 {
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+body .ocs-dialogbox-7 {
+  margin: 0;
+  padding: 12px;
+  border: 2px solid #fff;
+  background-color: #000;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: "Press Start 2P", cursive;
+  text-align: left;
+  position: relative;
+}
+body .ocs-dialogbox-8 {
+  background-color: #fff;
+  color: #000;
+}
+body .ocs-dialogbox-9 {
+  background-color: #000;
+  color: #fff;
+}

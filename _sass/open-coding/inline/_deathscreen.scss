@@ -1,0 +1,28 @@
+// Moved from inline style attributes (_projects/games/castle-game/levels/DeathScreen.js).
+body .ocs-deathscreen-1 {
+  font-size: 14px;
+}
+body .ocs-deathscreen-2 {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+body .ocs-deathscreen-3 {
+  margin-bottom: 20px;
+}
+
+body .ocs-deathscreen-4 {
+  position: absolute;
+  background-color: red;
+}
+body .ocs-deathscreen-5 {
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #761fa1ff;
+  padding: 30px;
+  border-radius: 10px;
+  font-family: 'Press Start 2P', sans-serif;
+  font-size: 24px;
+  text-align: center;
+  border: 3px solid #761fa1ff;
+  box-shadow: 0 0 20px rgba(118, 31, 161, 0.5);
+}

@@ -193,7 +193,7 @@ class PlatformerMini {
 
       const message = document.createElement('h1');
       message.textContent = 'You have died!';
-      message.style.marginBottom = '20px';
+      message.classList.add('ocs-gameleveloverworld-1');
       deathScreen.appendChild(message);
 
       const button = document.createElement('button');
@@ -236,12 +236,12 @@ class PlatformerMini {
 
       const titleElement = document.createElement('h1');
       titleElement.textContent = title;
-      titleElement.style.marginBottom = '20px';
+      titleElement.classList.add('ocs-gameleveloverworld-1');
       dialogueOverlay.appendChild(titleElement);
 
       const messageElement = document.createElement('p');
       messageElement.textContent = message;
-      messageElement.style.marginBottom = '20px';
+      messageElement.classList.add('ocs-gameleveloverworld-1');
       dialogueOverlay.appendChild(messageElement);
 
       const button = document.createElement('button');
@@ -521,7 +521,7 @@ class PlatformerMini {
         // Create particles
         for (let i = 0; i < particleCount; i++) {
           const particle = document.createElement('div');
-          particle.style.position = 'fixed';
+          particle.classList.add('ocs-gamelevelend-4');
           
           const canvasRect = this.canvas.getBoundingClientRect();
           const screenX = canvasRect.left + zombieCenterX;
@@ -534,11 +534,9 @@ class PlatformerMini {
           
           const greyValue = Math.floor(70 + Math.random() * 130); 
           particle.style.backgroundColor = `rgb(${greyValue}, ${greyValue}, ${greyValue})`;
-          particle.style.borderRadius = '50%';
+          particle.classList.add('ocs-gameleveloverworld-2');
           particle.style.zIndex = '10002';
-          particle.style.pointerEvents = 'none';
           particle.style.transition = 'all 1.2s ease-out';
-          particle.style.boxShadow = '0 0 4px rgba(100, 100, 100, 0.8)';
           
           document.body.appendChild(particle);
           particles.push(particle);

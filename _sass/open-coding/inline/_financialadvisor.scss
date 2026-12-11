@@ -1,0 +1,415 @@
+// Moved from inline style attributes (assets/js/GameEnginev1.1/FinancialAdvisor.js).
+body .ocs-financialadvisor-1 {
+  margin-top: 20px;
+  font-size: 10px;
+  color: #888;
+  border-top: 1px solid #4a4a4a;
+  padding-top: 10px;
+}
+body .ocs-financialadvisor-2 {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 10px;
+  color: #888;
+}
+body .ocs-financialadvisor-3 {
+  margin: 0;
+  line-height: 1.6;
+  color: #fff;
+  font-size: 12px;
+}
+body .ocs-financialadvisor-4 {
+  background: #4a4a4a;
+  border: 2px solid #666;
+  border-radius: 4px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-size: 12px;
+}
+body .ocs-financialadvisor-5 {
+  margin: 0 0 15px 0;
+  color: #ff6b6b;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  text-shadow: 1px 1px 0 #000;
+}
+body .ocs-financialadvisor-6 {
+  background: #2a2a2a;
+  border: 2px solid #4a4a4a;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 10px;
+}
+body .ocs-financialadvisor-7 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #888;
+}
+body .ocs-financialadvisor-8 {
+  height: 30px;
+  background: #2a2a2a;
+  border: 2px solid #4a4a4a;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  margin: 10px 0;
+}
+body .ocs-financialadvisor-9 {
+  margin-right: 10px;
+  color: #ff6b6b;
+  text-shadow: 1px 1px 0 #000;
+}
+body .ocs-financialadvisor-10 {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+body .ocs-financialadvisor-11 {
+  background: #4a4a4a;
+  border: 1px solid #666;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-right: 10px;
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 1px;
+}
+body .ocs-financialadvisor-12 {
+  font-size: 12px;
+  color: #fff;
+}
+body .ocs-financialadvisor-13 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  align-items: center;
+}
+body .ocs-financialadvisor-14 {
+  background: #1a1a1a;
+  border: 2px solid #4a4a4a;
+  border-radius: 4px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+body .ocs-financialadvisor-15 {
+  width: 8px;
+  height: 8px;
+  background-color: #ff6b6b;
+  border-radius: 4px;
+  margin-right: 5px;
+  display: inline-block;
+  animation: financialadvisor-pulse 2s infinite;
+}
+body .ocs-financialadvisor-16 {
+  background: #4a4a4a;
+  border: 1px solid #666;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 10px;
+  color: #ff6b6b;
+  display: flex;
+  align-items: center;
+}
+body .ocs-financialadvisor-17 {
+  margin: 0;
+  color: #ff6b6b;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  text-shadow: 1px 1px 0 #000;
+}
+body .ocs-financialadvisor-18 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+body .ocs-financialadvisor-19 {
+  background: #2a2a2a;
+  border: 2px solid #4a4a4a;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+body .ocs-financialadvisor-20 {
+  margin-left: 4px;
+}
+body .ocs-financialadvisor-21 {
+  margin-right: 5px;
+}
+body .ocs-financialadvisor-22 {
+  background: #4a4a4a;
+  border: 1px solid #666;
+  border-radius: 4px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+}
+body .ocs-financialadvisor-23 {
+  display: flex;
+  align-items: center;
+  color: #888;
+}
+body .ocs-financialadvisor-24 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 10px;
+}
+body .ocs-financialadvisor-25 {
+  margin: 0 0 15px 0;
+  line-height: 1.6;
+  color: #fff;
+  font-size: 12px;
+}
+body .ocs-financialadvisor-26 {
+  margin: 0 0 15px 0;
+  color: #ff6b6b;
+  font-size: 14px;
+  line-height: 1.4;
+  text-shadow: 1px 1px 0 #000;
+}
+body .ocs-financialadvisor-27 {
+  margin-right: 4px;
+}
+body .ocs-financialadvisor-28 {
+  margin-right: 8px;
+}
+body .ocs-financialadvisor-29 {
+  font-size: 10px;
+  color: #888;
+}
+body .ocs-financialadvisor-30 {
+  background: #4a4a4a;
+  border: 2px solid #666;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #ff6b6b;
+  letter-spacing: 1px;
+  margin-right: 10px;
+  text-shadow: 1px 1px 0 #000;
+}
+body .ocs-financialadvisor-31 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+body .ocs-financialadvisor-32 {
+  margin-bottom: 5px;
+  padding-top: 15px;
+}
+body .ocs-financialadvisor-33 {
+  padding: 5px 25px 30px;
+}
+body .ocs-financialadvisor-34 {
+  background: #4a4a4a;
+  border: 2px solid #666;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-family: 'Press Start 2P', monospace;
+}
+body .ocs-financialadvisor-35 {
+  background: #4a4a4a;
+  border: 2px solid #666;
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  font-size: 14px;
+}
+body .ocs-financialadvisor-36 {
+  margin: 0;
+  font-size: 18px;
+  color: #ff6b6b;
+  display: flex;
+  align-items: center;
+  text-shadow: 2px 2px 0 #000;
+}
+body .ocs-financialadvisor-37 {
+  position: sticky;
+  top: 0;
+  background: #2a2a2a;
+  padding: 20px 25px 5px;
+  border-bottom: 2px solid #4a4a4a;
+  z-index: 1;
+}
+
+body .fa-stock-change {
+  color: #ff6b6b;
+  text-shadow: 1px 1px 0 #000;
+}
+body .fa-stock-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #ff6b6b;
+  opacity: 0.3;
+}
+
+body .ocs-financialadvisor-38 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0);
+  z-index: 9998;
+  transition: background-color 0.5s ease;
+  backdrop-filter: blur(0px);
+}
+body .ocs-financialadvisor-39 {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #1a1a1a;
+  color: white;
+  border-radius: 8px;
+  width: 65%;
+  max-width: 850px;
+  max-height: 85%;
+  overflow-y: auto;
+  z-index: 9999;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  border: 4px solid #4a4a4a;
+  padding: 0;
+  font-family: 'Press Start 2P', monospace;
+  opacity: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #4a4a4a #1a1a1a;
+}
+// injected by FinancialAdvisor.js
+            @keyframes financialadvisor-fadeIn {
+                from { opacity: 0; transform: translate(-50%, -45%); }
+                to { opacity: 1; transform: translate(-50%, -50%); }
+            }
+            
+            @keyframes financialadvisor-fadeOut {
+                from { opacity: 1; transform: translate(-50%, -50%); }
+                to { opacity: 0; transform: translate(-50%, -45%); }
+            }
+            
+            @keyframes financialadvisor-pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+            
+            @keyframes financialadvisor-slideIn {
+                from { transform: translateX(-20px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes financialadvisor-shimmer {
+                0% { background-position: -1000px 0; }
+                100% { background-position: 1000px 0; }
+            }
+            
+            .financial-panel-enter {
+                animation: financialadvisor-fadeIn 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+            }
+            
+            .financial-panel-exit {
+                animation: financialadvisor-fadeOut 0.4s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+            }
+            
+            .financial-panel-heading {
+                animation: financialadvisor-slideIn 0.5s ease forwards;
+                animation-delay: 0.2s;
+                opacity: 0;
+            }
+            
+            .financial-panel-content {
+                animation: financialadvisor-slideIn 0.5s ease forwards;
+                animation-delay: 0.3s;
+                opacity: 0;
+            }
+            
+            .financial-panel-market {
+                animation: financialadvisor-slideIn 0.5s ease forwards;
+                animation-delay: 0.4s;
+                opacity: 0;
+            }
+            
+            .financial-panel-tip {
+                animation: financialadvisor-slideIn 0.5s ease forwards;
+                animation-delay: 0.5s;
+                opacity: 0;
+            }
+            
+            .financial-highlight {
+                animation: financialadvisor-pulse 2s infinite ease-in-out;
+            }
+            
+            .stock-up {
+                color: #00E676;
+                font-weight: bold;
+            }
+            
+            .stock-down {
+                color: #FF5252;
+                font-weight: bold;
+            }
+            
+            .shimmer-effect {
+                background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+                background-size: 1000px 100%;
+                animation: financialadvisor-shimmer 2s infinite linear;
+            }
+        
+
+// from the <style> inside FinancialAdvisor.js (advice panel)
+                #financial-advice-panel::-webkit-scrollbar {
+                    width: 8px;
+                }
+                
+                #financial-advice-panel::-webkit-scrollbar-track {
+                    background: #1a1a1a;
+                    border-radius: 4px;
+                }
+                
+                #financial-advice-panel::-webkit-scrollbar-thumb {
+                    background: #4a4a4a;
+                    border-radius: 4px;
+                }
+                
+                #financial-advice-panel::-webkit-scrollbar-thumb:hover {
+                    background: #666;
+                }
+            
+
+body .ocs-financialadvisor-40 {
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(3px);
+}
+body .ocs-financialadvisor-41 {
+  background-color: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+}
+body .ocs-financialadvisor-42 {
+  background-color: #666;
+}
+body .ocs-financialadvisor-43 {
+  background-color: #4a4a4a;
+}

@@ -41,21 +41,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const copyButton = document.createElement('button');
         copyButton.textContent = '📋 Copy';
-        copyButton.style.cssText = `
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: white;
-            border-radius: 4px;
-            padding: 5px 10px;
-            cursor: pointer;
-            font-size: 12px;
-            transition: all 0.3s ease;
-        `;
+        copyButton.classList.add('ocs-teaching-1');
         
-        block.style.position = 'relative';
+        block.classList.add('ocs-profile-1');
         block.appendChild(copyButton);
         
         copyButton.addEventListener('click', function() {

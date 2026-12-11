@@ -18,71 +18,6 @@ const sounds = {
   click: createAudio('data:audio/wav;base64,UklGRXEAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YUQAAAB/f39/gICAgICAgH9/f39/f39/f39/f4CAgICAgIB/f39/f39/f39/f3+AgICAgICAgICAgH9/f39/f39/f39/f39/f39/f39/fw==')
 };
 
-const dialogStyle = document.createElement('style');
-dialogStyle.textContent = `
-  @keyframes dialogAppear {
-    0% { transform: translate(-50%, -40%) scale(0.9); opacity: 0; }
-    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-  }
-  @keyframes textType {
-    from { width: 0; }
-    to { width: 100%; }
-  }
-  @keyframes buttonPulse {
-    0% { transform: scale(1) translateX(0); }
-    100% { transform: scale(1.03) translateX(3px); }
-  }
-  @keyframes glowBorder {
-    0% { box-shadow: 0 0 5px #fff, inset 0 0 5px #fff; }
-    100% { box-shadow: 0 0 15px #fff, inset 0 0 8px #fff; }
-  }
-  @keyframes scanline {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(100%); }
-  }
-  .dialog-text {
-    overflow: hidden;
-    white-space: pre-wrap;
-    position: relative;
-    text-shadow: 2px 2px #000;
-  }
-  .dialog-text.typing {
-    border-right: 4px solid #fff;
-    animation: textBlink 0.7s infinite;
-  }
-  @keyframes textBlink {
-    0%, 100% { border-color: transparent; }
-    50% { border-color: #fff; }
-  }
-  .dialog-button {
-    transition: all 0.2s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .dialog-button:hover {
-    animation: buttonPulse 1s infinite;
-    text-shadow: 0 0 5px #fff;
-  }
-  .dialog-button::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.5);
-    animation: scanline 2s linear infinite;
-  }
-  .pixel-corners {
-    clip-path: polygon(
-      0 4px, 4px 4px, 4px 0,
-      calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
-      100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
-      4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
-    );
-  }
-`;
-document.head.appendChild(dialogStyle);
 
 // Utility function for a retro-style dialog box 
 function showDialogBox(title, message, options = []) {
@@ -92,61 +27,39 @@ function showDialogBox(title, message, options = []) {
 
   const dialogContainer = document.createElement('div');
   dialogContainer.id = 'custom-dialog-box';
-  dialogContainer.style.position = 'fixed';
+  dialogContainer.classList.add('ocs-dialogbox-1');
   dialogContainer.style.top = '50%';
   dialogContainer.style.left = '50%';
   dialogContainer.style.transform = 'translate(-50%, -50%)';
-  dialogContainer.style.backgroundColor = '#000';
-  dialogContainer.style.padding = '4px';
-  dialogContainer.style.border = '4px solid #fff';
-  dialogContainer.style.outline = '4px solid #000';
-  dialogContainer.style.boxShadow = '0 0 0 8px #fff, inset 0 0 0 2px #000';
   dialogContainer.style.zIndex = '1000';
-  dialogContainer.style.textAlign = 'left';
   dialogContainer.style.width = '500px';
   dialogContainer.style.maxWidth = '90vw';
-  dialogContainer.style.fontFamily = '"Press Start 2P", cursive';
-  dialogContainer.style.color = '#fff';
-  dialogContainer.style.animation = 'dialogAppear 0.3s cubic-bezier(0.2, 0.8, 0.2, 1.2)';
-  dialogContainer.style.imageRendering = 'pixelated';
+  dialogContainer.style.animation = 'dialogbox-dialogAppear 0.3s cubic-bezier(0.2, 0.8, 0.2, 1.2)';
   dialogContainer.classList.add('pixel-corners');
 
   const innerContainer = document.createElement('div');
-  innerContainer.style.backgroundColor = '#000';
-  innerContainer.style.padding = '20px';
-  innerContainer.style.border = '2px solid #fff';
-  innerContainer.style.animation = 'glowBorder 1s infinite alternate';
+  innerContainer.classList.add('ocs-dialogbox-2');
+  innerContainer.style.animation = 'dialogbox-glowBorder 1s infinite alternate';
   innerContainer.classList.add('pixel-corners');
 
   // Add scanline effect
   const scanline = document.createElement('div');
-  scanline.style.position = 'absolute';
+  scanline.classList.add('ocs-dialogbox-3');
   scanline.style.top = '0';
   scanline.style.left = '0';
   scanline.style.width = '100%';
   scanline.style.height = '100%';
-  scanline.style.background = 'linear-gradient(transparent 50%, rgba(0, 0, 0, 0.5) 50%)';
-  scanline.style.backgroundSize = '100% 4px';
-  scanline.style.pointerEvents = 'none';
   scanline.style.zIndex = '1';
   innerContainer.appendChild(scanline);
 
   const titleElement = document.createElement('h2');
   titleElement.innerText = '★ ' + title + ' ★';
-  titleElement.style.marginBottom = '20px';
-  titleElement.style.color = '#ffeb3b';
-  titleElement.style.fontSize = '16px';
-  titleElement.style.textTransform = 'uppercase';
-  titleElement.style.textShadow = '2px 2px #000, -2px -2px #000, 2px -2px #000, -2px 2px #000';
-  titleElement.style.textAlign = 'center';
+  titleElement.classList.add('ocs-dialogbox-4');
   innerContainer.appendChild(titleElement);
 
   const messageElement = document.createElement('div');
   messageElement.className = 'dialog-text typing';
-  messageElement.style.marginBottom = '24px';
-  messageElement.style.fontSize = '14px';
-  messageElement.style.lineHeight = '1.5';
-  messageElement.style.letterSpacing = '1px';
+  messageElement.classList.add('ocs-dialogbox-5');
   innerContainer.appendChild(messageElement);
 
   // Typewriter effect with sound
@@ -171,49 +84,27 @@ function showDialogBox(title, message, options = []) {
 
   const buttonContainer = document.createElement('div');
   buttonContainer.style.display = 'flex';
-  buttonContainer.style.flexDirection = 'column';
-  buttonContainer.style.gap = '10px';
-  buttonContainer.style.alignItems = 'flex-start';
-  buttonContainer.style.marginTop = '20px';
+  buttonContainer.classList.add('ocs-dialogbox-6');
 
   options.forEach((option, index) => {
     const button = document.createElement('button');
     button.className = 'dialog-button pixel-corners';
     button.innerText = '► ' + option.label;
-    button.style.margin = '0';
-    button.style.padding = '12px';
-    button.style.border = '2px solid #fff';
-    button.style.backgroundColor = '#000';
-    button.style.color = '#fff';
-    button.style.cursor = 'pointer';
-    button.style.fontSize = '12px';
-    button.style.fontFamily = '"Press Start 2P", cursive';
+    button.classList.add('ocs-dialogbox-7');
     button.style.minWidth = '200px';
-    button.style.textAlign = 'left';
-    button.style.position = 'relative';
     button.style.opacity = '0';
     button.style.transform = 'translateX(-20px)';
-    button.style.animation = `buttonAppear 0.2s ${0.5 + index * 0.08}s forwards`;
+    button.style.animation = `dialogbox-buttonAppear 0.2s ${0.5 + index * 0.08}s forwards`;
 
     // Add button appear animation
-    const buttonStyle = document.createElement('style');
-    buttonStyle.textContent = `
-      @keyframes buttonAppear {
-        0% { opacity: 0; transform: translateX(-20px); }
-        100% { opacity: 1; transform: translateX(0); }
-      }
-    `;
-    document.head.appendChild(buttonStyle);
 
     button.onmouseover = () => {
-      button.style.backgroundColor = '#fff';
-      button.style.color = '#000';
+      button.classList.add('ocs-dialogbox-8');
       sounds.select.currentTime = 0;
       sounds.select.play();
     };
     button.onmouseout = () => {
-      button.style.backgroundColor = '#000';
-      button.style.color = '#fff';
+      button.classList.add('ocs-dialogbox-9');
     };
     button.onclick = () => {
       // Play click sound
@@ -240,29 +131,22 @@ export function showYellenModal(url) {
   if (!modal) {
     modal = document.createElement("div");
     modal.id = "yellenModal";
-    modal.style.position = "fixed";
+    modal.classList.add('ocs-gamelevelairport-1');
     modal.style.top = "0";
     modal.style.left = "0";
     modal.style.width = "100vw";
     modal.style.height = "100vh";
-    modal.style.backgroundColor = "rgba(0, 0, 0, 0.7)";
     modal.style.display = "none";
-    modal.style.justifyContent = "center";
-    modal.style.alignItems = "center";
     modal.style.zIndex = "1000";
     document.body.appendChild(modal);
 
     // Iframe wrapper
     const iframeWrapper = document.createElement("div");
     iframeWrapper.id = "yellenFrameWrapper";
-    iframeWrapper.style.position = "relative";
-    iframeWrapper.style.overflow = "hidden";
+    iframeWrapper.classList.add('ocs-gamelevelairport-2');
     iframeWrapper.style.width = "90%";
     iframeWrapper.style.maxWidth = "1000px";
     iframeWrapper.style.height = "80%";
-    iframeWrapper.style.border = "2px solid #ccc";
-    iframeWrapper.style.borderRadius = "8px";
-    iframeWrapper.style.boxShadow = "0 0 20px rgba(0,0,0,0.5)";
     modal.appendChild(iframeWrapper);
 
     // Iframe
@@ -270,34 +154,25 @@ export function showYellenModal(url) {
     yellenFrame.id = "yellenFrame";
     yellenFrame.style.width = "100%";
     yellenFrame.style.height = "110%";
-    yellenFrame.style.position = "absolute";
+    yellenFrame.classList.add('ocs-gamelevelairport-3');
     yellenFrame.style.top = "-10%";
     yellenFrame.style.left = "0";
-    yellenFrame.style.border = "none";
     iframeWrapper.appendChild(yellenFrame);
 
     // Close button
     const closeBtn = document.createElement("button");
     closeBtn.innerText = "✖";
-    closeBtn.style.position = "absolute";
+    closeBtn.classList.add('ocs-gamelevelairport-4');
     closeBtn.style.top = "10px";
     closeBtn.style.right = "10px";
-    closeBtn.style.fontSize = "24px";
-    closeBtn.style.background = "#00ff80";
-    closeBtn.style.color = "#000";
-    closeBtn.style.border = "none";
-    closeBtn.style.padding = "10px 15px";
-    closeBtn.style.borderRadius = "5px";
-    closeBtn.style.cursor = "pointer";
-    closeBtn.style.boxShadow = "0 0 15px rgba(0,255,128,0.5)";
     closeBtn.style.zIndex = "1100";
     closeBtn.style.transition = "all 0.3s ease";
     closeBtn.onmouseover = () => {
-      closeBtn.style.background = "#00cc66";
+      closeBtn.classList.add('ocs-gamelevelairport-5');
       closeBtn.style.transform = "scale(1.1)";
     };
     closeBtn.onmouseout = () => {
-      closeBtn.style.background = "#00ff80";
+      closeBtn.classList.add('ocs-gamelevelairport-6');
       closeBtn.style.transform = "scale(1)";
     };
     closeBtn.onclick = () => {

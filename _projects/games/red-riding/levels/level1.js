@@ -29,17 +29,17 @@ class GameLevelRedRidingHood1 {
     this.gameEnv.stats = { coinsCollected: 0 };
 
     this.titleElement = document.createElement('div');
-    this.titleElement.style = "position:absolute; top:60px; width:100%; text-align:center; color:red; font-size:40px; font-weight:900; font-family:monospace; z-index:9999; text-shadow: 2px 2px black;";
+    this.titleElement.classList.add('ocs-level1-5');
     this.titleElement.innerHTML = "The Revelation of Little Red Riding Hood";
     document.body.appendChild(this.titleElement);
 
     this.scoreElement = document.createElement('div');
-    this.scoreElement.style = "position:absolute; bottom:20px; left:20px; color:red; font-size:28px; font-weight:bold; font-family:monospace; z-index:9999; text-shadow: 1px 1px black;";
+    this.scoreElement.classList.add('ocs-level1-6');
     this.scoreElement.innerHTML = "Cookies Collected: 0";
     document.body.appendChild(this.scoreElement);
 
     this.successElement = document.createElement('div');
-    this.successElement.style = "position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:rgba(0,0,0,0.95); padding:50px; border:4px solid red; border-radius:15px; text-align:center; display:none; z-index:999999;";
+    this.successElement.classList.add('ocs-level1-7');
     document.body.appendChild(this.successElement);
 
     const image_data_wood = { name: 'woods', src: gameEnv.path + "/images/projects/red-riding/woods.png", pixels: { height: 580, width: 1038 } };
@@ -109,12 +109,12 @@ class GameLevelRedRidingHood1 {
         this.scoreSubmitted = true; 
         const timeTaken = ((Date.now() - this.startTime) / 1000).toFixed(2);
         this.successElement.innerHTML = `
-            <h1 style="color: red; font-size: 40px; margin-bottom: 10px;">VICTORY!</h1>
-            <p style="color: white; font-size: 22px; margin-bottom: 20px;">Time: ${timeTaken}s</p>
+            <h1 class="ocs-level1-4">VICTORY!</h1>
+            <p class="ocs-level1-3">Time: ${timeTaken}s</p>
             <div id="inputArea">
-                <input type="text" id="playerName" placeholder="Enter Name" style="padding: 10px; width: 200px; text-align: center; border-radius: 5px;"><br><br>
+                <input type="text" id="playerName" placeholder="Enter Name" class="ocs-level1-2"><br><br>
             </div>
-            <button id="finalBtn" style="padding: 15px 30px; font-size: 20px; cursor: pointer; background: red; color: white; border: none; font-weight: bold; border-radius: 8px;">SUBMIT SCORE</button>
+            <button id="finalBtn" class="ocs-level1-1">SUBMIT SCORE</button>
         `;
         this.successElement.style.display = 'block';
         const finalBtn = this.successElement.querySelector('#finalBtn');

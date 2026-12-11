@@ -209,7 +209,7 @@ function recreateDisplay() {
                 spriteDiv.style.backgroundImage = `url('${tile.sprite}')`;
                 spriteDiv.style.setProperty('--rotation', `${directionToAngle(tile.direction)}deg`);
             } else {
-                spriteDiv.style.backgroundImage = `url('data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=')`;
+                spriteDiv.classList.add('ocs-blockunlock-grid-1');
                 spriteDiv.style.setProperty('--rotation', `0deg`);
             }
 
@@ -270,7 +270,7 @@ g.subscribe((x,y,value)=>{
         spriteDiv.style.backgroundImage = `url('${tile.sprite}')`;
         spriteDiv.style.setProperty('--rotation', `${directionToAngle(tile.direction)}deg`);
     } else {
-        spriteDiv.style.backgroundImage = `url('data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=')`;
+        spriteDiv.classList.add('ocs-blockunlock-grid-1');
         spriteDiv.style.setProperty('--rotation', `0deg`);
     }
     updateSelectionVisual();

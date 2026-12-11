@@ -430,24 +430,15 @@ class GameLevelMeteorBlaster {
 
     this.scoreElement = document.createElement("div")
     this.scoreElement.id = "meteor-score"
-    this.scoreElement.style.position = "absolute"
+    this.scoreElement.classList.add('ocs-gamelevelmeteorblaster-6');
     this.scoreElement.style.top = "20px"
     this.scoreElement.style.left = "50%"
     this.scoreElement.style.transform = "translateX(-50%)"
-    this.scoreElement.style.color = "#FFFFFF"
-    this.scoreElement.style.fontSize = "28px"
-    this.scoreElement.style.fontWeight = "bold"
     this.scoreElement.style.zIndex = "1000"
-    this.scoreElement.style.textShadow = "2px 2px 4px rgba(0, 0, 0, 0.5)"
-    this.scoreElement.style.backgroundColor = "rgba(0, 0, 0, 0.5)"
-    this.scoreElement.style.padding = "10px 20px"
-    this.scoreElement.style.borderRadius = "15px"
     this.scoreElement.style.display = "flex"
-    this.scoreElement.style.gap = "20px"
-    this.scoreElement.style.alignItems = "center"
     this.scoreElement.innerHTML = `
-      <span style="color: #FFD700">Score: ${this.score}</span>
-      <span style="color: #00FF00">Questions: ${this.questionsAnswered}/${this.totalQuestions}</span>
+      <span class="ocs-gamelevelmeteorblaster-5">Score: ${this.score}</span>
+      <span class="ocs-gamelevelmeteorblaster-4">Questions: ${this.questionsAnswered}/${this.totalQuestions}</span>
     `
 
     gameContainer.appendChild(this.scoreElement)
@@ -467,12 +458,9 @@ class GameLevelMeteorBlaster {
 
     this.livesElement = document.createElement("div")
     this.livesElement.id = "meteor-lives"
-    this.livesElement.style.position = "absolute"
+    this.livesElement.classList.add('ocs-gamelevelmeteorblaster-7');
     this.livesElement.style.top = "10px"
     this.livesElement.style.right = "10px"
-    this.livesElement.style.color = "white"
-    this.livesElement.style.fontSize = "24px"
-    this.livesElement.style.fontWeight = "bold"
     this.livesElement.style.zIndex = "1000"
     this.livesElement.textContent = "Lives: 3"
 
@@ -493,8 +481,8 @@ class GameLevelMeteorBlaster {
     const scoreElement = document.getElementById("meteor-score")
     if (scoreElement) {
       scoreElement.innerHTML = `
-        <span style="color: #FFD700">Score: ${this.score}</span>
-        <span style="color: #00FF00">Questions: ${this.questionsAnswered}/${this.totalQuestions}</span>
+        <span class="ocs-gamelevelmeteorblaster-5">Score: ${this.score}</span>
+        <span class="ocs-gamelevelmeteorblaster-4">Questions: ${this.questionsAnswered}/${this.totalQuestions}</span>
       `
       console.log("Display updated - Score:", this.score, "Questions:", this.questionsAnswered, "Total:", this.totalQuestions)
     } else {
@@ -623,25 +611,16 @@ class GameLevelMeteorBlaster {
     console.log("Game key cookie found:", gameKeyCookie)
 
     const keyMsg = document.createElement("div")
-    keyMsg.style.position = "absolute"
+    keyMsg.classList.add('ocs-gamelevelmeteorblaster-8');
     keyMsg.style.top = "50%"
     keyMsg.style.left = "50%"
     keyMsg.style.transform = "translate(-50%, -50%)"
-    keyMsg.style.color = "#FFD700"
-    keyMsg.style.fontSize = "36px"
-    keyMsg.style.fontWeight = "bold"
-    keyMsg.style.textAlign = "center"
     keyMsg.style.zIndex = "1000"
-    keyMsg.style.textShadow = "0 0 10px #FFD700"
-    keyMsg.style.backgroundColor = "rgba(0, 0, 0, 0.8)"
-    keyMsg.style.padding = "20px"
-    keyMsg.style.borderRadius = "10px"
-    keyMsg.style.border = "2px solid #FFD700"
     keyMsg.innerHTML = `
       🎉 CONGRATULATIONS! 🎉<br>
       You've earned the key!<br>
-      <span style="font-size: 24px; color: #00FF00">Key: ${cookieValue}</span><br>
-      <span style="font-size: 20px; color: #FFA500">Page will refresh in 5 seconds...</span>
+      <span class="ocs-gamelevelmeteorblaster-3">Key: ${cookieValue}</span><br>
+      <span class="ocs-gamelevelmeteorblaster-2">Page will refresh in 5 seconds...</span>
     `
 
     gameContainer.appendChild(keyMsg)
@@ -668,16 +647,11 @@ class GameLevelMeteorBlaster {
     if (!gameContainer) return
 
     const lifeMsg = document.createElement("div")
-    lifeMsg.style.position = "absolute"
+    lifeMsg.classList.add('ocs-gamelevelmeteorblaster-9');
     lifeMsg.style.top = "50%"
     lifeMsg.style.left = "50%"
     lifeMsg.style.transform = "translate(-50%, -50%)"
-    lifeMsg.style.color = "#00ff00"
-    lifeMsg.style.fontSize = "36px"
-    lifeMsg.style.fontWeight = "bold"
-    lifeMsg.style.textAlign = "center"
     lifeMsg.style.zIndex = "1000"
-    lifeMsg.style.textShadow = "0 0 10px #00ff00"
     lifeMsg.textContent = "EXTRA LIFE!"
 
     gameContainer.appendChild(lifeMsg)
@@ -815,16 +789,12 @@ class GameLevelMeteorBlaster {
     }
 
     const gameOverMsg = document.createElement("div")
-    gameOverMsg.style.position = "absolute"
+    gameOverMsg.classList.add('ocs-gamelevelmeteorblaster-10');
     gameOverMsg.style.top = "50%"
     gameOverMsg.style.left = "50%"
     gameOverMsg.style.transform = "translate(-50%, -50%)"
-    gameOverMsg.style.color = "white"
-    gameOverMsg.style.fontSize = "48px"
-    gameOverMsg.style.fontWeight = "bold"
-    gameOverMsg.style.textAlign = "center"
     gameOverMsg.style.zIndex = "1000"
-    gameOverMsg.innerHTML = `GAME OVER<br>Score: ${this.score}<br><span style="font-size: 24px">Press ESC to exit the game</span>`
+    gameOverMsg.innerHTML = `GAME OVER<br>Score: ${this.score}<br><span class="ocs-gamelevelmeteorblaster-1">Press ESC to exit the game</span>`
 
     gameContainer.appendChild(gameOverMsg)
   }

@@ -83,7 +83,7 @@
     container.id = 'calendar-test-container';
     container.innerHTML = `
       <!-- Sync Modal -->
-      <div id="selective-sync-modal" style="display:none">
+      <div id="selective-sync-modal" class="ocs-feedback-foundation-1">
         <div id="sync-modal-sprint-name"></div>
         <div id="sync-modal-date-range"></div>
         <div id="sync-week-list"></div>
@@ -103,7 +103,7 @@
       </div>
 
       <!-- Remove Modal -->
-      <div id="selective-remove-modal" style="display:none">
+      <div id="selective-remove-modal" class="ocs-feedback-foundation-1">
         <div id="remove-modal-sprint-name"></div>
         <div id="remove-modal-date-range"></div>
         <div id="remove-week-list"></div>
@@ -118,7 +118,7 @@
       </div>
 
       <!-- Preview Modal -->
-      <div id="calendar-preview-modal" style="display:none">
+      <div id="calendar-preview-modal" class="ocs-feedback-foundation-1">
         <div id="current-events-list"></div>
         <div id="proposed-changes-list"></div>
         <span id="add-count">0</span>

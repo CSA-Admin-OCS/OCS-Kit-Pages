@@ -1,0 +1,13 @@
+
+body .ocs-user-preferences-1 {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  visibility: hidden;
+}
+// Google Translate: hide its bar and widget while a language is selected.
+.goog-te-banner-frame, .goog-te-balloon-frame { display: none !important; }
+html[data-translate-lang]:not([data-translate-lang=""]) body { top: 0 !important; position: static !important; }
+.skiptranslate { display: none !important; }
+.goog-te-gadget { display: none !important; }
+#google_translate_element { display: none !important; }

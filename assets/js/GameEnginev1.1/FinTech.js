@@ -167,210 +167,6 @@ class StatsManager {
         // Initialize ambient sound system
         this.initAmbientSounds();
         // Add retro stats styles
-        const style = document.createElement('style');
-        style.textContent = `
-            #stats-button {
-                background: #000;
-                border: 2px solid #fff;
-                padding: 8px;
-                cursor: pointer;
-                transition: all 0.3s;
-                position: relative;
-                overflow: hidden;
-                box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-                animation: glowBorder 2s infinite alternate;
-            }
-
-            #stats-button::after {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 2px;
-                background: rgba(255, 255, 255, 0.5);
-                animation: scanline 2s linear infinite;
-            }
-
-            #stats-container {
-                background: #000;
-                border: 3px solid #fff;
-                padding: 15px;
-                margin-left: 10px;
-                min-width: 250px;
-                display: none;
-                font-family: 'Press Start 2P', cursive;
-                color: #fff;
-                position: relative;
-                box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-                animation: glowBorder 2s infinite alternate;
-                opacity: 0;
-                transform: translateX(-20px);
-                transition: opacity 0.3s, transform 0.3s;
-            }
-
-            #stats-wrapper:hover #stats-container,
-            #stats-container:focus-within {
-                display: block;
-                opacity: 1;
-                transform: translateX(0);
-            }
-
-            #stats-wrapper.pinned #stats-container {
-                display: block !important;
-                opacity: 1 !important;
-                transform: none !important;
-            }
-
-            #stats-button {
-                background: #000;
-                border: 2px solid #fff;
-                padding: 8px;
-                cursor: pointer;
-                transition: all 0.3s;
-                position: relative;
-                overflow: hidden;
-                box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-                animation: glowBorder 2s infinite alternate;
-                z-index: 10001;
-            }
-
-            #stats-wrapper.pinned #stats-button {
-                display: none;
-            }
-
-            #stats-container::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: linear-gradient(
-                    transparent 50%,
-                    rgba(0, 0, 0, 0.5) 50%
-                );
-                background-size: 100% 4px;
-                pointer-events: none;
-                z-index: 1;
-            }
-
-            .pixel-title {
-                font-size: 14px;
-                margin-bottom: 15px;
-                text-align: center;
-                color: #ffeb3b;
-                text-shadow: 2px 2px #000;
-                position: relative;
-            }
-
-            .pixel-stat-box {
-                background: rgba(255, 255, 255, 0.1);
-                border: 2px solid #ffb300;
-                margin: 8px 0;
-                padding: 8px;
-                display: flex;
-                align-items: center;
-                font-size: 11px;
-                position: relative;
-                overflow: hidden;
-                transition: all 0.3s;
-            }
-
-            .pixel-stat-box:hover {
-                transform: translateX(5px);
-                background: rgba(255, 255, 255, 0.15);
-                border-color: #ffd700;
-            }
-
-            .pixel-stat-box::after {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: -100%;
-                width: 100%;
-                height: 100%;
-                background: linear-gradient(
-                    90deg,
-                    transparent,
-                    rgba(255, 255, 255, 0.2),
-                    transparent
-                );
-                animation: shine 2s infinite;
-            }
-
-            #npcs-progress-bar-container {
-                position: relative;
-                height: 20px;
-                background: #000;
-                border: 2px solid #ffb300;
-                margin-top: 12px;
-                overflow: hidden;
-            }
-
-            #npcs-progress-bar {
-                height: 100%;
-                background: repeating-linear-gradient(
-                    45deg,
-                    #ffd700,
-                    #ffd700 10px,
-                    #ffb300 10px,
-                    #ffb300 20px
-                );
-                transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-                position: relative;
-                animation: progressPulse 2s infinite;
-            }
-
-            #npcs-progress-label {
-                position: absolute;
-                left: 0;
-                right: 0;
-                top: 0;
-                bottom: 0;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 10px;
-                color: #fff;
-                text-shadow: 1px 1px #000;
-                z-index: 2;
-            }
-
-            @keyframes glowBorder {
-                0% { box-shadow: 0 0 5px #fff, inset 0 0 5px #fff; }
-                100% { box-shadow: 0 0 15px #fff, inset 0 0 8px #fff; }
-            }
-
-            @keyframes scanline {
-                0% { transform: translateY(-100%); }
-                100% { transform: translateY(100%); }
-            }
-
-            @keyframes shine {
-                0% { left: -100%; }
-                100% { left: 100%; }
-            }
-
-            @keyframes progressPulse {
-                0% { opacity: 0.8; }
-                50% { opacity: 1; }
-                100% { opacity: 0.8; }
-            }
-
-            .pixel-icon {
-                width: 18px !important;
-                height: 18px !important;
-                margin-right: 8px;
-                animation: iconFloat 2s infinite alternate;
-            }
-
-            @keyframes iconFloat {
-                0% { transform: translateY(0); }
-                100% { transform: translateY(-3px); }
-            }
-        `;
-        document.head.appendChild(style);
 
         // Get actual NPC cookies earned for dynamic progress
         const npcCookies = this.getAllNpcCookies();
@@ -394,7 +190,7 @@ class StatsManager {
         // Create the button with retro styling
         const statsButton = document.createElement('div');
         statsButton.id = 'stats-button';
-        statsButton.innerHTML = `<img src="${statsIcon}" alt="Stats" title="Show Player Stats" style="width:38px;height:38px;image-rendering:pixelated;" />`;
+        statsButton.innerHTML = `<img src="${statsIcon}" alt="Stats" title="Show Player Stats" class="ocs-fintech-26" />`;
 
         // Create the panel with retro styling
         const statsContainer = document.createElement('div');
@@ -422,11 +218,11 @@ class StatsManager {
 
         pinButton.addEventListener('mouseenter', () => {
             pinButton.style.transform = 'scale(1.2)';
-            pinButton.style.color = '#ffd700';
+            pinButton.classList.add('ocs-fintech-39');
         });
         pinButton.addEventListener('mouseleave', () => {
             pinButton.style.transform = '';
-            pinButton.style.color = '#fff';
+            pinButton.classList.add('ocs-fintech-40');
         });
         pinButton.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -439,24 +235,24 @@ class StatsManager {
 
         statsContainer.innerHTML = `
             <div class="pixel-title">
-                <img class="pixel-icon" src="${statsIcon}" alt="Game" style="width:22px;height:22px;margin-right:8px;vertical-align:middle;" />
+                <img class="pixel-icon ocs-fintech-25" src="${statsIcon}" alt="Game" />
                 <span>PLAYER STATS</span>
-                <img class="pixel-icon" src="${statsIcon}" alt="Game" style="width:22px;height:22px;margin-left:8px;vertical-align:middle;" />
+                <img class="pixel-icon ocs-fintech-24" src="${statsIcon}" alt="Game" />
             </div>
             <div class="pixel-stat-box">
-                <img class="pixel-icon" src="${coinIcon}" alt="Coin" style="width:22px;height:22px;vertical-align:middle;" />
-                <span style="color: #ffb300;">Balance:</span> <span id="balance" style="margin-left: 6px;">0</span>
+                <img class="pixel-icon ocs-fintech-23" src="${coinIcon}" alt="Coin" />
+                <span class="ocs-fintech-22">Balance:</span> <span id="balance" class="ocs-fintech-21">0</span>
             </div>
             <div class="pixel-stat-box">
-                <img class="pixel-icon" src="${accuracyIcon}" alt="Accuracy" style="width:22px;height:22px;vertical-align:middle;" />
-                <span style="color: #ffb300;">Question Accuracy:</span> <span id="questionAccuracy" style="margin-left: 6px;">0%</span>
+                <img class="pixel-icon ocs-fintech-23" src="${accuracyIcon}" alt="Accuracy" />
+                <span class="ocs-fintech-22">Question Accuracy:</span> <span id="questionAccuracy" class="ocs-fintech-21">0%</span>
             </div>
             <div class="pixel-stat-box">
-                <img class="pixel-icon" src="${npcIcon}" alt="NPC" style="width:22px;height:22px;vertical-align:middle;" />
-                <span style="color: #ffb300;">NPC Cookies:</span> <span id="npcsTalkedTo" style="margin-left: 6px;">${npcCookiesCount}</span>
+                <img class="pixel-icon ocs-fintech-23" src="${npcIcon}" alt="NPC" />
+                <span class="ocs-fintech-22">NPC Cookies:</span> <span id="npcsTalkedTo" class="ocs-fintech-21">${npcCookiesCount}</span>
             </div>
             <div id="npcs-progress-bar-container">
-                <div id="npcs-progress-bar" style="width: ${progressPercentage}%;"></div>
+                <div id="npcs-progress-bar" class="ocs-pct-${Math.max(0, Math.min(100, Math.round(progressPercentage)))}"></div>
                 <span id="npcs-progress-label">${npcCookiesCount} / ${totalAvailable}</span>
             </div>
         `;
@@ -486,28 +282,22 @@ class StatsManager {
             if (pinned) {
                 statsWrapper.classList.add('pinned');
                 pinButton.classList.add('pinned');
-                statsContainer.style.position = 'fixed';
+                statsContainer.classList.add('ocs-fintech-41');
                 statsContainer.style.right = '0';
                 statsContainer.style.left = '';
                 statsContainer.style.display = 'block';
                 statsContainer.style.opacity = '1';
                 statsContainer.style.transform = 'none';
-                statsContainer.style.pointerEvents = 'auto';
-                statsContainer.style.padding = '18px 28px';
-                statsContainer.style.overflow = 'visible';
                 statsContainer.style.zIndex = '10002';
             } else {
                 statsWrapper.classList.remove('pinned');
                 pinButton.classList.remove('pinned');
-                statsContainer.style.position = '';
+                statsContainer.classList.remove('ocs-fintech-41');
                 statsContainer.style.right = '';
                 statsContainer.style.left = '';
                 statsContainer.style.display = '';
                 statsContainer.style.opacity = '';
                 statsContainer.style.transform = '';
-                statsContainer.style.pointerEvents = '';
-                statsContainer.style.padding = '';
-                statsContainer.style.overflow = '';
                 statsContainer.style.zIndex = '';
             }
             // Pin color/rotation
@@ -679,91 +469,10 @@ class StatsManager {
         
         // Create notification element
         const notification = document.createElement('div');
-        notification.style.cssText = `
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100%);
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 15px;
-            border: 3px solid #ffd700;
-            box-shadow: 
-                0 8px 32px rgba(0,0,0,0.4),
-                0 0 20px rgba(255, 215, 0, 0.3),
-                inset 0 1px 0 rgba(255,255,255,0.1);
-            z-index: 10000;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 12px;
-            max-width: 450px;
-            min-width: 350px;
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            backdrop-filter: blur(10px);
-            animation: pulseGlow 2s infinite alternate;
-        `;
+        notification.classList.add('ocs-fintech-27');
         
         // Add glowing animation keyframes if not already present
         if (!document.querySelector('#notification-styles')) {
-            const style = document.createElement('style');
-            style.id = 'notification-styles';
-            style.textContent = `
-                @keyframes pulseGlow {
-                    0% { 
-                        box-shadow: 
-                            0 8px 32px rgba(0,0,0,0.4),
-                            0 0 20px rgba(255, 215, 0, 0.3),
-                            inset 0 1px 0 rgba(255,255,255,0.1);
-                    }
-                    100% { 
-                        box-shadow: 
-                            0 8px 32px rgba(0,0,0,0.4),
-                            0 0 30px rgba(255, 215, 0, 0.6),
-                            inset 0 1px 0 rgba(255,255,255,0.2);
-                    }
-                }
-                @keyframes slideUpFadeIn {
-                    0% { 
-                        transform: translateX(-50%) translateY(100%);
-                        opacity: 0;
-                    }
-                    100% { 
-                        transform: translateX(-50%) translateY(0);
-                        opacity: 1;
-                    }
-                }
-                @keyframes slideDownFadeOut {
-                    0% { 
-                        transform: translateX(-50%) translateY(0);
-                        opacity: 1;
-                    }
-                    100% { 
-                        transform: translateX(-50%) translateY(100%);
-                        opacity: 0;
-                    }
-                }
-                .notification-icon {
-                    animation: bounce 1s infinite alternate;
-                }
-                @keyframes bounce {
-                    0% { transform: translateY(0); }
-                    100% { transform: translateY(-5px); }
-                }
-                .objective-text {
-                    animation: typewriter 0.8s steps(40) 0.5s both;
-                    border-right: 2px solid #4CAF50;
-                    animation: typewriter 0.8s steps(40) 0.5s both, blink 1s infinite 1.3s;
-                }
-                @keyframes typewriter {
-                    0% { width: 0; }
-                    100% { width: 100%; }
-                }
-                @keyframes blink {
-                    0%, 50% { border-color: #4CAF50; }
-                    51%, 100% { border-color: transparent; }
-                }
-            `;
-            document.head.appendChild(style);
         }
         
         // Build notification content
@@ -775,43 +484,43 @@ class StatsManager {
         const npcDisplayName = npcId.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
         
         notification.innerHTML = `
-            <div style="display: flex; flex-direction: column; gap: 15px;">
+            <div class="ocs-fintech-20">
                 <!-- Header with cookie earned -->
-                <div style="display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #333; padding-bottom: 15px;">
-                    <span class="notification-icon" style="font-size: 28px;">${cookieEmoji}</span>
-                    <div style="flex: 1;">
-                        <div style="color: #ffd700; font-size: 14px; margin-bottom: 5px;">
+                <div class="ocs-fintech-19">
+                    <span class="notification-icon ocs-fintech-18">${cookieEmoji}</span>
+                    <div class="ocs-fintech-17">
+                        <div class="ocs-fintech-16">
                             🎉 COOKIE EARNED!
                         </div>
-                        <div style="color: #fff; font-size: 10px; line-height: 1.4;">
+                        <div class="ocs-fintech-15">
                             <strong>${npcDisplayName}</strong><br>
-                            <span style="color: #4CAF50;">${reward.replace(/_/g, ' ')}</span>
+                            <span class="ocs-fintech-1">${reward.replace(/_/g, ' ')}</span>
                         </div>
                     </div>
-                    <div style="background: #4CAF50; color: #000; padding: 5px 10px; border-radius: 10px; font-size: 8px; font-weight: bold;">
+                    <div class="ocs-fintech-14">
                         +1 XP
                     </div>
                 </div>
                 
                 ${objective ? `
                     <!-- Objective section -->
-                    <div style="background: rgba(76, 175, 80, 0.1); border: 2px solid #4CAF50; border-radius: 10px; padding: 15px;">
-                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
-                            <span style="font-size: 16px;">🎯</span>
-                            <span style="color: #4CAF50; font-size: 11px;">NEW OBJECTIVE</span>
+                    <div class="ocs-fintech-13">
+                        <div class="ocs-fintech-12">
+                            <span class="ocs-fintech-11">🎯</span>
+                            <span class="ocs-fintech-10">NEW OBJECTIVE</span>
                         </div>
-                        <div class="objective-text" style="color: #fff; font-size: 9px; line-height: 1.5; overflow: hidden; white-space: nowrap;">
+                        <div class="objective-text ocs-fintech-9">
                             ${objective}
                         </div>
                     </div>
                 ` : ''}
                 
                 <!-- Progress indicator -->
-                <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid #333;">
-                    <div style="display: flex; gap: 5px;">
+                <div class="ocs-fintech-8">
+                    <div class="ocs-fintech-7">
                         ${this.generateProgressDots()}
                     </div>
-                    <div style="color: #888; font-size: 8px;">
+                    <div class="ocs-fintech-6">
                         Press Enter to continue
                     </div>
                 </div>
@@ -822,7 +531,7 @@ class StatsManager {
         
         // Animate in
         setTimeout(() => {
-            notification.style.animation = 'slideUpFadeIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards';
+            notification.style.animation = 'fintech-slideUpFadeIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards';
         }, 100);
         
         // Play success sound
@@ -848,7 +557,7 @@ class StatsManager {
     }
 
     dismissNotification(notification) {
-        notification.style.animation = 'slideDownFadeOut 0.4s ease-in forwards';
+        notification.style.animation = 'fintech-slideDownFadeOut 0.4s ease-in forwards';
         setTimeout(() => {
             if (notification.parentNode) {
                 notification.parentNode.removeChild(notification);
@@ -864,14 +573,7 @@ class StatsManager {
         let dots = '';
         for (let i = 0; i < totalNpcs; i++) {
             const isEarned = i < earnedCount;
-            dots += `<div style="
-                width: 8px; 
-                height: 8px; 
-                border-radius: 50%; 
-                background: ${isEarned ? '#4CAF50' : '#333'};
-                border: 1px solid ${isEarned ? '#4CAF50' : '#666'};
-                ${isEarned ? 'box-shadow: 0 0 5px #4CAF50;' : ''}
-            "></div>`;
+            dots += `<div class="fintech-dot${isEarned ? ' is-earned' : ''}"></div>`;
         }
         return dots;
     }
@@ -914,18 +616,9 @@ class StatsManager {
         
         for (let i = 0; i < particleCount; i++) {
             const particle = document.createElement('div');
-            particle.style.cssText = `
-                position: fixed;
-                bottom: 200px;
-                left: 50%;
-                width: 8px;
-                height: 8px;
-                background: ${this.getRandomSparkleColor()};
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 9999;
-                box-shadow: 0 0 6px ${this.getRandomSparkleColor()};
-            `;
+            particle.classList.add('ocs-fintech-36');
+particle.style.setProperty('background', `${this.getRandomSparkleColor()}`);
+particle.style.setProperty('box-shadow', `0 0 6px ${this.getRandomSparkleColor()}`);
             
             document.body.appendChild(particle);
             particles.push(particle);
@@ -993,46 +686,18 @@ class StatsManager {
         // Create audio toggle button container
         const audioToggleContainer = document.createElement('div');
         audioToggleContainer.id = 'audio-toggle-container';
-        audioToggleContainer.style.cssText = `
-            position: fixed;
-            top: 120px;
-            left: 20px;
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        `;
+        audioToggleContainer.classList.add('ocs-fintech-28');
         
         // Create the toggle button
         const audioButton = document.createElement('button');
         audioButton.id = 'audio-toggle-button';
         audioButton.innerHTML = isAudioEnabled ? '🔊' : '🔇';
         audioButton.title = isAudioEnabled ? 'Click to mute audio' : 'Click to enable audio';
-        audioButton.style.cssText = `
-            background: #000;
-            border: 2px solid #fff;
-            color: #fff;
-            padding: 12px 15px;
-            cursor: pointer;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 18px;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-            animation: glowBorder 2s infinite alternate;
-        `;
+        audioButton.classList.add('ocs-fintech-29');
         
         // Add label
         const audioLabel = document.createElement('span');
-        audioLabel.style.cssText = `
-            color: #fff;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-            opacity: 0.8;
-        `;
+        audioLabel.classList.add('ocs-fintech-30');
         audioLabel.textContent = isAudioEnabled ? 'AUDIO ON' : 'AUDIO OFF';
         
         // Add click functionality
@@ -1063,14 +728,12 @@ class StatsManager {
         // Add hover effects
         audioButton.addEventListener('mouseenter', () => {
             audioButton.style.transform = 'scale(1.05)';
-            audioButton.style.borderColor = '#ffd700';
-            audioButton.style.boxShadow = '0 0 15px rgba(255, 215, 0, 0.5)';
+            audioButton.classList.add('ocs-fintech-43');
         });
         
         audioButton.addEventListener('mouseleave', () => {
             audioButton.style.transform = 'scale(1)';
-            audioButton.style.borderColor = '#fff';
-            audioButton.style.boxShadow = '0 0 10px rgba(255, 255, 255, 0.3)';
+            audioButton.classList.add('ocs-fintech-44');
         });
         
         // Assemble and add to page
@@ -1082,24 +745,6 @@ class StatsManager {
         window.gameAudioEnabled = isAudioEnabled;
         
         // Add CSS for animations if not present
-        if (!document.getElementById('audio-toggle-styles')) {
-            const style = document.createElement('style');
-            style.id = 'audio-toggle-styles';
-            style.textContent = `
-                @keyframes audioFeedback {
-                    0% { transform: scale(1) rotate(0deg); }
-                    25% { transform: scale(1.1) rotate(-5deg); }
-                    50% { transform: scale(1.2) rotate(5deg); }
-                    75% { transform: scale(1.1) rotate(-2deg); }
-                    100% { transform: scale(1) rotate(0deg); }
-                }
-                
-                .audio-feedback {
-                    animation: audioFeedback 0.5s ease-out;
-                }
-            `;
-            document.head.appendChild(style);
-        }
     }
     
     playConfirmationSound() {
@@ -1130,23 +775,10 @@ class StatsManager {
     showAudioToggleFeedback(isEnabled) {
         // Show visual feedback when audio is toggled
         const feedback = document.createElement('div');
-        feedback.style.cssText = `
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(0, 0, 0, 0.9);
-            color: ${isEnabled ? '#4CAF50' : '#f44336'};
-            padding: 20px 30px;
-            border: 2px solid ${isEnabled ? '#4CAF50' : '#f44336'};
-            border-radius: 8px;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 12px;
-            z-index: 10001;
-            pointer-events: none;
-            animation: audioFeedback 0.5s ease-out;
-            box-shadow: 0 0 20px rgba(${isEnabled ? '76, 175, 80' : '244, 67, 54'}, 0.5);
-        `;
+        feedback.classList.add('ocs-fintech-37');
+feedback.style.setProperty('color', `${isEnabled ? '#4CAF50' : '#f44336'}`);
+feedback.style.setProperty('border', `2px solid ${isEnabled ? '#4CAF50' : '#f44336'}`);
+feedback.style.setProperty('box-shadow', `0 0 20px rgba(${isEnabled ? '76, 175, 80' : '244, 67, 54'}, 0.5)`);
         feedback.textContent = isEnabled ? '🔊 AUDIO ENABLED' : '🔇 AUDIO DISABLED';
         
         document.body.appendChild(feedback);
@@ -1977,191 +1609,58 @@ class FinTech extends Game {
     showGameInstructions() {
         // Create modal container
         const modal = document.createElement('div');
-        modal.style.cssText = `
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: #000;
-            padding: 25px;
-            border: 4px solid #fff;
-            color: white;
-            z-index: 10000;
-            max-width: 600px;
-            max-height: 90vh;
-            width: 90%;
-            overflow-y: auto;
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-            font-family: 'Press Start 2P', cursive;
-            animation: glowBorder 2s infinite alternate;
-            transition: opacity 0.5s ease, transform 0.5s ease;
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(0.95);
-        `;
+        modal.classList.add('ocs-fintech-31');
 
 
         // Add content
         modal.innerHTML = `
-            <style>
-                @keyframes glowBorder {
-                    0% { box-shadow: 0 0 5px #fff, inset 0 0 5px #fff; }
-                    100% { box-shadow: 0 0 15px #fff, inset 0 0 8px #fff; }
-                }
-                @keyframes scanline {
-                    0% { transform: translateY(-100%); }
-                    100% { transform: translateY(100%); }
-                }
-                @keyframes shine {
-                    0% { left: -100%; }
-                    100% { left: 100%; }
-                }
-                .instruction-box {
-                    background: rgba(255, 255, 255, 0.1);
-                    border: 2px solid #ffb300;
-                    margin: 8px 0;
-                    padding: 12px;
-                    display: flex;
-                    align-items: center;
-                    font-size: 0.7em;
-                    position: relative;
-                    overflow: hidden;
-                    transition: all 0.3s;
-                }
-                .instruction-box:hover {
-                    transform: translateX(5px);
-                    background: rgba(255, 255, 255, 0.15);
-                    border-color: #ffd700;
-                }
-                .instruction-box::after {
-                    content: '';
-                    position: absolute;
-                    top: 0;
-                    left: -100%;
-                    width: 100%;
-                    height: 100%;
-                    background: linear-gradient(
-                        90deg,
-                        transparent,
-                        rgba(255, 255, 255, 0.2),
-                        transparent
-                    );
-                    animation: shine 2s infinite;
-                }
-                .instruction-icon {
-                    font-size: 1.2em;
-                    margin-right: 15px;
-                    color: #ffb300;
-                }
-                .instruction-label {
-                    color: #ffb300;
-                    margin-right: 8px;
-                }
-                .modal-title {
-                    font-size: 1.2em;
-                    margin-bottom: 20px;
-                    text-align: center;
-                    color: #ffeb3b;
-                    text-shadow: 2px 2px #000;
-                    position: relative;
-                }
-                .button-container {
-                    display: flex;
-                    justify-content: center;
-                    gap: 15px;
-                    margin-top: 20px;
-                }
-                .game-button {
-                    background: #000;
-                    color: #fff;
-                    border: 2px solid #ffb300;
-                    padding: 12px 20px;
-                    border-radius: 4px;
-                    cursor: pointer;
-                    font-family: 'Press Start 2P', cursive;
-                    font-size: 0.7em;
-                    transition: all 0.3s ease;
-                    position: relative;
-                    overflow: hidden;
-                }
-                .game-button:hover {
-                    transform: translateY(-2px);
-                    border-color: #ffd700;
-                    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
-                }
-                .game-button::after {
-                    content: '';
-                    position: absolute;
-                    top: -50%;
-                    left: -50%;
-                    width: 200%;
-                    height: 200%;
-                    background: linear-gradient(
-                        45deg,
-                        transparent,
-                        rgba(255, 255, 255, 0.1),
-                        transparent
-                    );
-                    transform: rotate(45deg);
-                    animation: shine 2s infinite;
-                }
-                .scanline {
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 2px;
-                    background: rgba(255, 255, 255, 0.1);
-                    animation: scanline 2s linear infinite;
-                    pointer-events: none;
-                }
-            </style>
             <div class="scanline"></div>
-            <h2 class="modal-title">
-                <span style="color: #4CAF50;">⚡</span> HOW TO PLAY <span style="color: #4CAF50;">⚡</span>
+            <h2 class="fintech-modal-title">
+                <span class="ocs-fintech-1">⚡</span> HOW TO PLAY <span class="ocs-fintech-1">⚡</span>
             </h2>
-            <div class="instruction-box">
+            <div class="fintech-instruction-box">
                 <span class="instruction-icon">🎮</span>
                 <span class="instruction-label">Movement:</span>
                 <span>WASD or Arrow Keys to move</span>
             </div>
-            <div class="instruction-box">
+            <div class="fintech-instruction-box">
                 <span class="instruction-icon">🗣️</span>
                 <span class="instruction-label">Interact:</span>
                 <span>Press E near NPCs</span>
             </div>
-            <div class="instruction-box">
+            <div class="fintech-instruction-box">
                 <span class="instruction-icon">📊</span>
                 <span class="instruction-label">Stats:</span>
                 <span>Click stats icon (top-right)</span>
             </div>
-            <div class="instruction-box">
+            <div class="fintech-instruction-box">
                 <span class="instruction-icon">🎒</span>
                 <span class="instruction-label">Inventory:</span>
                 <span>Press I to view items</span>
             </div>
-            <div class="instruction-box">
+            <div class="fintech-instruction-box">
                 <span class="instruction-icon">💰</span>
                 <span class="instruction-label">Goal:</span>
                 <span>Learn finance & earn money!</span>
             </div>
-            <div class="instruction-box">
+            <div class="fintech-instruction-box">
                 <span class="instruction-icon">❓</span>
                 <span class="instruction-label">Help:</span>
                 <span>Press H to show this menu</span>
             </div>
             
             <!-- NPC Cookies Section -->
-            <div class="instruction-box" style="flex-direction: column; align-items: flex-start;">
-                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+            <div class="fintech-instruction-box ocs-fintech-5">
+                <div class="ocs-fintech-4">
                     <span class="instruction-icon">🍪</span>
                     <span class="instruction-label">NPC Cookies Earned:</span>
                 </div>
-                <div id="npcCookiesDisplay" style="font-size: 0.6em; line-height: 1.4; color: #fff;">
+                <div id="npcCookiesDisplay" class="ocs-fintech-3">
                     ${this.getNpcCookiesDisplayHTML()}
                 </div>
             </div>
             
-            <div class="button-container">
+            <div class="fintech-button-container">
                 <button class="game-button" id="closeInstructions">GOT IT!</button>
             </div>
         `;
@@ -2190,7 +1689,7 @@ class FinTech extends Game {
         hoverSound.volume = 0.2;
 
         // Add hover sound effects to instruction boxes and buttons
-        const elements = modal.querySelectorAll('.instruction-box, .game-button');
+        const elements = modal.querySelectorAll('.fintech-instruction-box, .game-button');
         elements.forEach(element => {
             element.addEventListener('mouseenter', () => {
                 hoverSound.currentTime = 0;
@@ -2202,12 +1701,12 @@ class FinTech extends Game {
     getNpcCookiesDisplayHTML() {
         const cookies = this.getAllNpcCookies();
         if (Object.keys(cookies).length === 0) {
-            return '<span style="color: #999;">No NPC cookies yet! Talk to NPCs to earn cookies.</span>';
+            return '<span class="ocs-fintech-2">No NPC cookies yet! Talk to NPCs to earn cookies.</span>';
         }
         
         return Object.entries(cookies).map(([npcId, reward]) => {
             const emoji = '✅'; // Consistent emoji since all cookies are now "completed"
-            return `<span style="color: #4CAF50;">${emoji} ${npcId.replace(/-/g, ' ')}: completed</span>`;
+            return `<span class="ocs-fintech-1">${emoji} ${npcId.replace(/-/g, ' ')}: completed</span>`;
         }).join('<br>');
     }
 
@@ -2215,50 +1714,17 @@ class FinTech extends Game {
         // Create progress bar container
         const progressContainer = document.createElement('div');
         progressContainer.id = 'game-progress-bar';
-        progressContainer.style.cssText = `
-            position: fixed;
-            top: 60px;
-            left: 0;
-            right: 0;
-            height: auto;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 9998;
-            border-bottom: 2px solid #333;
-            backdrop-filter: blur(5px);
-            padding: 8px 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        `;
+        progressContainer.classList.add('ocs-fintech-32');
 
         // Create progress emoji container
         const progressEmojis = document.createElement('div');
         progressEmojis.id = 'game-progress-emojis';
-        progressEmojis.style.cssText = `
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            padding: 0 10px;
-        `;
+        progressEmojis.classList.add('ocs-fintech-33');
 
         // Add progress text
         const progressText = document.createElement('div');
         progressText.id = 'game-progress-text';
-        progressText.style.cssText = `
-            position: fixed;
-            top: 95px;
-            left: 20px;
-            color: white;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-            z-index: 9999;
-            background: rgba(0,0,0,0.6);
-            padding: 5px 10px;
-            border-radius: 15px;
-            border: 1px solid #333;
-            backdrop-filter: blur(5px);
-        `;
+        progressText.classList.add('ocs-fintech-34');
 
         progressContainer.appendChild(progressEmojis);
         document.body.appendChild(progressContainer);
@@ -2268,52 +1734,6 @@ class FinTech extends Game {
         this.updateProgressBar();
 
         // Add CSS animations if not present
-        if (!document.getElementById('progress-bar-styles')) {
-            const style = document.createElement('style');
-            style.id = 'progress-bar-styles';
-            style.textContent = `
-                @keyframes controllerPulse {
-                    0% { transform: scale(1); }
-                    50% { transform: scale(1.1); }
-                    100% { transform: scale(1); }
-                }
-                
-                @keyframes controllerGlow {
-                    0% { 
-                        filter: drop-shadow(0 0 5px #4CAF50);
-                        text-shadow: 0 0 10px #4CAF50;
-                    }
-                    50% { 
-                        filter: drop-shadow(0 0 15px #4CAF50);
-                        text-shadow: 0 0 20px #4CAF50;
-                    }
-                    100% { 
-                        filter: drop-shadow(0 0 5px #4CAF50);
-                        text-shadow: 0 0 10px #4CAF50;
-                    }
-                }
-                
-                @keyframes controllerBounce {
-                    0% { transform: translateY(0); }
-                    50% { transform: translateY(-3px); }
-                    100% { transform: translateY(0); }
-                }
-                
-                .controller-completed {
-                    animation: controllerGlow 2s infinite;
-                }
-                
-                .controller-pending {
-                    opacity: 0.3;
-                    filter: grayscale(100%);
-                }
-                
-                .controller-new {
-                    animation: controllerPulse 0.5s ease-out, controllerBounce 1s ease-out 0.5s;
-                }
-            `;
-            document.head.appendChild(style);
-        }
     }
 
     updateProgressBar() {
@@ -2354,12 +1774,7 @@ class FinTech extends Game {
             const isCompleted = i < completedNpcs;
             const isNewlyCompleted = i < completedNpcs && i >= previousCompleted;
             
-            controllerEmoji.style.cssText = `
-                font-size: 24px;
-                transition: all 0.3s ease;
-                cursor: pointer;
-                user-select: none;
-            `;
+            controllerEmoji.classList.add('ocs-fintech-35');
             
             if (isCompleted) {
                 controllerEmoji.textContent = '🎮'; // Completed controller
@@ -2400,13 +1815,13 @@ class FinTech extends Game {
         // Special effect when completed
         if (completedNpcs === totalNpcs) {
             progressText.textContent = '🎉 ALL CONTROLLERS UNLOCKED! 🎉';
-            progressText.style.color = '#ffd700';
+            progressText.classList.add('ocs-fintech-39');
             
             // Add celebration effect to all controllers
             const controllers = progressEmojis.querySelectorAll('span');
             controllers.forEach((controller, index) => {
                 setTimeout(() => {
-                    controller.style.animation = 'controllerPulse 0.5s ease-out, controllerBounce 1s ease-out 0.5s';
+                    controller.style.animation = 'fintech-controllerPulse 0.5s ease-out, controllerBounce 1s ease-out 0.5s';
                 }, index * 100);
             });
             
@@ -2434,18 +1849,10 @@ class FinTech extends Game {
         
         for (let i = 0; i < particleCount; i++) {
             const particle = document.createElement('div');
-            particle.style.cssText = `
-                position: fixed;
-                left: ${x}px;
-                top: ${y}px;
-                width: 8px;
-                height: 8px;
-                background: ${colors[Math.floor(Math.random() * colors.length)]};
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 10001;
-                box-shadow: 0 0 10px currentColor;
-            `;
+            particle.classList.add('ocs-fintech-38');
+particle.style.setProperty('left', `${x}px`);
+particle.style.setProperty('top', `${y}px`);
+particle.style.setProperty('background', `${colors[Math.floor(Math.random() * colors.length)]}`);
             
             document.body.appendChild(particle);
             particles.push(particle);
@@ -2498,46 +1905,18 @@ class FinTech extends Game {
         // Create audio toggle button container
         const audioToggleContainer = document.createElement('div');
         audioToggleContainer.id = 'audio-toggle-container';
-        audioToggleContainer.style.cssText = `
-            position: fixed;
-            top: 120px;
-            left: 20px;
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        `;
+        audioToggleContainer.classList.add('ocs-fintech-28');
         
         // Create the toggle button
         const audioButton = document.createElement('button');
         audioButton.id = 'audio-toggle-button';
         audioButton.innerHTML = isAudioEnabled ? '🔊' : '🔇';
         audioButton.title = isAudioEnabled ? 'Click to mute audio' : 'Click to enable audio';
-        audioButton.style.cssText = `
-            background: #000;
-            border: 2px solid #fff;
-            color: #fff;
-            padding: 12px 15px;
-            cursor: pointer;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 18px;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-            animation: glowBorder 2s infinite alternate;
-        `;
+        audioButton.classList.add('ocs-fintech-29');
         
         // Add label
         const audioLabel = document.createElement('span');
-        audioLabel.style.cssText = `
-            color: #fff;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-            opacity: 0.8;
-        `;
+        audioLabel.classList.add('ocs-fintech-30');
         audioLabel.textContent = isAudioEnabled ? 'AUDIO ON' : 'AUDIO OFF';
         
         // Add click functionality
@@ -2568,14 +1947,12 @@ class FinTech extends Game {
         // Add hover effects
         audioButton.addEventListener('mouseenter', () => {
             audioButton.style.transform = 'scale(1.05)';
-            audioButton.style.borderColor = '#ffd700';
-            audioButton.style.boxShadow = '0 0 15px rgba(255, 215, 0, 0.5)';
+            audioButton.classList.add('ocs-fintech-43');
         });
         
         audioButton.addEventListener('mouseleave', () => {
             audioButton.style.transform = 'scale(1)';
-            audioButton.style.borderColor = '#fff';
-            audioButton.style.boxShadow = '0 0 10px rgba(255, 255, 255, 0.3)';
+            audioButton.classList.add('ocs-fintech-44');
         });
         
         // Assemble and add to page
@@ -2587,24 +1964,6 @@ class FinTech extends Game {
         window.gameAudioEnabled = isAudioEnabled;
         
         // Add CSS for animations if not present
-        if (!document.getElementById('audio-toggle-styles')) {
-            const style = document.createElement('style');
-            style.id = 'audio-toggle-styles';
-            style.textContent = `
-                @keyframes audioFeedback {
-                    0% { transform: scale(1) rotate(0deg); }
-                    25% { transform: scale(1.1) rotate(-5deg); }
-                    50% { transform: scale(1.2) rotate(5deg); }
-                    75% { transform: scale(1.1) rotate(-2deg); }
-                    100% { transform: scale(1) rotate(0deg); }
-                }
-                
-                .audio-feedback {
-                    animation: audioFeedback 0.5s ease-out;
-                }
-            `;
-            document.head.appendChild(style);
-        }
     }
     
     playConfirmationSound() {
@@ -2635,23 +1994,10 @@ class FinTech extends Game {
     showAudioToggleFeedback(isEnabled) {
         // Show visual feedback when audio is toggled
         const feedback = document.createElement('div');
-        feedback.style.cssText = `
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(0, 0, 0, 0.9);
-            color: ${isEnabled ? '#4CAF50' : '#f44336'};
-            padding: 20px 30px;
-            border: 2px solid ${isEnabled ? '#4CAF50' : '#f44336'};
-            border-radius: 8px;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 12px;
-            z-index: 10001;
-            pointer-events: none;
-            animation: audioFeedback 0.5s ease-out;
-            box-shadow: 0 0 20px rgba(${isEnabled ? '76, 175, 80' : '244, 67, 54'}, 0.5);
-        `;
+        feedback.classList.add('ocs-fintech-37');
+feedback.style.setProperty('color', `${isEnabled ? '#4CAF50' : '#f44336'}`);
+feedback.style.setProperty('border', `2px solid ${isEnabled ? '#4CAF50' : '#f44336'}`);
+feedback.style.setProperty('box-shadow', `0 0 20px rgba(${isEnabled ? '76, 175, 80' : '244, 67, 54'}, 0.5)`);
         feedback.textContent = isEnabled ? '🔊 AUDIO ENABLED' : '🔇 AUDIO DISABLED';
         
         document.body.appendChild(feedback);

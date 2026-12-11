@@ -14,7 +14,7 @@ const root = document.getElementById('education-home');
 
 /** The theme may wrap the page in padding; line the page up with the window's top-left corner so it runs edge to edge. */
 function align() {
-    root.style.marginTop = '0px';
+    root.classList.add('ocs-home-1');
     const top = root.getBoundingClientRect().top + window.scrollY;
     if (top > 0.5) root.style.marginTop = `${-Math.round(top)}px`;
     const left = root.getBoundingClientRect().left;

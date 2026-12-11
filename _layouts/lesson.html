@@ -4,8 +4,8 @@ layout: tailwindPost
 
 <link rel="stylesheet" href="{{ '/assets/css/layouts/lesson.css' | relative_url }}">
 
-<header style="text-align: center; margin-top: 2rem;">
-  <h1 style="font-size: 2rem; font-weight: bold; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+<header class="ocs-lesson-3">
+  <h1 class="ocs-lesson-2">
     {{ page.title }}
   </h1>
 </header>
@@ -46,12 +46,12 @@ document.getElementById('hackResponse').addEventListener('input', function() {
     buttons.forEach(btn => {
       btn.addEventListener('mouseover', function() {
         this.style.transform = 'translateY(-2px)';
-        this.style.boxShadow = '0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08)';
+        this.classList.add('ocs-lesson-4');
       });
       
       btn.addEventListener('mouseout', function() {
         this.style.transform = 'translateY(0)';
-        this.style.boxShadow = '0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08)';
+        this.classList.add('ocs-lesson-5');
       });
       
       btn.addEventListener('mousedown', function() {
@@ -105,7 +105,7 @@ function selectFeedback(type) {
   formContainer.innerHTML = `
     <iframe
       src="${formUrl}"
-      style="width: 100%; height: 600px; border: none; border-radius: 10px;"
+      class="ocs-lesson-1"
       allowfullscreen
     ></iframe>
   `;
@@ -128,12 +128,10 @@ async function submitFeedback() {
 
   if (selectedFeedback === 'up') {
     statusText.textContent = 'Thank you for your positive feedback! 🎉';
-    statusDiv.style.background = 'rgba(76, 175, 80, 0.15)';
-    statusDiv.style.borderLeftColor = '#4CAF50';
+    statusDiv.classList.add('ocs-lesson-6');
   } else {
     statusText.textContent = 'Thank you for helping us improve! 🚀';
-    statusDiv.style.background = 'rgba(255, 152, 0, 0.15)';
-    statusDiv.style.borderLeftColor = '#ff9800';
+    statusDiv.classList.add('ocs-lesson-7');
   }
 
   statusDiv.style.display = 'block';
@@ -298,7 +296,7 @@ function selectFeedback(type) {
   formContainer.innerHTML = `
     <iframe
       src="${formUrl}"
-      style="width: 100%; height: 600px; border: none; border-radius: 10px;"
+      class="ocs-lesson-1"
       allowfullscreen
     ></iframe>
   `;

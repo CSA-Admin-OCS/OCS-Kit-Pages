@@ -65,15 +65,9 @@ class GameLevelRedRidingHood4 {
 
         // Score display
         this.scoreDisplay = document.createElement('div');
-        this.scoreDisplay.style.position = 'absolute';
+        this.scoreDisplay.classList.add('ocs-level4-5');
         this.scoreDisplay.style.bottom = '20px';
         this.scoreDisplay.style.right = '20px';
-        this.scoreDisplay.style.background = 'rgba(0, 0, 0, 0.7)';
-        this.scoreDisplay.style.color = 'beige';
-        this.scoreDisplay.style.padding = '10px';
-        this.scoreDisplay.style.borderRadius = '5px';
-        this.scoreDisplay.style.fontSize = '36px';
-        this.scoreDisplay.style.fontWeight = 'bold';
         this.scoreDisplay.style.zIndex = '1000';
         this.scoreDisplay.textContent = 'Wolves Eliminated: 0';
         this.gameEnv.canvas.parentNode.appendChild(this.scoreDisplay);
@@ -81,16 +75,10 @@ class GameLevelRedRidingHood4 {
         // Secret level banner
         this.secretBanner = document.createElement('div');
         this.secretBanner.id = 'secret-level-banner';
-        this.secretBanner.style.position = 'absolute';
+        this.secretBanner.classList.add('ocs-level4-6');
         this.secretBanner.style.top = '100px';
         this.secretBanner.style.left = '50%';
         this.secretBanner.style.transform = 'translateX(-50%)';
-        this.secretBanner.style.background = 'rgba(0, 0, 0, 0.7)';
-        this.secretBanner.style.color = 'red';
-        this.secretBanner.style.padding = '10px 18px';
-        this.secretBanner.style.borderRadius = '6px';
-        this.secretBanner.style.fontSize = '32px';
-        this.secretBanner.style.fontWeight = 'bold';
         this.secretBanner.style.zIndex = '1000';
         this.secretBanner.textContent = 'SECRET LEVEL 4: WOLF SHOOTING MINIGAME PRESS Q TO SHOOT';
         document.body.appendChild(this.secretBanner);
@@ -102,15 +90,9 @@ class GameLevelRedRidingHood4 {
 
         // Timer display
         this.timerDisplay = document.createElement('div');
-        this.timerDisplay.style.position = 'absolute';
+        this.timerDisplay.classList.add('ocs-level4-5');
         this.timerDisplay.style.bottom = '20px';
         this.timerDisplay.style.left = '20px';
-        this.timerDisplay.style.background = 'rgba(0, 0, 0, 0.7)';
-        this.timerDisplay.style.color = 'beige';
-        this.timerDisplay.style.padding = '10px';
-        this.timerDisplay.style.borderRadius = '5px';
-        this.timerDisplay.style.fontSize = '36px';
-        this.timerDisplay.style.fontWeight = 'bold';
         this.timerDisplay.style.zIndex = '1000';
         this.timerDisplay.textContent = 'Time: 60';
         this.gameEnv.canvas.parentNode.appendChild(this.timerDisplay);
@@ -241,40 +223,21 @@ class GameLevelRedRidingHood4 {
 // loves and kisses
     showFirstMessage() {
         const message = document.createElement('div');
-        message.style.position = 'absolute';
+        message.classList.add('ocs-level2-7');
         message.style.top = '50%';
         message.style.left = '50%';
         message.style.transform = 'translate(-50%, -50%)';
-        message.style.background = 'linear-gradient(135deg, #2d0a0a, #6b1a1a)';
-        message.style.border = '4px solid #ff4444';
-        message.style.borderRadius = '20px';
-        message.style.padding = '40px 50px';
-        message.style.textAlign = 'center';
         message.style.zIndex = '99999';
-        message.style.boxShadow = '0 0 40px rgba(255,0,0,0.6), 0 0 80px rgba(255,0,0,0.3)';
         message.style.maxWidth = '600px';
         
         message.innerHTML = `
-            <div style="color: #ffcccc; font-size: 32px; font-weight: normal; font-family: 'Courier New', monospace; margin-bottom: 15px;">
+            <div class="ocs-level4-4">
                 WOLF EXTERMINATION COMPLETE
             </div>
-            <div style="color: #ffcccc; font-size: 24px; font-family: 'Courier New', monospace; line-height: 1.8; margin-bottom: 25px;">
+            <div class="ocs-level4-3">
                 YOU ELIMINATED ${this.score} WOLVES! CONGRATULATIONS
             </div>
-            <button id="firstContinueBtn" style="
-                background: #ff2222;
-                color: white;
-                border: none;
-                padding: 12px 30px;
-                font-size: 18px;
-                font-weight: 900;
-                font-family: 'Courier New', monospace;
-                border-radius: 10px;
-                cursor: pointer;
-                text-transform: uppercase;
-                letter-spacing: 2px;
-                box-shadow: 0 0 15px rgba(255,0,0,0.5);
-            ">Continue →</button>
+            <button id="firstContinueBtn" class="ocs-level2-1">Continue →</button>
         `;
         
         document.body.appendChild(message);
@@ -290,40 +253,21 @@ class GameLevelRedRidingHood4 {
 
     showSecondMessage() {
         const message = document.createElement('div');
-        message.style.position = 'absolute';
+        message.classList.add('ocs-level2-7');
         message.style.top = '50%';
         message.style.left = '50%';
         message.style.transform = 'translate(-50%, -50%)';
-        message.style.background = 'linear-gradient(135deg, #2d0a0a, #6b1a1a)';
-        message.style.border = '4px solid #ff4444';
-        message.style.borderRadius = '20px';
-        message.style.padding = '40px 50px';
-        message.style.textAlign = 'center';
         message.style.zIndex = '99999';
-        message.style.boxShadow = '0 0 40px rgba(255,0,0,0.6), 0 0 80px rgba(255,0,0,0.3)';
         message.style.maxWidth = '700px';
         
         message.innerHTML = `
-            <div style="color: #ffcccc; font-size: 28px; font-weight: normal; font-family: 'Courier New', monospace; margin-bottom: 15px;">
+            <div class="ocs-level4-2">
                 Now then,
             </div>
-            <div style="color: #ffcccc; font-size: 18px; font-family: 'Courier New', monospace; line-height: 1.8; margin-bottom: 25px;">
+            <div class="ocs-level4-1">
                 wow incredible, even after that first wolf encounter, you were still able to take down the rest of the raid! Now you'll really be able to enjoy those cookies!!! 
             </div>
-            <button id="secondContinueBtn" style="
-                background: #ff2222;
-                color: white;
-                border: none;
-                padding: 12px 30px;
-                font-size: 18px;
-                font-weight: 900;
-                font-family: 'Courier New', monospace;
-                border-radius: 10px;
-                cursor: pointer;
-                text-transform: uppercase;
-                letter-spacing: 2px;
-                box-shadow: 0 0 15px rgba(255,0,0,0.5);
-            ">End Game ✕</button>
+            <button id="secondContinueBtn" class="ocs-level2-1">End Game ✕</button>
         `;
         
         document.body.appendChild(message);

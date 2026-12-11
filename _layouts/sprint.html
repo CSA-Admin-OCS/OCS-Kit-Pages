@@ -8,8 +8,8 @@ layout: post
 {% assign posts = null | compact %}
 {% assign posts = posts | concat: site.posts | concat: site.pages %}
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/vendor/fontawesome.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/vendor/fonts.css' | relative_url }}">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="{{ '/assets/js/help-video.js' | relative_url }}"></script>
 
@@ -608,7 +608,7 @@ layout: post
       `;
     } else {
       certificateStatus.innerHTML = `
-        <p style="color: #666; text-align: center;">Complete all tasks to unlock certificates</p>
+        <p class="ocs-sprint-3">Complete all tasks to unlock certificates</p>
       `;
     }
   }
@@ -618,7 +618,7 @@ layout: post
     const sprintCard = document.querySelector(`.sprint-card[data-sprint="${sprintKey}"]`);
     
     if (!sprintCard) {
-      certificateStatus.innerHTML = '<p style="color: #666; text-align: center;">Sprint not found</p>';
+      certificateStatus.innerHTML = '<p class="ocs-sprint-3">Sprint not found</p>';
       return;
     }
     
@@ -650,7 +650,7 @@ layout: post
     } else {
       const progress = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
       certificateStatus.innerHTML = `
-        <p style="color: #666; text-align: center;">Complete all tasks to unlock certificate (${completedTasks}/${totalTasks} - ${progress}%)</p>
+        <p class="ocs-sprint-3">Complete all tasks to unlock certificate (${completedTasks}/${totalTasks} - ${progress}%)</p>
       `;
     }
   }
@@ -875,7 +875,7 @@ layout: post
     const availableCertificates = getAvailableCertificates(weekNumber);
 
     if (availableCertificates.length === 0) {
-      certificateList.innerHTML = '<p style="color: #666; text-align: center;">No certificates available yet</p>';
+      certificateList.innerHTML = '<p class="ocs-sprint-3">No certificates available yet</p>';
     } else {
       availableCertificates.forEach(profile => {
         const button = document.createElement('button');
@@ -1019,7 +1019,7 @@ layout: post
    */
   async function loadHelpContent(helpUrl) {
     const contentDiv = document.getElementById('help-content');
-    contentDiv.innerHTML = '<p style="text-align: center; color: #666;">Loading...</p>';
+    contentDiv.innerHTML = '<p class="ocs-sprint-2">Loading...</p>';
     
     try {
       const response = await fetch(helpUrl);
@@ -1037,7 +1037,7 @@ layout: post
       contentDiv.innerHTML = content ? content.innerHTML : doc.body.innerHTML;
     } catch (error) {
       console.error('Error loading help content:', error);
-      contentDiv.innerHTML = '<p style="color: #e53e3e;">Failed to load help content. Please try again later.</p>';
+      contentDiv.innerHTML = '<p class="ocs-sprint-1">Failed to load help content. Please try again later.</p>';
     }
   }
 
@@ -1181,8 +1181,7 @@ layout: post
         btn.style.minWidth = '44px';
         btn.style.minHeight = '44px';
         btn.style.display = 'flex';
-        btn.style.alignItems = 'center';
-        btn.style.justifyContent = 'center';
+        btn.classList.add('ocs-sprint-4');
       });
     }
 

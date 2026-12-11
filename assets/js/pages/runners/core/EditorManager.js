@@ -6,15 +6,9 @@ export class EditorManager {
     this.editor = null;
   }
 
-  applyScopedStyle(cssText) {
-    const style = document.createElement('style');
-    style.textContent = cssText;
-    document.head.appendChild(style);
-    return style;
-  }
-
+  // CodeMirror sizes its own wrapper; the page does not need a style rule for it.
   setCodeMirrorHeight(height = '300px') {
-    return this.applyScopedStyle(`#${this.containerId} .CodeMirror { height: ${height}; }`);
+    if (this.editor) this.editor.setSize(null, height);
   }
 
   initialize({
@@ -35,8 +29,8 @@ export class EditorManager {
       return null;
     }
 
-    this.setCodeMirrorHeight(editorHeight || '300px');
     this.editor = CodeMirror.fromTextArea(textarea, codeMirrorOptions);
+    this.setCodeMirrorHeight(editorHeight || '300px');
     this.editor.setValue(initialCode || fallbackCode || '');
 
     if (trackChanges && typeof this.onChange === 'function') {

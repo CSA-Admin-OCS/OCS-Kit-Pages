@@ -1,0 +1,40 @@
+// Sizes chosen by include arguments (container-panel.html, runners/game.html).
+// The includes print a class from this scale instead of an inline style, so a
+// value outside the scale falls back to the component default.
+// Class names: the value with "." -> "_" and "%" -> "pct", e.g. 1.5rem -> 1_5rem, 40% -> 40pct.
+
+.container-panel {
+  @each $gap in (0, 0.5, 1, 1.5, 2, 3) {
+    $name: if($gap == 0.5, "0_5", if($gap == 1.5, "1_5", $gap));
+    &.cp-gap-#{$name}rem { --cp-gap: #{$gap}rem; }
+  }
+  @each $side in (left, right) {
+    @for $fr from 1 through 6 {
+      &.cp-#{$side}-#{$fr}fr { --cp-#{$side}: #{$fr}fr; }
+    }
+    &.cp-#{$side}-auto { --cp-#{$side}: auto; }
+    @for $n from 10 through 90 {
+      @if $n % 5 == 0 {
+        &.cp-#{$side}-#{$n}pct { --cp-#{$side}: #{$n}#{"%"}; }
+      }
+    }
+  }
+}
+
+.game-runner-container {
+  @for $n from 10 through 100 {
+    @if $n % 5 == 0 { &.gr-width-#{$n}pct { --gr-panel-width: #{$n}#{"%"}; } }
+  }
+  @for $n from 10 through 100 {
+    &.gr-width-#{$n * 10}px { --gr-panel-width: #{$n * 10}px; }
+    &.gr-height-#{$n * 10}px { --gr-canvas-height: #{$n * 10}px; }
+    &.gr-editor-#{$n * 10}px { --gr-editor-height: #{$n * 10}px; }
+  }
+}
+
+// Fixed height of a UI runner's output (include argument output_height).
+.ui-output {
+  @for $n from 10 through 100 {
+    &.ui-h-#{$n * 10}px { height: #{$n * 10}px; min-height: #{$n * 10}px; max-height: #{$n * 10}px; }
+  }
+}

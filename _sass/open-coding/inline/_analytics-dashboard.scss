@@ -1,0 +1,14 @@
+// Moved from inline style attributes (_layouts/analytics-dashboard.html).
+body .ocs-analytics-dashboard-1 {
+  font-family: 'Source Code Pro', monospace;
+}
+body .ocs-analytics-dashboard-2 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: #2563eb;
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+  border-radius: 2px;
+}

@@ -1,0 +1,13 @@
+
+body .ocs-preferences-1 {
+  position: fixed;
+  border: 2px solid #22d3ee;
+  border-radius: 9999px;
+  background: rgba(34, 211, 238, 0.15);
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+}
+body .ocs-preferences-2 {
+  position: fixed;
+  pointer-events: none;
+}

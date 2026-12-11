@@ -1,0 +1,69 @@
+// Moved from inline style attributes (assets/js/GameEnginev1.1/builder/GameBuilder.md).
+body .ocs-gamebuilder-1 {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+body .ocs-gamebuilder-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: end;
+  margin-top: 8px;
+}
+body .ocs-gamebuilder-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: end;
+}
+body .ocs-gamebuilder-4 {
+  margin-top: 6px;
+}
+body .ocs-gamebuilder-5 {
+  margin-top: 4px;
+}
+body .ocs-gamebuilder-6 {
+  display: none;
+  font-size: 0.75em;
+  margin-top: 6px;
+}
+body .ocs-gamebuilder-7 {
+  margin-top: 6px;
+  font-size: 0.75em;
+}
+body .ocs-gamebuilder-8 {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+body .ocs-gamebuilder-9 {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+body .ocs-gamebuilder-10 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  align-items: end;
+  margin-top: 8px;
+}
+body .ocs-gamebuilder-11 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+body .ocs-gamebuilder-12 {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+body .ocs-gamebuilder-13 {
+  display: none;
+  font-size: 0.85em;
+  margin-top: 6px;
+}
+body .ocs-gamebuilder-14 {
+  position: relative;
+}

@@ -158,7 +158,7 @@ layout: opencs
             <span class="nav-text">Previous Lesson</span>
           </a>
           {% else %}
-          <div style="width: 200px;"></div>
+          <div class="ocs-cs-portfolio-lesson-2"></div>
           {% endif %}
 
           {% if currentLesson < totalSubmodules %}
@@ -176,7 +176,7 @@ layout: opencs
       </div>
 
       <!-- Completion notification toast -->
-      <div id="completion-toast" class="fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-32 transition-transform duration-300 z-50" style="display: none;">
+      <div id="completion-toast" class="fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-32 transition-transform duration-300 z-50 ocs-feedback-foundation-1">
         <span class="font-semibold">✓ Lesson {{ page.submodule }} completed!</span>
       </div>
     </div>
@@ -191,7 +191,7 @@ layout: opencs
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
 
-<button onclick="markLessonComplete()" id="lessonCompleteButton" style="position:fixed;bottom:80px;right:1rem;padding:10px 14px;background:#2563eb;color:#fff;border:none;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.2);cursor:pointer;z-index:60;">
+<button onclick="markLessonComplete()" id="lessonCompleteButton" class="ocs-cs-portfolio-lesson-1">
   Mark as done
 </button>
 

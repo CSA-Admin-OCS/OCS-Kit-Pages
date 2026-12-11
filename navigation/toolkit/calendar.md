@@ -4,9 +4,9 @@ permalink: /student/calendar
 layout: aesthetihawk
 active_tab: calendar
 ---
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.css">
+<link rel="stylesheet" href="{{ '/assets/css/vendor/fullcalendar.css' | relative_url }}">
 <!-- Tailwind CSS CDN -->
-<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/vendor/tailwind.css' | relative_url }}">
 <!-- FullCalendar Container -->
 <div id="calendar" class="box-border z-0"></div>
 <!-- Modal -->
@@ -17,7 +17,7 @@ active_tab: calendar
             <h2 id="eventTitle" class="text-white text-4xl font-bold mb-6"></h2>
             <label for="editDate" class="block mt-2 mb-1 text-lg font-semibold">Date:</label>
             <p id="editDateDisplay" contentEditable='false' class="w-full p-3 rounded-xl border border-gray-700 text-base bg-gray-800 text-white box-border mb-4"></p>
-            <input type="date" id="editDate" style="display: none;" class="w-full p-3 rounded-xl border border-gray-700 text-base bg-gray-800 text-white box-border mb-4">
+            <input type="date" id="editDate" class="w-full p-3 rounded-xl border border-gray-700 text-base bg-gray-800 text-white box-border mb-4 ocs-feedback-foundation-1">
             <label for="editTitle" class="block mt-2 mb-1 text-lg font-semibold">Title:</label>
             <p id="editTitle" contentEditable='false' class="w-full p-3 rounded-xl border border-gray-700 text-base bg-gray-800 text-white box-border mb-4"></p>
             <label for="editDescription" class="block mt-2 mb-1 text-lg font-semibold">Description:</label>

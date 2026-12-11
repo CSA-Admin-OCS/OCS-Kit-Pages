@@ -1,0 +1,169 @@
+// Moved from inline style attributes (assets/js/GameEnginev1.1/MarketSentimentModal.js).
+body .ocs-marketsentimentmodal-1 {
+  color: #6c757d;
+}
+body .ocs-marketsentimentmodal-2 {
+  color: #fff;
+  font-size: 0.9em;
+  word-break: break-word;
+}
+body .ocs-marketsentimentmodal-3 {
+  flex: 1;
+  margin-right: 10px;
+}
+body .ocs-marketsentimentmodal-4 {
+  max-height: 300px;
+  overflow-y: auto;
+}
+body .ocs-marketsentimentmodal-5 {
+  color: #6c757d;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding-bottom: 8px;
+}
+body .ocs-marketsentimentmodal-6 {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 2px solid #00F7B1;
+  border-radius: 0;
+  padding-bottom: 8px;
+}
+body .ocs-marketsentimentmodal-7 {
+  background: rgba(255, 73, 118, 0.1);
+  border: 1px solid #FF4976;
+  color: #FF4976;
+  border-radius: 8px;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+body .ocs-marketsentimentmodal-8 {
+  background: rgba(0, 247, 177, 0.1);
+  border: 1px solid #00F7B1;
+  color: #00F7B1;
+  border-radius: 8px;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+body .ocs-marketsentimentmodal-9 {
+  color: #FF4976;
+  margin-left: 8px;
+}
+body .ocs-marketsentimentmodal-10 {
+  color: #FF4976;
+  font-weight: bold;
+}
+body .ocs-marketsentimentmodal-11 {
+  color: #00F7B1;
+  font-weight: bold;
+}
+body .ocs-marketsentimentmodal-12 {
+  color: #00F7B1;
+  margin-right: 8px;
+}
+body .ocs-marketsentimentmodal-13 {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  background: #FF4976;
+  transition: width 0.3s ease;
+}
+body .ocs-marketsentimentmodal-14 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #00F7B1;
+  transition: width 0.3s ease;
+}
+body .ocs-marketsentimentmodal-15 {
+  position: relative;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+body .ocs-marketsentimentmodal-16 {
+  font-size: 0.9rem;
+}
+body .ocs-marketsentimentmodal-17 {
+  color: #fff;
+  font-size: 1.2rem;
+}
+body .ocs-marketsentimentmodal-18 {
+  background: rgba(20, 23, 31, 0.95);
+  border-radius: 10px;
+  padding: 20px;
+}
+body .ocs-marketsentimentmodal-19 {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid #4CAF50;
+  color: white;
+}
+body .ocs-marketsentimentmodal-20 {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid #4CAF50;
+}
+
+body .sentiment-pill {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8em;
+  &.is-bullish {
+    background: rgba(0, 247, 177, 0.1);
+    color: #00F7B1;
+    border: 1px solid #00F7B1;
+  }
+  &.is-bearish {
+    background: rgba(255, 73, 118, 0.1);
+    color: #FF4976;
+    border: 1px solid #FF4976;
+  }
+}
+
+body .ocs-marketsentimentmodal-21 {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.95);
+  padding: 20px;
+  border-radius: 10px;
+  color: white;
+  z-index: 1000;
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+body .ocs-marketsentimentmodal-22 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+body .ocs-marketsentimentmodal-23 {
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+}
+
+body .ocs-marketsentimentmodal-24 {
+  box-shadow: 0 4px 12px rgba(0,247,177,0.2);
+}
+body .ocs-marketsentimentmodal-25 {
+  box-shadow: none;
+}
+body .ocs-marketsentimentmodal-26 {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 12px;
+}

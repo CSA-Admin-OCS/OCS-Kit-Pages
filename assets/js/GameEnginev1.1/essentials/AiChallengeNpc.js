@@ -241,13 +241,8 @@ class AiChallengeNpc extends AiNpc {
     if (ui.responseArea) {
       ui.responseArea.style.display = 'block';
       ui.responseArea.style.maxHeight = '220px';
-      ui.responseArea.style.overflowY = 'auto';
-      ui.responseArea.style.whiteSpace = 'normal';
+      ui.responseArea.classList.add('ocs-aichallengenpc-1');
       ui.responseArea.style.display = 'flex';
-      ui.responseArea.style.flexDirection = 'column';
-      ui.responseArea.style.gap = '6px';
-      ui.responseArea.style.padding = '8px';
-      ui.responseArea.style.position = 'relative';
       AiChallengeNpc.ensureModeLabel(ui.container, 'Challenge Question');
       AiChallengeNpc.ensureJumpToLatestButton(ui.responseArea);
       AiChallengeNpc.renderChatHistory(ui.responseArea, data?.chatHistory || []);
@@ -661,9 +656,7 @@ class AiChallengeNpc extends AiNpc {
     bubble.className = role === 'user' ? 'ai-challenge-user-message' : 'ai-challenge-ai-message';
     bubble.textContent = message;
     bubble.style.maxWidth = '92%';
-    bubble.style.padding = '6px 8px';
-    bubble.style.borderRadius = '8px';
-    bubble.style.lineHeight = '1.35';
+    bubble.classList.add('ocs-aichallengenpc-2');
     bubble.style.alignSelf = role === 'user' ? 'flex-end' : 'flex-start';
     bubble.style.background = role === 'user' ? 'rgba(76, 139, 245, 0.18)' : 'rgba(255, 255, 255, 0.08)';
     bubble.style.border = role === 'user' ? '1px solid rgba(76, 139, 245, 0.45)' : '1px solid rgba(255, 255, 255, 0.18)';
@@ -697,17 +690,8 @@ class AiChallengeNpc extends AiNpc {
     jumpBtn.type = 'button';
     jumpBtn.className = 'ai-challenge-jump-latest';
     jumpBtn.textContent = 'Jump to latest';
-    jumpBtn.style.position = 'sticky';
+    jumpBtn.classList.add('ocs-aichallengenpc-3');
     jumpBtn.style.bottom = '0';
-    jumpBtn.style.alignSelf = 'center';
-    jumpBtn.style.margin = '4px auto 0';
-    jumpBtn.style.padding = '5px 10px';
-    jumpBtn.style.borderRadius = '999px';
-    jumpBtn.style.border = '1px solid rgba(255, 255, 255, 0.22)';
-    jumpBtn.style.background = 'rgba(12, 16, 24, 0.88)';
-    jumpBtn.style.color = '#f7f7f7';
-    jumpBtn.style.fontSize = '12px';
-    jumpBtn.style.cursor = 'pointer';
     jumpBtn.style.zIndex = '2';
     jumpBtn.style.display = 'none';
 
@@ -731,15 +715,7 @@ class AiChallengeNpc extends AiNpc {
     if (!label) {
       label = document.createElement('div');
       label.className = 'ai-challenge-mode-label';
-      label.style.margin = '0 0 6px 0';
-      label.style.padding = '4px 8px';
-      label.style.borderRadius = '999px';
-      label.style.border = '1px solid rgba(255, 255, 255, 0.18)';
-      label.style.background = 'rgba(12, 16, 24, 0.72)';
-      label.style.color = '#f7f7f7';
-      label.style.fontSize = '12px';
-      label.style.fontWeight = '600';
-      label.style.letterSpacing = '0.02em';
+      label.classList.add('ocs-aichallengenpc-4');
       label.style.width = 'fit-content';
       label.style.maxWidth = '100%';
 

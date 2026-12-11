@@ -70,10 +70,10 @@ class Market {
     updateStatus() {
       if (this.crashed) {
         this.statusElement.textContent = '💥 Market Crashed';
-        this.statusElement.style.backgroundColor = '#F44336';
+        this.statusElement.classList.add('ocs-market-1');
       } else {
         this.statusElement.textContent = '📈 Market Stable';
-        this.statusElement.style.backgroundColor = '#4CAF50';
+        this.statusElement.classList.add('ocs-market-2');
       }
     }
   

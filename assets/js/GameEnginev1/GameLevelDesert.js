@@ -461,29 +461,17 @@ class GameLevelDesert {
                   // Create the buttons container
                   const buttonContainer = document.createElement('div');
                   buttonContainer.style.display = 'flex';
-                  buttonContainer.style.justifyContent = 'space-between';
-                  buttonContainer.style.marginTop = '10px';
+                  buttonContainer.classList.add('ocs-dialoguesystem-3');
                   
                   // Create the Yes button
                   const yesButton = document.createElement('button');
                   yesButton.textContent = "Stocks";
-                  yesButton.style.padding = '8px 15px';
-                  yesButton.style.background = '#4a86e8';
-                  yesButton.style.color = 'white';
-                  yesButton.style.border = 'none';
-                  yesButton.style.borderRadius = '5px';
-                  yesButton.style.cursor = 'pointer';
-                  yesButton.style.marginRight = '10px';
+                  yesButton.classList.add('ocs-gameleveldesert-1');
                   
                   // Create the No button
                   const noButton = document.createElement('button');
                   noButton.textContent = "Not now";
-                  noButton.style.padding = '8px 15px';
-                  noButton.style.background = '#666';
-                  noButton.style.color = 'white';
-                  noButton.style.border = 'none';
-                  noButton.style.borderRadius = '5px';
-                  noButton.style.cursor = 'pointer';
+                  noButton.classList.add('ocs-gameleveldesert-2');
                   
                   // Add button functionality
                   yesButton.onclick = () => {
@@ -577,29 +565,17 @@ class GameLevelDesert {
                 // Create the buttons container
                 const buttonContainer = document.createElement('div');
                 buttonContainer.style.display = 'flex';
-                buttonContainer.style.justifyContent = 'space-between';
-                buttonContainer.style.marginTop = '10px';
+                buttonContainer.classList.add('ocs-dialoguesystem-3');
                 
                 // Create the Yes button
                 const yesButton = document.createElement('button');
                 yesButton.textContent = "GAMBA !";
-                yesButton.style.padding = '8px 15px';
-                yesButton.style.background = '#4a86e8';
-                yesButton.style.color = 'white';
-                yesButton.style.border = 'none';
-                yesButton.style.borderRadius = '5px';
-                yesButton.style.cursor = 'pointer';
-                yesButton.style.marginRight = '10px';
+                yesButton.classList.add('ocs-gameleveldesert-1');
                 
                 // Create the No button
                 const noButton = document.createElement('button');
                 noButton.textContent = "Not today";
-                noButton.style.padding = '8px 15px';
-                noButton.style.background = '#666';
-                noButton.style.color = 'white';
-                noButton.style.border = 'none';
-                noButton.style.borderRadius = '5px';
-                noButton.style.cursor = 'pointer';
+                noButton.classList.add('ocs-gameleveldesert-2');
                 
                 // Add button functionality
                 yesButton.onclick = () => {
@@ -756,8 +732,7 @@ class GameLevelDesert {
               fadeOverlay.appendChild(loadingText);
           
               const loadingBar = document.createElement('div');
-              loadingBar.style.marginTop = '10px';
-              loadingBar.style.fontFamily = 'monospace';
+              loadingBar.classList.add('ocs-gameleveldesert-3');
               loadingBar.textContent = '';
               fadeOverlay.appendChild(loadingBar);
           

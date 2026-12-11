@@ -5,8 +5,8 @@ active_tab: analytics
 ---
 
 <!-- Fonts loaded globally via head-custom.html -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/apexcharts/dist/apexcharts.css" />
-<link rel="stylesheet" href="https://preline.co/assets/css/main.min.css" />
+<link rel="stylesheet" href="{{ '/assets/css/vendor/apexcharts.css' | relative_url }}">
+
 <div class="w-full">
     <div class="space-y-4 sm:space-y-6">
         <div class="text-sm font-medium text-center border-b text-neutral-400 border-neutral-700 relative">
@@ -38,7 +38,7 @@ active_tab: analytics
             </ul>
             <!-- sliding underline indicator -->
             <div id="tab-underline"
-                style="position:absolute;bottom:0;left:0;height:2px;width:0;background:#2563eb;transition:all 0.3s cubic-bezier(.4,0,.2,1);border-radius:2px;">
+                class="ocs-analytics-dashboard-2">
             </div>
         </div>
 
@@ -137,7 +137,7 @@ active_tab: analytics
                                 <strong>How is this grade calculated?</strong><br>
                                 The technical grade uses a weighted formula based on your GitHub stats:
                             </p>
-                            <pre class="bg-neutral-900 text-neutral-200 p-3 rounded text-xs overflow-x-auto mb-2" style="font-family: 'Source Code Pro', monospace;">
+                            <pre class="bg-neutral-900 text-neutral-200 p-3 rounded text-xs overflow-x-auto mb-2 ocs-analytics-dashboard-1">
 score += commits * 2
 score += additions * 0.15
 score += deletions * 0.1
@@ -344,14 +344,14 @@ score += gists * 0.5
         <div class="flex-1 overflow-y-auto mb-4">
             <pre id="modalData" class="text-neutral-200 text-sm whitespace-pre-wrap break-words"></pre>
         </div>
-        <button id="modal-load-more" class="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold self-start" style="display:none;">
+        <button id="modal-load-more" class="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold self-start ocs-feedback-foundation-1">
             Load More
         </button>
     </div>
 </div>
 
 <!-- FontAwesome for icons -->
-<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="{{ '/assets/css/vendor/fontawesome.css' | relative_url }}">
 
 <!-- Required plugins -->
 <script src="https://cdn.jsdelivr.net/npm/preline/dist/index.js"></script>
@@ -662,7 +662,7 @@ score += gists * 0.5
                     <span class="text-sm text-neutral-300">${skillLabels[i]}</span>
                     <div class="flex items-center gap-2">
                         <div class="w-32 h-2 bg-neutral-700 rounded-full overflow-hidden">
-                            <div class="h-2 bg-indigo-500 rounded-full" style="width: ${(latest[s] / 6) * 100}%"></div>
+                            <div class="h-2 bg-indigo-500 rounded-full ocs-pct-${Math.max(0, Math.min(100, Math.round((latest[s] / 6) * 100)))}"></div>
                         </div>
                         <span class="text-sm font-semibold text-indigo-400">${latest[s]}/6</span>
                     </div>

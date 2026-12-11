@@ -10,7 +10,7 @@
   </div>
 
   <!-- Guest Signup Form (initially hidden) -->
-  <div id="guest-signup-form" class="guest-signup-container" style="display: none;">
+  <div id="guest-signup-form" class="guest-signup-container ocs-feedback-foundation-1">
     <h3 class="guest-signup-title">Quick Guest Signup</h3>
     <form id="guest-form" onsubmit="handleGuestSignup(event);">
       <div class="guest-form-group">
@@ -79,7 +79,7 @@ window.handleGuestSignup = async function(event) {
   submitButton.disabled = true;
   submitButton.textContent = 'Creating Account...';
   statusMessage.textContent = '';
-  statusMessage.style.color = '#666';
+  statusMessage.classList.add('ocs-microblog-foundation-4');
 
   const signupData = {
     uid: username,
@@ -125,7 +125,7 @@ window.handleGuestSignup = async function(event) {
 
     // Success - stay on current page
     statusMessage.textContent = 'Success! You are now logged in.';
-    statusMessage.style.color = 'green';
+    statusMessage.classList.add('ocs-microblog-foundation-5');
 
     // Tell the posts list (a separate script below) that someone is signed in now
     window.dispatchEvent(new CustomEvent('microblog:signed-in'));
@@ -143,7 +143,7 @@ window.handleGuestSignup = async function(event) {
   } catch (error) {
     console.error('Guest signup error:', error);
     statusMessage.textContent = `Error: ${error.message}`;
-    statusMessage.style.color = 'red';
+    statusMessage.classList.add('ocs-microblog-foundation-6');
     submitButton.disabled = false;
     submitButton.textContent = 'Sign Up & Login';
   }
@@ -397,7 +397,7 @@ async function renderMicroblogTable() {
         let head = `
             <thead>
                 <tr>
-                    <th style="width:30%">Analytics</th>
+                    <th class="ocs-microblog-foundation-3">Analytics</th>
                     <th>Message</th>
                 </tr>
             </thead>
@@ -438,8 +438,8 @@ async function renderMicroblogTable() {
 
         // Table: set container with scrollable wrapper
         container.innerHTML = `
-        <div class="max-h-[45vh] sm:max-h-[60vh] lg:max-h-[70vh] overflow-y-auto" style="max-height:70vh;">
-          <table id="microblog-table" border="1" style="border-collapse:collapse; margin-top:1em; width:100%;">
+        <div class="max-h-[45vh] sm:max-h-[60vh] lg:max-h-[70vh] overflow-y-auto ocs-microblog-foundation-2">
+          <table id="microblog-table" border="1" class="ocs-microblog-foundation-1">
               ${head}
               ${body}
           </table>
@@ -456,11 +456,10 @@ async function renderMicroblogTable() {
                     const lengthDiv = document.querySelector('.dataTables_length');
                     if (lengthDiv) {
                       lengthDiv.style.display = 'flex';
-                      lengthDiv.style.alignItems = 'center';
+                      lengthDiv.classList.add('ocs-microblog-foundation-7');
                       lengthDiv.insertAdjacentHTML('afterbegin', controlsInfo);
                       lengthDiv.querySelectorAll('*').forEach(el => {
-                        el.style.marginTop = '0';
-                        el.style.marginBottom = '0';
+                        el.classList.add('ocs-microblog-foundation-8');
                       });
                       const createBtn = document.getElementById('create-btn');
                       if (createBtn) createBtn.onclick = () => openModal({ mode: 'create' });
@@ -469,7 +468,7 @@ async function renderMicroblogTable() {
                     const infoDiv = document.querySelector('.dataTables_info');
                     if (infoDiv) {
                       infoDiv.style.display = 'flex';
-                      infoDiv.style.alignItems = 'center';
+                      infoDiv.classList.add('ocs-microblog-foundation-7');
                       infoDiv.innerHTML = controlsInfo + infoDiv.innerHTML;
                       // Only bind if not already bound (avoid duplicate IDs)
                       const btns = infoDiv.querySelectorAll('#create-btn');
@@ -484,13 +483,13 @@ async function renderMicroblogTable() {
                       const manyPagesIconEl = document.getElementById('many-pages-icon');
                       if (pageIconEl && manyPagesIconEl) {
                         if (mode === 'page') {
-                          pageIconEl.style.background = '#9333ea'; // purple
-                          manyPagesIconEl.style.background = '#2563eb'; // blue
+                          pageIconEl.classList.add('ocs-microblog-foundation-9');
+                          manyPagesIconEl.classList.add('ocs-microblog-foundation-10');
                           pageIconEl.style.opacity = '1';
                           manyPagesIconEl.style.opacity = '0.5';
                         } else {
-                          manyPagesIconEl.style.background = '#2563eb';
-                          pageIconEl.style.background = '#9333ea';
+                          manyPagesIconEl.classList.add('ocs-microblog-foundation-10');
+                          pageIconEl.classList.add('ocs-microblog-foundation-9');
                           manyPagesIconEl.style.opacity = '1';
                           pageIconEl.style.opacity = '0.5';
                         }
@@ -535,7 +534,7 @@ async function renderMicroblogTable() {
     } catch (error) {
         container.innerHTML = error.status === 401
             ? '<em>Sign in to read and write posts. No account yet? Use Guest Signup above.</em>'
-            : `<div style="color:red;">Failed to load microblog posts: ${escapeHtml(error.message)}</div>`;
+            : `<div class="ocs-admin-foundation-4">Failed to load microblog posts: ${escapeHtml(error.message)}</div>`;
     }
 }
 renderMicroblogTable();

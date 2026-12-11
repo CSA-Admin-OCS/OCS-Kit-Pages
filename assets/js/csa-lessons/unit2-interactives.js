@@ -988,7 +988,7 @@
         '<div class="score-label">Score</div>' +
         '<div class="score-value">' + correct + ' / ' + questions.length + '</div>' +
         '<div class="score-sub">' + firstTry + ' correct on the first try</div>' +
-        '<div class="score-bar"><div class="score-fill" style="width:' + pct + '%"></div></div>';
+        '<div class="score-bar"><div class="score-fill ocs-pct-' + Math.max(0, Math.min(100, Math.round(pct))) + '"></div></div>';
     }
 
     card.addEventListener('u2:answered', function (event) {

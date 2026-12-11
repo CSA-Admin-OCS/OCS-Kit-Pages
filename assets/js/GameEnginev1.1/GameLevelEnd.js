@@ -197,10 +197,9 @@ class GameLevelEnd {
                     // Create explosion effect
                     for (let i = 0; i < 20; i++) {
                         const particle = document.createElement('div');
-                        particle.style.position = 'absolute';
+                        particle.classList.add('ocs-deathscreen-4');
                         particle.style.width = '5px';
                         particle.style.height = '5px';
-                        particle.style.backgroundColor = 'red';
                         particle.style.left = `${playerX + player.width/2}px`;
                         particle.style.top = `${playerY + player.height/2}px`;
                         particle.style.zIndex = '9999';
@@ -236,25 +235,16 @@ class GameLevelEnd {
                     
                     // 2. Show death message dialog
                     const deathMessage = document.createElement('div');
-                    deathMessage.style.position = 'fixed';
+                    deathMessage.classList.add('ocs-gamelevelend-3');
                     deathMessage.style.top = '50%';
                     deathMessage.style.left = '50%';
                     deathMessage.style.transform = 'translate(-50%, -50%)';
-                    deathMessage.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
-                    deathMessage.style.color = '#FF0000';
-                    deathMessage.style.padding = '30px';
-                    deathMessage.style.borderRadius = '10px';
-                    deathMessage.style.fontFamily = "'Press Start 2P', sans-serif";
-                    deathMessage.style.fontSize = '24px';
-                    deathMessage.style.textAlign = 'center';
                     deathMessage.style.zIndex = '10000';
-                    deathMessage.style.border = '3px solid #FF0000';
-                    deathMessage.style.boxShadow = '0 0 20px rgba(255, 0, 0, 0.5)';
                     deathMessage.style.width = '400px';
                     deathMessage.innerHTML = `
-                        <div style="margin-bottom: 20px;">☠️ YOU DIED ☠️</div>
-                        <div style="font-size: 16px; margin-bottom: 20px;">The Enderman got you!</div>
-                        <div style="font-size: 14px;">Respawning in 2 seconds...</div>
+                        <div class="ocs-deathscreen-3">☠️ YOU DIED ☠️</div>
+                        <div class="ocs-deathscreen-2">The Enderman got you!</div>
+                        <div class="ocs-deathscreen-1">Respawning in 2 seconds...</div>
                     `;
                     
                     document.body.appendChild(deathMessage);
@@ -448,7 +438,7 @@ class GameLevelEnd {
                     // Update timer display
                     const timerDisplay = document.getElementById('game-timer');
                     if (timerDisplay) {
-                        timerDisplay.innerHTML = `<span style="color: #00FFFF">COMPLETED: ${formattedTime}</span>`;
+                        timerDisplay.innerHTML = `<span class="ocs-gamelevelend-1">COMPLETED: ${formattedTime}</span>`;
                     }
                     
                     // Check for new record
@@ -461,9 +451,9 @@ class GameLevelEnd {
                         
                         // Show new record animation
                         if (timerDisplay) {
-                            timerDisplay.innerHTML = `<span style="color: gold">NEW RECORD! ${formattedTime}</span>`;
+                            timerDisplay.innerHTML = `<span class="ocs-gamelevelend-2">NEW RECORD! ${formattedTime}</span>`;
                             setTimeout(() => {
-                                timerDisplay.innerHTML = `<span style="color: #00FFFF">COMPLETED: ${formattedTime}</span>`;
+                                timerDisplay.innerHTML = `<span class="ocs-gamelevelend-1">COMPLETED: ${formattedTime}</span>`;
                             }, 3000);
                         }
                     }
@@ -531,7 +521,7 @@ class GameLevelEnd {
         };
         
         // Position the portal at custom coordinates
-        portal.style.position = 'fixed';
+        portal.classList.add('ocs-gamelevelend-4');
         portal.style.top = `${portalY}px`;
         portal.style.left = `${portalX}px`;
         portal.style.transform = 'translate(-50%, -50%)';
@@ -544,28 +534,20 @@ class GameLevelEnd {
             portal.style.backgroundImage = `url('${this.gameEnv.path}/images/gamify/exitportalfull.png')`;
         } else {
             // Fallback to a relative path if gameEnv.path is not available
-            portal.style.backgroundImage = "url('./images/gamify/exitportalfull.png')";
+            portal.classList.add('ocs-gamelevelend-20');
             console.warn("Warning: gameEnv.path is not available, using relative path");
         }
         
-        portal.style.backgroundSize = 'contain';
-        portal.style.backgroundRepeat = 'no-repeat';
+        portal.classList.add('ocs-gamelevelend-6');
         portal.style.backgroundPosition = 'center';
         portal.style.zIndex = '999';
-        portal.style.cursor = 'pointer';
         
         // Add an instruction overlay
         const instructions = document.createElement('div');
-        instructions.style.position = 'absolute';
+        instructions.classList.add('ocs-gamelevelend-7');
         instructions.style.bottom = '-40px';
         instructions.style.left = '0';
         instructions.style.width = '100%';
-        instructions.style.textAlign = 'center';
-        instructions.style.color = 'white';
-        instructions.style.fontSize = '14px';
-        instructions.style.padding = '5px';
-        instructions.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
-        instructions.style.borderRadius = '5px';
         instructions.textContent = 'Return to Desert';
         
         portal.appendChild(instructions);
@@ -608,17 +590,8 @@ class GameLevelEnd {
             portal.style.transform = 'translate(-50%, -50%) scale(1)';
             
             // Add pulsating glow effect
-            const glowAnimation = document.createElement('style');
-            glowAnimation.innerHTML = `
-                @keyframes portalPulse {
-                    0% { box-shadow: 0 0 20px rgba(138, 43, 226, 0.7); }
-                    50% { box-shadow: 0 0 50px rgba(138, 43, 226, 0.9); }
-                    100% { box-shadow: 0 0 20px rgba(138, 43, 226, 0.7); }
-                }
-            `;
-            document.head.appendChild(glowAnimation);
             
-            portal.style.animation = 'portalPulse 2s infinite';
+            portal.style.animation = 'gamelevelend-portalPulse 2s infinite';
         }, 100);
     }
   
@@ -630,42 +603,23 @@ class GameLevelEnd {
     if (counterContainer && counterText) {
       // Update counter text
       counterText.textContent = `12/12 - ALL COLLECTED!`;
-      counterText.style.color = '#00FFFF';
+      counterText.classList.add('ocs-gamelevelend-8');
       
       // Add new record message if applicable
       if (isNewRecord) {
         const recordMsg = document.createElement('div');
         recordMsg.textContent = "NEW RECORD!";
-        recordMsg.style.color = 'gold';
-        recordMsg.style.fontWeight = 'bold';
-        recordMsg.style.fontSize = '14px';
-        recordMsg.style.marginTop = '5px';
-        recordMsg.style.textAlign = 'center';
+        recordMsg.classList.add('ocs-gamelevelend-9');
         counterContainer.appendChild(recordMsg);
         
         // Animate the message
-        recordMsg.style.animation = 'blink 1s infinite';
-        const style = document.createElement('style');
-        if (!document.getElementById('blink-animation')) {
-          style.id = 'blink-animation';
-          style.innerHTML = `
-            @keyframes blink {
-              0% { opacity: 1; }
-              50% { opacity: 0.5; }
-              100% { opacity: 1; }
-            }
-          `;
-          document.head.appendChild(style);
-        }
+        recordMsg.style.animation = 'gamelevelend-blink 1s infinite';
       }
       
       // Add instruction for portal
       const portalMsg = document.createElement('div');
       portalMsg.textContent = "Click portal to return";
-      portalMsg.style.color = 'white';
-      portalMsg.style.fontSize = '12px';
-      portalMsg.style.marginTop = '5px';
-      portalMsg.style.textAlign = 'center';
+      portalMsg.classList.add('ocs-gamelevelend-10');
       counterContainer.appendChild(portalMsg);
     }
   }
@@ -688,32 +642,20 @@ class GameLevelEnd {
     // Create container
     const timer = document.createElement('div');
     timer.id = 'game-timer';
-    timer.style.position = 'fixed';
+    timer.classList.add('ocs-gamelevelend-4');
     timer.style.top = `${statsRect.top}px`;  // Same top position as stats container
     timer.style.right = `${window.innerWidth - statsRect.left + 10}px`;  // 10px to the left of stats container
-    timer.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
-    timer.style.color = 'white';
-    timer.style.padding = '10px 20px';
-    timer.style.borderRadius = '10px';
+    timer.classList.add('ocs-gamelevelend-11');
     timer.style.zIndex = '1000';
-    timer.style.fontSize = '20px';
-    timer.style.fontWeight = 'bold';
-    timer.style.border = '2px solid #4a86e8';
-    timer.style.boxShadow = '0 0 10px rgba(74, 134, 232, 0.7)';
     
     // Add label and time
     const timerLabel = document.createElement('div');
     timerLabel.textContent = 'TIME';
-    timerLabel.style.fontSize = '12px';
-    timerLabel.style.fontWeight = 'bold';
-    timerLabel.style.color = 'white';
-    timerLabel.style.marginBottom = '5px';
-    timerLabel.style.textAlign = 'center';
+    timerLabel.classList.add('ocs-gamelevelend-12');
     
     const timerDisplay = document.createElement('div');
     timerDisplay.textContent = '00:00.0';
-    timerDisplay.style.color = '#4a86e8';
-    timerDisplay.style.textAlign = 'center';
+    timerDisplay.classList.add('ocs-gamelevelend-13');
     
     timer.appendChild(timerLabel);
     timer.appendChild(timerDisplay);
@@ -741,20 +683,11 @@ class GameLevelEnd {
   createEyeCounter() {
     const counterContainer = document.createElement('div');
     counterContainer.id = 'eye-counter-container';
-    counterContainer.style.position = 'fixed';
+    counterContainer.classList.add('ocs-gamelevelend-14');
     counterContainer.style.top = '180px'; // Position it below the stats
     counterContainer.style.right = '10px';
-    counterContainer.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
-    counterContainer.style.color = 'white';
-    counterContainer.style.padding = '10px';
-    counterContainer.style.borderRadius = '10px';
     counterContainer.style.display = 'flex';
-    counterContainer.style.flexDirection = 'column'; // Changed to column for adding messages
-    counterContainer.style.alignItems = 'center';
-    counterContainer.style.fontFamily = "'Minecraft', sans-serif";
     counterContainer.style.zIndex = '1000';
-    counterContainer.style.border = '2px solid #4a86e8';
-    counterContainer.style.boxShadow = '0 0 10px rgba(74, 134, 232, 0.7)';
     counterContainer.style.minWidth = '150px'; // Ensure room for completion message
     
     // Load Minecraft-style font
@@ -766,7 +699,7 @@ class GameLevelEnd {
     // Create eye counter row with icon and counter
     const counterRow = document.createElement('div');
     counterRow.style.display = 'flex';
-    counterRow.style.alignItems = 'center';
+    counterRow.classList.add('ocs-microblog-foundation-7');
     counterRow.style.width = '100%';
     
     // Create eye icon - FIX: use this.gameEnv.path instead of path
@@ -779,21 +712,17 @@ class GameLevelEnd {
         eyeIcon.style.backgroundImage = `url('${this.gameEnv.path}/images/gamify/eyeOfEnder.png')`;
     } else {
         // Fallback to a relative path if gameEnv.path is not available
-        eyeIcon.style.backgroundImage = "url('./images/gamify/eyeOfEnder.png')";
+        eyeIcon.classList.add('ocs-gamelevelend-21');
         console.warn("Warning: gameEnv.path is not available, using relative path");
     }
     
-    eyeIcon.style.backgroundSize = 'contain';
-    eyeIcon.style.backgroundRepeat = 'no-repeat';
-    eyeIcon.style.marginRight = '10px';
+    eyeIcon.classList.add('ocs-gamelevelend-16');
     
     // Create counter text
     const counterText = document.createElement('div');
     counterText.id = 'eye-counter';
     counterText.textContent = `0/12`;
-    counterText.style.fontSize = '18px';
-    counterText.style.color = '#4a86e8';
-    counterText.style.textShadow = '0 0 5px rgba(74, 134, 232, 0.7)';
+    counterText.classList.add('ocs-gamelevelend-17');
     
     // Assemble counter
     counterRow.appendChild(eyeIcon);
@@ -810,12 +739,12 @@ class GameLevelEnd {
       
       // Add visual feedback when collecting an eye
       counterText.style.transform = 'scale(1.5)';
-      counterText.style.color = '#00FFFF';
+      counterText.classList.add('ocs-gamelevelend-8');
       
       // Reset after animation
       setTimeout(() => {
         counterText.style.transform = 'scale(1)';
-        counterText.style.color = '#4a86e8';
+        counterText.classList.add('ocs-gamelevelend-18');
       }, 300);
     }
   }
@@ -843,10 +772,10 @@ class GameLevelEnd {
     
     // Visual feedback for balance change
     balanceElement.style.transform = 'scale(1.5)';
-    balanceElement.style.color = '#00FFFF';
+    balanceElement.classList.add('ocs-gamelevelend-8');
     setTimeout(() => {
       balanceElement.style.transform = 'scale(1)';
-      balanceElement.style.color = '#4a86e8';
+      balanceElement.classList.add('ocs-gamelevelend-18');
     }, 300);
     
     // If we have access to the Java API endpoint, update server-side balance
@@ -890,11 +819,7 @@ class GameLevelEnd {
     // Create floating text element
     const floatingPoints = document.createElement('div');
     floatingPoints.textContent = `+${amount}`;
-    floatingPoints.style.position = 'fixed';
-    floatingPoints.style.color = '#4a86e8';
-    floatingPoints.style.fontSize = '24px';
-    floatingPoints.style.fontWeight = 'bold';
-    floatingPoints.style.textShadow = '0 0 10px rgba(74, 134, 232, 0.7)';
+    floatingPoints.classList.add('ocs-gamelevelend-19');
     floatingPoints.style.zIndex = '9999';
     
     // Get position of eye counter for reference
@@ -910,18 +835,7 @@ class GameLevelEnd {
     }
     
     // Create animation
-    floatingPoints.style.animation = 'float-up 1.5s ease-out forwards';
-    const style = document.createElement('style');
-    if (!document.getElementById('float-animation')) {
-      style.id = 'float-animation';
-      style.innerHTML = `
-        @keyframes float-up {
-          0% { transform: translateY(0); opacity: 1; }
-          100% { transform: translateY(-50px); opacity: 0; }
-        }
-      `;
-      document.head.appendChild(style);
-    }
+    floatingPoints.style.animation = 'gamelevelend-float-up 1.5s ease-out forwards';
     
     // Add to document and remove after animation
     document.body.appendChild(floatingPoints);

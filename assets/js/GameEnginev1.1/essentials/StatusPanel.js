@@ -166,7 +166,7 @@ class StatusPanel {
 
         btn.addEventListener('mouseenter', () => {
           if (action.danger) {
-            btn.style.background = '#b71c1c';
+            btn.classList.add('ocs-statuspanel-1');
           } else {
             btn.style.opacity = '0.8';
           }

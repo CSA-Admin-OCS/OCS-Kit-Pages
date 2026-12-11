@@ -1,0 +1,9 @@
+---
+---
+@import "open-coding/look/kit-gate";
+
+// Links and sections of a feature that is switched off. kit-features.js lists the off ids in data-kit-off-features on <html>;
+// the ids are the features of this build (scripts/apply_kit.py writes them to _data/kit.json).
+{% for feature in site.data.kit.features %}
+html[data-kit-off-features~="{{ feature[0] }}"] [data-feature="{{ feature[0] }}"] { display: none !important; }
+{% endfor %}

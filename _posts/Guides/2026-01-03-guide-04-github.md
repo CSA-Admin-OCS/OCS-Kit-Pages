@@ -114,7 +114,7 @@ Now let's practice the fork and branch workflow with an interactive GitHub simul
                     ✓ main
                 </div>
             </div>
-            <div id="create-branch-option" style="display:none;">
+            <div id="create-branch-option" class="ocs-feedback-foundation-1">
                 <div>Create branch:</div>
                 <button onclick="createBranch()">Create branch: <span id="new-branch-name"></span></button>
             </div>

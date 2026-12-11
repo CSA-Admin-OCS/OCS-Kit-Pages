@@ -682,7 +682,7 @@ const MDBGridRenderer = {
           p.textContent = cell;
           p.onclick = () => MDBGame.selectPixel(r, c);
         } else {
-          p.style.background = '#000';
+          p.classList.add('ocs-2026-01-03-guide-05-vscode-2');
           p.classList.add('filled');
         }
         grid.appendChild(p);
@@ -716,7 +716,7 @@ const MDBGame = {
 
     MDBState.currentPixel = { row, col, color: MDB_DATA.pattern[row][col] };
     document.querySelectorAll('.mdb .pixel').forEach(p => p.style.boxShadow = '');
-    pixel.style.boxShadow = '0 0 16px #00ff9f';
+    pixel.classList.add('ocs-2026-01-03-guide-05-vscode-3');
     MDBClueManager.load(MDB_DATA.pattern[row][col]);
   }
 };
@@ -864,7 +864,7 @@ flowchart TD
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rock Paper Scissors — Console Debugging Lesson</title>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/vendor/fonts.css' | relative_url }}">
 </head>
 <body>
 <div class="page">
@@ -1088,7 +1088,7 @@ flowchart TD
     </div>
     <div class="cp-feedback" id="cp-feedback"></div>
     <div>
-      <button class="lesson-btn good" id="cp-run-btn" style="display:none;" onclick="runCheckpointAnswer()">▶ Run Your Fix</button>
+      <button class="lesson-btn good ocs-feedback-foundation-1" id="cp-run-btn" onclick="runCheckpointAnswer()">▶ Run Your Fix</button>
       <div class="mini-console" id="cp-console"></div>
     </div>
   </div>

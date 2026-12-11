@@ -94,10 +94,9 @@ class Enemy extends Character {
         const shards = 20; // Number of shards
         for (let i = 0; i < shards; i++) {
             const shard = document.createElement('div');
-            shard.style.position = 'absolute';
+            shard.classList.add('ocs-deathscreen-4');
             shard.style.width = '5px';
             shard.style.height = '5px';
-            shard.style.backgroundColor = 'red'; // color of the shards
             shard.style.left =  `${x}px`;
             shard.style.top = `${this.gameEnv.top+y}px`;
             this.canvas.parentElement.appendChild(shard); // adds shard to the canvas

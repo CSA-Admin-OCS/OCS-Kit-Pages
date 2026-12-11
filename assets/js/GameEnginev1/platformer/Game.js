@@ -296,79 +296,44 @@ class Game {
         // Create victory overlay
         const victoryOverlay = document.createElement('div');
         victoryOverlay.id = 'victory-overlay';
-        victoryOverlay.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background-color: rgba(39, 15, 51, 0.95);
-            border: 1px solid #9b30ff;
-            border-radius: 6px;
-            padding: 15px;
-            z-index: 1000;
-            font-family: 'Minecraft', 'Courier New', monospace;
-            max-width: 250px;
-        `;
+        victoryOverlay.classList.add('ocs-platformer-game-1');
         
         // Victory message
         const victoryTitle = document.createElement('h3');
         victoryTitle.textContent = 'You have successfully defeated all enemies.';
-        victoryTitle.style.cssText = `
-            color: #d8a8ff;
-            font-size: 16px;
-            margin: 0 0 10px 0;
-        `;
+        victoryTitle.classList.add('ocs-platformer-game-2');
         
         // Victory link button
         const victoryLink = document.createElement('a');
         victoryLink.href = '../../../../gamify/end'; 
         victoryLink.target = '_blank';
         victoryLink.textContent = 'Claim Elytra & Return →';
-        victoryLink.style.cssText = `
-            display: inline-block;
-            background-color: #9b30ff;
-            color: #0c0015;
-            text-decoration: none;
-            padding: 8px 15px;
-            border-radius: 4px;
-            font-weight: bold;
-            font-size: 14px;
-            margin-right: 8px;
-            transition: background-color 0.2s ease;
-        `;
+        victoryLink.classList.add('ocs-platformer-game-3');
         
         // Simple hover effect
         victoryLink.addEventListener('mouseenter', () => {
-            victoryLink.style.backgroundColor = '#b347ff';
+            victoryLink.classList.add('ocs-platformer-game-5');
         });
         
         victoryLink.addEventListener('mouseleave', () => {
-            victoryLink.style.backgroundColor = '#9b30ff';
+            victoryLink.classList.add('ocs-platformer-game-6');
         });
         
         // Close button
         const closeButton = document.createElement('button');
         closeButton.textContent = '×';
-        closeButton.style.cssText = `
-            background: none;
-            color: #9565c9;
-            border: none;
-            font-size: 18px;
-            cursor: pointer;
-            padding: 0;
-            margin-left: 8px;
-            transition: color 0.2s ease;
-        `;
+        closeButton.classList.add('ocs-platformer-game-4');
         
         closeButton.addEventListener('click', () => {
             document.body.removeChild(victoryOverlay);
         });
         
         closeButton.addEventListener('mouseenter', () => {
-            closeButton.style.color = '#d8a8ff';
+            closeButton.classList.add('ocs-platformer-game-7');
         });
         
         closeButton.addEventListener('mouseleave', () => {
-            closeButton.style.color = '#9565c9';
+            closeButton.classList.add('ocs-platformer-game-8');
         });
         
         // Assemble the overlay

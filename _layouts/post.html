@@ -36,7 +36,7 @@ Check if this is a course lesson and determine which course context to use
 {% assign posts = null | compact %}
 {% assign posts = posts | concat: site.posts | concat: site.pages %}
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{{ '/assets/css/vendor/fontawesome.css' | relative_url }}">
 
 <div class="lesson-player">
   <!-- LEFT SIDEBAR -->
@@ -85,7 +85,7 @@ Check if this is a course lesson and determine which course context to use
         </div>
 
         {%- if page.comments -%}{%- unless site.data.kit.disabled contains 'social' -%}
-        <div style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #2a2a2a;">
+        <div class="ocs-post-1">
           {%- include utterances.html -%}
         </div>
         {%- endunless -%}{%- endif -%}
@@ -923,7 +923,7 @@ Check if this is a course lesson and determine which course context to use
         <div class="form-group">
           <label>Upload Files</label>
           <div class="file-upload-area" id="file-upload-area-blog">
-            <input type="file" id="file-input-blog" multiple style="display: none;">
+            <input type="file" id="file-input-blog" multiple class="ocs-feedback-foundation-1">
             <div class="file-upload-icon">
               <i class="fas fa-cloud-upload-alt"></i>
             </div>

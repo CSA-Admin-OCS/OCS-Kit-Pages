@@ -52,89 +52,6 @@ class FinancialAdvisor extends Npc {
     injectCustomStyles() {
         if (document.getElementById('financial-advisor-styles')) return;
         
-        const styleSheet = document.createElement('style');
-        styleSheet.id = 'financial-advisor-styles';
-        styleSheet.innerHTML = `
-            @keyframes fadeIn {
-                from { opacity: 0; transform: translate(-50%, -45%); }
-                to { opacity: 1; transform: translate(-50%, -50%); }
-            }
-            
-            @keyframes fadeOut {
-                from { opacity: 1; transform: translate(-50%, -50%); }
-                to { opacity: 0; transform: translate(-50%, -45%); }
-            }
-            
-            @keyframes pulse {
-                0% { transform: scale(1); }
-                50% { transform: scale(1.05); }
-                100% { transform: scale(1); }
-            }
-            
-            @keyframes slideIn {
-                from { transform: translateX(-20px); opacity: 0; }
-                to { transform: translateX(0); opacity: 1; }
-            }
-            
-            @keyframes shimmer {
-                0% { background-position: -1000px 0; }
-                100% { background-position: 1000px 0; }
-            }
-            
-            .financial-panel-enter {
-                animation: fadeIn 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
-            }
-            
-            .financial-panel-exit {
-                animation: fadeOut 0.4s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
-            }
-            
-            .financial-panel-heading {
-                animation: slideIn 0.5s ease forwards;
-                animation-delay: 0.2s;
-                opacity: 0;
-            }
-            
-            .financial-panel-content {
-                animation: slideIn 0.5s ease forwards;
-                animation-delay: 0.3s;
-                opacity: 0;
-            }
-            
-            .financial-panel-market {
-                animation: slideIn 0.5s ease forwards;
-                animation-delay: 0.4s;
-                opacity: 0;
-            }
-            
-            .financial-panel-tip {
-                animation: slideIn 0.5s ease forwards;
-                animation-delay: 0.5s;
-                opacity: 0;
-            }
-            
-            .financial-highlight {
-                animation: pulse 2s infinite ease-in-out;
-            }
-            
-            .stock-up {
-                color: #00E676;
-                font-weight: bold;
-            }
-            
-            .stock-down {
-                color: #FF5252;
-                font-weight: bold;
-            }
-            
-            .shimmer-effect {
-                background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
-                background-size: 1000px 100%;
-                animation: shimmer 2s infinite linear;
-            }
-        `;
-        
-        document.head.appendChild(styleSheet);
     }
 
     getFormattedDate(dayOffset = 0) {
@@ -342,25 +259,14 @@ class FinancialAdvisor extends Npc {
     createBackgroundDim() {
         const dimDiv = document.createElement("div");
         dimDiv.id = "financial-dim";
-        dimDiv.style.cssText = `
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0);
-            z-index: 9998;
-            transition: background-color 0.5s ease;
-            backdrop-filter: blur(0px);
-        `;
+        dimDiv.classList.add('ocs-financialadvisor-38');
         
         dimDiv.addEventListener("click", () => this.closeAdvicePanel());
         
         document.body.appendChild(dimDiv);
         
         setTimeout(() => {
-            dimDiv.style.backgroundColor = "rgba(0, 0, 0, 0.7)";
-            dimDiv.style.backdropFilter = "blur(3px)";
+            dimDiv.classList.add('ocs-financialadvisor-40');
         }, 10);
     }
 
@@ -373,8 +279,7 @@ class FinancialAdvisor extends Npc {
             panel.classList.remove('financial-panel-enter');
             
             if (dim) {
-                dim.style.backgroundColor = "rgba(0, 0, 0, 0)";
-                dim.style.backdropFilter = "blur(0px)";
+                dim.classList.add('ocs-financialadvisor-41');
             }
             
             setTimeout(() => {
@@ -424,294 +329,75 @@ class FinancialAdvisor extends Npc {
         const panel = document.createElement("div");
         panel.id = "financial-advice-panel";
         panel.className = "financial-panel-enter";
-        panel.style.cssText = `
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: #1a1a1a;
-            color: white;
-            border-radius: 8px;
-            width: 65%;
-            max-width: 850px;
-            max-height: 85%;
-            overflow-y: auto;
-            z-index: 9999;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-            border: 4px solid #4a4a4a;
-            padding: 0;
-            font-family: 'Press Start 2P', monospace;
-            opacity: 0;
-            scrollbar-width: thin;
-            scrollbar-color: #4a4a4a #1a1a1a;
-        `;
+        panel.classList.add('ocs-financialadvisor-39');
         
         panel.innerHTML = `
-            <style>
-                #financial-advice-panel::-webkit-scrollbar {
-                    width: 8px;
-                }
-                
-                #financial-advice-panel::-webkit-scrollbar-track {
-                    background: #1a1a1a;
-                    border-radius: 4px;
-                }
-                
-                #financial-advice-panel::-webkit-scrollbar-thumb {
-                    background: #4a4a4a;
-                    border-radius: 4px;
-                }
-                
-                #financial-advice-panel::-webkit-scrollbar-thumb:hover {
-                    background: #666;
-                }
-            </style>
             
-            <div class="panel-header" style="
-                position: sticky;
-                top: 0;
-                background: #2a2a2a;
-                padding: 20px 25px 5px;
-                border-bottom: 2px solid #4a4a4a;
-                z-index: 1;
-            ">
-                <h2 style="
-                    margin: 0;
-                    font-size: 18px;
-                    color: #ff6b6b;
-                    display: flex;
-                    align-items: center;
-                    text-shadow: 2px 2px 0 #000;
-                ">
-                    <span style="
-                        background: #4a4a4a;
-                        border: 2px solid #666;
-                        border-radius: 4px;
-                        width: 32px;
-                        height: 32px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        margin-right: 12px;
-                        font-size: 14px;
-                    ">📊</span>
+            <div class="panel-header ocs-financialadvisor-37">
+                <h2 class="ocs-financialadvisor-36">
+                    <span class="ocs-financialadvisor-35">📊</span>
                     Financial Intelligence Center
                 </h2>
                 
-                <button id="close-financial-panel" style="
-                    background: #4a4a4a;
-                    border: 2px solid #666;
-                    color: #fff;
-                    font-size: 12px;
-                    cursor: pointer;
-                    width: 30px;
-                    height: 30px;
-                    border-radius: 4px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    transition: all 0.2s ease;
-                    font-family: 'Press Start 2P', monospace;
-                ">X</button>
+                <button id="close-financial-panel" class="ocs-financialadvisor-34">X</button>
             </div>
             
-            <div class="panel-content" style="padding: 5px 25px 30px;">
-                <div class="panel-section financial-panel-heading" style="
-                    margin-bottom: 5px;
-                    padding-top: 15px;
-                ">
-                    <div style="
-                        display: flex;
-                        align-items: center;
-                        margin-bottom: 10px;
-                    ">
-                        <div style="
-                            background: #4a4a4a;
-                            border: 2px solid #666;
-                            padding: 5px 10px;
-                            border-radius: 4px;
-                            font-size: 10px;
-                            text-transform: uppercase;
-                            color: #ff6b6b;
-                            letter-spacing: 1px;
-                            margin-right: 10px;
-                            text-shadow: 1px 1px 0 #000;
-                        ">Breaking News</div>
+            <div class="panel-content ocs-financialadvisor-33">
+                <div class="panel-section financial-panel-heading ocs-financialadvisor-32">
+                    <div class="ocs-financialadvisor-31">
+                        <div class="ocs-financialadvisor-30">Breaking News</div>
                         
-                        <div style="
-                            font-size: 10px;
-                            color: #888;
-                        ">
-                            <span style="margin-right: 8px;">
-                                <i style="margin-right: 4px;">📅</i>${randomNews.date}
+                        <div class="ocs-financialadvisor-29">
+                            <span class="ocs-financialadvisor-28">
+                                <i class="ocs-financialadvisor-27">📅</i>${randomNews.date}
                             </span>
                         </div>
                     </div>
                 </div>
                 
-                <div class="panel-section financial-panel-content" style="
-                    background: #2a2a2a;
-                    border: 2px solid #4a4a4a;
-                    border-radius: 4px;
-                    padding: 20px;
-                    margin-bottom: 20px;
-                ">
-                    <h3 class="news-headline" style="
-                        margin: 0 0 15px 0;
-                        color: #ff6b6b;
-                        font-size: 14px;
-                        line-height: 1.4;
-                        text-shadow: 1px 1px 0 #000;
-                    ">${randomNews.headline}</h3>
+                <div class="panel-section financial-panel-content ocs-financialadvisor-19">
+                    <h3 class="news-headline ocs-financialadvisor-26">${randomNews.headline}</h3>
                     
-                    <p style="
-                        margin: 0 0 15px 0;
-                        line-height: 1.6;
-                        color: #fff;
-                        font-size: 12px;
-                    ">${randomNews.details}</p>
+                    <p class="ocs-financialadvisor-25">${randomNews.details}</p>
                     
-                    <div style="
-                        display: flex;
-                        justify-content: space-between;
-                        align-items: center;
-                        margin-top: 15px;
-                        font-size: 10px;
-                    ">
-                        <div style="
-                            display: flex;
-                            align-items: center;
-                            color: #888;
-                        ">
-                            <span style="
-                                background: #4a4a4a;
-                                border: 1px solid #666;
-                                border-radius: 4px;
-                                padding: 4px 10px;
-                                display: flex;
-                                align-items: center;
-                            ">
-                                <i style="margin-right: 5px;">📰</i>
-                                Source: <strong style="margin-left: 4px;">${randomNews.source}</strong>
+                    <div class="ocs-financialadvisor-24">
+                        <div class="ocs-financialadvisor-23">
+                            <span class="ocs-financialadvisor-22">
+                                <i class="ocs-financialadvisor-21">📰</i>
+                                Source: <strong class="ocs-financialadvisor-20">${randomNews.source}</strong>
                             </span>
                         </div>
                     </div>
                 </div>
                 
-                <div class="panel-section market-data-section financial-panel-market" style="
-                    background: #2a2a2a;
-                    border: 2px solid #4a4a4a;
-                    border-radius: 4px;
-                    padding: 20px;
-                    margin-bottom: 20px;
-                ">
-                    <div style="
-                        display: flex;
-                        justify-content: space-between;
-                        align-items: center;
-                        margin-bottom: 15px;
-                    ">
-                        <h3 style="
-                            margin: 0;
-                            color: #ff6b6b;
-                            font-size: 14px;
-                            display: flex;
-                            align-items: center;
-                            text-shadow: 1px 1px 0 #000;
-                        ">
-                            <span style="
-                                background: #4a4a4a;
-                                border: 2px solid #666;
-                                border-radius: 4px;
-                                width: 26px;
-                                height: 26px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                margin-right: 10px;
-                                font-size: 12px;
-                            ">📈</span>
+                <div class="panel-section market-data-section financial-panel-market ocs-financialadvisor-19">
+                    <div class="ocs-financialadvisor-18">
+                        <h3 class="ocs-financialadvisor-17">
+                            <span class="ocs-financialadvisor-4">📈</span>
                             Live Market Data
                         </h3>
                         
-                        <div style="
-                            background: #4a4a4a;
-                            border: 1px solid #666;
-                            border-radius: 4px;
-                            padding: 4px 10px;
-                            font-size: 10px;
-                            color: #ff6b6b;
-                            display: flex;
-                            align-items: center;
-                        ">
-                            <span style="
-                                width: 8px;
-                                height: 8px;
-                                background-color: #ff6b6b;
-                                border-radius: 4px;
-                                margin-right: 5px;
-                                display: inline-block;
-                                animation: pulse 2s infinite;
-                            "></span>
+                        <div class="ocs-financialadvisor-16">
+                            <span class="ocs-financialadvisor-15"></span>
                             Live Updates
                         </div>
                     </div>
                     
-                    <div style="
-                        background: #1a1a1a;
-                        border: 2px solid #4a4a4a;
-                        border-radius: 4px;
-                        padding: 15px;
-                        display: flex;
-                        flex-direction: column;
-                    ">
-                        <div style="
-                            display: flex;
-                            justify-content: space-between;
-                            margin-bottom: 10px;
-                            align-items: center;
-                        ">
-                            <div style="font-size: 12px; color: #fff;">
-                                <span style="
-                                    background: #4a4a4a;
-                                    border: 1px solid #666;
-                                    padding: 4px 8px;
-                                    border-radius: 4px;
-                                    margin-right: 10px;
-                                    font-family: 'Press Start 2P', monospace;
-                                    letter-spacing: 1px;
-                                ">${selectedStock.symbol}</span>
+                    <div class="ocs-financialadvisor-14">
+                        <div class="ocs-financialadvisor-13">
+                            <div class="ocs-financialadvisor-12">
+                                <span class="ocs-financialadvisor-11">${selectedStock.symbol}</span>
                                 <strong>${selectedStock.name}</strong>
                             </div>
                             
-                            <div style="
-                                font-size: 14px;
-                                display: flex;
-                                align-items: center;
-                            ">
-                                <span class="stock-price" style="margin-right: 10px; color: #ff6b6b; text-shadow: 1px 1px 0 #000;">${selectedStock.price}</span>
-                                <span class="stock-change ${selectedStock.isPositive ? 'stock-up' : 'stock-down'}" style="color: ${selectedStock.isPositive ? '#ff6b6b' : '#ff6b6b'}; text-shadow: 1px 1px 0 #000;">${selectedStock.change} (${selectedStock.changePercent})</span>
+                            <div class="ocs-financialadvisor-10">
+                                <span class="stock-price ocs-financialadvisor-9">${selectedStock.price}</span>
+                                <span class="stock-change fa-stock-change ${selectedStock.isPositive ? 'stock-up' : 'stock-down'}">${selectedStock.change} (${selectedStock.changePercent})</span>
                             </div>
                         </div>
                         
-                        <div style="
-                            height: 30px;
-                            background: #2a2a2a;
-                            border: 2px solid #4a4a4a;
-                            border-radius: 4px;
-                            position: relative;
-                            overflow: hidden;
-                            margin: 10px 0;
-                        ">
-                            <div style="
-                                position: absolute;
-                                top: 0;
-                                left: 0;
-                                height: 100%;
-                                width: ${50 + Math.random() * 35}%;
-                                background: ${selectedStock.isPositive ? '#ff6b6b' : '#ff6b6b'};
-                                opacity: 0.3;
-                            "></div>
+                        <div class="ocs-financialadvisor-8">
+                            <div class="fa-stock-fill ocs-pct-${Math.round(50 + Math.random() * 35)}"></div>
                             
                             <svg width="100%" height="30" viewBox="0 0 400 30" preserveAspectRatio="none">
                                 <path d="M0,15 ${this.generateRandomChartPath(400, 30, selectedStock.isPositive)}" 
@@ -721,72 +407,27 @@ class FinancialAdvisor extends Npc {
                             </svg>
                         </div>
                         
-                        <div style="
-                            display: flex;
-                            justify-content: space-between;
-                            font-size: 10px;
-                            color: #888;
-                        ">
+                        <div class="ocs-financialadvisor-7">
                             <span>Trading Volume: ${Math.floor(Math.random() * 10000) + 1000}K</span>
                             <span class="last-updated">Last updated: ${selectedStock.updated}</span>
                         </div>
                     </div>
                 </div>
                 
-                <div class="panel-section financial-panel-tip" style="
-                    background: #2a2a2a;
-                    border: 2px solid #4a4a4a;
-                    border-radius: 4px;
-                    padding: 20px;
-                    margin-bottom: 10px;
-                ">
-                    <h3 style="
-                        margin: 0 0 15px 0;
-                        color: #ff6b6b;
-                        font-size: 14px;
-                        display: flex;
-                        align-items: center;
-                        text-shadow: 1px 1px 0 #000;
-                    ">
-                        <span style="
-                            background: #4a4a4a;
-                            border: 2px solid #666;
-                            border-radius: 4px;
-                            width: 26px;
-                            height: 26px;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            margin-right: 10px;
-                            font-size: 12px;
-                        ">💡</span>
+                <div class="panel-section financial-panel-tip ocs-financialadvisor-6">
+                    <h3 class="ocs-financialadvisor-5">
+                        <span class="ocs-financialadvisor-4">💡</span>
                         Financial Insight
                     </h3>
                     
-                    <p style="
-                        margin: 0;
-                        line-height: 1.6;
-                        color: #fff;
-                        font-size: 12px;
-                    ">${randomTip}</p>
+                    <p class="ocs-financialadvisor-3">${randomTip}</p>
                 </div>
                 
-                <div style="
-                    text-align: center;
-                    margin-top: 20px;
-                    font-size: 10px;
-                    color: #888;
-                ">
+                <div class="ocs-financialadvisor-2">
                     Press ESC key or click outside to close
                 </div>
                 
-                <div id="api-debug" style="
-                    margin-top: 20px;
-                    font-size: 10px;
-                    color: #888;
-                    border-top: 1px solid #4a4a4a;
-                    padding-top: 10px;
-                ">
+                <div id="api-debug" class="ocs-financialadvisor-1">
                     API Key: ${this.apiKey.substring(0, 2)}***${this.apiKey.substring(this.apiKey.length-2)}
                     <br>Using: ${this.financialNews.length === 0 ? 'Fallback Data' : 'Live Data'}
                 </div>
@@ -810,11 +451,11 @@ class FinancialAdvisor extends Npc {
         
         const closeButton = document.getElementById("close-financial-panel");
         closeButton.addEventListener('mouseover', () => {
-            closeButton.style.backgroundColor = '#666';
+            closeButton.classList.add('ocs-financialadvisor-42');
             closeButton.style.transform = 'scale(1.1)';
         });
         closeButton.addEventListener('mouseout', () => {
-            closeButton.style.backgroundColor = '#4a4a4a';
+            closeButton.classList.add('ocs-financialadvisor-43');
             closeButton.style.transform = 'scale(1)';
         });
     }

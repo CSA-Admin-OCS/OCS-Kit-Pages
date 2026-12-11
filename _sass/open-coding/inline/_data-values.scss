@@ -1,0 +1,9 @@
+
+// Values that only the page knows at run time reach Sass through classes from a fixed scale
+// (ocs-pct-N for widths) or through a custom property the script sets (--swatch).
+@for $n from 0 through 100 {
+  body .ocs-pct-#{$n} { width: #{$n}#{"%"}; }
+}
+body .ocs-swatch {
+  background: var(--swatch, currentColor);
+}

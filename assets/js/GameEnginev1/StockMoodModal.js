@@ -23,13 +23,13 @@ class StockMoodModal {
       });
   
       this.modal.innerHTML = `
-        <div style="margin-bottom: 12px; font-size: 16px; font-weight: 600; color: #333;">
+        <div class="ocs-stockmoodmodal-5">
           📈 How are you feeling about the stock market today?
         </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <button data-mood="Good" style="padding: 10px; background-color: #4CAF50; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Good</button>
-          <button data-mood="Medium" style="padding: 10px; background-color: #FF9800; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Medium</button>
-          <button data-mood="Bad" style="padding: 10px; background-color: #F44336; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Bad</button>
+        <div class="ocs-stockmoodmodal-4">
+          <button data-mood="Good" class="ocs-stockmoodmodal-3">Good</button>
+          <button data-mood="Medium" class="ocs-stockmoodmodal-2">Medium</button>
+          <button data-mood="Bad" class="ocs-stockmoodmodal-1">Bad</button>
         </div>
       `;
   

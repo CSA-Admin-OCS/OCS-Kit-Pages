@@ -739,20 +739,10 @@ class GameLevelFortress {
         // Create timer element
         this.timerElement = document.createElement('div');
         this.timerElement.id = 'game-timer';
-        this.timerElement.style.position = 'absolute';
+        this.timerElement.classList.add('ocs-gamelevelfortress-1');
         this.timerElement.style.top = '20px';
         this.timerElement.style.left = '20px';
-        this.timerElement.style.color = '#ffffff';
-        this.timerElement.style.fontSize = '24px';
-        this.timerElement.style.fontWeight = 'bold';
-        this.timerElement.style.fontFamily = 'Arial, sans-serif';
-        this.timerElement.style.textShadow = '2px 2px 4px rgba(0,0,0,0.8)';
         this.timerElement.style.zIndex = '10000';
-        this.timerElement.style.pointerEvents = 'none';
-        this.timerElement.style.userSelect = 'none';
-        this.timerElement.style.backgroundColor = 'rgba(0,0,0,0.5)';
-        this.timerElement.style.padding = '5px 10px';
-        this.timerElement.style.borderRadius = '5px';
 
         // Add to game container for proper positioning
         this.gameEnv.container.appendChild(this.timerElement);

@@ -133,10 +133,7 @@ class Creeper extends Enemy {
 
         playerElement.style.transition = 'filter 0.5s ease-out';
         playerElement.style.filter = 'brightness(1.2) saturate(3) hue-rotate(-20deg) contrast(1.5)';
-        playerElement.style.boxShadow = 'none';
-        playerElement.style.backgroundColor = 'transparent';
-        playerElement.style.border = 'none';
-        playerElement.style.outline = 'none';
+        playerElement.classList.add('ocs-creeper-1');
 
         setTimeout(() => {
             playerElement.style.transition = 'opacity 0.1s ease-out';
@@ -147,17 +144,15 @@ class Creeper extends Enemy {
 
             for (let i = 0; i < particleCount; i++) {
                 const particle = document.createElement('div');
-                particle.style.position = 'fixed';
+                particle.classList.add('ocs-gamelevelend-4');
                 particle.style.left = `${playerCenterX}px`;
                 particle.style.top = `${playerCenterY}px`;
                 particle.style.width = `${6 + Math.random() * 4}px`;
                 particle.style.height = particle.style.width;
                 particle.style.backgroundColor = `rgb(${255 - Math.random() * 80}, ${Math.random() * 60}, 0)`;
-                particle.style.borderRadius = '50%';
+                particle.classList.add('ocs-creeper-2');
                 particle.style.zIndex = '9999';
-                particle.style.pointerEvents = 'none';
                 particle.style.transition = 'all 1.2s ease-out';
-                particle.style.boxShadow = '0 0 4px rgba(255, 0, 0, 0.6)';
                 
                 document.body.appendChild(particle);
                 particles.push(particle);
@@ -215,20 +210,6 @@ class Creeper extends Enemy {
             animation: 'fadeInExplosion 0.5s ease-in'
         });
         
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes fadeInExplosion {
-                from { 
-                    opacity: 0; 
-                    transform: translate(-50%, -50%) scale(0.5); 
-                }
-                to { 
-                    opacity: 1; 
-                    transform: translate(-50%, -50%) scale(1); 
-                }
-            }
-        `;
-        document.head.appendChild(style);
         
         const existingMessage = document.getElementById('creeperExplosionMessage');
         if (existingMessage) {

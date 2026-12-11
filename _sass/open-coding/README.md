@@ -272,6 +272,32 @@ Vanilla follows the preference contract below in two ways. It points the `--pref
 its pages, so OCS grammar placed there matches. It also takes a user's saved accent and light or dark background as
 its own.
 
+## OCS Sass only
+
+Every page is styled by OCS Sass and nothing else. `python3 scripts/tests/ocs_sass_only.py` enforces it and CI runs it
+before the build. It fails on:
+
+- `style="..."` attributes (also inside JavaScript templates) and `onmouseover="this.style..."` style handlers
+- `<style>` blocks, and scripts that write CSS (`style.cssText`, `setAttribute('style', ...)`, `createElement('style')`, `insertRule`)
+- stylesheet `<link>`s to another host, `@import url(...)` of fonts or sheets, and the Tailwind Play CDN or Font Awesome kit scripts
+- any tracked `.css` file
+
+Where the styling goes instead:
+
+| Need | Put it in |
+| --- | --- |
+| A one-off look for one element or page | A class in a partial of `inline/` (one partial per source file, `.ocs-<source>-N`; rename a class when you touch it) |
+| Hover, focus or active looks | A `:hover` / `:focus` rule in the same partial, never an `onmouse*` handler |
+| A width from data (a percentage bar) | `ocs-pct-0` to `ocs-pct-100` (`inline/_data-values.scss`) |
+| A colour chosen at runtime | A custom property set from script (`el.style.setProperty('--swatch', c)`) read by a class |
+| Sizes a template takes as a setting | The scale classes in `forms/_sizes.scss` (`cp-gap-*`, `gr-width-*`, `ui-h-*`) |
+| Hiding a feature the kit turned off | `html[data-kit-off-features~="id"] [data-feature="id"]`, built by `assets/css/kit-gate.scss` |
+| The saved Preferences theme | `theme/_user-theme-overrides.scss`; script only sets `--pref-*` tokens |
+| Bootstrap, Tailwind, Font Awesome, CodeMirror, DataTables, fonts and the like | `_sass/vendor/` plus an entry in `assets/css/vendor/`, linked as `/assets/css/vendor/<name>.css`. Rebuild them with `scripts/build_vendor_sass.py` (its header lists the npm packages); Tailwind only contains classes found in the repo, so rerun it after you add new ones |
+
+Scripts may still set single runtime values such as an element's position, size, `display`, or animation state
+(`el.style.left = ...`). They must not carry a look; make a class for that and toggle it with `classList`.
+
 ## Theme file reference
 
 `user-preferences.scss` defines the current user-selectable theme contract.

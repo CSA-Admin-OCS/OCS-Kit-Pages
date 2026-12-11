@@ -401,14 +401,9 @@ class GameLevelArchery {
                 if (!this.counterEl) {
                     this.counterEl = document.createElement('div');
                     this.counterEl.id = 'archery-hits-remaining';
-                    this.counterEl.style.position = 'absolute';
+                    this.counterEl.classList.add('ocs-gamelevelarchery-1');
                     this.counterEl.style.right = '24px';
                     this.counterEl.style.bottom = '20px';
-                    this.counterEl.style.color = 'red';
-                    this.counterEl.style.font = 'bold 18px monospace';
-                    this.counterEl.style.textAlign = 'right';
-                    this.counterEl.style.pointerEvents = 'none';
-                    this.counterEl.style.userSelect = 'none';
                     this.counterEl.style.zIndex = '10001';
                     const container =
                         this.gameEnv?.container ||
@@ -418,7 +413,7 @@ class GameLevelArchery {
                     if (container) {
                         const computed = window.getComputedStyle(container);
                         if (computed.position === 'static') {
-                            container.style.position = 'relative';
+                            container.classList.add('ocs-profile-1');
                         }
                         container.appendChild(this.counterEl);
                     }

@@ -10,6 +10,7 @@
 @import "forms/game-runner";
 @import "forms/container-panel";
 @import "forms/pause-modal";
+@import "forms/sizes";
 @import "forms/leaderboard";
 @import "forms/game-engine";
 @import "forms/game-builder";
@@ -26,6 +27,7 @@
 @import "search";
 @import "stack-clicker";
 @import "theme/user-preferences";
+@import "theme/user-theme-overrides";  // the saved theme of the Preferences page
 // aesthetihawk stuff
 @import "materials/main.scss";
 @import "elements/main.scss";
@@ -39,6 +41,7 @@
 @import "csa-unit2-interactive";  // lesson interactives (Education kit lessons)
 @import "open-coding/admin-dashboard";
 @import "open-coding/ocs-kit-overview";  // /ocs-kit/how-it-works/
+@import "inline/index";  // styles that used to be style="" attributes
 
 
 html,

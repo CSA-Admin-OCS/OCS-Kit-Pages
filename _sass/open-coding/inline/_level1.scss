@@ -1,0 +1,64 @@
+// Moved from inline style attributes (_projects/games/red-riding/levels/level1.js).
+body .ocs-level1-1 {
+  padding: 15px 30px;
+  font-size: 20px;
+  cursor: pointer;
+  background: red;
+  color: white;
+  border: none;
+  font-weight: bold;
+  border-radius: 8px;
+}
+body .ocs-level1-2 {
+  padding: 10px;
+  width: 200px;
+  text-align: center;
+  border-radius: 5px;
+}
+body .ocs-level1-3 {
+  color: white;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+body .ocs-level1-4 {
+  color: red;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+body .ocs-level1-5 {
+  position:absolute;
+  top:60px;
+  width:100%;
+  text-align:center;
+  color:red;
+  font-size:40px;
+  font-weight:900;
+  font-family:monospace;
+  z-index:9999;
+  text-shadow: 2px 2px black;
+}
+body .ocs-level1-6 {
+  position:absolute;
+  bottom:20px;
+  left:20px;
+  color:red;
+  font-size:28px;
+  font-weight:bold;
+  font-family:monospace;
+  z-index:9999;
+  text-shadow: 1px 1px black;
+}
+body .ocs-level1-7 {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  background:rgba(0,0,0,0.95);
+  padding:50px;
+  border:4px solid red;
+  border-radius:15px;
+  text-align:center;
+  display:none;
+  z-index:999999;
+}

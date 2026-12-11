@@ -14,17 +14,17 @@ permalink: /studytracker
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Study Tracker</title>
   <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/vendor/bootstrap.css' | relative_url }}">
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/vendor/fonts.css' | relative_url }}">
   <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{{ '/assets/css/vendor/bootstrap-icons.css' | relative_url }}">
   
   <link rel="stylesheet" href="{{ '/assets/css/pages/features/predictors/study-tracker.css' | relative_url }}">
 </head>
 <body>
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top" style="background-color: var(--card-bg);">
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top ocs-study-tracker-3">
     <div class="container">
       <a class="navbar-brand" href="#">
         <i class="bi bi-journal-check text-primary me-2"></i>Study Tracker
@@ -64,8 +64,8 @@ permalink: /studytracker
       <div class="col-md-3">
         <div class="stat-card h-100">
           <div class="d-flex align-items-center mb-2">
-            <i class="bi bi-lightning-charge fs-4" style="color: var(--primary-color)"></i>
-            <span class="ms-2" style="color: var(--text-primary); font-weight: 500;">Current Streak</span>
+            <i class="bi bi-lightning-charge fs-4 ocs-study-tracker-2"></i>
+            <span class="ms-2 ocs-study-tracker-1">Current Streak</span>
           </div>
           <div class="stat-number">7</div>
           <div class="stat-label">days</div>
@@ -74,8 +74,8 @@ permalink: /studytracker
       <div class="col-md-3">
         <div class="stat-card h-100">
           <div class="d-flex align-items-center mb-2">
-            <i class="bi bi-clock-history fs-4" style="color: var(--primary-color)"></i>
-            <span class="ms-2" style="color: var(--text-primary); font-weight: 500;">Total Time</span>
+            <i class="bi bi-clock-history fs-4 ocs-study-tracker-2"></i>
+            <span class="ms-2 ocs-study-tracker-1">Total Time</span>
           </div>
           <div class="stat-number">24</div>
           <div class="stat-label">hours</div>
@@ -84,8 +84,8 @@ permalink: /studytracker
       <div class="col-md-3">
         <div class="stat-card h-100">
           <div class="d-flex align-items-center mb-2">
-            <i class="bi bi-check2-square fs-4" style="color: var(--primary-color)"></i>
-            <span class="ms-2" style="color: var(--text-primary); font-weight: 500;">Topics Completed</span>
+            <i class="bi bi-check2-square fs-4 ocs-study-tracker-2"></i>
+            <span class="ms-2 ocs-study-tracker-1">Topics Completed</span>
           </div>
           <div class="stat-number">8</div>
           <div class="stat-label">of 16</div>
@@ -94,8 +94,8 @@ permalink: /studytracker
       <div class="col-md-3">
         <div class="stat-card h-100">
           <div class="d-flex align-items-center mb-2">
-            <i class="bi bi-calendar-check fs-4" style="color: var(--primary-color)"></i>
-            <span class="ms-2" style="color: var(--text-primary); font-weight: 500;">Exam Countdown</span>
+            <i class="bi bi-calendar-check fs-4 ocs-study-tracker-2"></i>
+            <span class="ms-2 ocs-study-tracker-1">Exam Countdown</span>
           </div>
           <div class="stat-number">21</div>
           <div class="stat-label">days left</div>
@@ -306,7 +306,7 @@ permalink: /studytracker
       
       const collapseButton = document.createElement('button');
       collapseButton.className = 'btn btn-link text-decoration-none p-0 me-2';
-      collapseButton.style.color = 'var(--primary-color)';
+      collapseButton.classList.add('ocs-study-tracker-4');
       collapseButton.innerHTML = '<i class="bi bi-chevron-down"></i>';
       collapseButton.setAttribute('data-bs-toggle', 'collapse');
       collapseButton.setAttribute('data-bs-target', `#topic-${topicIndex}-content`);
@@ -314,9 +314,7 @@ permalink: /studytracker
       
       const topicTitle = document.createElement('h5');
       topicTitle.className = 'mb-0 fw-bold';
-      topicTitle.style.color = '#ffffff';
-      topicTitle.style.textShadow = '0 0 10px rgba(108, 99, 255, 0.3)';
-      topicTitle.style.letterSpacing = '0.5px';
+      topicTitle.classList.add('ocs-study-tracker-5');
       topicTitle.textContent = topic.title;
       
       titleContainer.appendChild(collapseButton);
@@ -326,10 +324,7 @@ permalink: /studytracker
       const progressBadge = document.createElement('span');
       progressBadge.className = 'badge';
       progressBadge.id = `topic-${topicIndex}-progress`;
-      progressBadge.style.backgroundColor = 'var(--border-color)';
-      progressBadge.style.color = 'var(--primary-color)';
-      progressBadge.style.fontWeight = '600';
-      progressBadge.style.padding = '6px 10px';
+      progressBadge.classList.add('ocs-study-tracker-6');
       progressBadge.textContent = `0/${topic.subtopics.length}`;
       
       cardHeader.appendChild(titleContainer);
@@ -355,9 +350,7 @@ permalink: /studytracker
       topic.subtopics.forEach((subtopic, subtopicIndex) => {
         const subtopicItem = document.createElement('li');
         subtopicItem.className = 'list-group-item d-flex justify-content-between align-items-center py-3 border-0';
-        subtopicItem.style.backgroundColor = 'var(--card-bg)';
-        subtopicItem.style.color = 'var(--text-primary)';
-        subtopicItem.style.borderBottom = '1px solid var(--border-color)';
+        subtopicItem.classList.add('ocs-study-tracker-7');
         
         // Create left side with subtopic icon and text
         const subtopicContent = document.createElement('div');
@@ -365,12 +358,12 @@ permalink: /studytracker
         
         const subtopicIcon = document.createElement('div');
         subtopicIcon.className = 'me-3';
-        subtopicIcon.style.color = 'var(--primary-color)';
+        subtopicIcon.classList.add('ocs-study-tracker-4');
         subtopicIcon.innerHTML = '<i class="bi bi-file-text"></i>';
         
         const subtopicText = document.createElement('span');
         subtopicText.textContent = subtopic;
-        subtopicText.style.fontWeight = '500';
+        subtopicText.classList.add('ocs-study-tracker-8');
         
         subtopicContent.appendChild(subtopicIcon);
         subtopicContent.appendChild(subtopicText);
@@ -414,9 +407,7 @@ permalink: /studytracker
               // If all subtopics completed, update badge style
               if (topicCompletedCount === topic.subtopics.length) {
                 badge.classList.remove('bg-light', 'text-primary');
-                badge.style.backgroundColor = 'var(--success-color)';
-                badge.style.color = '#121212';
-                badge.style.fontWeight = '600';
+                badge.classList.add('ocs-study-tracker-9');
               }
             }
             

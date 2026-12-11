@@ -10,7 +10,7 @@ permalink: /exam-predictor
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AP CSP Score Calculator</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/vendor/fonts.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/pages/features/predictors/exam-predictor.css' | relative_url }}">
 
 <div class="container">
@@ -101,7 +101,7 @@ permalink: /exam-predictor
           </div>
       
           <!-- 🔥 Add your button right here -->
-          <button id="savePredictionBtn" class="btn btn-primary" style="margin-top: 20px;">Save Prediction</button>
+          <button id="savePredictionBtn" class="btn btn-primary ocs-media-1">Save Prediction</button>
       </div>
       
 
@@ -115,9 +115,9 @@ permalink: /exam-predictor
             <input type="range" class="form-range" id="mcqScore" min="0" max="70" value="60" oninput="updateScores()">
           </div>
           <div class="flex-row">
-            <span style="color: #71717a; font-size: 0.9rem;">Score:</span>
+            <span class="ocs-exam-predictor-1">Score:</span>
             <input type="number" id="mcqInput" min="0" max="70" value="60" class="number-input" oninput="syncSlider('mcq')">
-            <span style="color: #71717a; font-size: 0.9rem;">/ 70</span>
+            <span class="ocs-exam-predictor-1">/ 70</span>
           </div>
         </div>
         
@@ -127,9 +127,9 @@ permalink: /exam-predictor
             <input type="range" class="form-range" id="frqScore" min="0" max="6" value="6" oninput="updateScores()">
           </div>
           <div class="flex-row">
-            <span style="color: #71717a; font-size: 0.9rem;">Score:</span>
+            <span class="ocs-exam-predictor-1">Score:</span>
             <input type="number" id="frqInput" min="0" max="6" value="6" class="number-input" oninput="syncSlider('frq')">
-            <span style="color: #71717a; font-size: 0.9rem;">/ 6</span>
+            <span class="ocs-exam-predictor-1">/ 6</span>
           </div>
         </div>
         

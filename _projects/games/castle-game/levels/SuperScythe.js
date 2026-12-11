@@ -242,15 +242,13 @@ class SuperScythe extends Enemy {
         for (let i = 0; i < 10; i++) {
             setTimeout(() => {
                 const explosion = document.createElement('div');
-                explosion.style.position = 'absolute';
+                explosion.classList.add('ocs-bossscythe-1');
                 explosion.style.left = x + 'px';
                 explosion.style.top = y + 'px';
                 explosion.style.width = '80px';
                 explosion.style.height = '80px';
-                explosion.style.background = `radial-gradient(circle, #8B0000, #ffd700, #ff00ff, #00ffff)`;
-                explosion.style.borderRadius = '50%';
+                explosion.classList.add('ocs-superscythe-1');
                 explosion.style.transform = 'translate(-50%, -50%)';
-                explosion.style.pointerEvents = 'none';
                 explosion.style.zIndex = '1000';
                 
                 const gameContainer = this.gameEnv.canvasContainer || document.body;
@@ -282,15 +280,13 @@ class SuperScythe extends Enemy {
         for (let i = 0; i < 8; i++) {
             setTimeout(() => {
                 const explosion = document.createElement('div');
-                explosion.style.position = 'absolute';
+                explosion.classList.add('ocs-bossscythe-1');
                 explosion.style.left = x + 'px';
                 explosion.style.top = y + 'px';
                 explosion.style.width = '40px';
                 explosion.style.height = '40px';
-                explosion.style.background = `radial-gradient(circle, #ffd700, #ff6b35, #ff00ff)`;
-                explosion.style.borderRadius = '50%';
+                explosion.classList.add('ocs-superscythe-2');
                 explosion.style.transform = 'translate(-50%, -50%)';
-                explosion.style.pointerEvents = 'none';
                 explosion.style.zIndex = '1000';
                 
                 const gameContainer = this.gameEnv.canvasContainer || document.body;
@@ -322,15 +318,13 @@ class SuperScythe extends Enemy {
         for (let i = 0; i < 12; i++) {
             setTimeout(() => {
                 const explosion = document.createElement('div');
-                explosion.style.position = 'absolute';
+                explosion.classList.add('ocs-bossscythe-1');
                 explosion.style.left = x + 'px';
                 explosion.style.top = y + 'px';
                 explosion.style.width = '60px';
                 explosion.style.height = '60px';
-                explosion.style.background = `radial-gradient(circle, #ffffff, #ffd700, #ff6b35)`;
-                explosion.style.borderRadius = '50%';
+                explosion.classList.add('ocs-superscythe-3');
                 explosion.style.transform = 'translate(-50%, -50%)';
-                explosion.style.pointerEvents = 'none';
                 explosion.style.zIndex = '1000';
                 
                 const gameContainer = this.gameEnv.canvasContainer || document.body;
@@ -359,15 +353,13 @@ class SuperScythe extends Enemy {
 
     createSmallExplosion(x, y) {
         const explosion = document.createElement('div');
-        explosion.style.position = 'absolute';
+        explosion.classList.add('ocs-bossscythe-1');
         explosion.style.left = x + 'px';
         explosion.style.top = y + 'px';
         explosion.style.width = '30px';
         explosion.style.height = '30px';
-        explosion.style.backgroundColor = '#ffd700';
-        explosion.style.borderRadius = '50%';
+        explosion.classList.add('ocs-superscythe-4');
         explosion.style.transform = 'translate(-50%, -50%)';
-        explosion.style.pointerEvents = 'none';
         explosion.style.zIndex = '1000';
         
         const gameContainer = this.gameEnv.canvasContainer || document.body;

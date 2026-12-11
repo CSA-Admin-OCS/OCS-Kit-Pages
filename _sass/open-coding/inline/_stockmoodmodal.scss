@@ -1,0 +1,39 @@
+// Moved from inline style attributes (assets/js/GameEnginev1.1/StockMoodModal.js).
+body .ocs-stockmoodmodal-1 {
+  padding: 10px;
+  background-color: #F44336;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+body .ocs-stockmoodmodal-2 {
+  padding: 10px;
+  background-color: #FF9800;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+body .ocs-stockmoodmodal-3 {
+  padding: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+body .ocs-stockmoodmodal-4 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body .ocs-stockmoodmodal-5 {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}

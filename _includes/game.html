@@ -3,34 +3,34 @@
 
 
 <!-- Quiz Game HTML -->
-<div style="max-width: 800px; margin: 2rem auto; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;">
+<div class="ocs-includes-game-38">
   <!-- Progress Bar -->
-  <div style="width: 100%; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px; margin-bottom: 1.5rem; overflow: hidden;">
-    <div id="quiz-progress" style="height: 100%; background: linear-gradient(135deg, #6C63FF 0%, #536DFE 100%); transition: width 0.3s ease; width: 0%;"></div>
+  <div class="ocs-includes-game-37">
+    <div id="quiz-progress" class="ocs-includes-game-36"></div>
   </div>
   
   <!-- Login Screen -->
-  <div id="quiz-login" style="background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(10px); border-radius: 16px; color: #f8fafc; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden; padding: 2rem;">
-    <div style="text-align: center; margin-bottom: 3rem;">
-      <h2 style="margin-bottom: 0.5rem;">Join Quiz Game</h2>
-      <p style="color: #94a3b8;">Test your knowledge</p>
+  <div id="quiz-login" class="ocs-includes-game-35">
+    <div class="ocs-includes-game-19">
+      <h2 class="ocs-includes-game-18">Join Quiz Game</h2>
+      <p class="ocs-includes-game-8">Test your knowledge</p>
     </div>
     
-    <div style="margin-bottom: 1.5rem;">
-      <div style="display: flex; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1);">
-        <span style="background-color: rgba(30, 41, 59, 0.5); color: #cbd5e1; border: none; padding: 0.75rem 1rem; display: flex; align-items: center;">
+    <div class="ocs-includes-game-34">
+      <div class="ocs-includes-game-33">
+        <span class="ocs-includes-game-32">
           <i class="fas fa-user"></i>
         </span>
-        <input type="text" id="playerName" placeholder="Your Name" style="background-color: rgba(30, 41, 59, 0.5); border: none; color: #f8fafc; padding: 0.75rem 1rem; width: 100%;" onkeyup="this.style.color = this.value ? '#f8fafc' : '#64748b'">
+        <input type="text" id="playerName" placeholder="Your Name" class="ocs-includes-game-31" onkeyup="this.style.color = this.value ? '#f8fafc' : '#64748b'">
       </div>
     </div>
     
-    <div style="margin-bottom: 1.5rem;">
-      <div style="display: flex; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1);">
-        <span style="background-color: rgba(30, 41, 59, 0.5); color: #cbd5e1; border: none; padding: 0.75rem 1rem; display: flex; align-items: center;">
+    <div class="ocs-includes-game-34">
+      <div class="ocs-includes-game-33">
+        <span class="ocs-includes-game-32">
           <i class="fas fa-gamepad"></i>
         </span>
-        <select id="difficultyLevel" style="background-color: rgba(30, 41, 59, 0.5); border: none; color: #f8fafc; padding: 0.75rem 1rem; width: 100%;">
+        <select id="difficultyLevel" class="ocs-includes-game-31">
           <option value="easy">Easy (15 seconds per question)</option>
           <option value="medium" selected>Medium (10 seconds per question)</option>
           <option value="hard">Hard (5 seconds per question)</option>
@@ -38,18 +38,18 @@
       </div>
     </div>
     
-    <button id="startQuizBtn" style="cursor: pointer; font-weight: 600; padding: 1rem 2rem; font-size: 1.1rem; border-radius: 8px; border: none; transition: all 0.3s ease; background: linear-gradient(135deg, #6C63FF 0%, #536DFE 100%); color: white; width: 100%;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 15px rgba(108, 99, 255, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+    <button id="startQuizBtn" class="ocs-includes-game-30">
       Start Quiz
     </button>
 
-    <button id="viewLeaderboardBtn" style="cursor: pointer; font-weight: 600; padding: 1rem 2rem; font-size: 1.1rem; border-radius: 8px; border: none; transition: all 0.3s ease; background: rgba(45, 55, 72, 0.5); color: #f8fafc; width: 100%; margin-top: 1rem;" onmouseover="this.style.background='rgba(45, 55, 72, 0.8)'" onmouseout="this.style.background='rgba(45, 55, 72, 0.5)'">
+    <button id="viewLeaderboardBtn" class="ocs-includes-game-29">
       View Leaderboard
     </button>
 
-    <div id="live-leaderboard" style="margin-top: 1rem; display: none;"></div>
+    <div id="live-leaderboard" class="ocs-includes-game-28"></div>
 
-    <div style="text-align: center; margin-top: 1rem;">
-      <p style="font-size: 0.85rem; color: #94a3b8;">
+    <div class="ocs-includes-game-27">
+      <p class="ocs-includes-game-26">
         <i class="fas fa-info-circle"></i>
         Answer quickly for higher scores!
       </p>
@@ -57,19 +57,19 @@
   </div>
   
   <!-- Active Quiz -->
-  <div id="active-quiz" style="background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(10px); border-radius: 16px; color: #f8fafc; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden; padding: 2rem; display: none;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+  <div id="active-quiz" class="ocs-includes-game-20">
+    <div class="ocs-includes-game-25">
       <h3 id="quiz-title">Python Functions Quiz</h3>
       <div>
-        <span id="question-counter" style="background: rgba(108, 99, 255, 0.2); color: #6c63ff; padding: 0.4rem 0.8rem; border-radius: 20px; font-weight: 500; font-size: 0.9rem;">Question 1/10</span>
+        <span id="question-counter" class="ocs-includes-game-24">Question 1/10</span>
       </div>
     </div>
     
-    <div style="position: relative; width: 80px; height: 80px; margin: 0 auto 2rem;">
-      <div id="countdown" style="width: 100%; height: 100%; border-radius: 50%; background: rgba(108, 99, 255, 0.2); display: flex; justify-content: center; align-items: center; font-size: 1.8rem; font-weight: 700; color: #f8fafc;">10</div>
+    <div class="ocs-includes-game-23">
+      <div id="countdown" class="ocs-includes-game-22">10</div>
     </div>
     
-    <div style="text-center; margin-bottom: 3rem;">
+    <div class="ocs-includes-game-gap">
       <h3 id="question-text"></h3>
     </div>
     
@@ -77,41 +77,41 @@
       <!-- Options will be generated here -->
     </div>
     
-    <div id="question-feedback" style="margin-top: 1rem; font-size: 0.9rem; color: #94a3b8; text-align: center;"></div>
+    <div id="question-feedback" class="ocs-includes-game-21"></div>
   </div>
   
   <!-- Results Screen -->
-  <div id="quiz-results" style="background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(10px); border-radius: 16px; color: #f8fafc; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden; padding: 2rem; display: none;">
-    <div style="text-align: center; margin-bottom: 3rem;">
-      <h2 style="margin-bottom: 0.5rem;">Quiz Completed!</h2>
-      <p id="results-summary" style="color: #94a3b8;">You scored 0 points</p>
+  <div id="quiz-results" class="ocs-includes-game-20">
+    <div class="ocs-includes-game-19">
+      <h2 class="ocs-includes-game-18">Quiz Completed!</h2>
+      <p id="results-summary" class="ocs-includes-game-8">You scored 0 points</p>
     </div>
     
-    <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
-      <div style="background: rgba(45, 55, 72, 0.5); border-radius: 8px; padding: 1rem; text-align: center; flex: 1; margin: 0 0.5rem;">
-        <div id="stats-correct" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">0</div>
-        <div style="font-size: 0.9rem; color: #94a3b8;">Correct</div>
+    <div class="ocs-includes-game-17">
+      <div class="ocs-includes-game-16">
+        <div id="stats-correct" class="ocs-includes-game-15">0</div>
+        <div class="ocs-includes-game-14">Correct</div>
       </div>
-      <div style="background: rgba(45, 55, 72, 0.5); border-radius: 8px; padding: 1rem; text-align: center; flex: 1; margin: 0 0.5rem;">
-        <div id="stats-wrong" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">0</div>
-        <div style="font-size: 0.9rem; color: #94a3b8;">Wrong</div>
+      <div class="ocs-includes-game-16">
+        <div id="stats-wrong" class="ocs-includes-game-15">0</div>
+        <div class="ocs-includes-game-14">Wrong</div>
       </div>
-      <div style="background: rgba(45, 55, 72, 0.5); border-radius: 8px; padding: 1rem; text-align: center; flex: 1; margin: 0 0.5rem;">
-        <div id="stats-points" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">0</div>
-        <div style="font-size: 0.9rem; color: #94a3b8;">Points</div>
+      <div class="ocs-includes-game-16">
+        <div id="stats-points" class="ocs-includes-game-15">0</div>
+        <div class="ocs-includes-game-14">Points</div>
       </div>
     </div>
     
-    <div style="text-align: center;">
-      <h3 style="margin-bottom: 1rem;">Leaderboard</h3>
+    <div class="ocs-includes-game-13">
+      <h3 class="ocs-includes-game-12">Leaderboard</h3>
     </div>
     
-    <div id="leaderboard-container" style="margin-top: 1.5rem;">
+    <div id="leaderboard-container" class="ocs-includes-game-11">
       <!-- Leaderboard items will be generated here -->
     </div>
     
-    <div style="text-align: center; margin-top: 3rem;">
-      <button id="play-again-btn" style="cursor: pointer; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 8px; border: none; transition: all 0.3s ease; background: linear-gradient(135deg, #6C63FF 0%, #536DFE 100%); color: white;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 15px rgba(108, 99, 255, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+    <div class="ocs-includes-game-10">
+      <button id="play-again-btn" class="ocs-includes-game-9">
         Play Again
       </button>
     </div>
@@ -125,17 +125,15 @@ function updateLeaderboardUI(serverLeaderboard) {
 
   serverLeaderboard.forEach((player, index) => {
     const item = document.createElement('div');
-    item.style.cssText = 'display: flex; align-items: center; background: rgba(45, 55, 72, 0.5); border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; animation: fadeIn 0.5s ease-in-out; animation-delay: ' + (index * 0.1) + 's;';
+    item.classList.add('ocs-includes-game-39');
+    item.style.animationDelay = (index * 0.1) + 's';
     
-    let rankStyle = 'background: rgba(108, 99, 255, 0.2); color: #6c63ff;';
-    if (index === 0) rankStyle = 'background: rgba(255, 211, 42, 0.2); color: #ffd32a;';
-    else if (index === 1) rankStyle = 'background: rgba(192, 192, 192, 0.2); color: #c0c0c0;';
-    else if (index === 2) rankStyle = 'background: rgba(205, 127, 50, 0.2); color: #cd7f32;';
+    const rankClass = ['is-gold', 'is-silver', 'is-bronze'][index] || '';
     
     item.innerHTML = `
-      <div style="${rankStyle} font-weight: 600; width: 30px; height: 30px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1rem;">${index + 1}</div>
-      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-        <div style="font-weight: 700;">${player.name}</div>
+      <div class="quiz-rank ${rankClass}">${index + 1}</div>
+      <div class="ocs-includes-game-7">
+        <div class="ocs-includes-game-6">${player.name}</div>
         <div>${player.score} pts</div>
       </div>
     `;
@@ -224,23 +222,20 @@ function updateLeaderboardUI(serverLeaderboard) {
         leaderboardDiv.innerHTML = ""; // Clear previous content
 
         if (data.length === 0) {
-          leaderboardDiv.innerHTML = "<p style='color: #94a3b8;'>No players yet.</p>";
+          leaderboardDiv.innerHTML = "<p class='ocs-includes-game-8'>No players yet.</p>";
           return;
         }
 
         data.forEach((player, index) => {
           const item = document.createElement("div");
-          item.style.cssText = 'display: flex; align-items: center; background: rgba(45, 55, 72, 0.5); border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; animation: fadeIn 0.5s ease-in-out;';
+          item.classList.add('ocs-includes-game-39');
           
-          let rankStyle = 'background: rgba(108, 99, 255, 0.2); color: #6c63ff;';
-          if (index === 0) rankStyle = 'background: rgba(255, 211, 42, 0.2); color: #ffd32a;';
-          else if (index === 1) rankStyle = 'background: rgba(192, 192, 192, 0.2); color: #c0c0c0;';
-          else if (index === 2) rankStyle = 'background: rgba(205, 127, 50, 0.2); color: #cd7f32;';
+          const rankClass = ['is-gold', 'is-silver', 'is-bronze'][index] || '';
           
           item.innerHTML = `
-            <div style="${rankStyle} font-weight: 600; width: 30px; height: 30px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 1rem;">${index + 1}</div>
-            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-              <div style="font-weight: 700;">${player.name}</div>
+            <div class="quiz-rank ${rankClass}">${index + 1}</div>
+            <div class="ocs-includes-game-7">
+              <div class="ocs-includes-game-6">${player.name}</div>
               <div>${player.score} pts</div>
             </div>
           `;
@@ -305,26 +300,26 @@ function updateLeaderboardUI(serverLeaderboard) {
         const optionLetters = ['A', 'B', 'C', 'D'];
         currentQuestion.options.forEach((option, index) => {
           const optionEl = document.createElement('div');
-          optionEl.style.cssText = 'background: rgba(45, 55, 72, 0.5); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; cursor: pointer; transition: all 0.2s ease; border: 1px solid rgba(255, 255, 255, 0.05); animation: fadeIn 0.5s ease-in-out;';
+          optionEl.classList.add('ocs-includes-game-40');
           optionEl.dataset.option = optionLetters[index];
           optionEl.dataset.value = option;
 
           optionEl.addEventListener('mouseenter', () => {
-            optionEl.style.background = 'rgba(45, 55, 72, 0.8)';
+            optionEl.classList.add('ocs-includes-game-42');
             optionEl.style.transform = 'translateY(-2px)';
           });
           
           optionEl.addEventListener('mouseleave', () => {
             if (!optionEl.classList.contains('selected')) {
-              optionEl.style.background = 'rgba(45, 55, 72, 0.5)';
+              optionEl.classList.add('ocs-includes-game-43');
               optionEl.style.transform = 'translateY(0)';
             }
           });
   
           optionEl.innerHTML = `
-            <div style="display: flex; align-items: center;">
-              <div style="background: rgba(108, 99, 255, 0.2); color: #6c63ff; font-weight: 600; width: 30px; height: 30px; border-radius: 50%; display: flex; justify-content: center; align-items: center;">${optionLetters[index]}</div>
-              <div style="margin-left: 1rem;">${option}</div>
+            <div class="ocs-includes-game-5">
+              <div class="ocs-includes-game-4">${optionLetters[index]}</div>
+              <div class="ocs-includes-game-3">${option}</div>
             </div>
           `;
   
@@ -338,7 +333,7 @@ function updateLeaderboardUI(serverLeaderboard) {
       function startTimer() {
         timeLeft = timerDuration;
         countdownEl.textContent = timeLeft;
-        countdownEl.style.cssText = 'width: 100%; height: 100%; border-radius: 50%; background: rgba(108, 99, 255, 0.2); display: flex; justify-content: center; align-items: center; font-size: 1.8rem; font-weight: 700; color: #f8fafc;';
+        countdownEl.classList.add('ocs-includes-game-41');
   
         if (timer) clearInterval(timer);
   
@@ -347,11 +342,9 @@ function updateLeaderboardUI(serverLeaderboard) {
           countdownEl.textContent = timeLeft;
   
           if (timeLeft <= 3) {
-            countdownEl.style.background = 'rgba(255, 71, 87, 0.2)';
-            countdownEl.style.color = '#ff4757';
+            countdownEl.classList.add('ocs-includes-game-44');
           } else if (timeLeft <= 5) {
-            countdownEl.style.background = 'rgba(255, 171, 0, 0.2)';
-            countdownEl.style.color = '#ffab00';
+            countdownEl.classList.add('ocs-includes-game-45');
           }
   
           if (timeLeft <= 0) {
@@ -363,14 +356,13 @@ function updateLeaderboardUI(serverLeaderboard) {
   
       function timeUp() {
         document.querySelectorAll('[data-option]').forEach(option => {
-          option.style.pointerEvents = 'none';
+          option.classList.add('ocs-includes-game-46');
           if (option.dataset.value === quizQuestions[currentQuestionIndex].correctAnswer) {
-            option.style.background = 'rgba(0, 230, 118, 0.2)';
-            option.style.border = '1px solid #00e676';
+            option.classList.add('ocs-includes-game-47');
           }
         });
   
-        questionFeedbackEl.innerHTML = `<span style="color: #ff4757;">Time's up! The correct answer was: ${quizQuestions[currentQuestionIndex].correctAnswer}</span>`;
+        questionFeedbackEl.innerHTML = `<span class="ocs-includes-game-1">Time's up! The correct answer was: ${quizQuestions[currentQuestionIndex].correctAnswer}</span>`;
         wrongAnswers++;
   
         setTimeout(() => {
@@ -385,29 +377,25 @@ function updateLeaderboardUI(serverLeaderboard) {
   
         const currentQuestion = quizQuestions[currentQuestionIndex];
         const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
-        optionEl.style.background = 'rgba(108, 99, 255, 0.2)';
-        optionEl.style.border = '1px solid #6c63ff';
+        optionEl.classList.add('ocs-includes-game-48');
         optionEl.classList.add('selected');
   
         setTimeout(() => {
           if (isCorrect) {
-            optionEl.style.background = 'rgba(0, 230, 118, 0.2)';
-            optionEl.style.border = '1px solid #00e676';
+            optionEl.classList.add('ocs-includes-game-47');
             const points = Math.max(50, 100 + (timeLeft * 10));
             score += points;
             correctAnswers++;
-            questionFeedbackEl.innerHTML = `<span style="color: #00e676;">Correct! +${points} points</span>`;
+            questionFeedbackEl.innerHTML = `<span class="ocs-includes-game-2">Correct! +${points} points</span>`;
           } else {
-            optionEl.style.background = 'rgba(255, 71, 87, 0.2)';
-            optionEl.style.border = '1px solid #ff4757';
+            optionEl.classList.add('ocs-includes-game-49');
             wrongAnswers++;
             document.querySelectorAll('[data-option]').forEach(option => {
               if (option.dataset.value === currentQuestion.correctAnswer) {
-                option.style.background = 'rgba(0, 230, 118, 0.2)';
-                option.style.border = '1px solid #00e676';
+                option.classList.add('ocs-includes-game-47');
               }
             });
-            questionFeedbackEl.innerHTML = `<span style="color: #ff4757;">Wrong! The correct answer was: ${currentQuestion.correctAnswer}</span>`;
+            questionFeedbackEl.innerHTML = `<span class="ocs-includes-game-1">Wrong! The correct answer was: ${currentQuestion.correctAnswer}</span>`;
           }
   
           setTimeout(() => {

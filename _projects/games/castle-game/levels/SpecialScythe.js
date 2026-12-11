@@ -284,17 +284,14 @@ class SpecialScythe extends Enemy {
     createFusionEffect(x, y) {
         // Create bright white flash for fusion
         const fusionFlash = document.createElement('div');
-        fusionFlash.style.position = 'absolute';
+        fusionFlash.classList.add('ocs-bossscythe-1');
         fusionFlash.style.left = x + 'px';
         fusionFlash.style.top = y + 'px';
         fusionFlash.style.width = '80px';
         fusionFlash.style.height = '80px';
-        fusionFlash.style.backgroundColor = '#ffffff';
-        fusionFlash.style.borderRadius = '50%';
+        fusionFlash.classList.add('ocs-specialscythe-1');
         fusionFlash.style.transform = 'translate(-50%, -50%)';
-        fusionFlash.style.pointerEvents = 'none';
         fusionFlash.style.zIndex = '1002';
-        fusionFlash.style.boxShadow = '0 0 30px 15px rgba(255, 0, 255, 0.9)';
         
         const gameContainer = this.gameEnv.canvasContainer || document.body;
         gameContainer.appendChild(fusionFlash);
@@ -321,15 +318,13 @@ class SpecialScythe extends Enemy {
 
     createExplosionRing(x, y, initialSize, initialOpacity) {
         const ring = document.createElement('div');
-        ring.style.position = 'absolute';
+        ring.classList.add('ocs-bossscythe-1');
         ring.style.left = x + 'px';
         ring.style.top = y + 'px';
         ring.style.width = initialSize + 'px';
         ring.style.height = initialSize + 'px';
-        ring.style.border = '3px solid #ff6600';
-        ring.style.borderRadius = '50%';
+        ring.classList.add('ocs-specialscythe-2');
         ring.style.transform = 'translate(-50%, -50%)';
-        ring.style.pointerEvents = 'none';
         ring.style.zIndex = '999';
         ring.style.opacity = initialOpacity;
         
@@ -359,15 +354,13 @@ class SpecialScythe extends Enemy {
     createExplosionEffect(x, y) {
         // Create a visual explosion effect
         const explosion = document.createElement('div');
-        explosion.style.position = 'absolute';
+        explosion.classList.add('ocs-bossscythe-1');
         explosion.style.left = x + 'px';
         explosion.style.top = y + 'px';
         explosion.style.width = '30px';
         explosion.style.height = '30px';
-        explosion.style.backgroundColor = '#ffff00';
-        explosion.style.borderRadius = '50%';
+        explosion.classList.add('ocs-specialscythe-3');
         explosion.style.transform = 'translate(-50%, -50%)';
-        explosion.style.pointerEvents = 'none';
         explosion.style.zIndex = '1000';
         
         // Add to game container

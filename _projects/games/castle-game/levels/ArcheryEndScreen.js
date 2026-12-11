@@ -85,15 +85,12 @@ export default function showEndScreen(gameEnv) {
 
     const overlay = document.createElement('div');
     overlay.id = 'archery-victory-overlay';
-    overlay.style.position = 'absolute';
+    overlay.classList.add('ocs-archeryendscreen-1');
     overlay.style.top = '0';
     overlay.style.left = '0';
     overlay.style.width = '100%';
     overlay.style.height = '100%';
     overlay.style.display = 'flex';
-    overlay.style.alignItems = 'center';
-    overlay.style.justifyContent = 'center';
-    overlay.style.backgroundColor = 'rgba(0,0,0,0.85)';
     overlay.style.zIndex = '10000';
 
     const img = document.createElement('img');
@@ -102,24 +99,15 @@ export default function showEndScreen(gameEnv) {
     img.alt = 'Victory';
     img.style.maxWidth = '95%';
     img.style.maxHeight = '95%';
-    img.style.boxShadow = '0 0 40px rgba(255,255,255,0.2)';
+    img.classList.add('ocs-archeryendscreen-2');
     overlay.appendChild(img);
 
     const timeLabel = document.createElement('div');
     timeLabel.textContent = `Time taken: ${formattedTime}`;
-    timeLabel.style.position = 'absolute';
+    timeLabel.classList.add('ocs-archeryendscreen-3');
     timeLabel.style.left = '50%';
     timeLabel.style.bottom = '40%';
     timeLabel.style.transform = 'translateX(-50%)';
-    timeLabel.style.color = '#ffffff';
-    timeLabel.style.fontSize = '0.75rem';
-    timeLabel.style.fontWeight = '700';
-    timeLabel.style.fontFamily = "'Press Start 2P', monospace";
-    timeLabel.style.letterSpacing = '0.08em';
-    timeLabel.style.lineHeight = '1.4';
-    timeLabel.style.textShadow = '0 2px 12px rgba(0,0,0,0.9)';
-    timeLabel.style.pointerEvents = 'none';
-    timeLabel.style.textAlign = 'center';
     overlay.appendChild(timeLabel);
 
     // commentary label
@@ -144,38 +132,19 @@ export default function showEndScreen(gameEnv) {
     }
     const commentaryLabel = document.createElement('div');
     commentaryLabel.textContent = commentary;
-    commentaryLabel.style.position = 'absolute';
+    commentaryLabel.classList.add('ocs-archeryendscreen-4');
     commentaryLabel.style.left = '50%';
     commentaryLabel.style.bottom = '35%';
     commentaryLabel.style.transform = 'translateX(-50%)';
-    commentaryLabel.style.color = '#ffe354';
-    commentaryLabel.style.fontSize = '0.55rem';
-    commentaryLabel.style.fontWeight = '700';
-    commentaryLabel.style.fontFamily = "'Press Start 2P', monospace";
-    commentaryLabel.style.letterSpacing = '0.08em';
-    commentaryLabel.style.lineHeight = '1.4';
-    commentaryLabel.style.textShadow = '0 2px 12px rgba(0,0,0,0.9)';
-    commentaryLabel.style.pointerEvents = 'none';
-    commentaryLabel.style.textAlign = 'center';
     overlay.appendChild(commentaryLabel);
 
     const actionButton = document.createElement('button');
     actionButton.type = 'button';
     actionButton.textContent = 'Enter the castle';
-    actionButton.style.position = 'absolute';
+    actionButton.classList.add('ocs-archeryendscreen-5');
     actionButton.style.left = '50%';
     actionButton.style.bottom = '15%';
     actionButton.style.transform = 'translateX(-50%)';
-    actionButton.style.padding = '12px 22px';
-    actionButton.style.border = '2px solid #ffffff';
-    actionButton.style.borderRadius = '8px';
-    actionButton.style.background = '#1f2738';
-    actionButton.style.color = '#ffffff';
-    actionButton.style.fontFamily = "'Press Start 2P', monospace";
-    actionButton.style.fontSize = '0.75rem';
-    actionButton.style.letterSpacing = '0.05em';
-    actionButton.style.cursor = 'pointer';
-    actionButton.style.boxShadow = '0 6px 18px rgba(0,0,0,0.5)';
     actionButton.style.zIndex = '10001';
     actionButton.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -186,7 +155,7 @@ export default function showEndScreen(gameEnv) {
         // Prevent double-click transitions.
         actionButton.disabled = true;
         actionButton.style.opacity = '0.65';
-        actionButton.style.cursor = 'default';
+        actionButton.classList.add('ocs-slim-sidebar-28');
 
         const gameControl = gameEnv.gameControl;
         const fadeOverlay = document.createElement('div');

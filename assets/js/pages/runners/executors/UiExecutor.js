@@ -31,7 +31,7 @@ export class UiExecutor {
       this.currentExecution = userFunction(outputElement);
     } catch (err) {
       if (this.outputElement) {
-        this.outputElement.innerHTML = `<div style="color: red; padding: 1rem;">Error: ${err.message}</div>`;
+        this.outputElement.innerHTML = `<div class="ocs-uiexecutor-1">Error: ${err.message}</div>`;
       }
     }
   }

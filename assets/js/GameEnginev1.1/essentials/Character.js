@@ -62,7 +62,7 @@ class Character extends GameObject {
         this.hitbox = data?.hitbox || {};
         this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
         this.gameEnv.container.appendChild(this.canvas);
-        this.canvas.style = "image-rendering: pixelated;";
+        this.canvas.classList.add('ocs-character-1');
 
         // Set initial object properties 
         this.x = 0;
@@ -278,7 +278,7 @@ class Character extends GameObject {
     setupCanvas() {
         this.canvas.style.width = `${this.width}px`;
         this.canvas.style.height = `${this.height}px`;
-        this.canvas.style.position = 'absolute';
+        this.canvas.classList.add('ocs-bossscythe-1');
         this.canvas.style.left = `${this.position.x}px`;
         this.canvas.style.top = `${this.gameEnv.top + this.position.y}px`;
         

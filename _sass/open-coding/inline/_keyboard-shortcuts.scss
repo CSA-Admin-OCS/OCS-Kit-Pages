@@ -1,0 +1,13 @@
+
+// injected by keyboard-shortcuts.js
+            #keyboard-shortcuts-overlay { position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; }
+            #keyboard-shortcuts-overlay .ks-backdrop { position:absolute; inset:0; background:rgba(0,0,0,0.6); }
+            #keyboard-shortcuts-overlay .ks-modal { position:relative; background:#1e1e2e; color:#cdd6f4; border:1px solid #45475a; border-radius:12px; padding:24px 32px; max-width:400px; width:90%; font-family:system-ui,sans-serif; box-shadow:0 8px 32px rgba(0,0,0,0.4); }
+            #keyboard-shortcuts-overlay .ks-modal h3 { margin:0 0 4px; font-size:1.2em; color:#f5f5f5; }
+            #keyboard-shortcuts-overlay .ks-hint { margin:0 0 16px; font-size:0.85em; color:#a6adc8; }
+            #keyboard-shortcuts-overlay table { width:100%; border-collapse:collapse; }
+            #keyboard-shortcuts-overlay td { padding:6px 8px; border-bottom:1px solid #313244; }
+            #keyboard-shortcuts-overlay td:first-child { width:40px; text-align:center; }
+            #keyboard-shortcuts-overlay kbd { display:inline-block; background:#313244; border:1px solid #45475a; border-radius:4px; padding:2px 7px; font-size:0.85em; font-family:inherit; color:#cdd6f4; }
+            #keyboard-shortcuts-overlay .ks-close-hint { margin:14px 0 0; font-size:0.8em; color:#6c7086; text-align:center; }
+        

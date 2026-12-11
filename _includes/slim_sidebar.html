@@ -1,65 +1,65 @@
-<div id="sidebar" style="position: fixed; top: 50%; left: 24px; transform: translateY(-50%); width: 68px; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 20px; display: flex; flex-direction: column; padding: 16px 0; gap: 6px; z-index: 1000; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15), 0 12px 24px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8); transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" onmouseenter="this.style.width='200px'; this.style.padding='16px 12px'; this.style.background='rgba(255, 255, 255, 0.98)';" onmouseleave="this.style.width='68px'; this.style.padding='16px 0'; this.style.background='rgba(255, 255, 255, 0.95)';">
-    <div class="sidebar-button" id="dictionary-button" data-tooltip="Dictionary" style="display: flex; align-items: center; width: 52px; height: 52px; margin: 0 auto; background: rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 14px; cursor: pointer; transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1); position: relative; overflow: hidden;" onmouseenter="this.style.transform='translateY(-3px) scale(1.05)'; this.style.boxShadow='0 12px 28px rgba(102, 126, 234, 0.4), 0 6px 16px rgba(0, 0, 0, 0.3)'; this.style.borderColor='rgba(102, 126, 234, 0.6)'; this.querySelector('.icon').style.transform='scale(1.15)'; this.querySelector('.icon').style.filter='brightness(1.4) drop-shadow(0 0 8px rgba(255, 255, 255, 0.5))'; this.querySelector('.label').style.color='#ffffff'; this.querySelector('.label').style.textShadow='0 0 8px rgba(255, 255, 255, 0.3)'; this.style.background='linear-gradient(135deg, #667eea, #764ba2)';" onmouseleave="this.style.transform=''; this.style.boxShadow=''; this.style.borderColor='rgba(0, 0, 0, 0.08)'; this.querySelector('.icon').style.transform=''; this.querySelector('.icon').style.filter='brightness(1.2) contrast(1.1)'; this.querySelector('.label').style.color='#1e293b'; this.querySelector('.label').style.textShadow=''; this.style.background='rgba(0, 0, 0, 0.04)';">
-        <span class="icon" style="font-size: 20px; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; flex-shrink: 0; transition: all 0.35s ease; user-select: none; position: relative; z-index: 2; filter: brightness(1.2) contrast(1.1);">📚</span>
-        <span class="label" style="font-size: 14px; font-weight: 600; color: #1e293b; white-space: nowrap; opacity: 0; transform: translateX(-15px); transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1); position: relative; z-index: 2;">Dictionary</span>
+<div id="sidebar" class="ocs-slim-sidebar-25">
+    <div class="sidebar-button ocs-slim-sidebar-26" id="dictionary-button" data-tooltip="Dictionary">
+        <span class="icon ocs-slim-sidebar-23">📚</span>
+        <span class="label ocs-slim-sidebar-22">Dictionary</span>
     </div>
   
-    <div class="sidebar-separator" style="width: 60%; height: 2px; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.15), transparent); margin: 6px auto; border-radius: 1px; transition: all 0.3s ease;"></div>
+    <div class="sidebar-separator ocs-slim-sidebar-24"></div>
   
-    <div class="sidebar-button" id="notes-button" data-tooltip="Notes" style="display: flex; align-items: center; width: 52px; height: 52px; margin: 0 auto; background: rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 14px; cursor: pointer; transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1); position: relative; overflow: hidden;" onmouseenter="this.style.transform='translateY(-3px) scale(1.05)'; this.style.boxShadow='0 12px 28px rgba(102, 126, 234, 0.4), 0 6px 16px rgba(0, 0, 0, 0.3)'; this.style.borderColor='rgba(102, 126, 234, 0.6)'; this.querySelector('.icon').style.transform='scale(1.15)'; this.querySelector('.icon').style.filter='brightness(1.4) drop-shadow(0 0 8px rgba(255, 255, 255, 0.5))'; this.querySelector('.label').style.color='#ffffff'; this.querySelector('.label').style.textShadow='0 0 8px rgba(255, 255, 255, 0.3)'; this.style.background='linear-gradient(135deg, #667eea, #764ba2)';" onmouseleave="this.style.transform=''; this.style.boxShadow=''; this.style.borderColor='rgba(0, 0, 0, 0.08)'; this.querySelector('.icon').style.transform=''; this.querySelector('.icon').style.filter='brightness(1.2) contrast(1.1)'; this.querySelector('.label').style.color='#1e293b'; this.querySelector('.label').style.textShadow=''; this.style.background='rgba(0, 0, 0, 0.04)';">
-        <span class="icon" style="font-size: 20px; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; flex-shrink: 0; transition: all 0.35s ease; user-select: none; position: relative; z-index: 2; filter: brightness(1.2) contrast(1.1);">📝</span>
-        <span class="label" style="font-size: 14px; font-weight: 600; color: #1e293b; white-space: nowrap; opacity: 0; transform: translateX(-15px); transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1); position: relative; z-index: 2;">Notes</span>
+    <div class="sidebar-button ocs-slim-sidebar-26" id="notes-button" data-tooltip="Notes">
+        <span class="icon ocs-slim-sidebar-23">📝</span>
+        <span class="label ocs-slim-sidebar-22">Notes</span>
     </div>
-    <div class="sidebar-separator" style="width: 60%; height: 2px; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.15), transparent); margin: 6px auto; border-radius: 1px; transition: all 0.3s ease;"></div>
-    <div class="sidebar-button" id="tts-button" data-tooltip="Read Selected Text" style="display: flex; align-items: center; width: 52px; height: 52px; margin: 0 auto; background: rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 14px; cursor: pointer; transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1); position: relative; overflow: hidden;" onmouseenter="this.style.transform='translateY(-3px) scale(1.05)'; this.style.boxShadow='0 12px 28px rgba(102, 126, 234, 0.4), 0 6px 16px rgba(0, 0, 0, 0.3)'; this.style.borderColor='rgba(102, 126, 234, 0.6)'; this.querySelector('.icon').style.transform='scale(1.15)'; this.querySelector('.icon').style.filter='brightness(1.4) drop-shadow(0 0 8px rgba(255, 255, 255, 0.5))'; this.querySelector('.label').style.color='#ffffff'; this.querySelector('.label').style.textShadow='0 0 8px rgba(255, 255, 255, 0.3)'; this.style.background='linear-gradient(135deg, #667eea, #764ba2)';" onmouseleave="this.style.transform=''; this.style.boxShadow=''; this.style.borderColor='rgba(0, 0, 0, 0.08)'; this.querySelector('.icon').style.transform=''; this.querySelector('.icon').style.filter='brightness(1.2) contrast(1.1)'; this.querySelector('.label').style.color='#1e293b'; this.querySelector('.label').style.textShadow=''; this.style.background='rgba(0, 0, 0, 0.04)';">
-        <span class="icon" style="font-size: 20px; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; flex-shrink: 0; transition: all 0.35s ease; user-select: none; position: relative; z-index: 2; filter: brightness(1.2) contrast(1.1);">🔊</span>
-        <span class="label" style="font-size: 14px; font-weight: 600; color: #1e293b; white-space: nowrap; opacity: 0; transform: translateX(-15px); transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1); position: relative; z-index: 2;">Read Text</span>
+    <div class="sidebar-separator ocs-slim-sidebar-24"></div>
+    <div class="sidebar-button ocs-slim-sidebar-26" id="tts-button" data-tooltip="Read Selected Text">
+        <span class="icon ocs-slim-sidebar-23">🔊</span>
+        <span class="label ocs-slim-sidebar-22">Read Text</span>
     </div>
-    <div class="sidebar-separator" style="width: 60%; height: 2px; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.15), transparent); margin: 6px auto; border-radius: 1px; transition: all 0.3s ease;"></div>
-    <div class="sidebar-separator" style="width: 60%; height: 2px; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.15), transparent); margin: 6px auto; border-radius: 1px; transition: all 0.3s ease;"></div>
-    <div class="sidebar-button" id="highlight-button" data-tooltip="Highlight" style="display: flex; align-items: center; width: 52px; height: 52px; margin: 0 auto; background: rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 14px; cursor: pointer; transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1); position: relative; overflow: hidden;" onmouseenter="this.style.transform='translateY(-3px) scale(1.05)'; this.style.boxShadow='0 12px 28px rgba(102, 126, 234, 0.4), 0 6px 16px rgba(0, 0, 0, 0.3)'; this.style.borderColor='rgba(102, 126, 234, 0.6)'; this.querySelector('.icon').style.transform='scale(1.15)'; this.querySelector('.icon').style.filter='brightness(1.4) drop-shadow(0 0 8px rgba(255, 255, 255, 0.5))'; this.querySelector('.label').style.color='#ffffff'; this.querySelector('.label').style.textShadow='0 0 8px rgba(255, 255, 255, 0.3)'; this.style.background='linear-gradient(135deg, #667eea, #764ba2)';" onmouseleave="this.style.transform=''; this.style.boxShadow=''; this.style.borderColor='rgba(0, 0, 0, 0.08)'; this.querySelector('.icon').style.transform=''; this.querySelector('.icon').style.filter='brightness(1.2) contrast(1.1)'; this.querySelector('.label').style.color='#1e293b'; this.querySelector('.label').style.textShadow=''; this.style.background='rgba(0, 0, 0, 0.04)';">
-        <span class="icon" style="font-size: 20px; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; flex-shrink: 0; transition: all 0.35s ease; user-select: none; position: relative; z-index: 2; filter: brightness(1.2) contrast(1.1);">🎨</span>
-        <span class="label" style="font-size: 14px; font-weight: 600; color: #1e293b; white-space: nowrap; opacity: 0; transform: translateX(-15px); transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1); position: relative; z-index: 2;">Highlight</span>
+    <div class="sidebar-separator ocs-slim-sidebar-24"></div>
+    <div class="sidebar-separator ocs-slim-sidebar-24"></div>
+    <div class="sidebar-button ocs-slim-sidebar-26" id="highlight-button" data-tooltip="Highlight">
+        <span class="icon ocs-slim-sidebar-23">🎨</span>
+        <span class="label ocs-slim-sidebar-22">Highlight</span>
     </div>
-    <input type="color" id="highlight-color" value="#FFFF00" style="margin: 8px auto; width: 40px; height: 30px; border: none; border-radius: 5px; cursor: pointer; opacity: 0; transition: opacity 0.3s ease;">
+    <input type="color" id="highlight-color" value="#FFFF00" class="ocs-slim-sidebar-21">
   </div>
   
-  <div id="dictionary-modal" style="display: none; position: fixed; right: 0; top: 0; height: 100vh; width: 420px; background: rgba(255, 255, 255, 0.9); border-left: 1px solid rgba(0, 0, 0, 0.1); box-shadow: -12px 0 40px rgba(0, 0, 0, 0.2), -4px 0 20px rgba(0, 0, 0, 0.1); z-index: 1100; animation: slideIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);">
-    <div style="height: 100%; display: flex; flex-direction: column; position: relative;">
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 28px 28px 20px; border-bottom: 1px solid rgba(0, 0, 0, 0.08);">
-            <h3 class="no_toc" style="color: #1e293b; font-size: 22px; font-weight: 700; background: linear-gradient(135deg, #667eea, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0;">Dictionary Lookup</h3>
-            <button id="close-dict" style="background: rgba(0, 0, 0, 0.05); border: 1px solid rgba(0, 0, 0, 0.1); color: #475569; font-size: 16px; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;" onmouseenter="this.style.background='rgba(239, 68, 68, 0.15)'; this.style.borderColor='rgba(239, 68, 68, 0.3)'; this.style.color='#f87171'; this.style.transform='scale(1.05)';" onmouseleave="this.style.background='rgba(0, 0, 0, 0.05)'; this.style.borderColor='rgba(0, 0, 0, 0.1)'; this.style.color='#475569'; this.style.transform='';">✖</button>
+  <div id="dictionary-modal" class="ocs-slim-sidebar-20">
+    <div class="ocs-slim-sidebar-13">
+        <div class="ocs-slim-sidebar-12">
+            <h3 class="no_toc ocs-slim-sidebar-11">Dictionary Lookup</h3>
+            <button id="close-dict" class="ocs-slim-sidebar-10">✖</button>
         </div>
-        <div style="flex: 1; padding: 28px; overflow-y: auto;">
-            <div style="display: flex; gap: 12px; margin-bottom: 32px; position: relative;">
-                <input type="text" id="dict-input" placeholder="Enter a word..." style="flex: 1; padding: 16px 20px; font-size: 16px; background: rgba(0, 0, 0, 0.05); border: 2px solid rgba(0, 0, 0, 0.1); border-radius: 16px; color: #1e293b; transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1); font-weight: 500;" onfocus="this.style.borderColor='rgba(102, 126, 234, 0.6)'; this.style.background='rgba(0, 0, 0, 0.08)'; this.style.boxShadow='0 0 0 4px rgba(102, 126, 234, 0.15), 0 8px 25px rgba(102, 126, 234, 0.2)'; this.style.transform='translateY(-2px)';" onblur="this.style.borderColor='rgba(0, 0, 0, 0.1)'; this.style.background='rgba(0, 0, 0, 0.05)'; this.style.boxShadow=''; this.style.transform='';" />
-                <button id="search-dict" style="padding: 16px 24px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 16px; color: white; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1); box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3); position: relative; overflow: hidden; white-space: nowrap;" onmouseenter="this.style.transform='translateY(-3px) scale(1.02)'; this.style.boxShadow='0 12px 30px rgba(102, 126, 234, 0.4)'; this.style.background='linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%)';" onmouseleave="this.style.transform=''; this.style.boxShadow='0 4px 15px rgba(102, 126, 234, 0.3)'; this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)';" onmousedown="this.style.transform='translateY(-1px) scale(1.01)';">Search</button>
+        <div class="ocs-slim-sidebar-19">
+            <div class="ocs-slim-sidebar-18">
+                <input type="text" id="dict-input" placeholder="Enter a word..." class="ocs-slim-sidebar-17" />
+                <button id="search-dict" class="ocs-slim-sidebar-16">Search</button>
             </div>
-            <div id="dict-result" style="color: #1e293b; line-height: 1.7; font-size: 15px; background: rgba(0, 0, 0, 0.02); border-radius: 16px; padding: 24px; border: 1px solid rgba(0, 0, 0, 0.05); min-height: 120px;"></div>
+            <div id="dict-result" class="ocs-slim-sidebar-15"></div>
         </div>
     </div>
   </div>
   
-  <div id="notes-sidebar" style="display: none; position: fixed; right: 0; top: 0; height: 100vh; width: 380px; background: rgba(255, 255, 255, 0.9); border-left: 1px solid rgba(0, 0, 0, 0.1); box-shadow: -12px 0 40px rgba(0, 0, 0, 0.2), -4px 0 20px rgba(0, 0, 0, 0.1); z-index: 1100; animation: slideIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);">
-      <div style="height: 100%; display: flex; flex-direction: column; position: relative;">
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 28px 28px 20px; border-bottom: 1px solid rgba(0, 0, 0, 0.08);">
-              <h3 class="no_toc" style="color: #1e293b; font-size: 22px; font-weight: 700; background: linear-gradient(135deg, #667eea, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0;">Your Notes</h3>
-              <button id="close-notes-sidebar" style="background: rgba(0, 0, 0, 0.05); border: 1px solid rgba(0, 0, 0, 0.1); color: #475569; font-size: 16px; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;" onmouseenter="this.style.background='rgba(239, 68, 68, 0.15)'; this.style.borderColor='rgba(239, 68, 68, 0.3)'; this.style.color='#f87171'; this.style.transform='scale(1.05)';" onmouseleave="this.style.background='rgba(0, 0, 0, 0.05)'; this.style.borderColor='rgba(0, 0, 0, 0.1)'; this.style.color='#475569'; this.style.transform='';">✖</button>
+  <div id="notes-sidebar" class="ocs-slim-sidebar-14">
+      <div class="ocs-slim-sidebar-13">
+          <div class="ocs-slim-sidebar-12">
+              <h3 class="no_toc ocs-slim-sidebar-11">Your Notes</h3>
+              <button id="close-notes-sidebar" class="ocs-slim-sidebar-10">✖</button>
           </div>
-          <div style="flex: 1; padding: 28px; overflow-y: auto; display: flex; flex-direction: column;">
-              <div class="notes-list" id="notes-list-container" style="flex-grow: 1; margin-bottom: 20px; overflow-y: auto; padding-right: 10px;">
+          <div class="ocs-slim-sidebar-9">
+              <div class="notes-list ocs-slim-sidebar-8" id="notes-list-container">
               </div>
-              <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid rgba(0, 0, 0, 0.08); background: rgba(255, 255, 255, 0.95); padding-bottom: 0px; margin-top: auto;">
-                  <textarea id="new-note-text" placeholder="Add a new note..." rows="3" style="width: 100%; padding: 12px 15px; font-size: 15px; background: rgba(0, 0, 0, 0.05); border: 2px solid rgba(0, 0, 0, 0.1); border-radius: 12px; color: #1e293b; resize: vertical; min-height: 80px; font-weight: 500; font-family: inherit;" onfocus="this.style.borderColor='rgba(102, 126, 234, 0.6)'; this.style.background='rgba(0, 0, 0, 0.08)'; this.style.boxShadow='0 0 0 4px rgba(102, 126, 234, 0.15)';" onblur="this.style.borderColor='rgba(0, 0, 0, 0.1)'; this.style.background='rgba(0, 0, 0, 0.05)'; this.style.boxShadow='';"></textarea>
-                  <button id="add-note-btn" style="width: 100%; padding: 12px 20px; font-size: 15px; border-radius: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1); box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);" onmouseenter="this.style.transform='translateY(-3px) scale(1.02)'; this.style.boxShadow='0 12px 30px rgba(102, 126, 234, 0.4)'; this.style.background='linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%)';" onmouseleave="this.style.transform=''; this.style.boxShadow='0 4px 15px rgba(102, 126, 234, 0.3)'; this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)';">Add Note</button>
-                  <button id="update-note-btn" style="display: none; width: 100%; padding: 12px 20px; font-size: 15px; border-radius: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1); box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);" onmouseenter="this.style.transform='translateY(-3px) scale(1.02)'; this.style.boxShadow='0 12px 30px rgba(102, 126, 234, 0.4)'; this.style.background='linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%)';" onmouseleave="this.style.transform=''; this.style.boxShadow='0 4px 15px rgba(102, 126, 234, 0.3)'; this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)';">Update Note</button>
-                  <button id="cancel-edit-note-btn" style="display: none; width: 100%; padding: 12px 20px; font-size: 15px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #475569; cursor: pointer; transition: all 0.3s ease;" onmouseenter="this.style.background='rgba(239, 68, 68, 0.15)'; this.style.borderColor='rgba(239, 68, 68, 0.3)'; this.style.color='#f87171';" onmouseleave="this.style.background='rgba(255, 255, 255, 0.05)'; this.style.borderColor='rgba(255, 255, 255, 0.1)'; this.style.color='#475569';">Cancel</button>
+              <div class="ocs-slim-sidebar-7">
+                  <textarea id="new-note-text" placeholder="Add a new note..." rows="3" class="ocs-slim-sidebar-6"></textarea>
+                  <button id="add-note-btn" class="ocs-slim-sidebar-5">Add Note</button>
+                  <button id="update-note-btn" class="ocs-slim-sidebar-4">Update Note</button>
+                  <button id="cancel-edit-note-btn" class="ocs-slim-sidebar-3">Cancel</button>
               </div>
           </div>
       </div>
   </div>
   
-  <div id="highlight-note-popover" style="position: absolute; background: #2d3748; color: #1e293b; padding: 10px 15px; border-radius: 10px; font-size: 13px; max-width: 250px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.1); z-index: 1002; opacity: 0; visibility: hidden; transition: opacity 0.2s ease, transform 0.2s ease; transform: translateY(10px); pointer-events: none; line-height: 1.4;"></div>
+  <div id="highlight-note-popover" class="ocs-slim-sidebar-2"></div>
   <link rel="stylesheet" href="{{ '/assets/css/includes/slim_sidebar.css' | relative_url }}">
 
 <script>
@@ -157,14 +157,14 @@
                       html += `<b>${meaning.partOfSpeech}</b><br/>`;
                       meaning.definitions.forEach((def, i) => {
                           html += `${i + 1}. ${def.definition}<br/>`;
-                          if (def.example) html += `<i style="color:#94a3b8;">Example: ${def.example}</i><br/>`;
+                          if (def.example) html += `<i class="ocs-includes-game-8">Example: ${def.example}</i><br/>`;
                       });
                       html += '<br/>';
                   });
                   dictResult.innerHTML = html;
               })
               .catch(() => {
-                  dictResult.innerHTML = '<span style="color:#ef4444;">No definition found. Try another word.</span>';
+                  dictResult.innerHTML = '<span class="ocs-slim-sidebar-1">No definition found. Try another word.</span>';
               });
       }
 
@@ -225,11 +225,11 @@
           if (isHighlighting) {
               highlightColor.style.opacity = 1; // Show color picker
               highlightButton.classList.add('highlighting'); // Add class for visual feedback
-              lessonContent.style.cursor = 'crosshair'; // Change cursor when highlighting is active
+              lessonContent.classList.add('ocs-slim-sidebar-27');
           } else {
               highlightColor.style.opacity = 0; // Hide color picker
               highlightButton.classList.remove('highlighting'); // Remove highlighting class
-              lessonContent.style.cursor = 'default'; // Reset cursor
+              lessonContent.classList.add('ocs-slim-sidebar-28');
           }
       });
 
@@ -353,7 +353,7 @@
           isHighlighting = false; // Turn off highlighting mode after use
           highlightColor.style.opacity = 0;
           highlightButton.classList.remove('highlighting');
-          lessonContent.style.cursor = 'default';
+          lessonContent.classList.add('ocs-slim-sidebar-28');
       }
 
       lessonContent.addEventListener('mouseup', () => {
@@ -442,9 +442,9 @@
                           targetHighlight.scrollIntoView({ behavior: 'smooth', block: 'center' });
                           // Optionally, briefly animate or highlight the scrolled-to item
                           targetHighlight.style.transition = 'outline 0.3s ease-in-out';
-                          targetHighlight.style.outline = '2px solid #a78bfa';
+                          targetHighlight.classList.add('ocs-slim-sidebar-29');
                           setTimeout(() => {
-                              targetHighlight.style.outline = 'none';
+                              targetHighlight.classList.add('ocs-slim-sidebar-30');
                           }, 1500);
                       } else {
                           alert('Associated highlight not found in the content.');

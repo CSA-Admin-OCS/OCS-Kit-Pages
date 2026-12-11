@@ -209,25 +209,25 @@ export default class Leaderboard {
         container.className = 'leaderboard-widget' + (this.initiallyHidden ? ' initially-hidden' : '');
 
         container.innerHTML = `
-            <div class="leaderboard-header" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
-                <div style="display:flex;flex-direction:column;gap:6px;">
-                    <div style="display:flex;align-items:center;gap:8px;">
-                        <button id="back-btn" class="back-btn" style="display:none;" aria-label="Go back" title="Go back">←</button>
-                        <span id="leaderboard-title" style="font-size:20px;font-weight:800;">Leaderboard</span>
+            <div class="leaderboard-header ocs-leaderboard-9">
+                <div class="ocs-leaderboard-8">
+                    <div class="ocs-leaderboard-3">
+                        <button id="back-btn" class="back-btn ocs-feedback-foundation-1" aria-label="Go back" title="Go back">←</button>
+                        <span id="leaderboard-title" class="ocs-leaderboard-7">Leaderboard</span>
                     </div>
-                    <div style="display:flex;flex-direction:column;gap:4px;">
-                        <span id="leaderboard-current-score" style="font-size:14px;font-weight:700;color:#ffffff;">Score: 0</span>
-                        <span id="leaderboard-preview" style="font-size:13px;color:#cfcfcf;display:none;">
+                    <div class="ocs-leaderboard-6">
+                        <span id="leaderboard-current-score" class="ocs-leaderboard-5">Score: 0</span>
+                        <span id="leaderboard-preview" class="ocs-leaderboard-4">
                           <span id="leaderboard-coins-preview">Coins Collected: 0</span> | <span id="leaderboard-highscore-preview">High Score: 0</span>
                         </span>
                     </div>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;">
+                <div class="ocs-leaderboard-3">
                     <button id="leaderboard-save-score" class="save-score-btn" aria-label="Save score" title="Save score">💾</button>
                     <button id="toggle-leaderboard" class="toggle-btn" aria-label="Toggle leaderboard" title="Toggle leaderboard">+</button>
                 </div>
             </div>
-            <div class="leaderboard-content hidden" id="leaderboard-content" style="padding:12px 16px;">
+            <div class="leaderboard-content hidden ocs-leaderboard-2" id="leaderboard-content">
                 <div id="leaderboard-list"></div>
             </div>
         `;
@@ -750,7 +750,7 @@ export default class Leaderboard {
         
         // Always show form to add more scores
         html += `
-            <div class="elementary-form" style="border-top: 2px solid #333; margin-top: 12px;">
+            <div class="elementary-form ocs-leaderboard-1">
                 <div class="form-group">
                     <label for="player-name">Player Name</label>
                     <input type="text" id="player-name" placeholder="Enter name" />

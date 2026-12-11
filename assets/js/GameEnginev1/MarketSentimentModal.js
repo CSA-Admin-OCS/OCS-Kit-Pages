@@ -7,33 +7,18 @@ class MarketSentimentModal {
 
   create() {
     const sentimentModal = document.createElement('div');
-    sentimentModal.style.cssText = `
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(0, 0, 0, 0.95);
-      padding: 20px;
-      border-radius: 10px;
-      color: white;
-      z-index: 1000;
-      max-width: 800px;
-      width: 90%;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 0 20px rgba(0,0,0,0.5);
-    `;
+    sentimentModal.classList.add('ocs-marketsentimentmodal-21');
 
     sentimentModal.innerHTML = `
       <div class="container py-3">
-        <h2 class="text-center mb-4" style="color: #4CAF50;">Market Sentiment Tracker</h2>
+        <h2 class="text-center mb-4 ocs-fintech-1">Market Sentiment Tracker</h2>
         
         <!-- Submit Sentiment Form -->
         <div class="row justify-content-center mb-4">
           <div class="col-md-6">
-            <div class="card" style="background: rgba(255,255,255,0.1); border: 1px solid #4CAF50;">
+            <div class="card ocs-marketsentimentmodal-20">
               <div class="card-body">
-                <h5 class="card-title" style="color: #4CAF50;">Submit Your Market Sentiment</h5>
+                <h5 class="card-title ocs-fintech-1">Submit Your Market Sentiment</h5>
                 <form id="sentimentForm">
                   <div class="mb-3">
                     <label class="form-label">Market Sentiment</label>
@@ -54,7 +39,7 @@ class MarketSentimentModal {
                   </div>
                   <div class="mb-3">
                     <label for="reasoning" class="form-label">Your Reasoning</label>
-                    <textarea class="form-control" id="reasoning" rows="3" required style="background: rgba(255,255,255,0.1); border: 1px solid #4CAF50; color: white;"></textarea>
+                    <textarea class="form-control ocs-marketsentimentmodal-19" id="reasoning" rows="3" required></textarea>
                   </div>
                   <button type="submit" class="btn btn-success">Submit Vote</button>
                 </form>
@@ -66,74 +51,48 @@ class MarketSentimentModal {
         <!-- Statistics Display -->
         <div class="row justify-content-center">
           <div class="col-md-8">
-            <div class="stats-container" style="background: rgba(20, 23, 31, 0.95); border-radius: 10px; padding: 20px;">
+            <div class="stats-container ocs-marketsentimentmodal-18">
               <div class="d-flex align-items-center justify-content-between mb-4">
-                <h3 class="mb-0" style="color: #fff; font-size: 1.2rem;">Community sentiment</h3>
-                <span class="text-muted" style="font-size: 0.9rem;"><span id="totalVotes">0</span> votes</span>
+                <h3 class="mb-0 ocs-marketsentimentmodal-17">Community sentiment</h3>
+                <span class="text-muted ocs-marketsentimentmodal-16"><span id="totalVotes">0</span> votes</span>
               </div>
 
               <!-- Progress Bar Container -->
-              <div class="sentiment-progress-container mb-4" style="position: relative; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px; overflow: hidden;">
-                <div id="bullishProgress" style="position: absolute; left: 0; top: 0; height: 100%; background: #00F7B1; transition: width 0.3s ease;"></div>
-                <div id="bearishProgress" style="position: absolute; right: 0; top: 0; height: 100%; background: #FF4976; transition: width 0.3s ease;"></div>
+              <div class="sentiment-progress-container mb-4 ocs-marketsentimentmodal-15">
+                <div id="bullishProgress" class="ocs-marketsentimentmodal-14"></div>
+                <div id="bearishProgress" class="ocs-marketsentimentmodal-13"></div>
               </div>
 
               <!-- Percentages Display -->
               <div class="d-flex justify-content-between mb-4">
                 <div class="d-flex align-items-center">
-                  <span class="sentiment-arrow" style="color: #00F7B1; margin-right: 8px;">↗</span>
-                  <span id="bullishPercentage" style="color: #00F7B1; font-weight: bold;">0%</span>
+                  <span class="sentiment-arrow ocs-marketsentimentmodal-12">↗</span>
+                  <span id="bullishPercentage" class="ocs-marketsentimentmodal-11">0%</span>
                 </div>
                 <div class="d-flex align-items-center">
-                  <span id="bearishPercentage" style="color: #FF4976; font-weight: bold;">0%</span>
-                  <span class="sentiment-arrow" style="color: #FF4976; margin-left: 8px;">↘</span>
+                  <span id="bearishPercentage" class="ocs-marketsentimentmodal-10">0%</span>
+                  <span class="sentiment-arrow ocs-marketsentimentmodal-9">↘</span>
                 </div>
               </div>
 
               <!-- Sentiment Buttons -->
               <div class="d-flex gap-3 mb-4">
-                <button id="bullishBtn" class="btn w-50" style="
-                  background: rgba(0, 247, 177, 0.1);
-                  border: 1px solid #00F7B1;
-                  color: #00F7B1;
-                  border-radius: 8px;
-                  padding: 10px;
-                  transition: all 0.3s ease;
-                ">
+                <button id="bullishBtn" class="btn w-50 ocs-marketsentimentmodal-8">
                   <span class="sentiment-arrow">↗</span> Bullish
                 </button>
-                <button id="bearishBtn" class="btn w-50" style="
-                  background: rgba(255, 73, 118, 0.1);
-                  border: 1px solid #FF4976;
-                  color: #FF4976;
-                  border-radius: 8px;
-                  padding: 10px;
-                  transition: all 0.3s ease;
-                ">
+                <button id="bearishBtn" class="btn w-50 ocs-marketsentimentmodal-7">
                   <span class="sentiment-arrow">↘</span> Bearish
                 </button>
               </div>
 
               <!-- Tab Navigation -->
               <div class="d-flex mb-3">
-                <button class="btn btn-link px-3 active" style="
-                  color: #fff;
-                  text-decoration: none;
-                  border-bottom: 2px solid #00F7B1;
-                  border-radius: 0;
-                  padding-bottom: 8px;
-                ">Top</button>
-                <button class="btn btn-link px-3" style="
-                  color: #6c757d;
-                  text-decoration: none;
-                  border-bottom: 2px solid transparent;
-                  border-radius: 0;
-                  padding-bottom: 8px;
-                ">Latest</button>
+                <button class="btn btn-link px-3 active ocs-marketsentimentmodal-6">Top</button>
+                <button class="btn btn-link px-3 ocs-marketsentimentmodal-5">Latest</button>
               </div>
 
               <!-- Recent Votes History -->
-              <div class="vote-history" id="voteHistory" style="max-height: 300px; overflow-y: auto;">
+              <div class="vote-history ocs-marketsentimentmodal-4" id="voteHistory">
                 <!-- Vote history will be populated here -->
               </div>
             </div>
@@ -144,27 +103,12 @@ class MarketSentimentModal {
 
     // Create modal with improved close functionality
     const modalOverlay = document.createElement('div');
-    modalOverlay.style.cssText = `
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 999;
-    `;
+    modalOverlay.classList.add('ocs-marketsentimentmodal-22');
 
     // Add close button
     const closeButton = document.createElement('button');
     closeButton.className = 'btn-close btn-close-white position-absolute';
-    closeButton.style.cssText = `
-      top: 1rem;
-      right: 1rem;
-      z-index: 1000;
-    `;
+    closeButton.classList.add('ocs-marketsentimentmodal-23');
     sentimentModal.appendChild(closeButton);
 
     // Function to close modal
@@ -211,11 +155,11 @@ class MarketSentimentModal {
         if (btn) {
           btn.onmouseover = function() {
             this.style.transform = 'translateY(-2px)';
-            this.style.boxShadow = '0 4px 12px rgba(0,247,177,0.2)';
+            this.classList.add('ocs-marketsentimentmodal-24');
           };
           btn.onmouseout = function() {
             this.style.transform = 'translateY(0)';
-            this.style.boxShadow = 'none';
+            this.classList.add('ocs-marketsentimentmodal-25');
           };
         }
       });
@@ -229,28 +173,19 @@ class MarketSentimentModal {
           const isBullish = vote.sentiment.toLowerCase() === 'bullish';
           const voteElement = document.createElement('div');
           voteElement.className = 'vote-card mb-3';
-          voteElement.style.background = 'rgba(255, 255, 255, 0.05)';
-          voteElement.style.borderRadius = '8px';
-          voteElement.style.padding = '12px';
+          voteElement.classList.add('ocs-marketsentimentmodal-26');
           
           const date = new Date(vote.timestamp);
           const formattedDate = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
           
           voteElement.innerHTML = `
             <div class="d-flex justify-content-between align-items-start">
-              <div class="vote-content" style="flex: 1; margin-right: 10px;">
-                <p class="mb-2" style="color: #fff; font-size: 0.9em; word-break: break-word;">${vote.reasoning}</p>
-                <small style="color: #6c757d;">${formattedDate}</small>
+              <div class="vote-content ocs-marketsentimentmodal-3">
+                <p class="mb-2 ocs-marketsentimentmodal-2">${vote.reasoning}</p>
+                <small class="ocs-marketsentimentmodal-1">${formattedDate}</small>
               </div>
               <div class="sentiment-badge">
-                <span style="
-                  padding: 4px 8px;
-                  border-radius: 4px;
-                  font-size: 0.8em;
-                  background: ${isBullish ? 'rgba(0, 247, 177, 0.1)' : 'rgba(255, 73, 118, 0.1)'};
-                  color: ${isBullish ? '#00F7B1' : '#FF4976'};
-                  border: 1px solid ${isBullish ? '#00F7B1' : '#FF4976'};
-                ">
+                <span class="sentiment-pill ${isBullish ? 'is-bullish' : 'is-bearish'}">
                   ${isBullish ? '↗' : '↘'} ${vote.sentiment}
                 </span>
               </div>

@@ -36,13 +36,13 @@ document.getElementById('addUserForm').addEventListener('submit', async function
     });
     const result = await response.json();
     if (response.ok) {
-      document.getElementById('addUserResult').innerHTML = '<span style="color:green">User added!</span>';
+      document.getElementById('addUserResult').innerHTML = '<span class="ocs-create-1">User added!</span>';
       document.getElementById('addUserForm').reset();
     } else {
-      document.getElementById('addUserResult').innerHTML = '<span style="color:red">' + (result.error || 'Error adding user') + '</span>';
+      document.getElementById('addUserResult').innerHTML = '<span class="ocs-admin-foundation-4">' + (result.error || 'Error adding user') + '</span>';
     }
   } catch (err) {
-    document.getElementById('addUserResult').innerHTML = '<span style="color:red">Network error</span>';
+    document.getElementById('addUserResult').innerHTML = '<span class="ocs-admin-foundation-4">Network error</span>';
   }
 });
 </script>

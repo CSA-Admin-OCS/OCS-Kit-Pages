@@ -22,7 +22,7 @@
         <span id="progress-count">0/0</span>
       </div>
       <div class="progress-bar-sidebar">
-        <div class="progress-bar-sidebar-fill" id="sidebar-progress" style="width: 0%"></div>
+        <div class="progress-bar-sidebar-fill ocs-lesson-sidebar-nav-1" id="sidebar-progress"></div>
       </div>
     </div>
   </div>
@@ -43,7 +43,7 @@
           </div>
         </button>
 
-        <div class="lesson-list" id="sprint-{{ i }}-lessons" style="display: none;">
+        <div class="lesson-list ocs-feedback-foundation-1" id="sprint-{{ i }}-lessons">
           {% for week in (sprint.start..sprint.end) %}
             {% for post in posts %}
               {% if post.courses[current_course] %}

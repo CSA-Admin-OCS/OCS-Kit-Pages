@@ -9,7 +9,7 @@ permalink: /media
 <h1>Media Bias Game</h1><br>
 <button class="collapsible-btn" onclick="toggleCollapse(this)">Leaderboard<span class="arrow"> ▼</span></button>
 <div class="collapsible-content">
-    <table id="leaderboard-table" border="1" style="width: 50%; margin: 0 auto;">
+    <table id="leaderboard-table" border="1" class="ocs-leaderboard-10">
         <thead>
             <tr>
                 <th>Rank</th>
@@ -64,19 +64,19 @@ function toggleCollapse(btn) {
 }
 </script>
 <p>Drag the images into the correct bins (Left, Center, or Right). You have 3 lives!</p>
-<div id="username-container" style="margin-bottom: 20px;">
-    <p id="display-username" style="font-size: 18px; margin-top: 10px;">Username: <span id="current-username">Guest</span></p>
+<div id="username-container" class="ocs-deathscreen-3">
+    <p id="display-username" class="ocs-media-6">Username: <span id="current-username">Guest</span></p>
 </div>
-<div id="info" style="display: flex; justify-content: space-between; margin-bottom: 20px;">
-    <div id="lives" style="font-size: 24px;">Lives: 😺😺😺</div>
-    <div id="score" style="font-size: 24px;">Score: 0</div>
+<div id="info" class="ocs-media-5">
+    <div id="lives" class="ocs-gamelevelmeteorblaster-1">Lives: 😺😺😺</div>
+    <div id="score" class="ocs-gamelevelmeteorblaster-1">Score: 0</div>
 </div>
-<div id="bins" style="display: flex; justify-content: space-around; margin-bottom: 20px;">
+<div id="bins" class="ocs-media-4">
     <div class="bin" data-bin="Left">Left</div>
     <div class="bin" data-bin="Center">Center</div>
     <div class="bin" data-bin="Right">Right</div>
 </div>
-<div id="images" style="display: flex; flex-wrap: wrap; gap: 10px;">
+<div id="images" class="ocs-media-3">
     <script>
         const imageFiles = [
             { src: "atlanticL.png", company: "Atlantic", bin: "Left" },
@@ -133,18 +133,18 @@ function toggleCollapse(btn) {
         randomImages.forEach((file, index) => {
             const imgHTML = `
                 <img src="{{site.baseurl}}/features/media-literacy/assets/${file.src}" 
-                    class="image" 
+                    class="image ocs-media-2" 
                     draggable="true" 
                     id="img-${index}" 
                     data-company="${file.company}" 
                     data-bin="${file.bin}" 
-                    style="width: 80px; height: auto; border: 1px solid black; padding: 5px;">
+                   >
             `;
             document.getElementById('images').innerHTML += imgHTML;
         });
     </script>
 </div>
-<button class="button-class" id="submit" style="margin-top: 20px;">Submit</button>
+<button class="button-class ocs-media-1" id="submit">Submit</button>
 <script type="module">
     import {javaURI, fetchOptions} from "{{site.baseurl}}/assets/js/api/config.js";
     const bins = document.querySelectorAll('.bin');

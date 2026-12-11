@@ -55,6 +55,9 @@ jobs:
           source venv/bin/activate  # Activate the virtual environment
           pip install -r requirements.txt  # Install Python packages
 
+      - name: Check that styling comes only from OCS Sass
+        run: python3 scripts/tests/ocs_sass_only.py
+
       - name: Check and apply kit features
         run: |
           source venv/bin/activate

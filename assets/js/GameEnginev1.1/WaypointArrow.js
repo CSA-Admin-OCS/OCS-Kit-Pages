@@ -56,66 +56,15 @@ export default class WaypointArrow {
     let arrowImg = document.createElement('img');
     arrowImg.src = this.gamePath + "/images/gamify/redarrow2.png";
     arrowImg.id = 'waypointArrow';
-    arrowImg.style.position = 'absolute';
+    arrowImg.classList.add('ocs-waypointarrow-2');
     arrowImg.style.zIndex = 2000;
     arrowImg.style.width = '48px';
     arrowImg.style.height = '48px';
-    arrowImg.style.pointerEvents = 'none';
     arrowImg.style.transition = 'top 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), left 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
     arrowImg.style.filter = 'drop-shadow(0 0 10px #ff4444) drop-shadow(0 0 20px #ff0000)';
-    arrowImg.style.animation = 'arrowFloat 2s ease-in-out infinite, arrowGlow 1.5s ease-in-out infinite alternate';
+    arrowImg.style.animation = 'waypointarrow-arrowFloat 2s ease-in-out infinite, arrowGlow 1.5s ease-in-out infinite alternate';
     
     // Add enhanced CSS animations if not already present
-    if (!document.getElementById('waypoint-arrow-styles')) {
-      const style = document.createElement('style');
-      style.id = 'waypoint-arrow-styles';
-      style.textContent = `
-        @keyframes arrowFloat {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-8px) rotate(2deg); }
-        }
-        
-        @keyframes arrowGlow {
-          0% { 
-            filter: drop-shadow(0 0 10px #ff4444) drop-shadow(0 0 20px #ff0000);
-          }
-          100% { 
-            filter: drop-shadow(0 0 15px #ff6666) drop-shadow(0 0 30px #ff2222) drop-shadow(0 0 40px #ff0000);
-          }
-        }
-        
-        @keyframes arrowAdvance {
-          0% { 
-            transform: translateY(0px) scale(1) rotate(0deg);
-            filter: drop-shadow(0 0 10px #ff4444) drop-shadow(0 0 20px #ff0000);
-          }
-          50% { 
-            transform: translateY(-15px) scale(1.3) rotate(5deg);
-            filter: drop-shadow(0 0 25px #00ff00) drop-shadow(0 0 40px #00aa00);
-          }
-          100% { 
-            transform: translateY(0px) scale(1) rotate(0deg);
-            filter: drop-shadow(0 0 10px #ff4444) drop-shadow(0 0 20px #ff0000);
-          }
-        }
-        
-        .arrow-trail {
-          position: absolute;
-          width: 6px;
-          height: 6px;
-          background: radial-gradient(circle, #ff4444, transparent);
-          border-radius: 50%;
-          pointer-events: none;
-          animation: trailFade 1s linear forwards;
-        }
-        
-        @keyframes trailFade {
-          0% { opacity: 0.8; transform: scale(1); }
-          100% { opacity: 0; transform: scale(0.3); }
-        }
-      `;
-      document.head.appendChild(style);
-    }
     
     document.body.appendChild(arrowImg);
     
@@ -240,7 +189,7 @@ export default class WaypointArrow {
       this.setCookie('waypointStep', this.currentStep, 30);
       
       // Enhanced advancement animation
-      this.arrowImg.style.animation = 'arrowAdvance 0.8s ease-out';
+      this.arrowImg.style.animation = 'waypointarrow-arrowAdvance 0.8s ease-out';
       
       // Create advancement particles
       this.createAdvancementParticles();
@@ -249,7 +198,7 @@ export default class WaypointArrow {
       setTimeout(() => {
         this.moveArrowToCurrentWaypoint();
         // Reset to normal animation
-        this.arrowImg.style.animation = 'arrowFloat 2s ease-in-out infinite, arrowGlow 1.5s ease-in-out infinite alternate';
+        this.arrowImg.style.animation = 'waypointarrow-arrowFloat 2s ease-in-out infinite, arrowGlow 1.5s ease-in-out infinite alternate';
       }, 400);
     }
   }
@@ -290,18 +239,9 @@ export default class WaypointArrow {
     
     for (let i = 0; i < particleCount; i++) {
       const particle = document.createElement('div');
-      particle.style.cssText = `
-        position: fixed;
-        left: ${centerX}px;
-        top: ${centerY}px;
-        width: 6px;
-        height: 6px;
-        background: linear-gradient(45deg, #00ff00, #ffff00);
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 2001;
-        box-shadow: 0 0 8px #00ff00;
-      `;
+      particle.classList.add('ocs-waypointarrow-1');
+particle.style.setProperty('left', `${centerX}px`);
+particle.style.setProperty('top', `${centerY}px`);
       
       document.body.appendChild(particle);
       

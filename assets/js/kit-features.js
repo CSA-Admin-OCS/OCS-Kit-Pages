@@ -86,25 +86,8 @@
   var refreshSeq = 0;
   var realFetch = window.fetch ? window.fetch.bind(window) : null;   // the runtime's own calls skip the guard
 
-  // Hidden-state styling lives here so it works on every layout, before first paint.
-  var pageParts = 'body>:not(.site-header):not(.site-footer):not(.edu--site):not([data-look-chrome]):not(#ocs-kit-gate):not(script):not(style)';   // .edu--site and [data-look-chrome]: the bar and footer of the site's look stay
-  addStyle('[data-kit-off]{display:none!important}' +
-    '[data-feature-off][hidden]{display:none!important}' +
-    '[data-feature-admin]:not([data-kit-admin]){display:none!important}' +
-    'html[data-kit-gate] ' + pageParts + '{display:none!important}' +
-    'html[data-kit-pending] ' + pageParts + '{visibility:hidden!important}' +
-    '#ocs-kit-gate{max-width:40rem;margin:3rem auto;padding:1.5rem 16px;text-align:center}' +
-    '#ocs-kit-gate h1{font-size:1.6rem;margin:0 0 .75rem}' +
-    '#ocs-kit-gate p{margin:0 0 1rem}' +
-    '#ocs-kit-gate .ocs-kit-gate-links{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}');
-  var offStyle = addStyle('');
-
-  function addStyle(css) {
-    var el = document.createElement('style');
-    el.textContent = css;
-    (document.head || document.documentElement).appendChild(el);
-    return el;
-  }
+  // Hidden-state styling is Sass (assets/css/kit-gate.scss, loaded with this script in the head): this script only sets
+  // data-kit-* attributes on <html> and on the elements.
 
   function isEnabled(id) {
     if (!id || id === 'core') return true;
@@ -206,9 +189,8 @@
   // Hides links of off features as soon as they are parsed, before apply() can run.
   function writeOffStyle() {
     var off = Object.keys(BUILD.features || {}).filter(function (id) { return !isEnabled(id); });
-    offStyle.textContent = off.length
-      ? off.map(function (id) { return '[data-feature="' + id + '"]'; }).join(',') + '{display:none!important}'
-      : '';
+    if (off.length) document.documentElement.setAttribute('data-kit-off-features', off.join(' '));
+    else document.documentElement.removeAttribute('data-kit-off-features');
   }
 
   // ---------------------------------------------------------------- page gate

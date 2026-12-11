@@ -270,37 +270,11 @@ class Interceptor extends Character {
     createInterceptionEffect() {
         // Create a simple visual effect at the interception point
         const effect = document.createElement('div');
-        effect.style.cssText = `
-            position: absolute;
-            left: ${this.position.x + this.width / 2}px;
-            top: ${this.position.y + this.height / 2}px;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #00ffff, #0088ff, transparent);
-            pointer-events: none;
-            z-index: 1000;
-            animation: interceptorExplosion 0.5s ease-out forwards;
-        `;
+        effect.classList.add('ocs-interceptor-1');
+effect.style.setProperty('left', `${this.position.x + this.width / 2}px`);
+effect.style.setProperty('top', `${this.position.y + this.height / 2}px`);
 
         // Add CSS animation if not already present
-        if (!document.getElementById('interceptor-styles')) {
-            const style = document.createElement('style');
-            style.id = 'interceptor-styles';
-            style.textContent = `
-                @keyframes interceptorExplosion {
-                    0% {
-                        transform: translate(-50%, -50%) scale(0);
-                        opacity: 1;
-                    }
-                    100% {
-                        transform: translate(-50%, -50%) scale(2);
-                        opacity: 0;
-                    }
-                }
-            `;
-            document.head.appendChild(style);
-        }
 
         const gameContainer = this.gameEnv.canvasContainer || this.gameEnv.container || document.body;
         gameContainer.appendChild(effect);
@@ -316,37 +290,11 @@ class Interceptor extends Character {
     createMissEffect() {
         // Create a miss effect (different color/animation from successful hit)
         const effect = document.createElement('div');
-        effect.style.cssText = `
-            position: absolute;
-            left: ${this.position.x + this.width / 2}px;
-            top: ${this.position.y + this.height / 2}px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #ff6666, #ff0000, transparent);
-            pointer-events: none;
-            z-index: 1000;
-            animation: interceptorMiss 0.3s ease-out forwards;
-        `;
+        effect.classList.add('ocs-interceptor-2');
+effect.style.setProperty('left', `${this.position.x + this.width / 2}px`);
+effect.style.setProperty('top', `${this.position.y + this.height / 2}px`);
 
         // Add CSS animation for miss effect if not already present
-        if (!document.getElementById('interceptor-miss-styles')) {
-            const style = document.createElement('style');
-            style.id = 'interceptor-miss-styles';
-            style.textContent = `
-                @keyframes interceptorMiss {
-                    0% {
-                        transform: translate(-50%, -50%) scale(0);
-                        opacity: 1;
-                    }
-                    100% {
-                        transform: translate(-50%, -50%) scale(1.5);
-                        opacity: 0;
-                    }
-                }
-            `;
-            document.head.appendChild(style);
-        }
 
         const gameContainer = this.gameEnv.canvasContainer || this.gameEnv.container || document.body;
         gameContainer.appendChild(effect);
@@ -365,37 +313,11 @@ class Interceptor extends Character {
         const particleX = this.position.x + this.width / 2;
         const particleY = this.position.y + this.height / 2;
         
-        trail.style.cssText = `
-            position: absolute;
-            left: ${particleX}px;
-            top: ${particleY}px;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(0, 255, 255, 0.8), rgba(0, 136, 255, 0.4), transparent);
-            pointer-events: none;
-            z-index: 999;
-            animation: trailFade 0.8s ease-out forwards;
-        `;
+        trail.classList.add('ocs-interceptor-3');
+trail.style.setProperty('left', `${particleX}px`);
+trail.style.setProperty('top', `${particleY}px`);
         
         // Add CSS animation for trail fade if not already present
-        if (!document.getElementById('interceptor-trail-styles')) {
-            const style = document.createElement('style');
-            style.id = 'interceptor-trail-styles';
-            style.textContent = `
-                @keyframes trailFade {
-                    0% {
-                        transform: translate(-50%, -50%) scale(1);
-                        opacity: 0.8;
-                    }
-                    100% {
-                        transform: translate(-50%, -50%) scale(0.3);
-                        opacity: 0;
-                    }
-                }
-            `;
-            document.head.appendChild(style);
-        }
         
         const gameContainer = this.gameEnv.canvasContainer || this.gameEnv.container || document.body;
         gameContainer.appendChild(trail);

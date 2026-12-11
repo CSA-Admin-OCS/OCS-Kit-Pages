@@ -195,15 +195,13 @@ class BossScythe extends Enemy {
         for (let i = 0; i < 15; i++) {
             setTimeout(() => {
                 const explosion = document.createElement('div');
-                explosion.style.position = 'absolute';
+                explosion.classList.add('ocs-bossscythe-1');
                 explosion.style.left = x + 'px';
                 explosion.style.top = y + 'px';
                 explosion.style.width = '80px';
                 explosion.style.height = '80px';
-                explosion.style.background = `radial-gradient(circle, #8B0000, #FF0000, #FFD700)`;
-                explosion.style.borderRadius = '50%';
+                explosion.classList.add('ocs-bossscythe-2');
                 explosion.style.transform = 'translate(-50%, -50%)';
-                explosion.style.pointerEvents = 'none';
                 explosion.style.zIndex = '1000';
                 
                 const gameContainer = this.gameEnv.canvasContainer || document.body;
@@ -235,15 +233,13 @@ class BossScythe extends Enemy {
         for (let i = 0; i < 20; i++) {
             setTimeout(() => {
                 const explosion = document.createElement('div');
-                explosion.style.position = 'absolute';
+                explosion.classList.add('ocs-bossscythe-1');
                 explosion.style.left = x + 'px';
                 explosion.style.top = y + 'px';
                 explosion.style.width = '100px';
                 explosion.style.height = '100px';
-                explosion.style.background = `radial-gradient(circle, #FFFFFF, #8B0000, #FF0000)`;
-                explosion.style.borderRadius = '50%';
+                explosion.classList.add('ocs-bossscythe-3');
                 explosion.style.transform = 'translate(-50%, -50%)';
-                explosion.style.pointerEvents = 'none';
                 explosion.style.zIndex = '1000';
                 
                 const gameContainer = this.gameEnv.canvasContainer || document.body;
@@ -273,15 +269,13 @@ class BossScythe extends Enemy {
     createInterceptorDestroyEffect(x, y) {
         // Create diamond blue effect for interceptor destruction
         const explosion = document.createElement('div');
-        explosion.style.position = 'absolute';
+        explosion.classList.add('ocs-bossscythe-1');
         explosion.style.left = x + 'px';
         explosion.style.top = y + 'px';
         explosion.style.width = '25px';
         explosion.style.height = '25px';
-        explosion.style.background = `radial-gradient(circle, #00BFFF, #FFFFFF)`;
-        explosion.style.borderRadius = '50%';
+        explosion.classList.add('ocs-bossscythe-4');
         explosion.style.transform = 'translate(-50%, -50%)';
-        explosion.style.pointerEvents = 'none';
         explosion.style.zIndex = '1000';
         
         const gameContainer = this.gameEnv.canvasContainer || document.body;
@@ -308,15 +302,13 @@ class BossScythe extends Enemy {
 
     createBossExplosion(x, y) {
         const explosion = document.createElement('div');
-        explosion.style.position = 'absolute';
+        explosion.classList.add('ocs-bossscythe-1');
         explosion.style.left = x + 'px';
         explosion.style.top = y + 'px';
         explosion.style.width = '40px';
         explosion.style.height = '40px';
-        explosion.style.backgroundColor = '#8B0000';
-        explosion.style.borderRadius = '50%';
+        explosion.classList.add('ocs-bossscythe-5');
         explosion.style.transform = 'translate(-50%, -50%)';
-        explosion.style.pointerEvents = 'none';
         explosion.style.zIndex = '1000';
         
         const gameContainer = this.gameEnv.canvasContainer || document.body;

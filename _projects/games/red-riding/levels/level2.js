@@ -218,15 +218,9 @@ class GameLevelRedRidingHood2 {
     this.wonGame = false;
 
     this.titleElement = document.createElement('div');
-    this.titleElement.style.position = 'absolute';
+    this.titleElement.classList.add('ocs-level2-6');
     this.titleElement.style.top = '60px';
     this.titleElement.style.width = '100%';
-    this.titleElement.style.textAlign = 'center';
-    this.titleElement.style.color = 'red';
-    this.titleElement.style.fontSize = '40px';
-    this.titleElement.style.fontWeight = '900';
-    this.titleElement.style.fontFamily = '"Courier New", Courier, monospace';
-    this.titleElement.style.textShadow = '2px 2px 4px black, 0 0 10px #ff0000';
     this.titleElement.style.zIndex = '9999';
     this.titleElement.innerHTML = "LEVEL 2: THE CHASE";
     document.body.appendChild(this.titleElement);
@@ -240,42 +234,23 @@ class GameLevelRedRidingHood2 {
 
     this.winPopup = document.createElement('div');
     this.winPopup.style.display = 'none';
-    this.winPopup.style.position = 'absolute';
+    this.winPopup.classList.add('ocs-level2-7');
     this.winPopup.style.top = '50%';
     this.winPopup.style.left = '50%';
     this.winPopup.style.transform = 'translate(-50%, -50%)';
-    this.winPopup.style.background = 'linear-gradient(135deg, #2d0a0a, #6b1a1a)';
-    this.winPopup.style.border = '4px solid #ff4444';
-    this.winPopup.style.borderRadius = '20px';
-    this.winPopup.style.padding = '40px 50px';
-    this.winPopup.style.textAlign = 'center';
     this.winPopup.style.zIndex = '99999';
-    this.winPopup.style.boxShadow = '0 0 40px rgba(255,0,0,0.6), 0 0 80px rgba(255,0,0,0.3)';
     this.winPopup.style.maxWidth = '500px';
     this.winPopup.innerHTML = `
-      <div style="font-size: 60px; margin-bottom: 10px;">🐺😶</div>
-      <div style="color: #ff6666; font-size: 32px; font-weight: 900; font-family: 'Courier New', monospace; text-shadow: 0 0 10px #ff0000; margin-bottom: 15px;">
+      <div class="ocs-level2-5">🐺😶</div>
+      <div class="ocs-level2-4">
         CHAPTER CLOSED.
       </div>
-      <div style="color: #ffcccc; font-size: 17px; font-family: 'Courier New', monospace; line-height: 1.8; margin-bottom: 25px;">
+      <div class="ocs-level2-3">
         Red Riding Hood ran away.<br>
         The wolf tried.<br>
-        <span style="color:#ff4444;">Red knew the fairytale better.</span>
+        <span class="ocs-level2-2">Red knew the fairytale better.</span>
       </div>
-      <button id="winContinueBtn" style="
-        background: #ff2222;
-        color: white;
-        border: none;
-        padding: 12px 30px;
-        font-size: 18px;
-        font-weight: 900;
-        font-family: 'Courier New', monospace;
-        border-radius: 10px;
-        cursor: pointer;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        box-shadow: 0 0 15px rgba(255,0,0,0.5);
-      ">Close ✕</button>
+      <button id="winContinueBtn" class="ocs-level2-1">Close ✕</button>
     `;
     document.body.appendChild(this.winPopup);
 

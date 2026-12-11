@@ -11,17 +11,17 @@
     <h2 class="microblog-panel-title">Inbox</h2>
   </div>
   <div class="microblog-panel-content">
-    <div class="inbox-tabs" style="display:flex; gap:0.5rem; padding:0.5rem;">
-      <button id="tab-announcements" class="inbox-tab" style="padding:0.35rem 0.6rem; background:transparent; border-radius:6px;">Announcements</button>
+    <div class="inbox-tabs ocs-inbox-foundation-6">
+      <button id="tab-announcements" class="inbox-tab ocs-inbox-foundation-5">Announcements</button>
     </div>
 
     <div id="announcements-content">
       <div id="inbox-app" class="inbox-app">
       <!-- Staff-only form (admins and teachers) - hidden by default, shown by the script -->
-      <form id="inbox-form" class="microblog-form" aria-label="Inbox announcement form" style="display:none;">
+      <form id="inbox-form" class="microblog-form ocs-feedback-foundation-1" aria-label="Inbox announcement form">
         <div class="microblog-form-group">
           <label class="microblog-form-label" for="inbox-title">Title <span class="required">*</span></label>
-          <input id="inbox-title" name="title" type="text" required maxlength="120" class="microblog-input" style="width:100%;" />
+          <input id="inbox-title" name="title" type="text" required maxlength="120" class="microblog-input ocs-inbox-foundation-4" />
           <p id="inbox-edit-note" class="inbox-edit-note" hidden>An announcement's title cannot change once it is posted.</p>
         </div>
         <div class="microblog-form-group">
@@ -31,7 +31,7 @@
         <div class="microblog-form-group" id="links-area">
           <label class="microblog-form-label">Links (optional)</label>
           <div id="inbox-links-container"></div>
-          <p style="margin-top:0.5rem;"><button id="add-link-btn" type="button" class="microblog-btn">Add link</button></p>
+          <p class="ocs-inbox-foundation-3"><button id="add-link-btn" type="button" class="microblog-btn">Add link</button></p>
         </div>
         <div class="microblog-form-actions">
           <button type="submit" class="microblog-btn">Post to Inbox</button>
@@ -39,10 +39,10 @@
         </div>
       </form>
 
-      <hr id="inbox-form-divider" style="border-color: rgba(255,255,255,0.08); margin:0.75rem 0; display:none;" />
+      <hr id="inbox-form-divider" class="ocs-inbox-foundation-2" />
 
       <div id="inbox-messages" class="inbox-messages">
-        <em style="color:var(--white); padding:0.5rem; display:block;">Loading announcements...</em>
+        <em class="ocs-inbox-foundation-1">Loading announcements...</em>
       </div>
       </div>
 
@@ -164,8 +164,7 @@ function startInbox() {
         a.textContent = m[1] || url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.style.color = 'var(--white)';
-        a.style.textDecoration = 'underline';
+        a.classList.add('ocs-inbox-foundation-8');
         parent.appendChild(a);
         last = end;
         LINK.lastIndex = end;
@@ -181,7 +180,7 @@ function startInbox() {
   // ---- the list ----
   function showNote(text) {
     const note = document.createElement('em');
-    note.style.cssText = 'color:var(--white); padding:0.5rem; display:block;';
+    note.classList.add('ocs-inbox-foundation-7');
     note.textContent = text;
     messagesEl.replaceChildren(note);
   }
@@ -203,19 +202,16 @@ function startInbox() {
 
     const header = document.createElement('div');
     header.style.display = 'flex';
-    header.style.justifyContent = 'space-between';
-    header.style.alignItems = 'center';
+    header.classList.add('ocs-inbox-foundation-9');
 
     const h = document.createElement('div');
-    h.style.fontWeight = '700';
-    h.style.marginBottom = '0.25rem';
+    h.classList.add('ocs-inbox-foundation-10');
     h.textContent = a.title;
 
     const controls = document.createElement('div');
     controls.className = 'inbox-admin-controls';
     controls.style.display = 'flex';
-    controls.style.gap = '0.5rem';
-    controls.style.alignItems = 'center';
+    controls.classList.add('ocs-inbox-foundation-11');
 
     if (canManage) {
       const editBtn = document.createElement('button');
@@ -275,7 +271,7 @@ function startInbox() {
     meta.textContent = [a.author, a.timestamp].filter(Boolean).join(' · ');
 
     const c = document.createElement('div');
-    c.style.marginBottom = '0.5rem';
+    c.classList.add('ocs-inbox-foundation-12');
     appendText(c, a.body || '');
 
     el.appendChild(header);
@@ -317,8 +313,7 @@ function startInbox() {
     const row = document.createElement('div');
     row.className = 'inbox-link-row';
     row.style.display = 'flex';
-    row.style.gap = '0.5rem';
-    row.style.marginTop = '0.25rem';
+    row.classList.add('ocs-inbox-foundation-13');
 
     const urlInput = document.createElement('input');
     urlInput.type = 'url';

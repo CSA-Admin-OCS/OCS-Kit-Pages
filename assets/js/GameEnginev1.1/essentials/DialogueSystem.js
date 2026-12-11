@@ -138,32 +138,6 @@ speakText(text) {
 
 
 createDialogueBox() {
-  // Create style element for animations if not already created
-  if (!document.getElementById('dialogue-animations-' + this.safeId)) {
-    const styleSheet = document.createElement('style');
-    styleSheet.id = 'dialogue-animations-' + this.safeId;
-    styleSheet.textContent = `
-      @keyframes char-pop-${this.safeId} {
-        0% {
-          opacity: 0;
-          transform: scale(0.5) translateY(-10px);
-        }
-        50% {
-          transform: scale(1.1) translateY(0);
-        }
-        100% {
-          opacity: 1;
-          transform: scale(1) translateY(0);
-        }
-      }
-    
-      .dialogue-char-${this.safeId} {
-        display: inline-block;
-        animation: char-pop-${this.safeId} 0.3s ease-out;
-      }
-    `;
-    document.head.appendChild(styleSheet);
-  }
    // Create the main dialogue container with unique ID
   this.dialogueBox = document.createElement("div");
   this.dialogueBox.id = "custom-dialogue-box-" + this.safeId;
@@ -271,12 +245,11 @@ createDialogueBox() {
   // Create content container to hold text and avatar side by side
   const contentContainer = document.createElement("div");
   contentContainer.style.display = "flex";
-  contentContainer.style.alignItems = "flex-start";
-  contentContainer.style.marginBottom = "10px";
+  contentContainer.classList.add('ocs-dialoguesystem-1');
   contentContainer.appendChild(avatarContainer);
    // Create text container for speaker + dialogue
   const textContainer = document.createElement("div");
-  textContainer.style.flexGrow = "1";
+  textContainer.classList.add('ocs-dialoguesystem-2');
   textContainer.appendChild(speakerName);
   textContainer.appendChild(this.dialogueText);
   contentContainer.appendChild(textContainer);
@@ -319,7 +292,7 @@ typewriteText(element, text, speed = this.typewriterSpeed) {
         element.appendChild(document.createTextNode(' '));
       } else {
         const charSpan = document.createElement('span');
-        charSpan.className = `dialogue-char-${this.safeId}`;
+        charSpan.className = 'dialogue-char';
         charSpan.textContent = char;
         element.appendChild(charSpan);
       }
@@ -394,7 +367,7 @@ showDialogue(message, speaker = "", avatarSrc = null, spriteData = null) {
         // No orientation data, show entire image
         avatarElement.style.width = "50px";
         avatarElement.style.height = "50px";
-        avatarElement.style.backgroundSize = "contain";
+        avatarElement.classList.add('ocs-dialoguesystem-6');
         avatarElement.style.backgroundPosition = "center";
       }
     } else {
@@ -482,9 +455,7 @@ closeDialogue() {
     this.closeBtn.onclick = () => {
       this.closeDialogue();
     };
-    this.closeBtn.style.marginRight = '0';
-    this.closeBtn.style.marginLeft = '0';
-    this.closeBtn.style.float = 'none';
+    this.closeBtn.classList.add('ocs-dialoguesystem-7');
   }
 }
 
@@ -524,19 +495,6 @@ destroy() {
     this.controlsRow = null;
     this.actionButtonGroup = null;
 
-    // Remove the injected <style> animation block.
-    try {
-      const styleEl = document.getElementById('dialogue-animations-' + this.safeId);
-      if (styleEl) {
-        if (styleEl.parentNode) {
-          styleEl.parentNode.removeChild(styleEl);
-        } else if (document.head.contains(styleEl)) {
-          document.head.removeChild(styleEl);
-        }
-      }
-    } catch (e) {
-      console.warn('DialogueSystem: error removing style element', e);
-    }
   }
 
   // Check if dialogue is currently open
@@ -557,10 +515,7 @@ destroy() {
       const btn = document.createElement('button');
       btn.textContent = button.text;
       btn.className = button.primary ? 'primary-button' : 'secondary-button';
-      btn.style.padding = '8px 15px';
-      btn.style.border = 'none';
-      btn.style.borderRadius = '5px';
-      btn.style.cursor = 'pointer';
+      btn.classList.add('ocs-dialoguesystem-8');
       
       // Add click handler
       btn.onclick = () => {

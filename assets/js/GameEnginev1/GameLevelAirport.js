@@ -636,29 +636,22 @@ function openReusableModal(modalId, frameId, url) {
   if (!modal) {
     modal = document.createElement("div");
     modal.id = modalId;
-    modal.style.position = "fixed";
+    modal.classList.add('ocs-gamelevelairport-1');
     modal.style.top = "0";
     modal.style.left = "0";
     modal.style.width = "100vw";
     modal.style.height = "100vh";
-    modal.style.backgroundColor = "rgba(0, 0, 0, 0.7)";
     modal.style.display = "none";
-    modal.style.justifyContent = "center";
-    modal.style.alignItems = "center";
     modal.style.zIndex = "1000";
     document.body.appendChild(modal);
 
     // Create iframe wrapper
     const iframeWrapper = document.createElement("div");
     iframeWrapper.id = `${frameId}Wrapper`;
-    iframeWrapper.style.position = "relative";
-    iframeWrapper.style.overflow = "hidden";
+    iframeWrapper.classList.add('ocs-gamelevelairport-2');
     iframeWrapper.style.width = "90%";
     iframeWrapper.style.maxWidth = "1000px";
     iframeWrapper.style.height = "80%";
-    iframeWrapper.style.border = "2px solid #ccc";
-    iframeWrapper.style.borderRadius = "8px";
-    iframeWrapper.style.boxShadow = "0 0 20px rgba(0,0,0,0.5)";
     modal.appendChild(iframeWrapper);
 
     // Create iframe
@@ -666,34 +659,25 @@ function openReusableModal(modalId, frameId, url) {
     frame.id = frameId;
     frame.style.width = "100%";
     frame.style.height = "110%";
-    frame.style.position = "absolute";
+    frame.classList.add('ocs-gamelevelairport-3');
     frame.style.top = "0%";
     frame.style.left = "0";
-    frame.style.border = "none";
     iframeWrapper.appendChild(frame);
 
     // Add close button
     const closeBtn = document.createElement("button");
     closeBtn.innerText = "✖";
-    closeBtn.style.position = "absolute";
+    closeBtn.classList.add('ocs-gamelevelairport-4');
     closeBtn.style.top = "10px";
     closeBtn.style.right = "10px";
-    closeBtn.style.fontSize = "24px";
-    closeBtn.style.background = "#00ff80";
-    closeBtn.style.color = "#000";
-    closeBtn.style.border = "none";
-    closeBtn.style.padding = "10px 15px";
-    closeBtn.style.borderRadius = "5px";
-    closeBtn.style.cursor = "pointer";
-    closeBtn.style.boxShadow = "0 0 15px rgba(0,255,128,0.5)";
     closeBtn.style.zIndex = "1100";
     closeBtn.style.transition = "all 0.3s ease";
     closeBtn.onmouseover = () => {
-      closeBtn.style.background = "#00cc66";
+      closeBtn.classList.add('ocs-gamelevelairport-5');
       closeBtn.style.transform = "scale(1.1)";
     };
     closeBtn.onmouseout = () => {
-      closeBtn.style.background = "#00ff80";
+      closeBtn.classList.add('ocs-gamelevelairport-6');
       closeBtn.style.transform = "scale(1)";
     };
     closeBtn.onclick = () => {

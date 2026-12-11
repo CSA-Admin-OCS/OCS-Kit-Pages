@@ -110,13 +110,12 @@ class DialogueSystem {
     // Create content container to hold text and avatar side by side
     const contentContainer = document.createElement("div");
     contentContainer.style.display = "flex";
-    contentContainer.style.alignItems = "flex-start";
-    contentContainer.style.marginBottom = "10px";
+    contentContainer.classList.add('ocs-dialoguesystem-1');
     contentContainer.appendChild(avatarContainer);
     
     // Create text container for speaker + dialogue
     const textContainer = document.createElement("div");
-    textContainer.style.flexGrow = "1";
+    textContainer.classList.add('ocs-dialoguesystem-2');
     textContainer.appendChild(speakerName);
     textContainer.appendChild(this.dialogueText);
     contentContainer.appendChild(textContainer);
@@ -226,8 +225,7 @@ class DialogueSystem {
       
       const buttonContainer = document.createElement('div');
       buttonContainer.style.display = 'flex';
-      buttonContainer.style.justifyContent = 'space-between';
-      buttonContainer.style.marginTop = '10px';
+      buttonContainer.classList.add('ocs-dialoguesystem-3');
       
       // Add each button
       buttons.forEach(button => {
@@ -235,13 +233,9 @@ class DialogueSystem {
           
           const btn = document.createElement('button');
           btn.textContent = button.text;
-          btn.style.padding = '8px 15px';
+          btn.classList.add('ocs-dialoguesystem-4');
           btn.style.background = button.primary ? '#4a86e8' : '#666';
-          btn.style.color = 'white';
-          btn.style.border = 'none';
-          btn.style.borderRadius = '5px';
-          btn.style.cursor = 'pointer';
-          btn.style.marginRight = '10px';
+          btn.classList.add('ocs-dialoguesystem-5');
           
           // Add click handler
           btn.onclick = () => {

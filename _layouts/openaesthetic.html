@@ -3,10 +3,11 @@
 
 <head>
     <title>{{ page.title }}</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="{{ '/assets/css/vendor/toastify.css' | relative_url }}">
+    {%- comment -%} Last in the head, where the Tailwind script used to write its styles, so the utilities keep their rank over the site's own sheets. {%- endcomment %}
+    <link rel="stylesheet" href="{{ '/assets/css/vendor/tailwind.css' | relative_url }}">
 </head>
 
 

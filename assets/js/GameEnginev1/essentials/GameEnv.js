@@ -116,7 +116,7 @@ class GameEnv {
         this.canvas.height = this.innerHeight;
         this.canvas.style.width = `${this.innerWidth}px`;
         this.canvas.style.height = `${this.innerHeight}px`;
-        this.canvas.style.position = 'absolute';
+        this.canvas.classList.add('ocs-bossscythe-1');
         this.canvas.style.left = '0px';
         this.canvas.style.top = `${this.top}px`;
     }

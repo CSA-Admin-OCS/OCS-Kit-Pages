@@ -29,16 +29,10 @@ active_tab: toolkit
       } else {
         // Show "Please login" message and delay the redirection
         const message = document.createElement('div');
-        message.style.position = 'absolute';
+        message.classList.add('ocs-student-toolkit-1');
         message.style.top = '50%';
         message.style.left = '50%';
         message.style.transform = 'translate(-50%, -50%)';
-        message.style.backgroundColor = 'rgba(72, 72, 74, 1)';
-        message.style.padding = '20px';
-        message.style.fontSize = '20px';
-        message.style.color = '#000';
-        message.style.borderRadius = '10px';
-        message.style.backdropFilter = 'blur(30px)';
         message.innerHTML = 'You need to login first.';
         
         // Add the message on top of the loading screen

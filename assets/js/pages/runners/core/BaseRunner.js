@@ -33,10 +33,6 @@ export class BaseRunner {
     });
   }
 
-  applyScopedStyle(cssText) {
-    return this.editorManager.applyScopedStyle(cssText);
-  }
-
   setCodeMirrorHeight(height = '300px') {
     return this.editorManager.setCodeMirrorHeight(height);
   }

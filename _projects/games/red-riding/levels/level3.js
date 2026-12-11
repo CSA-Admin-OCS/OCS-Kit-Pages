@@ -248,23 +248,16 @@ class GameLevelRedRidingHood3 {
    showGrandmaVictory() {
         const message = document.createElement('div');
         message.id = 'victory-popup';
-        message.style.position = 'absolute';
+        message.classList.add('ocs-level3-4');
         message.style.top = '40%';
         message.style.left = '50%';
         message.style.transform = 'translate(-50%, -50%)';
-        message.style.background = 'rgba(255, 225, 159, 0.95)';
-        message.style.border = '4px solid #b00';
-        message.style.padding = '32px';
-        message.style.borderRadius = '16px';
-        message.style.fontSize = '1.5em';
-        message.style.textAlign = 'center';
         message.style.zIndex = 1000;
-        message.style.boxShadow = '0 10px 25px rgba(0,0,0,0.3)';
         
         message.innerHTML = `
-            <h2 style="color:white; margin-top:0;">Victory!</h2>
-            <p style="color:#b00 !important;">Good job my girl! These old wolfies have gone rampant this season. Now you said you have some cookies?<br><br></p>
-            <button onclick="location.reload()" style="padding:12px 24px; font-size:18px; cursor:pointer; background:#b00; color:white; border:none; border-radius:8px; font-weight:bold;">Play Again</button>
+            <h2 class="ocs-level3-3">Victory!</h2>
+            <p class="ocs-level3-2">Good job my girl! These old wolfies have gone rampant this season. Now you said you have some cookies?<br><br></p>
+            <button onclick="location.reload()" class="ocs-level3-1">Play Again</button>
         `;
         document.body.appendChild(message);
     }

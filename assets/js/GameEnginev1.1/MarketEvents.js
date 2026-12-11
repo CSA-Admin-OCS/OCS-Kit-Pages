@@ -327,19 +327,7 @@ class MarketEvents {
         // Create and show event notification
         const notification = document.createElement('div');
         notification.className = 'market-event-notification';
-        notification.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: linear-gradient(135deg, rgba(0, 32, 64, 0.98) 0%, rgba(0, 16, 32, 0.98) 100%);
-            color: white;
-            padding: 15px 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-            z-index: 1000;
-            animation: slideIn 0.5s ease forwards;
-            border-left: 4px solid #00ff80;
-        `;
+        notification.classList.add('ocs-marketevents-4');
 
         // Add frog emojis based on event type
         let frogEmoji = '🐸';
@@ -377,11 +365,11 @@ class MarketEvents {
         }
 
         notification.innerHTML = `
-            <h3 style="margin: 0 0 10px 0; color: #00ff80;">
+            <h3 class="ocs-marketevents-3">
                 ${frogEmoji} ${event.title} ${frogEmoji}
             </h3>
-            <p style="margin: 0; font-size: 14px;">${event.description}</p>
-            <div style="margin-top: 10px; font-size: 12px; color: rgba(255, 255, 255, 0.7);">
+            <p class="ocs-marketevents-2">${event.description}</p>
+            <div class="ocs-marketevents-1">
                 Duration: ${event.duration / 60} minutes
             </div>
         `;
@@ -415,24 +403,10 @@ class MarketEvents {
         const frogEmoji = document.createElement('div');
         frogEmoji.className = 'frog-emoji';
         frogEmoji.textContent = '🐸';
-        frogEmoji.style.cssText = `
-            position: absolute;
-            font-size: 24px;
-            pointer-events: none;
-            animation: frogBounce 1s ease infinite;
-            opacity: 0.8;
-        `;
+        frogEmoji.classList.add('ocs-marketevents-5');
         
-        effect.style.cssText = `
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 999;
-            animation: ${effectType} 1s ease forwards;
-        `;
+        effect.classList.add('ocs-marketevents-6');
+effect.style.setProperty('animation', `${effectType} 1s ease forwards`);
         
         effect.appendChild(frogEmoji);
         document.body.appendChild(effect);

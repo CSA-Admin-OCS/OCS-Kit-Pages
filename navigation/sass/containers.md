@@ -40,7 +40,7 @@ ocs__container
 
 ## Example 1: Project Landing
 
-<div class="ocs__container" style="margin-bottom: 1.5rem;">
+<div class="ocs__container ocs-includes-game-34">
     <div class="ocs__capstone-nav">
         <div class="ocs__links ocs__links--wide">
             <a class="ocs__btn pill accent fill" href="#overview">Overview</a>
@@ -78,7 +78,7 @@ ocs__container
 
 ## Example 2: Card, Grid, and Table
 
-<div class="ocs__container" style="margin-bottom: 1.5rem;">
+<div class="ocs__container ocs-includes-game-34">
     <h2 class="ocs__section-title">Hardware Plan</h2>
     <div class="ocs__card">
         <div class="ocs__grid ocs__grid--standard cols-2">
@@ -92,7 +92,7 @@ ocs__container
             </div>
         </div>
 
-        <div class="ocs__table-wrap" style="margin-top: 1.25rem;">
+        <div class="ocs__table-wrap ocs-containers-2">
             <table class="ocs__table">
                 <thead>
                     <tr><th>Item</th><th>Status</th><th>Purpose</th></tr>
@@ -114,7 +114,7 @@ ocs__container
 
 > A useful hub gives people context before navigation: a few meaningful signals, clear filters, and cards that explain the next step.
 
-<div class="ocs__container" style="margin-bottom: 1.5rem;">
+<div class="ocs__container ocs-includes-game-34">
     <div class="ocs__capstone-nav">
         <div class="ocs__links ocs__links--wide">
             <a class="ocs__btn pill accent fill" href="#hub-overview">Hub</a>
@@ -128,7 +128,7 @@ ocs__container
     <h1 id="hub-overview">Scripps Ranch Fire Safe Council</h1>
     <p class="ocs__description">A nonprofit hub that helps neighbors understand local wildfire risk, find programs, and choose a practical way to help.</p>
 
-    <div class="ocs__grid ocs__grid--standard cols-3" style="margin-bottom: 1.5rem;">
+    <div class="ocs__grid ocs__grid--standard cols-3 ocs-includes-game-34">
         <div class="ocs__grid-cell ocs__grid-cell--accent"><strong>12</strong><br>Active programs</div>
         <div class="ocs__grid-cell"><strong>4</strong><br>Upcoming events</div>
         <div class="ocs__grid-cell"><strong>3</strong><br>Ways to volunteer</div>
@@ -136,7 +136,7 @@ ocs__container
 
     <div class="ocs__card" id="programs">
         <h2 class="ocs__section-title">Find a starting point</h2>
-        <div class="ocs__links" style="margin-bottom: 1rem;">
+        <div class="ocs__links ocs-includes-game-12">
             <a class="ocs__btn pill accent fill" href="#programs">All</a>
             <a class="ocs__btn pill" href="#programs">Prepare</a>
             <a class="ocs__btn pill" href="#programs">Volunteer</a>
@@ -166,7 +166,7 @@ ocs__container
         <div class="ocs__callout">
             Visitors should not have to guess whether to donate, volunteer, attend an event, or prepare their home. Give each path a short explanation and one clear action.
         </div>
-        <div class="ocs__links" style="margin-top: 1rem;">
+        <div class="ocs__links ocs-containers-1">
             <a class="ocs__btn accent fill" href="#impact">Donate</a>
             <a class="ocs__btn" href="#programs">Volunteer</a>
             <a class="ocs__btn" href="#programs">View events</a>

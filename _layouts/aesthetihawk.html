@@ -7,22 +7,23 @@
     <title>{{ page.title }}</title>
     {% include kit/runtime.html %}
     {%- if look_site %}{%- include look/boot.html -%}{%- endif %}
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="{{ '/assets/css/vendor/toastify.css' | relative_url }}">
     <!-- User preferences CSS (must come after Tailwind to override) and JS -->
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
     {%- if look_site %}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="{{ '/assets/css/vendor/fonts.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/look-site.css' | relative_url }}">
     {%- endif %}
     <script src="{{ site.baseurl }}/assets/js/user-preferences.js"></script>
     <!--Keyboard Shortcuts (Alt+Shift+key navigation)-->
     <script>window.baseurl = "{{ site.baseurl }}";</script>
     <script src="{{ site.baseurl }}/assets/js/keyboard-shortcuts.js" defer></script>
+    {%- comment -%} Last in the head, where the Tailwind script used to write its styles, so the utilities keep their rank over the site's own sheets. {%- endcomment %}
+    <link rel="stylesheet" href="{{ '/assets/css/vendor/tailwind.css' | relative_url }}">
 </head>
 
 

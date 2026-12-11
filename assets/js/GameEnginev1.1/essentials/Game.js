@@ -639,13 +639,13 @@ class GameCore {
             container.style.setProperty('top', '40px', 'important');
             
             // Also try direct style assignment
-            container.style.marginTop = '40px';
+            container.classList.add('ocs-essentials-game-1');
             container.style.top = '40px';
             
             // If it's the canvas parent, adjust that too
             const parent = container.parentElement;
             if (parent && parent !== document.body) {
-                parent.style.marginTop = '40px';
+                parent.classList.add('ocs-essentials-game-1');
             }
         } else {
             console.warn('Could not find game container to adjust');

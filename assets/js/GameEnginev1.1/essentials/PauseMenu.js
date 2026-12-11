@@ -48,116 +48,6 @@ export default class PauseMenu {
         if (document.getElementById('pause-menu-styles')) return;
 
         try {
-            const style = document.createElement('style');
-            style.id = 'pause-menu-styles';
-            style.textContent = `
-            .pause-menu-overlay {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0, 0, 0, 0.7);
-                display: none;
-                z-index: 9998;
-            }
-
-            .pause-menu-overlay.visible {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .pause-menu-container {
-                background: #1a1a1a;
-                border: 3px solid #333;
-                border-radius: 16px;
-                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
-                max-width: 600px;
-                max-height: 80vh;
-                overflow-y: auto;
-                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-                z-index: 9999;
-            }
-
-            .pause-menu-header {
-                padding: 24px;
-                background: #2d2d2d;
-                border-bottom: 2px solid #444;
-                text-align: center;
-                color: #fff;
-                font-size: 28px;
-                font-weight: 700;
-            }
-
-            .pause-menu-content {
-                padding: 24px;
-            }
-
-            .pause-menu-buttons {
-                display: flex;
-                flex-direction: column;
-                gap: 12px;
-                margin-bottom: 24px;
-            }
-
-            .pause-menu-btn {
-                padding: 14px 20px;
-                background: #3a3a3a;
-                border: 2px solid #555;
-                color: #fff;
-                border-radius: 8px;
-                font-size: 16px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: all 0.2s ease;
-            }
-
-            .pause-menu-btn:hover:not(:disabled) {
-                background: #4a9eff;
-                border-color: #5aafff;
-                transform: translateY(-2px);
-            }
-
-            .pause-menu-btn:disabled {
-                opacity: 0.6;
-                cursor: not-allowed;
-            }
-
-            .pause-menu-btn.primary {
-                background: #4a9eff;
-                border-color: #5aafff;
-                color: #1a1a1a;
-            }
-
-            .pause-menu-btn.primary:hover:not(:disabled) {
-                background: #5aafff;
-            }
-
-            .pause-menu-status {
-                padding: 12px;
-                background: #2d2d2d;
-                border-radius: 6px;
-                color: #4a9eff;
-                font-size: 14px;
-                text-align: center;
-                margin-top: 12px;
-                min-height: 22px;
-            }
-
-            .pause-menu-leaderboard-section {
-                margin-top: 24px;
-                padding-top: 24px;
-                border-top: 2px solid #444;
-            }
-
-            .pause-menu-leaderboard-section h3 {
-                color: #4a9eff;
-                font-size: 18px;
-                margin: 0 0 16px 0;
-            }
-        `;
-            document.head.appendChild(style);
         } catch (error) {
             console.error('Error creating or appending styles:', error);
         }
@@ -251,7 +141,7 @@ export default class PauseMenu {
      */
     _createResumeButton() {
         const resumeBtn = document.createElement('button');
-        resumeBtn.className = 'pause-menu-btn primary';
+        resumeBtn.className = 'pm-pause-menu-btn primary';
         resumeBtn.textContent = '▶ Resume Game (ESC)';
         resumeBtn.addEventListener('click', () => this.hide());
         return resumeBtn;
@@ -263,7 +153,7 @@ export default class PauseMenu {
     _createSaveScoreButton() {
         const saveScoreBtn = document.createElement('button');
         saveScoreBtn.id = 'pause-menu-save-score-btn';
-        saveScoreBtn.className = 'pause-menu-btn';
+        saveScoreBtn.className = 'pm-pause-menu-btn';
         saveScoreBtn.textContent = '💾 Save Score';
         saveScoreBtn.addEventListener('click', () => this.saveScore());
         return saveScoreBtn;
@@ -274,7 +164,7 @@ export default class PauseMenu {
      */
     _createSkipLevelButton() {
         const skipBtn = document.createElement('button');
-        skipBtn.className = 'pause-menu-btn';
+        skipBtn.className = 'pm-pause-menu-btn';
         skipBtn.textContent = '⏭ Skip Level';
         skipBtn.addEventListener('click', () => this.skipLevel());
         return skipBtn;
@@ -286,7 +176,7 @@ export default class PauseMenu {
     _createToggleLeaderboardButton() {
         const leaderboardBtn = document.createElement('button');
         leaderboardBtn.id = 'pause-menu-toggle-leaderboard-btn';
-        leaderboardBtn.className = 'pause-menu-btn';
+        leaderboardBtn.className = 'pm-pause-menu-btn';
         leaderboardBtn.textContent = '📊 Toggle Leaderboard';
         leaderboardBtn.addEventListener('click', () => this.toggleLeaderboard());
         return leaderboardBtn;

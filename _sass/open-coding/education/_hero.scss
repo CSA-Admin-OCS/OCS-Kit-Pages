@@ -13,6 +13,6 @@
   .edu-hero__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .edu-hero__legal {
     position: absolute; left: 16px; right: 16px; bottom: 16px; max-width: 960px; margin: 0 auto; padding: 12px 18px;
-    border-radius: 16px; background: rgba(10, 10, 18, 0.82); font-size: 11px; line-height: 1.5; color: rgba(255, 255, 255, 0.9);
+    border-radius: 16px; background: tint($edu-bg, 0.82); font-size: 11px; line-height: 1.5; color: tint($edu-ink, 0.9);
   }
 }

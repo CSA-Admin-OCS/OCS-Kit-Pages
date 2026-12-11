@@ -12,44 +12,7 @@
 // assets/js/user-preferences.js sets the same values (its LOOKS table) as soon as it runs and recolours what only a script can
 // reach (Tailwind classes, the lesson player), so the first paint already has the final palette.
 
-// the same arithmetic as adjustColor() in assets/js/user-preferences.js, so CSS and script agree to the digit
-@function look-shift($color, $amount) {
-  @return adjust-color($color, $red: $amount, $green: $amount, $blue: $amount);
-}
-
-$look-edu-font: "Inter", "Figtree", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif;
-$look-vanilla-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-
-// The tokens of one palette. A light background darkens its surfaces, a dark one lightens them (as applyPreferences does).
-@mixin look-tokens($bg, $ink, $font, $accent, $on-accent, $good, $bad, $link, $surfaces: ()) {
-  $light: lightness($bg) > 50%;
-  $dir: if($light, -1, 1);
-  --pref-bg-color: #{$bg};
-  --pref-text-color: #{$ink};
-  --pref-font-family: #{$font};
-  --pref-accent-color: #{$accent};
-  --pref-selection-color: #{$accent};
-  --background: #{$bg};
-  --bg-0: #{$bg};
-  --bg-1: #{look-shift($bg, 8 * $dir)};
-  --bg-2: #{look-shift($bg, 16 * $dir)};
-  --bg-3: #{look-shift($bg, 24 * $dir)};
-  --text: #{$ink};
-  --text-strong: #{look-shift($ink, if($light, -20, 20))};
-  --white1: #{$ink};
-  --theme: #{if($light, base, dark)};                  // Mermaid charts
-  // surfaces: a look with surfaces of its own (cards, fields) names them; the others derive them from the background
-  --panel: #{map-get($surfaces, panel) or look-shift($bg, 25 * $dir)};
-  --panel-mid: #{map-get($surfaces, panel-mid) or look-shift($bg, 35 * $dir)};
-  --ui-bg: #{map-get($surfaces, ui-bg) or look-shift($bg, 20 * $dir)};
-  --ui-border: #{map-get($surfaces, ui-border) or look-shift($bg, 45 * $dir)};
-  --text-muted: #{if($light, #6b7280, look-shift($ink, -60))};
-  --look-on-accent: #{$on-accent};                     // text on a filled accent
-  --look-good: #{$good};
-  --look-bad: #{$bad};
-  --look-link: #{$link};                               // the accent as text on this background
-  color-scheme: #{if($light, light, dark)};
-}
+@import "open-coding/look/mixins";
 
 html[data-look] {
   --site-header-h: 72px;
@@ -60,20 +23,14 @@ html[data-look] {
 }
 
 // ---------------------------------------------------------------- Education: indigo, dark or light
-html[data-look="education"][data-look-mode="dark"] {
-  @include look-tokens(#0e0e17, #ededf3, $look-edu-font, #5266eb, #fff, #78dcb4, #ff788c, #8fa0ff);
-}
-html[data-look="education"][data-look-mode="light"] {
-  @include look-tokens(#f6f6fb, #1b1b2b, $look-edu-font, #4357e0, #fff, #0a7a55, #b4233f, #3446b5,
-    (panel: #fff, panel-mid: #eceefa, ui-bg: #f1f2fa, ui-border: rgba(27, 27, 43, 0.18)));
-}
+html[data-look="education"][data-look-mode="dark"] { @include look-education-dark; }
+html[data-look="education"][data-look-mode="light"] { @include look-education-light; }
 
 // ---------------------------------------------------------------- Business: pearl
 html[data-look="business"] {
   --site-header-h: 64px;
-  @include look-tokens(#eef0f7, #1c1d22, $look-vanilla-font, #3f55d6, #fff, #0a7a55, #b4233f, #3347c4,
-    (panel: rgba(255, 255, 255, 0.62), panel-mid: rgba(255, 255, 255, 0.8), ui-bg: rgba(255, 255, 255, 0.72), ui-border: rgba(28, 29, 34, 0.16)));
-  --look-wash: linear-gradient(160deg, #eceaf6, #dfeaf7 45%, #f6f7fb);
+  @include look-business;
+  --look-wash: linear-gradient(160deg, var(--look-pearl-lavender), var(--look-pearl-ice) 45%, var(--look-pearl-silver));
   body { background: var(--look-wash) fixed, var(--pref-bg-color); }
 }
 
@@ -81,14 +38,8 @@ html[data-look="business"] {
 html[data-look="vanilla"] {
   --site-header-h: 84px;
 }
-html[data-look="vanilla"][data-look-mode="light"] {
-  @include look-tokens(#fbf5e9, #2a1d14, $look-vanilla-font, #c2410c, #fff, #066049, #9c1d3c, #b03a0a,
-    (panel: #fffdf8, panel-mid: #f3e8d0, ui-bg: #f6edd9, ui-border: rgba(42, 29, 20, 0.22)));
-}
-html[data-look="vanilla"][data-look-mode="dark"] {
-  @include look-tokens(#1b1410, #f7ecdc, $look-vanilla-font, #ff6b3d, #1b1410, #17b393, #ff7a93, #ff8a63,
-    (panel: #261d17, panel-mid: #2f241d, ui-bg: #2b211a, ui-border: rgba(247, 236, 220, 0.22)));
-}
+html[data-look="vanilla"][data-look-mode="light"] { @include look-vanilla-light; }
+html[data-look="vanilla"][data-look-mode="dark"] { @include look-vanilla-dark; }
 
 // ---------------------------------------------------------------- the bar that matches the look is the one shown
 [data-look-chrome] { display: none; }

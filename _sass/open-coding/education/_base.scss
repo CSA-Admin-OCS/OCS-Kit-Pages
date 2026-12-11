@@ -27,7 +27,7 @@ html[data-edu-home] {
   ul, ol { padding: 0; list-style: none; }
   button { font: inherit; color: inherit; }
   svg { display: block; }
-  :focus-visible { outline: 2px solid #8fa0ff; outline-offset: 3px; border-radius: 8px; }
+  :focus-visible { outline: 2px solid var(--look-link); outline-offset: 3px; border-radius: 8px; }
 
   .edu-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
   .edu-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -49,26 +49,26 @@ html[data-edu-home] {
     transition: transform 0.25s $edu-ease, filter 0.25s, background 0.25s, border-color 0.25s;
     &:hover { transform: scale(1.02); filter: brightness(1.12); }
   }
-  .edu-btn--primary { background: $edu-accent; color: #fff; }
-  .edu-btn--ghost { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.28); color: $edu-ink; }
+  .edu-btn--primary { background: $edu-accent; color: var(--look-on-accent); }
+  .edu-btn--ghost { background: tint($edu-ink, 0.05); border-color: tint($edu-ink, 0.28); color: $edu-ink; }
   .edu-btn--slate { background: $edu-slate; color: $edu-ink; }
   .edu-link { font-size: 15px; color: $edu-ink; opacity: 0.9; transition: opacity 0.2s; &:hover { opacity: 1; } }
   .edu-round {
     display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
-    border: 0; border-radius: 50%; background: #2a2a38; color: $edu-ink; cursor: pointer;
+    border: 0; border-radius: 50%; background: $edu-slate; color: $edu-ink; cursor: pointer;
     transition: background 0.2s, transform 0.2s, opacity 0.2s;
-    &:hover:not([disabled]) { background: #36364a; }
+    &:hover:not([disabled]) { background: $edu-field; }
     &[disabled] { opacity: 0.35; cursor: default; }
     &--sm { width: 32px; height: 32px; }
     .edu-i { stroke-width: 1.4; }
   }
   .edu-pill {
     display: flex; align-items: center; gap: 8px; width: 100%; max-width: 410px;
-    padding: 5px 5px 5px 22px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
-    background: rgba(52, 52, 70, 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    padding: 5px 5px 5px 22px; border: 1px solid tint($edu-ink, 0.2); border-radius: 999px;
+    background: tint($edu-field, 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     transition: border-color 0.25s;
-    &:focus-within { border-color: rgba(255, 255, 255, 0.55); }
-    input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: $edu-ink; font: inherit; font-size: 16px; &::placeholder { color: rgba(237, 237, 243, 0.55); } }
+    &:focus-within { border-color: tint($edu-ink, 0.55); }
+    input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: $edu-ink; font: inherit; font-size: 16px; &::placeholder { color: tint($edu-ink, 0.55); } }
     .edu-btn { padding: 11px 20px; font-size: 16px; }
     &--sm { max-width: 445px; }
   }

@@ -3,24 +3,35 @@
 // custom properties on .ocs__pearl so it can be tuned without recompiling.
 
 // ---------------------------------------------------------------- palette
+// The kit's colour is the OCS tokens (theme/user-preferences.scss): text, accent, background and the panels. The pearls and the
+// holographic hues are tokens too (--look-pearl-*, --look-holo-*): their default values for Business are in look/_mixins.scss
+// (look-business), put on <html data-brand-home> below and on <html data-look="business"> by look/_palette.scss.
+@import "open-coding/look/mixins";
+
 $bg: (
-  "lavender": #eceaf6,
-  "ice":      #dfeaf7,
-  "silver":   #f6f7fb,
-  "cream":    #fbe9de,
-  "frost":    #eef0f7
+  "lavender": var(--look-pearl-lavender),
+  "ice":      var(--look-pearl-ice),
+  "silver":   var(--look-pearl-silver),
+  "cream":    var(--look-pearl-cream),
+  "frost":    var(--pref-bg-color)
 );
 $holo: (
-  "aqua":  #7fe6ee,
-  "cyan":  #a8ecf5,
-  "lilac": #bba7f6,
-  "pink":  #f7b3d4,
-  "gold":  #f6e4ae,
-  "blue":  #7ba4ff
+  "aqua":  var(--look-holo-aqua),
+  "cyan":  var(--look-holo-cyan),
+  "lilac": var(--look-holo-lilac),
+  "pink":  var(--look-holo-pink),
+  "gold":  var(--look-holo-gold),
+  "blue":  var(--look-holo-blue)
 );
-$ink: #1c1d22;          // text on light areas
-$ink-muted: #565a67;    // secondary text (contrast 5:1 or better on the pearl background)
-$line: rgba(28, 29, 34, 0.14);
+$ink: var(--pref-text-color);   // text on the pearl
+$ink-muted: var(--text-muted);  // secondary text
+$line: tint($ink, 0.14);
+$shade: var(--look-shadow);     // the cool shadow under glass
+
+// The Business pages set the palette on <html> (the inline script of business-page-head.html, the home's script), where a theme the
+// user picked on the Preferences page, set on <html> as well, still wins. The home block draws it itself until its script has run.
+html[data-brand-home] { @include look-business; }
+.ocs__pearl:not(html[data-brand-home] .ocs__pearl) { @include look-business; }
 
 $radius: 24px;
 $ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -35,11 +46,11 @@ $tablet: 1080px;
 @mixin motion-ok { @media (prefers-reduced-motion: no-preference) { @content; } }
 
 @mixin glass($alpha: 0.5, $blur: 18px) {
-  background: linear-gradient(145deg, rgba(255, 255, 255, $alpha + 0.2), rgba(255, 255, 255, $alpha - 0.15));
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(145deg, glass($alpha + 0.2), glass($alpha - 0.15));
+  border: 1px solid glass(0.55);
   -webkit-backdrop-filter: blur(#{$blur}) saturate(140%);
   backdrop-filter: blur(#{$blur}) saturate(140%);
-  box-shadow: 0 24px 60px -28px rgba(80, 90, 140, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: 0 24px 60px -28px tint($shade, 0.38), inset 0 1px 0 glass(0.7);
 }
 
 @mixin soft($props...) {
@@ -62,8 +73,8 @@ html[data-brand-home] {
   &, body { overflow-x: clip; }                           // 100vw includes the scrollbar; never scroll sideways
   body {
     background:
-      radial-gradient(60% 40% at 15% 0%, rgba(187, 167, 246, 0.22), transparent 70%),
-      radial-gradient(50% 40% at 100% 20%, rgba(168, 236, 245, 0.3), transparent 70%),
+      radial-gradient(60% 40% at 15% 0%, tint(holo("lilac"), 0.22), transparent 70%),
+      radial-gradient(50% 40% at 100% 20%, tint(holo("cyan"), 0.3), transparent 70%),
       linear-gradient(180deg, bg("frost"), bg("silver"));
   }
   .post-header { display: none; }                       // the page title ("Portfolio Home")
@@ -136,7 +147,7 @@ html[data-brand-home] {
   font-weight: 400;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba($ink, 0.78);
+  color: tint($ink, 0.78);
   @include mobile { gap: 0.75rem; letter-spacing: 0.14em; }
 }
 .ocs__pearl-brand {
@@ -156,7 +167,7 @@ html[data-brand-home] {
   height: 14px;
   border-radius: 50%;
   background: conic-gradient(holo("aqua"), holo("lilac"), holo("pink"), holo("gold"), holo("aqua"));
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 3px glass(0.55);
 }
 .ocs__pearl-links {
   flex: 1 1 auto;
@@ -187,12 +198,12 @@ html[data-brand-home] {
   padding: 0.7rem 1.3rem;
   border-radius: 999px;
   white-space: nowrap;
-  border: 1px solid rgba($ink, 0.28);
-  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid tint($ink, 0.28);
+  background: glass(0.28);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   @include soft(transform, box-shadow, background);
-  &:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.55); box-shadow: 0 10px 28px -10px rgba(123, 164, 255, 0.6); }
+  &:hover { transform: translateY(-2px); background: glass(0.55); box-shadow: 0 10px 28px -10px tint(holo("blue"), 0.6); }
 }
 
 // ---------------------------------------------------------------- copy
@@ -209,7 +220,7 @@ html[data-brand-home] {
     z-index: -1;
     inset: -2rem -3rem;
     border-radius: 40px;
-    background: radial-gradient(closest-side, rgba(246, 247, 252, 0.38), rgba(246, 247, 252, 0.18) 60%, transparent);
+    background: radial-gradient(closest-side, tint(bg("silver"), 0.38), tint(bg("silver"), 0.18) 60%, transparent);
   }
 }
 .ocs__pearl-eyebrow { @include eyebrow; }
@@ -236,15 +247,15 @@ html[data-brand-home] {
   display: inline-block;
   padding: 0.95rem 1.9rem;
   border-radius: 999px;
-  background: linear-gradient(180deg, #fff, #f3f4f9);
+  background: linear-gradient(180deg, glass(1), bg("silver"));
   color: $ink;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  box-shadow: 0 14px 30px -14px rgba(70, 80, 130, 0.55), inset 0 1px 0 #fff;
+  box-shadow: 0 14px 30px -14px tint($shade, 0.55), inset 0 1px 0 glass(1);
   @include soft(transform, box-shadow);
-  &:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -14px rgba(123, 164, 255, 0.6), 0 0 0 4px rgba(168, 236, 245, 0.35), inset 0 1px 0 #fff; }
+  &:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -14px tint(holo("blue"), 0.6), 0 0 0 4px tint(holo("cyan"), 0.35), inset 0 1px 0 glass(1); }
 }
 
 // ---------------------------------------------------------------- art (a WebGL canvas, see business-hero/)
@@ -265,9 +276,9 @@ html[data-brand-home] {
   canvas { display: block; width: 100%; height: 100%; }
   // shown only until the canvas is ready, or when WebGL is not available
   background:
-    radial-gradient(45% 50% at 72% 55%, rgba(168, 236, 245, 0.55), transparent 70%),
-    radial-gradient(40% 45% at 60% 80%, rgba(247, 179, 212, 0.35), transparent 70%),
-    radial-gradient(35% 40% at 80% 30%, rgba(246, 228, 174, 0.35), transparent 70%),
+    radial-gradient(45% 50% at 72% 55%, tint(holo("cyan"), 0.55), transparent 70%),
+    radial-gradient(40% 45% at 60% 80%, tint(holo("pink"), 0.35), transparent 70%),
+    radial-gradient(35% 40% at 80% 30%, tint(holo("gold"), 0.35), transparent 70%),
     linear-gradient(160deg, bg("lavender"), bg("ice") 45%, bg("silver"));
   &.is-3d { background: none; }
 }
@@ -280,8 +291,8 @@ html[data-brand-home] {
   height: 74%;
   object-fit: cover;
   border-radius: $radius;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 40px 90px -30px rgba(70, 80, 130, 0.55);
+  border: 1px solid glass(0.7);
+  box-shadow: 0 40px 90px -30px tint($shade, 0.55);
   @include tablet { right: 5%; width: 90%; height: 52%; bottom: 5%; }
 }
 
@@ -295,7 +306,7 @@ html[data-brand-home] {
   font-weight: 200;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba($ink, 0.14);
+  -webkit-text-stroke: 1px tint($ink, 0.14);
   @include mobile { display: none; }
 }
 .ocs__pearl-arrows {
@@ -306,14 +317,14 @@ html[data-brand-home] {
   display: grid;
   justify-items: center;
   gap: 0.35rem;
-  span { width: 4px; height: 4px; border-radius: 50%; background: rgba($ink, 0.35); }
+  span { width: 4px; height: 4px; border-radius: 50%; background: tint($ink, 0.35); }
   button {
     width: 28px; height: 28px; border-radius: 50%;
-    border: 1px solid rgba($ink, 0.22);
-    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid tint($ink, 0.22);
+    background: glass(0.35);
     color: $ink; font-size: 12px; line-height: 1; cursor: pointer;
     @include soft(transform, background);
-    &:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.8); }
+    &:hover { transform: translateY(-2px); background: glass(0.8); }
   }
   @include mobile { display: none; }
 }
@@ -327,9 +338,9 @@ html[data-brand-home] {
   gap: 0.9rem;
   a {
     width: 6px; height: 6px; border-radius: 50%;
-    background: rgba($ink, 0.3);
+    background: tint($ink, 0.3);
     @include soft(transform, background, box-shadow);
-    &[aria-current="true"] { transform: scale(1.5); background: $ink; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7); }
+    &[aria-current="true"] { transform: scale(1.5); background: $ink; box-shadow: 0 0 0 4px glass(0.7); }
   }
   @include tablet { display: none; }
 }
@@ -342,7 +353,7 @@ html[data-brand-home] {
   display: grid;
   gap: 7px;
   justify-items: end;
-  span { display: block; width: 10px; height: 1px; background: rgba($ink, 0.28); @include soft(width, background); }
+  span { display: block; width: 10px; height: 1px; background: tint($ink, 0.28); @include soft(width, background); }
   span.is-active { width: 22px; background: $ink; }
   @include tablet { display: none; }
 }
@@ -370,7 +381,7 @@ html[data-brand-home] {
   border-radius: $radius;
   padding: 1.6rem 1.5rem;
   @include soft(transform, box-shadow);
-  &:hover { transform: translateY(-4px); box-shadow: 0 30px 70px -26px rgba(123, 164, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.8); }
+  &:hover { transform: translateY(-4px); box-shadow: 0 30px 70px -26px tint(holo("blue"), 0.55), inset 0 1px 0 glass(0.8); }
   h3 { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
   p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: $ink-muted; }
   a {

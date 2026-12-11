@@ -38,7 +38,7 @@ html[data-edu-home] {
     margin-bottom: 24px;
     border: 1px solid $edu-line;
     border-radius: 999px;
-    background: rgba($edu-ink, 0.03);
+    background: tint($edu-ink, 0.03);
     button {
       padding: 10px 12px;
       border: 0;
@@ -63,15 +63,15 @@ html[data-edu-home] {
     input, select, textarea {
       width: 100%;
       padding: 12px 16px;
-      border: 1px solid rgba($edu-ink, 0.2);
+      border: 1px solid tint($edu-ink, 0.2);
       border-radius: 14px;
-      background: rgba($edu-field, 0.55);
+      background: tint($edu-field, 0.55);
       color: $edu-ink;
       font: inherit;
       font-size: 16px;
       transition: border-color 0.25s;
       filter: none;                                     // the OCS text-input grammar adds a drop shadow to every input
-      &:focus-visible { outline: 0; border-color: rgba($edu-ink, 0.6); }
+      &:focus-visible { outline: 0; border-color: tint($edu-ink, 0.6); }
       &:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus {
         -webkit-background-clip: border-box;
         -webkit-text-fill-color: $edu-ink;
@@ -85,18 +85,16 @@ html[data-edu-home] {
     border: 1px solid $edu-line;
     border-radius: 14px;
     font-size: 15px;
-    &[data-kind="bad"] { border-color: rgba($edu-bad, 0.6); background: rgba($edu-bad, 0.12); }
-    &[data-kind="good"] { border-color: rgba($edu-good, 0.6); background: rgba($edu-good, 0.12); }
-    &[data-kind="warn"] { border-color: rgba($edu-warn, 0.6); background: rgba($edu-warn, 0.12); }
+    &[data-kind="bad"] { border-color: tint($edu-bad, 0.6); background: tint($edu-bad, 0.12); }
+    &[data-kind="good"] { border-color: tint($edu-good, 0.6); background: tint($edu-good, 0.12); }
+    &[data-kind="warn"] { border-color: tint($edu-warn, 0.6); background: tint($edu-warn, 0.12); }
     a { text-decoration: underline; text-underline-offset: 3px; }
   }
   .edu-auth {
     max-width: 520px;
     // The OCS Login system adds OCS grammar to the form (password checklist, Show/Hide, Caps Lock pill), which reads the
-    // --pref-* tokens; here they point at the Education palette so that grammar matches the page.
+    // --pref-* tokens; here the surface it sits on is the card of the page, so that grammar matches.
     --pref-bg-color: #{$edu-bg-2};
-    --pref-text-color: #{$edu-ink};
-    --pref-accent-color: #{$edu-accent};
     --ui-border: #{$edu-line};
     --text-muted: #{$edu-muted};
   }
@@ -123,10 +121,10 @@ html[data-edu-home] {
   .edu-ev-empty { margin: 0; color: $edu-muted; }
   .edu-ev-card {
     display: flex; align-items: flex-start; gap: 14px; width: 100%; padding: 16px;
-    border: 1px solid $edu-line; border-radius: 20px; background: rgba($edu-ink, 0.03);
+    border: 1px solid $edu-line; border-radius: 20px; background: tint($edu-ink, 0.03);
     font: inherit; color: $edu-ink; text-align: left; cursor: pointer;
     transition: border-color 0.25s, background 0.25s, transform 0.25s $edu-ease;
-    &:hover { border-color: rgba($edu-accent, 0.8); background: rgba($edu-accent, 0.1); transform: translateY(-2px); }
+    &:hover { border-color: tint($edu-accent, 0.8); background: tint($edu-accent, 0.1); transform: translateY(-2px); }
     &:focus-visible { outline: 2px solid $edu-accent; outline-offset: 2px; }
     &:hover .edu-ev-more { text-decoration: underline; }
   }
@@ -146,15 +144,15 @@ html[data-edu-home] {
 .edu-ev-dialog {
   width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); margin: auto; padding: 26px;
   border: 1px solid $edu-line; border-radius: $edu-radius; background: $edu-bg-2; color: $edu-ink;
-  font-family: $edu-font; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-  &::backdrop { background: rgba(8, 8, 14, 0.7); backdrop-filter: blur(4px); }
+  font-family: $edu-font; box-shadow: 0 30px 80px tint($edu-shadow, 0.6);
+  &::backdrop { background: tint($edu-bg, 0.7); backdrop-filter: blur(4px); }
 }
 .edu-ev-dialog-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
 .edu .edu-ev-dialog-title { flex: 1; margin: 0; padding: 0; border: 0; font-family: $edu-font; font-size: 26px; line-height: 1.2; color: $edu-ink; overflow-wrap: anywhere; }
 .edu-ev-dialog-close {
   flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid $edu-line;
-  background: rgba($edu-ink, 0.05); color: $edu-ink; font: inherit; font-size: 20px; line-height: 1; cursor: pointer;
-  &:hover { background: rgba($edu-ink, 0.12); }
+  background: tint($edu-ink, 0.05); color: $edu-ink; font: inherit; font-size: 20px; line-height: 1; cursor: pointer;
+  &:hover { background: tint($edu-ink, 0.12); }
 }
 .edu-ev-dialog-facts { display: grid; gap: 14px; margin: 0 0 24px; }
 .edu-ev-dialog-row {

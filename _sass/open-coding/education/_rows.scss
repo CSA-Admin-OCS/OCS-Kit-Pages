@@ -7,7 +7,7 @@
   .edu-glass {
     position: relative; display: flex; flex-direction: column; width: 100%; max-width: 370px; aspect-ratio: 1 / 1; padding: 22px; overflow: hidden;
     border: 1px solid $edu-line; border-radius: $edu-radius;
-    background: radial-gradient(80% 60% at 0% 0%, rgba(120, 90, 220, 0.26), transparent 60%), linear-gradient(160deg, rgba(40, 38, 62, 0.72), rgba(16, 16, 28, 0.94));
+    background: radial-gradient(80% 60% at 0% 0%, tint($edu-accent, 0.26), transparent 60%), linear-gradient(160deg, tint($edu-card-a, 0.72), tint($edu-bg-2, 0.94));
     @include edu-phone { max-width: 340px; padding: 22px; }
   }
   .edu-row--flip .edu-glass { justify-self: start; }
@@ -15,8 +15,8 @@
   .edu-mock { display: flex; flex-direction: column; flex: 1; }
   .edu-mock__label { font-size: 13px; color: $edu-muted; }
   .edu-mock__big { margin-top: 12px; font-size: 40px; line-height: 1; letter-spacing: -0.02em; small { display: block; margin-top: 8px; font-size: 13px; letter-spacing: 0; color: $edu-muted; } @include edu-phone { font-size: 32px; } }
-  .edu-mock__rows { margin-top: 22px; li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; } .edu-i { color: #7be0a4; } }
+  .edu-mock__rows { margin-top: 22px; li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid tint($edu-ink, 0.08); font-size: 13px; } .edu-i { color: $edu-good; } }
   .edu-mock__btn { align-self: flex-start; margin-top: auto; pointer-events: none; }
-  .edu-mock__dl { margin-top: 16px; div { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; } dt { color: $edu-muted; } }
+  .edu-mock__dl { margin-top: 16px; div { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid tint($edu-ink, 0.08); font-size: 14px; } dt { color: $edu-muted; } }
   .edu-mock__foot { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin-top: auto; font-size: 14px; i { font-style: normal; color: $edu-muted; } .edu-btn { pointer-events: none; } }
 }

@@ -180,6 +180,7 @@
       // Dark background: make the light text slightly dimmer
       textMuted = adjustColor(text, -60);
     }
+    if (surfaces.textMuted) textMuted = surfaces.textMuted;       // a look with a secondary text colour of its own (Business)
     set('--text-muted', textMuted);
 
     // Turn on the high-priority theme class on <html> so global CSS rules
@@ -617,7 +618,7 @@
     }
   }
 
-  // The palettes of the looks (_sass/open-coding/look/_palette.scss holds the same values for the first paint).
+  // The palettes of the looks (_sass/open-coding/look/_mixins.scss holds the same values for the first paint).
   const EDU_FONT = PRESETS.Education.font;
   const SANS_FONT = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
   const LOOKS = {
@@ -628,7 +629,7 @@
     },
     business: {
       light: { bg: '#eef0f7', text: '#1c1d22', font: SANS_FONT, accent: '#3f55d6',
-        surfaces: { panel: 'rgba(255, 255, 255, 0.62)', panelMid: 'rgba(255, 255, 255, 0.8)', uiBg: 'rgba(255, 255, 255, 0.72)', uiBorder: 'rgba(28, 29, 34, 0.16)' } },
+        surfaces: { panel: 'rgba(255, 255, 255, 0.62)', panelMid: 'rgba(255, 255, 255, 0.8)', uiBg: 'rgba(255, 255, 255, 0.72)', uiBorder: 'rgba(28, 29, 34, 0.16)', textMuted: '#565a67' } },
     },
     vanilla: {
       light: { bg: '#fbf5e9', text: '#2a1d14', font: SANS_FONT, accent: '#c2410c',

@@ -1,0 +1,101 @@
+// The kits' colour, in OCS terms. This partial prints no CSS: it holds what the kit stylesheets share.
+//
+// The OCS Sass guide (../README.md, "Color and preferences") asks for components that read the preference tokens (--pref-bg-color,
+// --pref-text-color, --pref-accent-color) and the surfaces derived from them (--panel, --ui-border, --text-muted) instead of a
+// fixed palette. The Education, Business and Vanilla kits follow that: a component names a layer ("the text colour at 14%", "a pane
+// of glass at 55%") with the helpers below, and the layer follows the tokens of the page.
+//
+// The only literal colours of the kits are the default values of those tokens, in the palette mixins at the end of this file.
+// look/_palette.scss puts them on <html data-look>, assets/js/user-preferences.js (its LOOKS table) sets the same values at run time.
+
+// the same arithmetic as adjustColor() in assets/js/user-preferences.js, so CSS and script agree to the digit
+@function look-shift($color, $amount) {
+  @return adjust-color($color, $red: $amount, $green: $amount, $blue: $amount);
+}
+
+// $color at $alpha opacity (0 to 1), like rgba(), but for a colour that is a token: tint(var(--pref-accent-color), 0.3)
+@function tint($color, $alpha) {
+  @return unquote("color-mix(in srgb, #{$color} #{percentage($alpha)}, transparent)");
+}
+
+// $share (0 to 1) of $color mixed into $into: blend(var(--pref-accent-color), var(--panel), 0.12)
+@function blend($color, $into, $share) {
+  @return unquote("color-mix(in srgb, #{$color} #{percentage($share)}, #{$into})");
+}
+
+// A pane of glass at $alpha opacity, drawn from the panel tokens. A kit with glass names it in --panel (62%) and --panel-mid (80%),
+// so a pane up to 62% reads --panel and a denser one --panel-mid; on a page whose preferences derive opaque panels, the pane is
+// that panel colour at the same opacity, so the text on it stays readable.
+@function glass($alpha) {
+  @if $alpha <= 0.62 { @return tint(var(--panel), $alpha / 0.62); }
+  @return tint(var(--panel-mid), min($alpha / 0.8, 1));
+}
+
+$look-edu-font: "Inter", "Figtree", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif;
+$look-vanilla-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+// The tokens of one palette. A light background darkens its surfaces, a dark one lightens them (as applyPreferences does).
+//   $surfaces  panel, panel-mid, ui-bg, ui-border, text-muted: a look with surfaces of its own names them
+//   $more      --look-<name> tokens the kit's components read: shadow, warn and a kit's decorative colours
+@mixin look-tokens($bg, $ink, $font, $accent, $on-accent, $good, $bad, $link, $surfaces: (), $more: ()) {
+  $light: lightness($bg) > 50%;
+  $dir: if($light, -1, 1);
+  --pref-bg-color: #{$bg};
+  --pref-text-color: #{$ink};
+  --pref-font-family: #{$font};
+  --pref-accent-color: #{$accent};
+  --pref-selection-color: #{$accent};
+  --background: #{$bg};
+  --bg-0: #{$bg};
+  --bg-1: #{look-shift($bg, 8 * $dir)};
+  --bg-2: #{look-shift($bg, 16 * $dir)};
+  --bg-3: #{look-shift($bg, 24 * $dir)};
+  --text: #{$ink};
+  --text-strong: #{look-shift($ink, if($light, -20, 20))};
+  --white1: #{$ink};
+  --theme: #{if($light, base, dark)};                  // Mermaid charts
+  // surfaces: a look with surfaces of its own (cards, fields) names them; the others derive them from the background
+  --panel: #{map-get($surfaces, panel) or look-shift($bg, 25 * $dir)};
+  --panel-mid: #{map-get($surfaces, panel-mid) or look-shift($bg, 35 * $dir)};
+  --ui-bg: #{map-get($surfaces, ui-bg) or look-shift($bg, 20 * $dir)};
+  --ui-border: #{map-get($surfaces, ui-border) or look-shift($bg, 45 * $dir)};
+  --text-muted: #{map-get($surfaces, text-muted) or if($light, #6b7280, look-shift($ink, -60))};
+  --look-on-accent: #{$on-accent};                     // text on a filled accent
+  --look-good: #{$good};
+  --look-bad: #{$bad};
+  --look-link: #{$link};                               // the accent as text on this background
+  @each $name, $value in $more { --look-#{$name}: #{$value}; }
+  color-scheme: #{if($light, light, dark)};
+}
+
+// ---------------------------------------------------------------- the palettes (the default values of the OCS tokens, per kit)
+@mixin look-education-dark {
+  @include look-tokens(#0e0e17, #ededf3, $look-edu-font, #5266eb, #fff, #78dcb4, #ff788c, #8fa0ff, (),
+    (warn: #ffc86e, shadow: #000));
+}
+@mixin look-education-light {
+  @include look-tokens(#f6f6fb, #1b1b2b, $look-edu-font, #4357e0, #fff, #0a7a55, #b4233f, #3446b5,
+    (panel: #fff, panel-mid: #eceefa, ui-bg: #f1f2fa, ui-border: rgba(27, 27, 43, 0.18)),
+    (warn: #8a5a00, shadow: #1b1b2b));
+}
+// Business: pearl. The glass is in the panels; the holographic hues and the pearls (the page colour with a breath of a hue) are the
+// kit's decoration, named once here so that a page redraws them from whatever background it is given.
+@mixin look-business {
+  @include look-tokens(#eef0f7, #1c1d22, $look-vanilla-font, #3f55d6, #fff, #0a7a55, #b4233f, #3347c4,
+    (panel: rgba(255, 255, 255, 0.62), panel-mid: rgba(255, 255, 255, 0.8), ui-bg: rgba(255, 255, 255, 0.72),
+     ui-border: rgba(28, 29, 34, 0.16), text-muted: #565a67),
+    (warn: #8a5a00, shadow: #464f82,
+     holo-aqua: #7fe6ee, holo-cyan: #a8ecf5, holo-lilac: #bba7f6, holo-pink: #f7b3d4, holo-gold: #f6e4ae, holo-blue: #7ba4ff,
+     pearl-lavender: blend(var(--look-holo-lilac), var(--pref-bg-color), 0.08),
+     pearl-ice: blend(var(--look-holo-blue), var(--pref-bg-color), 0.1),
+     pearl-silver: blend(#fff, var(--pref-bg-color), 0.6),                 // opaque: a pearl is painted over the page canvas
+     pearl-cream: blend(var(--look-holo-gold), blend(var(--look-holo-pink), var(--pref-bg-color), 0.25), 0.35)));
+}
+@mixin look-vanilla-light {
+  @include look-tokens(#fbf5e9, #2a1d14, $look-vanilla-font, #c2410c, #fff, #066049, #9c1d3c, #b03a0a,
+    (panel: #fffdf8, panel-mid: #f3e8d0, ui-bg: #f6edd9, ui-border: rgba(42, 29, 20, 0.22)));
+}
+@mixin look-vanilla-dark {
+  @include look-tokens(#1b1410, #f7ecdc, $look-vanilla-font, #ff6b3d, #1b1410, #17b393, #ff7a93, #ff8a63,
+    (panel: #261d17, panel-mid: #2f241d, ui-bg: #2b211a, ui-border: rgba(247, 236, 220, 0.22)));
+}

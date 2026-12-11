@@ -1,21 +1,30 @@
-// Education home: design tokens. A dark, premium look: a deep indigo hero, near-black sections, off-white text and one
-// accent colour (periwinkle) used for primary buttons only.
-$edu-hero-a: #1c1a2e;
-$edu-hero-b: #2a2540;
-$edu-bg: #0e0e17;
-$edu-bg-2: #141521;
-$edu-ink: #ededf3;
-$edu-muted: rgba(237, 237, 243, 0.6);
-$edu-line: rgba(255, 255, 255, 0.12);
-$edu-accent: #5266eb;
-$edu-slate: #272735;
-$edu-field: #343446;          // form fields (inner pages: education/_page.scss)
-$edu-good: #78dcb4;           // result messages: done, warning, error
-$edu-warn: #ffc86e;
-$edu-bad: #ff788c;
+// Education: design tokens. The kit reads the OCS preference tokens (theme/user-preferences.scss) and names a layer of each; it holds
+// no colour of its own. The default values of those tokens for Education (a deep indigo page, off-white text, one periwinkle accent)
+// are in look/_mixins.scss (look-education-dark, look-education-light), put on <html data-look="education"> by look/_palette.scss.
+@import "open-coding/look/mixins";
+
+$edu-bg: var(--pref-bg-color);                         // the page
+$edu-bg-2: var(--bg-1);                                // sections and cards: one step above the page
+$edu-ink: var(--pref-text-color);
+$edu-muted: tint($edu-ink, 0.6);
+$edu-line: tint($edu-ink, 0.12);
+$edu-accent: var(--pref-accent-color);                 // used for primary buttons only
+$edu-soft: blend($edu-ink, $edu-accent, 0.7);          // the accent as text or a mark on a dark surface
+$edu-slate: var(--panel);                              // secondary buttons, the mobile menu
+$edu-field: var(--panel-mid);                          // form fields (inner pages: education/_page.scss)
+$edu-good: var(--look-good);                           // result messages: done, warning, error
+$edu-warn: var(--look-warn);
+$edu-bad: var(--look-bad);
+$edu-shadow: var(--look-shadow);
+
+// layers made of the tokens above
+$edu-hero-a: blend($edu-accent, $edu-bg, 0.14);        // the indigo hero: the page with a breath of the accent
+$edu-hero-b: blend($edu-accent, $edu-bg, 0.22);
+$edu-card-a: blend($edu-accent, $edu-slate, 0.12);     // the top of a card in the scene: the slate with a breath of the accent
+
 $edu-radius: 28px;
 $edu-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-$edu-font: "Inter", "Figtree", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif;
+$edu-font: var(--pref-font-family);
 $edu-mobile: 760px;
 $edu-desktop: 1100px;
 

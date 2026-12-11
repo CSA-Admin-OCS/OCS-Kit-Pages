@@ -124,6 +124,29 @@ Jarvis uses the same pattern in [`jarvis.scss`](../capstone/jarvis.scss):
 }
 ```
 
+### The kits (Education, Business, Vanilla)
+
+The kit stylesheets follow the same rule. They hold no literal colors: a component names a layer of the preference tokens with the
+helpers in [`look/_mixins.scss`](look/_mixins.scss), and the layer follows the page's palette.
+
+```scss
+.edu-card { border: 1px solid tint(var(--pref-text-color), 0.14);            // the text color at 14%
+            background: blend(var(--pref-accent-color), var(--bg-1), 0.12);   // a breath of the accent in the surface
+            box-shadow: 0 20px 60px -20px tint(var(--look-shadow), 0.6); }
+.biz-pane { background: glass(0.55); }                                         // a pane of the --panel / --panel-mid glass
+```
+
+- `tint($color, $alpha)`, `blend($color, $into, $share)` and `glass($alpha)` print `color-mix()` on tokens, so they also work for
+  `var(--...)` values, where `rgba()` and `mix()` cannot.
+- The default values of the tokens for each kit (`look-education-dark`, `look-education-light`, `look-business`, `look-vanilla-*`)
+  are the only literal colors, in [`look/_mixins.scss`](look/_mixins.scss). [`look/_palette.scss`](look/_palette.scss) puts them on
+  `<html data-look>`, the Business pages put them on `<html data-brand-home>`, and `assets/js/user-preferences.js` (its `LOOKS`
+  table) sets the same values at run time.
+- Kit decoration that is not a preference (Business's holographic hues and pearls, Education's `--look-warn`) is a `--look-*` token
+  set in the same mixins, never a literal in a component.
+- A custom property cannot be bound to itself (`--pref-text-color: var(--pref-text-color)` is invalid and drops the whole value).
+  A scope that only needs the page's value leaves the token alone.
+
 Literal color is acceptable only when it is content itself, required by a
 third-party diagram syntax, or isolated to a custom visualization. Document
 that exception instead of making it the default styling pattern.

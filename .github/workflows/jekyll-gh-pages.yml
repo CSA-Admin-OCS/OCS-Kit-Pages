@@ -129,6 +129,12 @@ jobs:
         run: |
           bundle exec jekyll build --config _config.yml,_config.kit.yml,_config.override.yml
 
+      - name: Check that no stylesheet came out empty
+        run: |
+          # An emptied Sass index (a page then renders with no styling at all) still builds; this makes it fail the deploy.
+          EMPTY=$(find _site -name '*.css' -empty)
+          if [ -n "$EMPTY" ]; then echo "Empty stylesheets:"; echo "$EMPTY"; exit 1; fi
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

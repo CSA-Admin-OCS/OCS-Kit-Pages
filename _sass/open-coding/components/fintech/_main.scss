@@ -18,8 +18,7 @@
 }
 
 .fintech-row {
-  display: flex;
-  align-items: center;
+  @include flex-row(center);;
   margin-bottom: $spacing-xxs;
 }
 
@@ -34,14 +33,11 @@
 }
 
 .fintech-row-2 {
-  display: flex;
-  gap: 5px;
+  @include flex-row($gap: 5px);;
 }
 
 .fintech-row-outlined {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  @include flex-row(center, space-between);;
   padding-top: $spacing-xs;
   border-top: 1px solid var(--ui-border);
 }
@@ -64,9 +60,7 @@
 }
 
 .fintech-row-3 {
-  display: flex;
-  align-items: center;
-  gap: $spacing-xxs;
+  @include flex-row($align: center, $gap: $spacing-xxs);;
   margin-bottom: $spacing-xs;
 }
 
@@ -107,17 +101,13 @@
 }
 
 .fintech-row-outlined-2 {
-  display: flex;
-  align-items: center;
-  gap: $spacing-sm;
+  @include flex-row($align: center, $gap: $spacing-sm);;
   border-bottom: 2px solid var(--ui-border);
   padding-bottom: $spacing-md;
 }
 
 .fintech-stack {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-md;
+  @include flex-column($gap: $spacing-md);;
 }
 
 .fintech-spaced {
@@ -159,7 +149,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--panel);
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   background: var(--green);
   border-color: var(--green);
   box-shadow: 0 0 5px var(--green);
@@ -177,7 +167,7 @@
   border: 3px solid var(--warn);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px color-mix(in srgb, var(--warn) 30%, transparent), inset 0 1px 0 color-mix(in srgb, var(--pref-text-color) 10%, transparent);
   z-index: 10000;
-  font-family: 'Press Start 2P', cursive;
+  font-family: $font-pixel;
   font-size: $text-sm;
   max-width: 450px;
   min-width: 350px;
@@ -191,18 +181,17 @@
   top: 120px;
   left: 20px;
   z-index: 10000;
-  display: flex;
-  align-items: center;
-  gap: $spacing-xs;
+
+  @include flex-row($align: center, $gap: $spacing-xs);;
 }
 
 .fintech-audio-button {
   background: var(--pref-bg-color);
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   color: var(--pref-text-color);
   padding: $spacing-sm $spacing-md;
   cursor: pointer;
-  font-family: 'Press Start 2P', cursive;
+  font-family: $font-pixel;
   font-size: $text-xl;
   border-radius: $radius-xxs;
   transition: all 0.3s ease;
@@ -214,7 +203,7 @@
 
 .fintech-audio-label {
   color: var(--pref-text-color);
-  font-family: 'Press Start 2P', cursive;
+  font-family: $font-pixel;
   font-size: $text-xs;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   opacity: 0.8;
@@ -235,7 +224,7 @@
   width: 90%;
   overflow-y: auto;
   box-shadow: 0 0 20px color-mix(in srgb, var(--pref-text-color) 30%, transparent);
-  font-family: 'Press Start 2P', cursive;
+  font-family: $font-pixel;
   animation: fintech-glowBorder 2s infinite alternate;
   transition: opacity 0.5s ease, transform 0.5s ease;
   opacity: 0;
@@ -250,18 +239,15 @@
   height: auto;
   background: rgba(0, 0, 0, 0.8);
   z-index: 9998;
-  border-bottom: 2px solid var(--ui-border);
+  border-bottom: $border-thick;
   backdrop-filter: blur(5px);
   padding: $spacing-xxs 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
+  @include flex-row(center, center);;
 }
 
 .fintech-progress-emojis {
-  display: flex;
-  gap: $spacing-xxs;
-  align-items: center;
+  @include flex-row($align: center, $gap: $spacing-xxs);;
   padding: 0 $spacing-xs;
 }
 
@@ -270,14 +256,14 @@
   top: 95px;
   left: 20px;
   color: var(--pref-text-color);
-  font-family: 'Press Start 2P', cursive;
+  font-family: $font-pixel;
   font-size: $text-xs;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   z-index: 9999;
   background: rgba(0, 0, 0, 0.6);
   padding: 5px $spacing-xs;
   border-radius: 15px;
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   backdrop-filter: blur(5px);
 }
 
@@ -289,7 +275,6 @@
 }
 
 // injected by FinTech.js
-
 #stats-button {
   background: var(--pref-bg-color);
   border: 2px solid var(--ui-border);
@@ -386,12 +371,12 @@
 }
 
 .pixel-stat-box {
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   border: 2px solid var(--orange);
   margin: $spacing-xxs 0;
   padding: $spacing-xxs;
-  display: flex;
-  align-items: center;
+
+  @include flex-row(center);;
   font-size: 11px;
   position: relative;
   overflow: hidden;
@@ -524,7 +509,6 @@
 }
 
 // injected by FinTech.js
-
 @keyframes fintech-pulseGlow {
                     0% {
 
@@ -612,7 +596,6 @@
 }
 
 // injected by FinTech.js
-
 @keyframes fintech-audioFeedback {
                     0% {
 
@@ -638,7 +621,6 @@
 }
 
 // injected by FinTech.js
-
 @keyframes fintech-controllerPulse {
                     0% {
 
@@ -704,16 +686,12 @@
   left: 50%;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
   z-index: 9999;
 }
 
 .fintech-feedback {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  @include centered;;
   background: rgba(0, 0, 0, 0.9);
   padding: $spacing-lg $spacing-xl;
   border-radius: $radius-sm;
@@ -728,14 +706,12 @@
   position: fixed;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
   z-index: 10001;
   box-shadow: 0 0 10px currentColor;
 }
 
 // from the <style> inside FinTech.js (modal)
-
 @keyframes fintech-glowBorder {
                     0% {
 
@@ -770,12 +746,12 @@
 }
 
 .fintech-instruction-box {
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   border: 2px solid var(--orange);
   margin: $spacing-xxs 0;
   padding: $spacing-sm;
-  display: flex;
-  align-items: center;
+
+  @include flex-row(center);;
   font-size: 0.7em;
   position: relative;
   overflow: hidden;
@@ -825,9 +801,7 @@
 }
 
 .fintech-button-container {
-  display: flex;
-  justify-content: center;
-  gap: $spacing-md;
+  @include flex-row($justify: center, $gap: $spacing-md);;
   margin-top: $spacing-lg;
 }
 
@@ -838,7 +812,7 @@
   padding: $spacing-sm $spacing-lg;
   border-radius: $radius-xxs;
   cursor: pointer;
-  font-family: 'Press Start 2P', cursive;
+  font-family: $font-pixel;
   font-size: 0.7em;
   transition: all 0.3s ease;
   position: relative;
@@ -874,7 +848,7 @@
   left: 0;
   width: 100%;
   height: 2px;
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   animation: fintech-scanline 2s linear infinite;
   pointer-events: none;
 }

@@ -7,9 +7,7 @@
   padding: $spacing-xxs $spacing-md;
   background: var(--pref-accent-color);
   color: var(--pref-text-color);
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+  @include plain-button;;
   margin-right: $spacing-xs;
 }
 
@@ -17,9 +15,7 @@
   padding: $spacing-xxs $spacing-md;
   background: var(--panel);
   color: var(--pref-text-color);
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+  @include plain-button;;
 }
 
 .gameleveldesert-loading-bar {
@@ -28,11 +24,7 @@
 }
 
 .gameleveldesert-fade-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  @include cover;;
   background-color: var(--pref-bg-color);
   opacity: 0;
   transition: opacity 1s ease-in-out;
@@ -40,18 +32,11 @@
 }
 
 .gameleveldesert-fade-overlay-overlay-stack {
-  position: fixed;
-  top: 0px;
-  left: 0px;
-  width: 100%;
-  height: 100%;
+  @include cover;;
   background-color: var(--pref-bg-color);
   opacity: 0;
   transition: opacity 1s ease-in-out;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+  @include flex-column(center, center);;
   font-family: 'Orbitron', sans-serif;
   color: var(--pref-text-color);
   font-size: $text-xl;
@@ -65,10 +50,8 @@
   background-color: var(--pref-bg-color);
   opacity: 0;
   transition: opacity 1s ease-in-out;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+
+  @include flex-column(center, center);;
   font-family: 'Orbitron', sans-serif;
   color: var(--pref-text-color);
   font-size: $text-xl;

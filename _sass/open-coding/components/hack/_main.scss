@@ -43,9 +43,8 @@
   box-shadow: 0 4px 15px color-mix(in srgb, var(--green) 40%, transparent);
   position: relative;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  gap: $spacing-xs;
+
+  @include flex-row($align: center, $gap: $spacing-xs);;
   cursor: pointer;
 
   &:hover {
@@ -57,14 +56,12 @@
 .hack-btn-text-surface {
   background: color-mix(in srgb, var(--pref-accent-color) 85%, transparent);
   color: var(--text-muted);
-  border: none;
-  border-radius: $radius-sm;
+  @include plain-button($radius-sm);;
   padding: $spacing-xs 18px;
   font-weight: 500;
   transition: all 0.3s ease;
   backdrop-filter: blur(5px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-  cursor: pointer;
 
   &:hover {
     transform: translateY(-2px);
@@ -75,15 +72,13 @@
 .hack-btn-text-surface-2 {
   background: linear-gradient(135deg, var(--teal) 0%, var(--pref-accent-color) 100%);
   color: var(--pref-text-color);
-  border: none;
-  border-radius: $radius-sm;
+  @include plain-button($radius-sm);;
   padding: $spacing-xs 18px;
   font-weight: 500;
   transition: all 0.3s ease;
   box-shadow: 0 4px 15px color-mix(in srgb, var(--teal) 40%, transparent);
   position: relative;
   overflow: hidden;
-  cursor: pointer;
 
   &:hover {
     transform: translateY(-2px);
@@ -92,15 +87,14 @@
 }
 
 .hack-row {
-  display: flex;
-  gap: $spacing-sm;
+  @include flex-row($gap: $spacing-sm);;
   margin-bottom: $spacing-md;
 }
 
 .hack-response {
   margin-top: 0;
   margin-bottom: $spacing-md;
-  border: 2px solid var(--pref-accent-color);
+  border: $border-accent;
   border-radius: $radius-md;
   resize: vertical;
   background-color: color-mix(in srgb, var(--pref-accent-color) 80%, transparent);
@@ -128,13 +122,12 @@
   font-weight: 600;
   margin-right: $spacing-xs;
   font-size: 0.95rem;
-  display: flex;
-  align-items: center;
+
+  @include flex-row(center);;
 }
 
 .hack-row-surface {
-  display: flex;
-  align-items: center;
+  @include flex-row(center);;
   background: color-mix(in srgb, var(--pref-text-color) 70%, transparent);
   backdrop-filter: blur(8px);
   padding: $spacing-xxs $spacing-sm;
@@ -144,8 +137,7 @@
 }
 
 .hack-row-end {
-  display: flex;
-  justify-content: flex-end;
+  @include flex-row($justify: flex-end);;
   margin-bottom: $spacing-md;
 }
 
@@ -161,7 +153,7 @@
   background: color-mix(in srgb, var(--pref-text-color) 90%, transparent);
   backdrop-filter: blur(12px);
   border-radius: $radius-lg;
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
 }
@@ -180,9 +172,8 @@
   border-radius: 50%;
   width: 44px;
   height: 44px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
+  @include flex-row(center, center);;
   margin-right: $spacing-sm;
   box-shadow: 0 0 15px color-mix(in srgb, var(--teal) 50%, transparent);
   animation: pulse-glow 2s infinite ease-in-out;
@@ -191,8 +182,8 @@
 .hack-section-title {
   color: var(--pref-text-color);
   font-weight: 700;
-  display: flex;
-  align-items: center;
+
+  @include flex-row(center);;
   position: relative;
   z-index: 1;
   letter-spacing: 0.5px;
@@ -230,7 +221,7 @@
 
 .hack-select {
   background: var(--panel);
-  border: 2px solid var(--pref-accent-color);
+  border: $border-accent;
   border-radius: $radius-xs;
   padding: $spacing-xxxs 32px $spacing-xxxs $spacing-sm;
   font-weight: 500;

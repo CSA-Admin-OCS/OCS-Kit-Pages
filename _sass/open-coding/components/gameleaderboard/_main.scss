@@ -31,7 +31,7 @@
   display: none;
   align-items: center;
   z-index: 11000;
-  font-family: 'Press Start 2P', cursive, monospace;
+  font-family: $font-pixel-mono;
   backdrop-filter: blur(3px);
 }
 
@@ -90,7 +90,7 @@
 
 .gl-column {
   background: rgba(0, 0, 0, 0.3);
-  border: 2px solid var(--pref-accent-color);
+  border: $border-accent;
   border-radius: $radius-sm;
   padding: $spacing-sm $spacing-xs;
   min-height: 240px;

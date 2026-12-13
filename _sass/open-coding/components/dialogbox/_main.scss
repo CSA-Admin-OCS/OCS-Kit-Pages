@@ -4,7 +4,6 @@
 // Styles for assets/js/GameEnginev1.1/essentials/DialogBox.js, assets/js/GameEnginev1/DialogBox.js, kept here instead of in style attributes.
 
 // injected by DialogBox.js
-
 @keyframes dialogbox-dialogAppear {
     0% {
 
@@ -118,7 +117,6 @@
 }
 
 // injected by DialogBox.js
-
 @keyframes dialogbox-buttonAppear {
         0% {
 
@@ -149,7 +147,7 @@
 .dialogbox-inner-container {
   background-color: var(--pref-bg-color);
   padding: $spacing-lg;
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
 }
 
 .dialogbox-scanline {
@@ -185,7 +183,7 @@
 .dialogbox-text-surface {
   margin: 0;
   padding: $spacing-sm;
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   background-color: var(--pref-bg-color);
   color: var(--pref-text-color);
   cursor: pointer;

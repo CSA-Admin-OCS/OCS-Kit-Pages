@@ -3,7 +3,6 @@
 // ===========================
 
 // injected by GameStats.js
-
 #gamestats-hud {
   position: fixed;
   top: 80px;
@@ -101,9 +100,7 @@
 }
 
 .gs-end-stats {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-xxs;
+  @include flex-column($gap: $spacing-xxs);;
   margin-bottom: 22px;
   padding: 14px 18px;
   background: rgba(0, 0, 0, 0.35);
@@ -127,9 +124,7 @@
 }
 
 .gs-end-btn-row {
-  display: flex;
-  gap: $spacing-xs;
-  justify-content: center;
+  @include flex-row($justify: center, $gap: $spacing-xs);;
   flex-wrap: wrap;
 }
 
@@ -139,7 +134,7 @@
   font-size: $text-sm;
   color: var(--pref-accent-color);
   background: rgba(0, 0, 0, 0.45);
-  border: 2px solid var(--pref-accent-color);
+  border: $border-accent;
   border-radius: $radius-xs;
   cursor: pointer;
   transition: transform 0.15s, background 0.15s;

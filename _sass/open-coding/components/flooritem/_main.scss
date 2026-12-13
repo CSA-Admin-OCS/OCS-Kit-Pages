@@ -9,10 +9,8 @@
   border-radius: $radius-sm;
   padding: $spacing-xs;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
+
+  @include flex-column($align: center, $gap: 5px);;
   transition: transform 0.2s;
 
   &:hover {

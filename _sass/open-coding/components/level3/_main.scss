@@ -6,11 +6,9 @@
 .level3-text-surface {
   padding: $spacing-sm 24px;
   font-size: $text-xl;
-  cursor: pointer;
   background: var(--red);
   color: var(--pref-text-color);
-  border: none;
-  border-radius: $radius-sm;
+  @include plain-button($radius-sm);;
   font-weight: bold;
 }
 

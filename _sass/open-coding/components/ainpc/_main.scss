@@ -17,7 +17,7 @@
 .ainpc-close-top-left-btn {
   position: absolute;
   border-radius: $radius-pill;
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   background: rgba(0, 0, 0, 0.68);
   backdrop-filter: blur(2px);
   color: var(--pref-text-color);

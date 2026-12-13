@@ -3,7 +3,8 @@
 // ===========================
 // Styles for _includes/inbox_foundation.html, kept here instead of in style attributes.
 
-.inbox-foundation-em {
+.inbox-foundation-em,
+.inbox-foundation-note {
   color: var(--white);
   padding: 0.5rem;
   display: block;
@@ -30,15 +31,8 @@
 }
 
 .inbox-foundation-inbox-tabs {
-  display: flex;
-  gap: 0.5rem;
+  @include flex-row($gap: 0.5rem);;
   padding: 0.5rem;
-}
-
-.inbox-foundation-note {
-  color: var(--white);
-  padding: 0.5rem;
-  display: block;
 }
 
 .inbox-foundation-text {

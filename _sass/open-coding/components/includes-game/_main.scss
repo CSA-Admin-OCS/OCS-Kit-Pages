@@ -22,14 +22,12 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
+  @include flex-row(center, center);;
 }
 
 .includes-game-row {
-  display: flex;
-  align-items: center;
+  @include flex-row(center);;
 }
 
 .includes-game-text {
@@ -37,9 +35,7 @@
 }
 
 .includes-game-row-between {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  @include flex-row(center, space-between);;
   width: 100%;
 }
 
@@ -48,11 +44,9 @@
 }
 
 .includes-game-play-again-btn {
-  cursor: pointer;
   font-weight: 600;
   padding: 0.75rem 1.5rem;
-  border-radius: $radius-sm;
-  border: none;
+  @include plain-button($radius-sm);;
   transition: all 0.3s ease;
   background: linear-gradient(135deg, var(--pref-accent-color) 0%, var(--pref-accent-color) 100%);
   color: var(--pref-text-color);
@@ -101,8 +95,7 @@
 }
 
 .includes-game-row-between-2 {
-  display: flex;
-  justify-content: space-between;
+  @include flex-row($justify: space-between);;
   margin-bottom: 2rem;
 }
 
@@ -121,7 +114,7 @@
   border-radius: $radius-xl;
   color: var(--pref-text-color);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   overflow: hidden;
   padding: 2rem;
   display: none;
@@ -134,14 +127,13 @@
   text-align: center;
 }
 
-.includes-game-countdown {
+.includes-game-countdown,
+.includes-game-countdown-el {
   width: 100%;
   height: 100%;
   border-radius: 50%;
   background: color-mix(in srgb, var(--pref-accent-color) 20%, transparent);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  @include flex-row(center, center);;
   font-size: 1.8rem;
   font-weight: 700;
   color: var(--pref-text-color);
@@ -164,9 +156,7 @@
 }
 
 .includes-game-row-between-3 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  @include flex-row(center, space-between);;
   margin-bottom: 1rem;
 }
 
@@ -186,12 +176,10 @@
 }
 
 .includes-game-view-leaderboard-btn {
-  cursor: pointer;
   font-weight: 600;
   padding: 1rem 2rem;
   font-size: 1.1rem;
-  border-radius: $radius-sm;
-  border: none;
+  @include plain-button($radius-sm);;
   transition: all 0.3s ease;
   background: rgba(0, 0, 0, 0.5);
   color: var(--pref-text-color);
@@ -204,12 +192,10 @@
 }
 
 .includes-game-start-quiz-btn {
-  cursor: pointer;
   font-weight: 600;
   padding: 1rem 2rem;
   font-size: 1.1rem;
-  border-radius: $radius-sm;
-  border: none;
+  @include plain-button($radius-sm);;
   transition: all 0.3s ease;
   background: linear-gradient(135deg, var(--pref-accent-color) 0%, var(--pref-accent-color) 100%);
   color: var(--pref-text-color);
@@ -234,15 +220,15 @@
   color: var(--pref-accent-color);
   border: none;
   padding: 0.75rem 1rem;
-  display: flex;
-  align-items: center;
+
+  @include flex-row(center);;
 }
 
 .includes-game-row-outlined {
   display: flex;
   border-radius: $radius-sm;
   overflow: hidden;
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
 }
 
 .includes-game-spaced-8 {
@@ -255,7 +241,7 @@
   border-radius: $radius-xl;
   color: var(--pref-text-color);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   overflow: hidden;
   padding: 2rem;
 }
@@ -270,7 +256,7 @@
 .includes-game-surface-2 {
   width: 100%;
   height: 8px;
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   border-radius: $radius-xxs;
   margin-bottom: 1.5rem;
   overflow: hidden;
@@ -293,15 +279,13 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
+  @include flex-row(center, center);;
   margin-right: 1rem;
 }
 
 .includes-game-row-surface-2 {
-  display: flex;
-  align-items: center;
+  @include flex-row(center);;
   background: rgba(0, 0, 0, 0.5);
   border-radius: $radius-sm;
   padding: 1rem;
@@ -316,21 +300,8 @@
   margin-bottom: 1rem;
   cursor: pointer;
   transition: all 0.2s ease;
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   animation: fadeIn 0.5s ease-in-out;
-}
-
-.includes-game-countdown-el {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--pref-accent-color) 20%, transparent);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--pref-text-color);
 }
 
 .includes-game-option-el-surface {

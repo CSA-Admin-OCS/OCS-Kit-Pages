@@ -24,7 +24,7 @@
   margin: 4px auto 0;
   padding: 5px $spacing-xs;
   border-radius: $radius-pill;
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   background: rgba(0, 0, 0, 0.88);
   color: var(--pref-text-color);
   font-size: $text-sm;
@@ -35,7 +35,7 @@
   margin: 0 0 $spacing-xxxs 0;
   padding: 4px $spacing-xxs;
   border-radius: $radius-pill;
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   background: rgba(0, 0, 0, 0.72);
   color: var(--pref-text-color);
   font-size: $text-sm;

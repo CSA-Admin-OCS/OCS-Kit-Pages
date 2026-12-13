@@ -4,9 +4,7 @@
 // Styles for _includes/admin_foundation.html, kept here instead of in style attributes.
 
 .admin-foundation-row-between {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  @include flex-row(center, space-between);;
   margin-bottom: 4px;
 }
 

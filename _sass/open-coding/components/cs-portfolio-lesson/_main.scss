@@ -10,10 +10,8 @@
   padding: $spacing-xs 14px;
   background: var(--pref-accent-color);
   color: var(--pref-text-color);
-  border: none;
-  border-radius: $radius-sm;
+  @include plain-button($radius-sm);;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
   z-index: 60;
 }
 

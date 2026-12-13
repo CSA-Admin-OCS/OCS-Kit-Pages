@@ -4,7 +4,6 @@
 // Styles for _projects/games/castle-game/levels/Interceptor.js, kept here instead of in style attributes.
 
 // injected by Interceptor.js
-
 @keyframes interceptor-interceptorExplosion {
                     0% {
 
@@ -20,7 +19,6 @@
 }
 
 // injected by Interceptor.js
-
 @keyframes interceptor-interceptorMiss {
                     0% {
 
@@ -36,7 +34,6 @@
 }
 
 // injected by Interceptor.js
-
 @keyframes interceptor-trailFade {
                     0% {
 
@@ -55,9 +52,8 @@
   position: absolute;
   width: 60px;
   height: 60px;
-  border-radius: 50%;
+  @include round-decoration;;
   background: radial-gradient(circle, var(--teal), var(--pref-accent-color), transparent);
-  pointer-events: none;
   z-index: 1000;
   animation: interceptor-interceptorExplosion 0.5s ease-out forwards;
 }
@@ -66,9 +62,8 @@
   position: absolute;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  @include round-decoration;;
   background: radial-gradient(circle, var(--red), var(--red), transparent);
-  pointer-events: none;
   z-index: 1000;
   animation: interceptor-interceptorMiss 0.3s ease-out forwards;
 }
@@ -77,9 +72,8 @@
   position: absolute;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  @include round-decoration;;
   background: radial-gradient(circle, color-mix(in srgb, var(--teal) 80%, transparent), color-mix(in srgb, var(--pref-accent-color) 40%, transparent), transparent);
-  pointer-events: none;
   z-index: 999;
   animation: interceptor-trailFade 0.8s ease-out forwards;
 }

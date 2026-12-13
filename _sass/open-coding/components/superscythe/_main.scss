@@ -5,24 +5,20 @@
 
 .superscythe-explosion {
   background: radial-gradient(circle, var(--panel), var(--warn), var(--pink), var(--teal));
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
 }
 
 .superscythe-explosion-surface {
   background: radial-gradient(circle, var(--warn), var(--orange), var(--pink));
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
 }
 
 .superscythe-explosion-surface-2 {
   background: radial-gradient(circle, var(--panel), var(--warn), var(--orange));
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
 }
 
 .superscythe-explosion-surface-3 {
   background-color: var(--warn);
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
 }

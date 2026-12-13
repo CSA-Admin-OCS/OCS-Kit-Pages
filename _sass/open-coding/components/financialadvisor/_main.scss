@@ -7,7 +7,7 @@
   margin-top: $spacing-lg;
   font-size: $text-xs;
   color: var(--text-muted);
-  border-top: 1px solid var(--ui-border);
+  border-top: $border-thin;
   padding-top: $spacing-xs;
 }
 
@@ -27,13 +27,12 @@
 
 .financialadvisor-row-text {
   background: var(--panel);
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   border-radius: $radius-xxs;
   width: 26px;
   height: 26px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+  @include flex-row(center, center);;
   margin-right: $spacing-xs;
   font-size: $text-sm;
 }
@@ -42,22 +41,21 @@
   margin: 0 0 $spacing-md 0;
   color: var(--red);
   font-size: $text-md;
-  display: flex;
-  align-items: center;
+
+  @include flex-row(center);;
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 1);
 }
 
 .financialadvisor-panel-section {
   background: var(--panel);
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   border-radius: $radius-xxs;
   padding: $spacing-lg;
   margin-bottom: $spacing-xs;
 }
 
 .financialadvisor-row-text-3 {
-  display: flex;
-  justify-content: space-between;
+  @include flex-row($justify: space-between);;
   font-size: $text-xs;
   color: var(--text-muted);
 }
@@ -65,7 +63,7 @@
 .financialadvisor-surface {
   height: 30px;
   background: var(--panel);
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   border-radius: $radius-xxs;
   position: relative;
   overflow: hidden;
@@ -80,13 +78,13 @@
 
 .financialadvisor-row-text-4 {
   font-size: $text-md;
-  display: flex;
-  align-items: center;
+
+  @include flex-row(center);;
 }
 
 .financialadvisor-surface-2 {
   background: var(--panel);
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   padding: 4px $spacing-xxs;
   border-radius: $radius-xxs;
   margin-right: $spacing-xs;
@@ -100,19 +98,17 @@
 }
 
 .financialadvisor-row-between {
-  display: flex;
-  justify-content: space-between;
+  @include flex-row(center, space-between);;
   margin-bottom: $spacing-xs;
-  align-items: center;
 }
 
 .financialadvisor-stack-surface {
   background: var(--panel);
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   border-radius: $radius-xxs;
   padding: $spacing-md;
-  display: flex;
-  flex-direction: column;
+
+  @include flex-column;;
 }
 
 .financialadvisor-surface-3 {
@@ -127,34 +123,32 @@
 
 .financialadvisor-row-text-5 {
   background: var(--panel);
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   border-radius: $radius-xxs;
   padding: 4px $spacing-xs;
   font-size: $text-xs;
   color: var(--red);
-  display: flex;
-  align-items: center;
+
+  @include flex-row(center);;
 }
 
 .financialadvisor-row-text-6 {
   margin: 0;
   color: var(--red);
   font-size: $text-md;
-  display: flex;
-  align-items: center;
+
+  @include flex-row(center);;
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 1);
 }
 
 .financialadvisor-row-between-2 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  @include flex-row(center, space-between);;
   margin-bottom: $spacing-md;
 }
 
 .financialadvisor-panel-section-surface {
   background: var(--panel);
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   border-radius: $radius-xxs;
   padding: $spacing-lg;
   margin-bottom: $spacing-lg;
@@ -170,23 +164,20 @@
 
 .financialadvisor-row-surface {
   background: var(--panel);
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   border-radius: $radius-xxs;
   padding: 4px $spacing-xs;
-  display: flex;
-  align-items: center;
+
+  @include flex-row(center);;
 }
 
 .financialadvisor-row {
-  display: flex;
-  align-items: center;
+  @include flex-row(center);;
   color: var(--text-muted);
 }
 
 .financialadvisor-row-text-7 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  @include flex-row(center, space-between);;
   margin-top: $spacing-md;
   font-size: $text-xs;
 }
@@ -221,7 +212,7 @@
 
 .financialadvisor-text-surface {
   background: var(--panel);
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   padding: 5px $spacing-xs;
   border-radius: $radius-xxs;
   font-size: $text-xs;
@@ -233,8 +224,7 @@
 }
 
 .financialadvisor-row-2 {
-  display: flex;
-  align-items: center;
+  @include flex-row(center);;
   margin-bottom: $spacing-xs;
 }
 
@@ -249,29 +239,27 @@
 
 .financialadvisor-close-financial-panel {
   background: var(--panel);
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   color: var(--pref-text-color);
   font-size: $text-sm;
   cursor: pointer;
   width: 30px;
   height: 30px;
   border-radius: $radius-xxs;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+  @include flex-row(center, center);;
   transition: all 0.2s ease;
   font-family: 'Press Start 2P', monospace;
 }
 
 .financialadvisor-row-text-8 {
   background: var(--panel);
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   border-radius: $radius-xxs;
   width: 32px;
   height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+  @include flex-row(center, center);;
   margin-right: $spacing-sm;
   font-size: $text-md;
 }
@@ -280,8 +268,8 @@
   margin: 0;
   font-size: $text-xl;
   color: var(--red);
-  display: flex;
-  align-items: center;
+
+  @include flex-row(center);;
   text-shadow: 2px 2px 0 rgba(0, 0, 0, 1);
 }
 
@@ -290,7 +278,7 @@
   top: 0;
   background: var(--panel);
   padding: $spacing-lg 25px 5px;
-  border-bottom: 2px solid var(--ui-border);
+  border-bottom: $border-thick;
   z-index: 1;
 }
 
@@ -309,11 +297,7 @@
 }
 
 .financialadvisor-dim-div {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  @include cover;;
   background-color: transparent;
   z-index: 9998;
   transition: background-color 0.5s ease;
@@ -321,10 +305,7 @@
 }
 
 .financialadvisor-panel {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  @include centered;;
   background: var(--panel);
   color: var(--pref-text-color);
   border-radius: $radius-sm;
@@ -343,7 +324,6 @@
 }
 
 // injected by FinancialAdvisor.js
-
 @keyframes financialadvisor-fadeIn {
                 from {
 
@@ -464,7 +444,6 @@
 }
 
 // from the <style> inside FinancialAdvisor.js (advice panel)
-
 #financial-advice-panel::-webkit-scrollbar {
   width: 8px;
 }
@@ -493,10 +472,7 @@
   backdrop-filter: blur(0px);
 }
 
-.financialadvisor-close-button {
-  background-color: var(--panel);
-}
-
+.financialadvisor-close-button,
 .financialadvisor-close-button-surface {
   background-color: var(--panel);
 }

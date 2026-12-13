@@ -7,36 +7,28 @@
   padding: $spacing-xs;
   background-color: var(--red);
   color: var(--pref-text-color);
-  border: none;
-  border-radius: $radius-xs;
+  @include plain-button($radius-xs);;
   font-weight: bold;
-  cursor: pointer;
 }
 
 .stockmoodmodal-text-surface-2 {
   padding: $spacing-xs;
   background-color: var(--orange);
   color: var(--pref-text-color);
-  border: none;
-  border-radius: $radius-xs;
+  @include plain-button($radius-xs);;
   font-weight: bold;
-  cursor: pointer;
 }
 
 .stockmoodmodal-text-surface-3 {
   padding: $spacing-xs;
   background-color: var(--green);
   color: var(--pref-text-color);
-  border: none;
-  border-radius: $radius-xs;
+  @include plain-button($radius-xs);;
   font-weight: bold;
-  cursor: pointer;
 }
 
 .stockmoodmodal-stack {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-xs;
+  @include flex-column($gap: $spacing-xs);;
 }
 
 .stockmoodmodal-muted-text {
@@ -51,7 +43,7 @@
   top: 80px;
   left: 20px;
   background-color: var(--panel);
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   padding: $spacing-lg;
   border-radius: $radius-lg;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);

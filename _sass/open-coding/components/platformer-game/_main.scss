@@ -46,18 +46,12 @@
   transition: color 0.2s ease;
 }
 
-.platformer-game-victory-link-surface {
-  background-color: var(--purple);
-}
-
+.platformer-game-victory-link-surface,
 .platformer-game-victory-link-surface-2 {
   background-color: var(--purple);
 }
 
-.platformer-game-close-button-purple-text {
-  color: var(--purple);
-}
-
+.platformer-game-close-button-purple-text,
 .platformer-game-close-button-purple-text-2 {
   color: var(--purple);
 }

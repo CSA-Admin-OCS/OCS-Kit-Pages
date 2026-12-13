@@ -13,7 +13,7 @@
 .gamelevelairport-iframe-wrapper {
   position: relative;
   overflow: hidden;
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   border-radius: $radius-sm;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
@@ -28,17 +28,12 @@
   font-size: 24px;
   background: var(--green);
   color: var(--pref-text-color);
-  border: none;
+  @include plain-button;;
   padding: $spacing-xs $spacing-md;
-  border-radius: 5px;
-  cursor: pointer;
   box-shadow: 0 0 15px color-mix(in srgb, var(--green) 50%, transparent);
 }
 
-.gamelevelairport-close-btn-surface {
-  background: var(--green);
-}
-
+.gamelevelairport-close-btn-surface,
 .gamelevelairport-close-btn-surface-2 {
   background: var(--green);
 }

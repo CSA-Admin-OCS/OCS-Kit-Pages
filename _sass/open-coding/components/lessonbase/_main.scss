@@ -13,7 +13,7 @@
 .lessonbase-surface {
   width: 100%;
   height: 8px;
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   border-radius: $radius-xxs;
   margin-bottom: 1rem;
   overflow: hidden;

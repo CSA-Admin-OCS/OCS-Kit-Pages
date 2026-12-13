@@ -9,24 +9,20 @@
 
 .bossscythe-explosion {
   background: radial-gradient(circle, var(--panel), var(--red), var(--warn));
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
 }
 
 .bossscythe-explosion-surface {
   background: radial-gradient(circle, var(--panel), var(--panel), var(--red));
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
 }
 
 .bossscythe-explosion-surface-2 {
   background: radial-gradient(circle, var(--pref-accent-color), var(--panel));
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
 }
 
 .bossscythe-explosion-surface-3 {
   background-color: var(--panel);
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
 }

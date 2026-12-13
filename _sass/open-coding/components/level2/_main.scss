@@ -6,13 +6,11 @@
 .level2-text-surface {
   background: var(--red);
   color: var(--pref-text-color);
-  border: none;
+  @include plain-button($radius-md);;
   padding: $spacing-sm $spacing-xl;
   font-size: $text-xl;
   font-weight: 900;
   font-family: 'Courier New', monospace;
-  border-radius: $radius-md;
-  cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 2px;
   box-shadow: 0 0 15px color-mix(in srgb, var(--red) 50%, transparent);

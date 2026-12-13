@@ -4,7 +4,6 @@
 // Styles for assets/js/GameEnginev1/GameLevelWater.js, kept here instead of in style attributes.
 
 .gamelevelwater-particle {
-  border-radius: 50%;
+  @include round-decoration;;
   background-color: var(--teal);
-  pointer-events: none;
 }

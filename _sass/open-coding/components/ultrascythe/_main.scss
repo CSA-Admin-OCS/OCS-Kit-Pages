@@ -5,12 +5,10 @@
 
 .ultrascythe-explosion {
   background: radial-gradient(circle, var(--warn), var(--pink), var(--teal));
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
 }
 
 .ultrascythe-explosion-surface {
   background-color: var(--pink);
-  border-radius: 50%;
-  pointer-events: none;
+  @include round-decoration;;
 }

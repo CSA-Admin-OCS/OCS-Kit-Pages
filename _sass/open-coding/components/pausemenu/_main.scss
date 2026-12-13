@@ -4,11 +4,7 @@
 
 // injected by PauseMenu.js
 .pause-menu-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  @include cover;;
   background: rgba(0, 0, 0, 0.7);
   display: none;
   z-index: 9998;
@@ -35,7 +31,7 @@
 .pause-menu-header {
   padding: 24px;
   background: var(--panel);
-  border-bottom: 2px solid var(--ui-border);
+  border-bottom: $border-thick;
   text-align: center;
   color: var(--pref-text-color);
   font-size: 28px;
@@ -47,16 +43,14 @@
 }
 
 .pause-menu-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-sm;
+  @include flex-column($gap: $spacing-sm);;
   margin-bottom: 24px;
 }
 
 .pm-pause-menu-btn {
   padding: 14px $spacing-lg;
   background: var(--panel);
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   color: var(--pref-text-color);
   border-radius: $radius-sm;
   font-size: $text-lg;
@@ -100,7 +94,7 @@
 .pause-menu-leaderboard-section {
   margin-top: 24px;
   padding-top: 24px;
-  border-top: 2px solid var(--ui-border);
+  border-top: $border-thick;
 }
 
 .pause-menu-leaderboard-section h3 {

@@ -98,7 +98,7 @@
 .marketsentimentmodal-sentiment-progress-container {
   position: relative;
   height: 8px;
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   border-radius: $radius-xxs;
   overflow: hidden;
 }
@@ -119,13 +119,13 @@
 }
 
 .marketsentimentmodal-reasoning {
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   border: 1px solid var(--green);
   color: var(--pref-text-color);
 }
 
 .marketsentimentmodal-card {
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   border: 1px solid var(--green);
 }
 
@@ -142,10 +142,7 @@
 }
 
 .marketsentimentmodal-sentiment-modal {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  @include centered;;
   background: rgba(0, 0, 0, 0.95);
   padding: $spacing-lg;
   border-radius: $radius-md;
@@ -165,9 +162,8 @@
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
+  @include flex-row(center, center);;
   z-index: 999;
 }
 

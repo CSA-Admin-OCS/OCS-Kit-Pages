@@ -651,3 +651,44 @@ All mixins automatically use these CSS custom properties when available:
 **Last Updated**: February 2026  
 **Maintained by**: Open Coding Society  
 **Purpose**: Reusable SCSS patterns for OCS interfaces
+
+## Layout Mixins (`_layout.scss`)
+
+The flex, cover and centering patterns that games, panels and overlays repeat. Pass only the
+arguments you need; the rest are left to the browser.
+
+### `@mixin flex-row($align, $justify, $gap)`
+`display: flex` with optional `align-items`, `justify-content` and `gap`.
+
+```scss
+.toolbar {
+  @include flex-row(center, space-between, $spacing-xs);
+}
+```
+
+### `@mixin flex-column($align, $justify, $gap)`
+The same, with `flex-direction: column`.
+
+### `@mixin cover($position)`
+Fills the viewport (`fixed`, the default) or the nearest positioned parent (`absolute`).
+
+```scss
+.scrim {
+  @include cover;
+  background: rgba(0, 0, 0, 0.6);
+}
+```
+
+### `@mixin centered($position)`
+Centers a box with `top: 50%; left: 50%; transform: translate(-50%, -50%)`.
+
+### `@mixin plain-button($radius)`
+A borderless click target: no border, `cursor: pointer`, and a radius (default `5px`).
+
+### `@mixin round-decoration`
+A round mark that never takes the pointer (a particle, a dot, a glow).
+
+## Shared values (`_variables.scss`)
+
+`$border-thin`, `$border-thick`, `$border-accent`, `$font-pixel`, `$font-pixel-mono` and `$tint-text`
+hold the borders, fonts and tint that many components repeat. Use them instead of retyping the value.

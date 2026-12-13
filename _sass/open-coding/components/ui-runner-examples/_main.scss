@@ -4,7 +4,7 @@
 // Styles for _posts/2026-01-03-ui-runner-examples.md, kept here instead of in style attributes.
 
 .ui-runner-examples-outlined {
-  border: 2px solid var(--pref-accent-color);
+  border: $border-accent;
 }
 
 .ui-runner-examples-hint {
@@ -16,9 +16,7 @@
 .ui-runner-examples-text-surface {
   padding: $spacing-lg 40px;
   font-size: $text-xl;
-  border: none;
-  border-radius: $radius-sm;
-  cursor: pointer;
+  @include plain-button($radius-sm);;
   background-color: var(--pref-accent-color);
   color: var(--pref-text-color);
 }

@@ -43,7 +43,7 @@
 .archeryendscreen-action-button {
   position: absolute;
   padding: $spacing-sm 22px;
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   border-radius: $radius-sm;
   background: var(--panel);
   color: var(--pref-text-color);
@@ -55,11 +55,7 @@
 }
 
 .archeryendscreen-fade-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  @include cover;;
   background-color: var(--pref-bg-color);
   opacity: 0;
   z-index: 10002;

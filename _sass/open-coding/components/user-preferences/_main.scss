@@ -11,7 +11,6 @@
 }
 
 // Google Translate: hide its bar and widget while a language is selected.
-
 .goog-te-banner-frame, .goog-te-balloon-frame {
   display: none !important;
 }
@@ -20,10 +19,7 @@ html[data-translate-lang]:not([data-translate-lang=""]) body {
   top: 0 !important;
 }
 
-.skiptranslate {
-  display: none !important;
-}
-
+.skiptranslate,
 .goog-te-gadget {
   display: none !important;
 }

@@ -25,11 +25,10 @@
   width: 45px;
   height: 45px;
   background: color-mix(in srgb, var(--pref-text-color) 80%, transparent);
-  border: 2px solid var(--ui-border);
+  border: $border-thick;
   border-radius: $radius-sm;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+  @include flex-row(center, center);;
   font-size: $text-xl;
   font-weight: bold;
   color: var(--text-muted);
@@ -39,18 +38,13 @@
 }
 
 .interact-button {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  @include centered(absolute);;
   width: 45px;
   height: 45px;
   background: color-mix(in srgb, var(--green) 80%, transparent);
   border: 2px solid color-mix(in srgb, var(--green) 50%, transparent);
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include flex-row(center, center);;
   font-size: $text-xl;
   font-weight: bold;
   color: var(--green);

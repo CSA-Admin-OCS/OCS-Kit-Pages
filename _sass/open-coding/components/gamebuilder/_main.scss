@@ -5,8 +5,8 @@
 
 .gamebuilder-row {
   margin-top: $spacing-xxs;
-  display: flex;
-  gap: $spacing-xxs;
+
+  @include flex-row($gap: $spacing-xxs);;
 }
 
 .gamebuilder-grid {
@@ -51,7 +51,7 @@
 .gamebuilder-outlined {
   margin-top: $spacing-sm;
   padding-top: $spacing-xxs;
-  border-top: 1px solid var(--ui-border);
+  border-top: $border-thin;
 }
 
 .gamebuilder-grid-3 {
@@ -72,7 +72,7 @@
 .gamebuilder-outlined-2 {
   margin-top: $spacing-xxs;
   padding-top: $spacing-xxs;
-  border-top: 1px solid var(--ui-border);
+  border-top: $border-thin;
 }
 
 .gamebuilder-player-advanced-panel {

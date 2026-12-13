@@ -10,25 +10,22 @@
 .media-outlined {
   width: 80px;
   height: auto;
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   padding: 5px;
 }
 
 .media-images {
-  display: flex;
+  @include flex-row($gap: $spacing-xs);;
   flex-wrap: wrap;
-  gap: $spacing-xs;
 }
 
 .media-bins {
-  display: flex;
-  justify-content: space-around;
+  @include flex-row($justify: space-around);;
   margin-bottom: $spacing-lg;
 }
 
 .media-info {
-  display: flex;
-  justify-content: space-between;
+  @include flex-row($justify: space-between);;
   margin-bottom: $spacing-lg;
 }
 

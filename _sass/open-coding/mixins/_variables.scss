@@ -117,3 +117,14 @@ $shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.5);
     #{$property}: $spacing - $reduction;
   }
 }
+
+// ===========================
+// Shared Values
+// ===========================
+// Borders, fonts and tints that many components repeat.
+$border-thin: 1px solid var(--ui-border);
+$border-thick: 2px solid var(--ui-border);
+$border-accent: 2px solid var(--pref-accent-color);
+$font-pixel: 'Press Start 2P', cursive;
+$font-pixel-mono: 'Press Start 2P', cursive, monospace;
+$tint-text: color-mix(in srgb, var(--pref-text-color) 10%, transparent);

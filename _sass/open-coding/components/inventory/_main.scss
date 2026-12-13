@@ -4,10 +4,7 @@
 
 // injected by Inventory.js
 .inventory-container {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  @include centered;;
   background: rgba(0, 0, 0, 0.8);
   padding: $spacing-lg;
   border-radius: $radius-md;
@@ -21,9 +18,7 @@
 }
 
 .inventory-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  @include flex-row(center, space-between);;
   margin-bottom: $spacing-lg;
   padding-bottom: $spacing-xs;
   border-bottom: 2px solid var(--warn);
@@ -42,7 +37,8 @@
   font-weight: bold;
 }
 
-.close-inventory {
+.close-inventory,
+.calculator-close {
   background: none;
   border: none;
   color: var(--warn);
@@ -82,12 +78,11 @@
 .inventory-slot {
   width: 50px;
   height: 50px;
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   border: 2px solid var(--warn);
   border-radius: 5px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
+  @include flex-row(center, center);;
   position: relative;
   cursor: pointer;
   transition: all 0.3s;
@@ -135,10 +130,7 @@
 }
 
 .calculator-modal {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  @include centered;;
   background: linear-gradient(135deg, var(--panel) 0%, var(--panel) 100%);
   padding: $spacing-lg;
   border-radius: $radius-lg;
@@ -168,9 +160,7 @@
 }
 
 .calculator-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  @include flex-row(center, space-between);;
   margin-bottom: $spacing-md;
   padding-bottom: $spacing-xxs;
   border-bottom: 1px solid var(--warn);
@@ -188,29 +178,12 @@
   font-weight: bold;
 }
 
-.calculator-close {
-  background: none;
-  border: none;
-  color: var(--warn);
-  font-size: 20px;
-  cursor: pointer;
-  padding: 0 $spacing-xxs;
-  transition: color 0.3s;
-
-  &:hover {
-    color: var(--red);
-  }
-}
-
 .calculator-form {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-sm;
+  @include flex-column($gap: $spacing-sm);;
 }
 
 .calculator-tabs {
-  display: flex;
-  gap: $spacing-xxs;
+  @include flex-row($gap: $spacing-xxs);;
   margin-bottom: 5px;
 }
 
@@ -238,7 +211,7 @@
 
 .calculator-input {
   width: 100%;
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   border: 1px solid var(--warn);
   border-radius: $radius-xxs;
   padding: $spacing-xxs;
@@ -255,12 +228,10 @@
 
 .calculator-button {
   background: var(--warn);
-  border: none;
-  border-radius: $radius-xxs;
+  @include plain-button($radius-xxs);;
   padding: $spacing-xxs;
   color: var(--pref-text-color);
   font-weight: bold;
-  cursor: pointer;
   transition: all 0.3s;
   font-size: $text-md;
 
@@ -309,7 +280,7 @@
 }
 
 .tip-section {
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   border: 1px solid var(--warn);
   border-radius: $radius-xs;
   padding: $spacing-sm;
@@ -348,9 +319,7 @@
 }
 
 .manual-navigation {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  @include flex-row(center, space-between);;
   margin-top: $spacing-md;
   padding-top: $spacing-md;
   border-top: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
@@ -358,11 +327,9 @@
 
 .nav-btn {
   background: linear-gradient(135deg, var(--warn) 0%, var(--orange) 100%);
-  border: none;
+  @include plain-button($radius-xxs);;
   color: var(--pref-text-color);
   padding: $spacing-xxxs $spacing-sm;
-  border-radius: $radius-xxs;
-  cursor: pointer;
   transition: all 0.3s;
   font-weight: bold;
   font-size: $text-sm;
@@ -410,20 +377,13 @@
   filter: blur(5px);
   pointer-events: none;
   transition: filter 0.3s ease-in-out;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+
+  @include cover;;
   z-index: 998;
 }
 
 .game-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  @include cover;;
   background: rgba(0, 0, 0, 0.3);
   z-index: 999;
   display: none;
@@ -440,13 +400,11 @@
   position: absolute;
   width: 50px;
   height: 50px;
-  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  background: $tint-text;
   border: 2px solid var(--warn);
   border-radius: 5px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+
+  @include flex-column(center, center);;
   cursor: pointer;
   transition: all 0.3s;
   z-index: 100;

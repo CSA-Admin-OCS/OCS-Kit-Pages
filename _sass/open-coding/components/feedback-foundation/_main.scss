@@ -10,7 +10,7 @@
 .reply-name-input {
   width: 100%;
   background: var(--panel);
-  border: 1px solid var(--ui-border);
+  border: $border-thin;
   border-radius: $radius-xxs;
   padding: 0.5rem;
   color: var(--pref-text-color);

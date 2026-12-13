@@ -38,7 +38,7 @@ active_tab: analytics
             </ul>
             <!-- sliding underline indicator -->
             <div id="tab-underline"
-                class="ocs-analytics-dashboard-2">
+                class="analytics-dashboard-tab-underline">
             </div>
         </div>
 
@@ -137,7 +137,7 @@ active_tab: analytics
                                 <strong>How is this grade calculated?</strong><br>
                                 The technical grade uses a weighted formula based on your GitHub stats:
                             </p>
-                            <pre class="bg-neutral-900 text-neutral-200 p-3 rounded text-xs overflow-x-auto mb-2 ocs-analytics-dashboard-1">
+                            <pre class="bg-neutral-900 text-neutral-200 p-3 rounded text-xs overflow-x-auto mb-2 analytics-dashboard-bg-neutral-900">
 score += commits * 2
 score += additions * 0.15
 score += deletions * 0.1
@@ -344,7 +344,7 @@ score += gists * 0.5
         <div class="flex-1 overflow-y-auto mb-4">
             <pre id="modalData" class="text-neutral-200 text-sm whitespace-pre-wrap break-words"></pre>
         </div>
-        <button id="modal-load-more" class="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold self-start ocs-feedback-foundation-1">
+        <button id="modal-load-more" class="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold self-start feedback-foundation-hidden">
             Load More
         </button>
     </div>
@@ -662,7 +662,7 @@ score += gists * 0.5
                     <span class="text-sm text-neutral-300">${skillLabels[i]}</span>
                     <div class="flex items-center gap-2">
                         <div class="w-32 h-2 bg-neutral-700 rounded-full overflow-hidden">
-                            <div class="h-2 bg-indigo-500 rounded-full ocs-pct-${Math.max(0, Math.min(100, Math.round((latest[s] / 6) * 100)))}"></div>
+                            <div class="h-2 bg-indigo-500 rounded-full ocs__pct-${Math.max(0, Math.min(100, Math.round((latest[s] / 6) * 100)))}"></div>
                         </div>
                         <span class="text-sm font-semibold text-indigo-400">${latest[s]}/6</span>
                     </div>

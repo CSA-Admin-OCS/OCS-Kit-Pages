@@ -682,7 +682,7 @@ const MDBGridRenderer = {
           p.textContent = cell;
           p.onclick = () => MDBGame.selectPixel(r, c);
         } else {
-          p.classList.add('ocs-2026-01-03-guide-05-vscode-2');
+          p.classList.add('guide-vscode-surface');
           p.classList.add('filled');
         }
         grid.appendChild(p);
@@ -716,7 +716,7 @@ const MDBGame = {
 
     MDBState.currentPixel = { row, col, color: MDB_DATA.pattern[row][col] };
     document.querySelectorAll('.mdb .pixel').forEach(p => p.style.boxShadow = '');
-    pixel.classList.add('ocs-2026-01-03-guide-05-vscode-3');
+    pixel.classList.add('guide-vscode-pixel');
     MDBClueManager.load(MDB_DATA.pattern[row][col]);
   }
 };
@@ -1088,7 +1088,7 @@ flowchart TD
     </div>
     <div class="cp-feedback" id="cp-feedback"></div>
     <div>
-      <button class="lesson-btn good ocs-feedback-foundation-1" id="cp-run-btn" onclick="runCheckpointAnswer()">▶ Run Your Fix</button>
+      <button class="lesson-btn good feedback-foundation-hidden" id="cp-run-btn" onclick="runCheckpointAnswer()">▶ Run Your Fix</button>
       <div class="mini-console" id="cp-console"></div>
     </div>
   </div>
@@ -1377,7 +1377,7 @@ function runFixed(choice, consoleId, cardId, badgeId, titleId) {
   }
   if (titleId) {
     const title = document.getElementById(titleId);
-    if (title) title.classList.add('ocs-text-struck');
+    if (title) title.classList.add('ocs__text-struck');
   }
 }
 

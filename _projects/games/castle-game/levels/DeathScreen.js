@@ -23,7 +23,7 @@ function showDeathScreen(player, message="The Scythes have claimed another soul!
     const gameContainer = player.gameEnv.canvasContainer || player.gameEnv.container || document.body;
     for (let i = 0; i < 20; i++) {
         const particle = document.createElement('div');
-        particle.classList.add('ocs-deathscreen-4');
+        particle.classList.add('deathscreen-particle');
         particle.style.width = '5px';
         particle.style.height = '5px';
         particle.style.left = `${playerX + player.width/2}px`;
@@ -61,16 +61,16 @@ function showDeathScreen(player, message="The Scythes have claimed another soul!
     
     // 2. Show death message dialog
     const deathMessage = document.createElement('div');
-    deathMessage.classList.add('ocs-deathscreen-5');
+    deathMessage.classList.add('deathscreen-death-message');
     deathMessage.style.top = '50%';
     deathMessage.style.left = '50%';
     deathMessage.style.transform = 'translate(-50%, -50%)';
     deathMessage.style.zIndex = '10000';
     deathMessage.style.width = '400px';
     deathMessage.innerHTML = `
-        <div class="ocs-deathscreen-3">☠️ YOU DIED ☠️</div>
-        <div class="ocs-deathscreen-2">${message}</div>
-        <div class="ocs-deathscreen-1">Restarting in 3 seconds...</div>
+        <div class="deathscreen-spaced">☠️ YOU DIED ☠️</div>
+        <div class="deathscreen-text-2">${message}</div>
+        <div class="deathscreen-text">Restarting in 3 seconds...</div>
     `;
     
     document.body.appendChild(deathMessage);

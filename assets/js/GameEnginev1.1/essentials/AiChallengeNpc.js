@@ -241,7 +241,7 @@ class AiChallengeNpc extends AiNpc {
     if (ui.responseArea) {
       ui.responseArea.style.display = 'block';
       ui.responseArea.style.maxHeight = '220px';
-      ui.responseArea.classList.add('ocs-aichallengenpc-1');
+      ui.responseArea.classList.add('aichallengenpc-response-area');
       ui.responseArea.style.display = 'flex';
       AiChallengeNpc.ensureModeLabel(ui.container, 'Challenge Question');
       AiChallengeNpc.ensureJumpToLatestButton(ui.responseArea);
@@ -656,7 +656,7 @@ class AiChallengeNpc extends AiNpc {
     bubble.className = role === 'user' ? 'ai-challenge-user-message' : 'ai-challenge-ai-message';
     bubble.textContent = message;
     bubble.style.maxWidth = '92%';
-    bubble.classList.add('ocs-aichallengenpc-2');
+    bubble.classList.add('aichallengenpc-bubble');
     bubble.style.alignSelf = role === 'user' ? 'flex-end' : 'flex-start';
     bubble.style.background = role === 'user' ? 'rgba(76, 139, 245, 0.18)' : 'rgba(255, 255, 255, 0.08)';
     bubble.style.border = role === 'user' ? '1px solid rgba(76, 139, 245, 0.45)' : '1px solid rgba(255, 255, 255, 0.18)';
@@ -690,7 +690,7 @@ class AiChallengeNpc extends AiNpc {
     jumpBtn.type = 'button';
     jumpBtn.className = 'ai-challenge-jump-latest';
     jumpBtn.textContent = 'Jump to latest';
-    jumpBtn.classList.add('ocs-aichallengenpc-3');
+    jumpBtn.classList.add('aichallengenpc-jump-btn');
     jumpBtn.style.bottom = '0';
     jumpBtn.style.zIndex = '2';
     jumpBtn.style.display = 'none';
@@ -715,7 +715,7 @@ class AiChallengeNpc extends AiNpc {
     if (!label) {
       label = document.createElement('div');
       label.className = 'ai-challenge-mode-label';
-      label.classList.add('ocs-aichallengenpc-4');
+      label.classList.add('aichallengenpc-text-surface');
       label.style.width = 'fit-content';
       label.style.maxWidth = '100%';
 

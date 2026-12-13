@@ -1,0 +1,44 @@
+// ===========================
+// Gamelevelairport Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/GameLevelAirport.js, assets/js/GameEnginev1.1/essentials/DialogBox.js, assets/js/GameEnginev1/DialogBox.js and others, kept here instead of in style attributes.
+
+.gamelevelairport-modal {
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.gamelevelairport-iframe-wrapper {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--ui-border);
+  border-radius: $radius-sm;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.gamelevelairport-frame {
+  position: absolute;
+  border: none;
+}
+
+.gamelevelairport-close-btn {
+  position: absolute;
+  font-size: 24px;
+  background: var(--green);
+  color: var(--pref-text-color);
+  border: none;
+  padding: $spacing-xs $spacing-md;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 0 15px color-mix(in srgb, var(--green) 50%, transparent);
+}
+
+.gamelevelairport-close-btn-surface {
+  background: var(--green);
+}
+
+.gamelevelairport-close-btn-surface-2 {
+  background: var(--green);
+}

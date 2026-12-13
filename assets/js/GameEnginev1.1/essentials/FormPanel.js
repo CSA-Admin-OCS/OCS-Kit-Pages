@@ -79,34 +79,34 @@ class FormPanel {
       overlay.id = `${this.config.id}-overlay`;
       overlay.className = this.config.overlayClassName;
 
-      overlay.classList.add('ocs-formpanel-2');
+      overlay.classList.add('formpanel-overlay');
       Object.assign(overlay.style, { zIndex: this.config.zIndex, background: this.config.theme.overlayBackground || 'var(--ocs-form-overlay-background)' });
 
       const panel = document.createElement('section');
       panel.id = this.config.id;
       panel.className = this.config.className;
 
-      panel.classList.add('ocs-formpanel-3');
+      panel.classList.add('formpanel-panel');
       Object.assign(panel.style, { width: this.config.width, maxWidth: this.config.maxWidth, padding: this.config.padding, borderRadius: this.config.borderRadius, fontFamily: this.config.fontFamily, background: this.config.theme.background || 'var(--ocs-form-background)', border: `2px solid ${this.config.theme.borderColor || 'var(--ocs-form-border)'}`,
         color: this.config.theme.textColor || 'var(--ocs-form-text)',
         boxShadow: this.config.theme.boxShadow || 'none', });
 
       const title = document.createElement('div');
-      title.classList.add('ocs-formpanel-4');
+      title.classList.add('formpanel-title');
       Object.assign(title.style, { color: this.config.theme.accentColor || 'var(--ocs-form-accent)' });
       title.textContent = this.config.title;
       panel.appendChild(title);
 
       if (this.config.description) {
         const description = document.createElement('div');
-        description.classList.add('ocs-formpanel-5');
+        description.classList.add('formpanel-description');
         Object.assign(description.style, { color: this.config.theme.secondaryTextColor || 'var(--ocs-form-secondary-text)' });
         description.textContent = this.config.description;
         panel.appendChild(description);
       }
 
       const form = document.createElement('form');
-      form.classList.add('ocs-formpanel-6');
+      form.classList.add('formpanel-stack');
       Object.assign(form.style, { gap: this.config.gap });
 
       const inputs = {};
@@ -115,7 +115,7 @@ class FormPanel {
         if (field.type === 'section') {
           const section = document.createElement('div');
           section.textContent = field.title;
-          section.classList.add('ocs-formpanel-7');
+          section.classList.add('formpanel-text');
           Object.assign(section.style, { marginTop: field.marginTop || '8px', color: this.config.theme.accentColor || 'var(--ocs-form-accent)' });
           form.appendChild(section);
           continue;
@@ -123,7 +123,7 @@ class FormPanel {
 
         const label = document.createElement('label');
         label.textContent = field.label;
-        label.classList.add('ocs-formpanel-8');
+        label.classList.add('formpanel-text-2');
         Object.assign(label.style, { color: this.config.theme.accentColor || 'var(--ocs-form-accent)' });
 
         const input = document.createElement(field.multiline ? 'textarea' : 'input');
@@ -158,7 +158,7 @@ class FormPanel {
       }
 
       const buttons = document.createElement('div');
-      buttons.classList.add('ocs-formpanel-9');
+      buttons.classList.add('formpanel-buttons');
 
       if (this.config.showCancel) {
         const cancelBtn = document.createElement('button');
@@ -180,7 +180,7 @@ class FormPanel {
       const submitBtn = document.createElement('button');
       submitBtn.type = 'submit';
       submitBtn.textContent = this.config.submitLabel;
-      submitBtn.classList.add('ocs-formpanel-10');
+      submitBtn.classList.add('formpanel-submit-btn');
       Object.assign(submitBtn.style, { background: this.config.theme.buttonBackground || 'var(--ocs-form-button-background)', color: this.config.theme.buttonTextColor || 'var(--ocs-form-button-text)', fontFamily: this.config.fontFamily });
       buttons.appendChild(submitBtn);
 

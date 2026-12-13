@@ -315,7 +315,7 @@ class GameLevelMaze {
                 const fadeInMs = 700;
                 const fadeOutMs = 700;
 
-                fadeOverlay.classList.add('ocs-archeryendscreen-6');
+                fadeOverlay.classList.add('archeryendscreen-fade-overlay');
                 Object.assign(fadeOverlay.style, { transition: `opacity ${fadeInMs}ms ease-in-out` });
 
                 try { document.body.appendChild(fadeOverlay); } catch (err) { console.warn('Could not append fade overlay:', err); }

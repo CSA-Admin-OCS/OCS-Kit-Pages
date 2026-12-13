@@ -10,7 +10,7 @@
   </div>
 
   <!-- Guest Signup Form (initially hidden) -->
-  <div id="guest-signup-form" class="guest-signup-container ocs-feedback-foundation-1">
+  <div id="guest-signup-form" class="guest-signup-container feedback-foundation-hidden">
     <h3 class="guest-signup-title">Quick Guest Signup</h3>
     <form id="guest-form" onsubmit="handleGuestSignup(event);">
       <div class="guest-form-group">
@@ -79,7 +79,7 @@ window.handleGuestSignup = async function(event) {
   submitButton.disabled = true;
   submitButton.textContent = 'Creating Account...';
   statusMessage.textContent = '';
-  statusMessage.classList.add('ocs-microblog-foundation-4');
+  statusMessage.classList.add('microblog-foundation-status-message');
 
   const signupData = {
     uid: username,
@@ -125,7 +125,7 @@ window.handleGuestSignup = async function(event) {
 
     // Success - stay on current page
     statusMessage.textContent = 'Success! You are now logged in.';
-    statusMessage.classList.add('ocs-microblog-foundation-5');
+    statusMessage.classList.add('microblog-foundation-status-message-green-text');
 
     // Tell the posts list (a separate script below) that someone is signed in now
     window.dispatchEvent(new CustomEvent('microblog:signed-in'));
@@ -143,7 +143,7 @@ window.handleGuestSignup = async function(event) {
   } catch (error) {
     console.error('Guest signup error:', error);
     statusMessage.textContent = `Error: ${error.message}`;
-    statusMessage.classList.add('ocs-microblog-foundation-6');
+    statusMessage.classList.add('microblog-foundation-status-message-red-text');
     submitButton.disabled = false;
     submitButton.textContent = 'Sign Up & Login';
   }
@@ -397,7 +397,7 @@ async function renderMicroblogTable() {
         let head = `
             <thead>
                 <tr>
-                    <th class="ocs-microblog-foundation-3">Analytics</th>
+                    <th class="microblog-foundation-sized">Analytics</th>
                     <th>Message</th>
                 </tr>
             </thead>
@@ -438,8 +438,8 @@ async function renderMicroblogTable() {
 
         // Table: set container with scrollable wrapper
         container.innerHTML = `
-        <div class="max-h-[45vh] sm:max-h-[60vh] lg:max-h-[70vh] overflow-y-auto ocs-microblog-foundation-2">
-          <table id="microblog-table" border="1" class="ocs-microblog-foundation-1">
+        <div class="max-h-[45vh] sm:max-h-[60vh] lg:max-h-[70vh] overflow-y-auto microblog-foundation-overflow-y-auto">
+          <table id="microblog-table" border="1" class="microblog-foundation-microblog-table">
               ${head}
               ${body}
           </table>
@@ -456,10 +456,10 @@ async function renderMicroblogTable() {
                     const lengthDiv = document.querySelector('.dataTables_length');
                     if (lengthDiv) {
                       lengthDiv.style.display = 'flex';
-                      lengthDiv.classList.add('ocs-microblog-foundation-7');
+                      lengthDiv.classList.add('microblog-foundation-part');
                       lengthDiv.insertAdjacentHTML('afterbegin', controlsInfo);
                       lengthDiv.querySelectorAll('*').forEach(el => {
-                        el.classList.add('ocs-microblog-foundation-8');
+                        el.classList.add('microblog-foundation-spaced');
                       });
                       const createBtn = document.getElementById('create-btn');
                       if (createBtn) createBtn.onclick = () => openModal({ mode: 'create' });
@@ -468,7 +468,7 @@ async function renderMicroblogTable() {
                     const infoDiv = document.querySelector('.dataTables_info');
                     if (infoDiv) {
                       infoDiv.style.display = 'flex';
-                      infoDiv.classList.add('ocs-microblog-foundation-7');
+                      infoDiv.classList.add('microblog-foundation-part');
                       infoDiv.innerHTML = controlsInfo + infoDiv.innerHTML;
                       // Only bind if not already bound (avoid duplicate IDs)
                       const btns = infoDiv.querySelectorAll('#create-btn');
@@ -483,13 +483,13 @@ async function renderMicroblogTable() {
                       const manyPagesIconEl = document.getElementById('many-pages-icon');
                       if (pageIconEl && manyPagesIconEl) {
                         if (mode === 'page') {
-                          pageIconEl.classList.add('ocs-microblog-foundation-9');
-                          manyPagesIconEl.classList.add('ocs-microblog-foundation-10');
+                          pageIconEl.classList.add('microblog-foundation-page-icon-el');
+                          manyPagesIconEl.classList.add('microblog-foundation-many-pages-icon-el');
                           pageIconEl.style.opacity = '1';
                           manyPagesIconEl.style.opacity = '0.5';
                         } else {
-                          manyPagesIconEl.classList.add('ocs-microblog-foundation-10');
-                          pageIconEl.classList.add('ocs-microblog-foundation-9');
+                          manyPagesIconEl.classList.add('microblog-foundation-many-pages-icon-el');
+                          pageIconEl.classList.add('microblog-foundation-page-icon-el');
                           manyPagesIconEl.style.opacity = '1';
                           pageIconEl.style.opacity = '0.5';
                         }
@@ -534,7 +534,7 @@ async function renderMicroblogTable() {
     } catch (error) {
         container.innerHTML = error.status === 401
             ? '<em>Sign in to read and write posts. No account yet? Use Guest Signup above.</em>'
-            : `<div class="ocs-admin-foundation-4">Failed to load microblog posts: ${escapeHtml(error.message)}</div>`;
+            : `<div class="admin-foundation-red-text-2">Failed to load microblog posts: ${escapeHtml(error.message)}</div>`;
     }
 }
 renderMicroblogTable();

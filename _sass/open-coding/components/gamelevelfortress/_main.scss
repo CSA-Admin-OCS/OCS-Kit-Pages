@@ -1,0 +1,18 @@
+// ===========================
+// Gamelevelfortress Styles
+// ===========================
+// Styles for _projects/games/castle-game/levels/GameLevelFortress.js, kept here instead of in style attributes.
+
+.gamelevelfortress-timer-element {
+  position: absolute;
+  color: var(--pref-text-color);
+  font-size: 24px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  user-select: none;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 5px $spacing-xs;
+  border-radius: 5px;
+}

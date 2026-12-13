@@ -1,0 +1,161 @@
+// ===========================
+// Gamestats Styles
+// ===========================
+
+// injected by GameStats.js
+
+#gamestats-hud {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  padding: $spacing-xxs 14px;
+  background: rgba(0, 0, 0, 0.88);
+  border: 2px solid var(--pref-accent-color);
+  border-radius: $radius-md;
+  z-index: 10050;
+  font-family: 'Press Start 2P', cursive, monospace;
+  color: var(--pref-accent-color);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--pref-accent-color) 40%, transparent);
+  pointer-events: none;
+}
+
+#gamestats-hud .gs-cell {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xxxs;
+  padding: 4px $spacing-xs;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: $radius-xs;
+  min-width: 68px;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+#gamestats-hud .gs-cell.gs-flash {
+  background: color-mix(in srgb, var(--red) 55%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--red) 60%, transparent);
+}
+
+#gamestats-hud .gs-label {
+  font-size: $text-md;
+}
+
+#gamestats-hud .gs-value {
+  font-size: 13px;
+  color: var(--warn);
+  font-weight: bold;
+}
+
+/* Game over / victory end screens */
+            .gs-endscreen {
+  position: fixed;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 13000;
+  font-family: 'Press Start 2P', cursive, monospace;
+  backdrop-filter: blur(5px);
+}
+
+.gs-end-modal {
+  width: min(92%, 500px);
+  padding: 32px 28px;
+  text-align: center;
+  border-radius: 14px;
+  color: var(--pref-accent-color);
+}
+
+.gs-gameover .gs-end-modal {
+  background: linear-gradient(135deg, var(--panel) 0%, var(--panel) 100%);
+  border: 2px solid var(--red);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--red) 50%, transparent);
+}
+
+.gs-victory .gs-end-modal {
+  background: linear-gradient(135deg, var(--panel) 0%, var(--panel) 100%);
+  border: 2px solid var(--green);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--green) 50%, transparent);
+}
+
+.gs-end-title {
+  font-size: 28px;
+  margin-bottom: $spacing-xs;
+}
+
+.gs-gameover .gs-end-title {
+  color: var(--red);
+}
+
+.gs-victory .gs-end-title {
+  color: var(--green);
+}
+
+.gs-end-subtitle {
+  font-size: $text-sm;
+  color: color-mix(in srgb, var(--pref-accent-color) 75%, transparent);
+  margin-bottom: 22px;
+}
+
+.gs-end-stats {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xxs;
+  margin-bottom: 22px;
+  padding: 14px 18px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: $radius-sm;
+  font-size: $text-sm;
+  line-height: 1.8;
+}
+
+.gs-end-stat-label {
+  color: color-mix(in srgb, var(--pref-accent-color) 60%, transparent);
+}
+
+.gs-end-stat-value {
+  color: var(--warn);
+}
+
+.gs-end-saved {
+  font-size: $text-xs;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+
+.gs-end-btn-row {
+  display: flex;
+  gap: $spacing-xs;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.gs-end-btn {
+  padding: $spacing-sm 22px;
+  font-family: inherit;
+  font-size: $text-sm;
+  color: var(--pref-accent-color);
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid var(--pref-accent-color);
+  border-radius: $radius-xs;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+
+  &:hover {
+    background: color-mix(in srgb, var(--pref-accent-color) 15%, transparent);
+    transform: scale(1.04);
+  }
+}
+
+.gs-end-btn-primary {
+  background: color-mix(in srgb, var(--warn) 18%, transparent);
+  border-color: var(--warn);
+  color: var(--warn);
+
+  &:hover {
+    background: color-mix(in srgb, var(--warn) 28%, transparent);
+  }
+}

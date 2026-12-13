@@ -452,15 +452,15 @@ class GameLevelMeteorBlaster {
 
     this.scoreElement = document.createElement("div")
     this.scoreElement.id = "meteor-score"
-    this.scoreElement.classList.add('ocs-gamelevelmeteorblaster-6');
+    this.scoreElement.classList.add('gamelevelmeteorblaster-score-element');
     this.scoreElement.style.top = "20px"
     this.scoreElement.style.left = "50%"
     this.scoreElement.style.transform = "translateX(-50%)"
     this.scoreElement.style.zIndex = "1000"
     this.scoreElement.style.display = "flex"
     this.scoreElement.innerHTML = `
-      <span class="ocs-gamelevelmeteorblaster-5">Score: ${this.score}</span>
-      <span class="ocs-gamelevelmeteorblaster-4">Questions: ${this.questionsAnswered}/${this.totalQuestions}</span>
+      <span class="gamelevelmeteorblaster-warn-text">Score: ${this.score}</span>
+      <span class="gamelevelmeteorblaster-green-text-2">Questions: ${this.questionsAnswered}/${this.totalQuestions}</span>
     `
 
     gameContainer.appendChild(this.scoreElement)
@@ -480,7 +480,7 @@ class GameLevelMeteorBlaster {
 
     this.livesElement = document.createElement("div")
     this.livesElement.id = "meteor-lives"
-    this.livesElement.classList.add('ocs-gamelevelmeteorblaster-7');
+    this.livesElement.classList.add('gamelevelmeteorblaster-lives-element');
     this.livesElement.style.top = "10px"
     this.livesElement.style.right = "10px"
     this.livesElement.style.zIndex = "1000"
@@ -503,8 +503,8 @@ class GameLevelMeteorBlaster {
     const scoreElement = document.getElementById("meteor-score")
     if (scoreElement) {
       scoreElement.innerHTML = `
-        <span class="ocs-gamelevelmeteorblaster-5">Score: ${this.score}</span>
-        <span class="ocs-gamelevelmeteorblaster-4">Questions: ${this.questionsAnswered}/${this.totalQuestions}</span>
+        <span class="gamelevelmeteorblaster-warn-text">Score: ${this.score}</span>
+        <span class="gamelevelmeteorblaster-green-text-2">Questions: ${this.questionsAnswered}/${this.totalQuestions}</span>
       `
       console.log("Display updated - Score:", this.score, "Questions:", this.questionsAnswered, "Total:", this.totalQuestions)
     } else {
@@ -633,7 +633,7 @@ class GameLevelMeteorBlaster {
     console.log("Game key cookie found:", gameKeyCookie)
 
     const keyMsg = document.createElement("div")
-    keyMsg.classList.add('ocs-gamelevelmeteorblaster-8');
+    keyMsg.classList.add('gamelevelmeteorblaster-key-msg');
     keyMsg.style.top = "50%"
     keyMsg.style.left = "50%"
     keyMsg.style.transform = "translate(-50%, -50%)"
@@ -641,8 +641,8 @@ class GameLevelMeteorBlaster {
     keyMsg.innerHTML = `
       🎉 CONGRATULATIONS! 🎉<br>
       You've earned the key!<br>
-      <span class="ocs-gamelevelmeteorblaster-3">Key: ${cookieValue}</span><br>
-      <span class="ocs-gamelevelmeteorblaster-2">Page will refresh in 5 seconds...</span>
+      <span class="gamelevelmeteorblaster-green-text">Key: ${cookieValue}</span><br>
+      <span class="gamelevelmeteorblaster-orange-text">Page will refresh in 5 seconds...</span>
     `
 
     gameContainer.appendChild(keyMsg)
@@ -669,7 +669,7 @@ class GameLevelMeteorBlaster {
     if (!gameContainer) return
 
     const lifeMsg = document.createElement("div")
-    lifeMsg.classList.add('ocs-gamelevelmeteorblaster-9');
+    lifeMsg.classList.add('gamelevelmeteorblaster-life-msg');
     lifeMsg.style.top = "50%"
     lifeMsg.style.left = "50%"
     lifeMsg.style.transform = "translate(-50%, -50%)"
@@ -811,12 +811,12 @@ class GameLevelMeteorBlaster {
     }
 
     const gameOverMsg = document.createElement("div")
-    gameOverMsg.classList.add('ocs-gamelevelmeteorblaster-10');
+    gameOverMsg.classList.add('gamelevelmeteorblaster-game-over-msg');
     gameOverMsg.style.top = "50%"
     gameOverMsg.style.left = "50%"
     gameOverMsg.style.transform = "translate(-50%, -50%)"
     gameOverMsg.style.zIndex = "1000"
-    gameOverMsg.innerHTML = `GAME OVER<br>Score: ${this.score}<br><span class="ocs-gamelevelmeteorblaster-1">Press ESC to exit the game</span>`
+    gameOverMsg.innerHTML = `GAME OVER<br>Score: ${this.score}<br><span class="gamelevelmeteorblaster-text">Press ESC to exit the game</span>`
 
     gameContainer.appendChild(gameOverMsg)
   }

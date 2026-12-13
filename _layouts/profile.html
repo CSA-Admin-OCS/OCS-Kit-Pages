@@ -696,13 +696,13 @@ active_tab: profile
         // Show loading state on the clicked card
         const card = document.getElementById(`persona-card-${personaId}`);
         if (card) {
-            card.classList.add('ocs-profile-1');
+            card.classList.add('profile-part');
             const overlay = card.querySelector('.loading-overlay');
             if (overlay) {
                 overlay.classList.remove('hidden');
                 console.log('   ✅ Loading overlay shown');
             }
-            card.classList.add('ocs-includes-game-46');
+            card.classList.add('includes-game-part');
         }
 
         try {
@@ -761,7 +761,7 @@ active_tab: profile
                 if (overlay) {
                     overlay.classList.add('hidden');
                 }
-                card.classList.add('ocs-profile-2');
+                card.classList.add('profile-card');
             }
 
             // Show error message

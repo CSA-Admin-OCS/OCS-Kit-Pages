@@ -1,0 +1,86 @@
+// ===========================
+// Gamebuilder Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/builder/GameBuilder.md, kept here instead of in style attributes.
+
+.gamebuilder-row {
+  margin-top: $spacing-xxs;
+  display: flex;
+  gap: $spacing-xxs;
+}
+
+.gamebuilder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-xxs;
+  align-items: end;
+  margin-top: $spacing-xxs;
+}
+
+.gamebuilder-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-xxs;
+  align-items: end;
+}
+
+.gamebuilder-upload-instructions {
+  margin-top: $spacing-xxxs;
+}
+
+.gamebuilder-spaced {
+  margin-top: 4px;
+}
+
+.gamebuilder-hidden-text {
+  display: none;
+  font-size: 0.75em;
+  margin-top: $spacing-xxxs;
+}
+
+.gamebuilder-text {
+  margin-top: $spacing-xxxs;
+  font-size: 0.75em;
+}
+
+.gamebuilder-text-2 {
+  font-weight: 600;
+  margin-bottom: $spacing-xxxs;
+}
+
+.gamebuilder-outlined {
+  margin-top: $spacing-sm;
+  padding-top: $spacing-xxs;
+  border-top: 1px solid var(--ui-border);
+}
+
+.gamebuilder-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-xxs;
+  align-items: end;
+  margin-top: $spacing-xxs;
+}
+
+.gamebuilder-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-xxs;
+  align-items: end;
+}
+
+.gamebuilder-outlined-2 {
+  margin-top: $spacing-xxs;
+  padding-top: $spacing-xxs;
+  border-top: 1px solid var(--ui-border);
+}
+
+.gamebuilder-player-advanced-panel {
+  display: none;
+  font-size: 0.85em;
+  margin-top: $spacing-xxxs;
+}
+
+.gamebuilder-glass-panel {
+  position: relative;
+}

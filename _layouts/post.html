@@ -85,7 +85,7 @@ Check if this is a course lesson and determine which course context to use
         </div>
 
         {%- if page.comments -%}{%- unless site.data.kit.disabled contains 'social' -%}
-        <div class="ocs-post-1">
+        <div class="post-outlined">
           {%- include utterances.html -%}
         </div>
         {%- endunless -%}{%- endif -%}
@@ -303,7 +303,7 @@ Check if this is a course lesson and determine which course context to use
     if (document.querySelector('.lesson-player')) {
       // Run the player edge to edge, but leave the top padding alone: the
       // Education bar is fixed and the stylesheet reserves its height there.
-      document.body.classList.add('ocs-lesson-player-page');
+      document.body.classList.add('lesson-player-page');
     }
   }
 
@@ -445,13 +445,13 @@ Check if this is a course lesson and determine which course context to use
     const openModal = () => {
       timelineModal.classList.add('open');
       overlay.classList.add('open');
-      document.body.classList.add('ocs-modal-open');
+      document.body.classList.add('ocs__modal-open');
     };
 
     const closeModal = () => {
       timelineModal.classList.remove('open');
       overlay.classList.remove('open');
-      document.body.classList.remove('ocs-modal-open');
+      document.body.classList.remove('ocs__modal-open');
     };
 
     if (floatingBtn) floatingBtn.addEventListener('click', openModal);
@@ -920,7 +920,7 @@ Check if this is a course lesson and determine which course context to use
         <div class="form-group">
           <label>Upload Files</label>
           <div class="file-upload-area" id="file-upload-area-blog">
-            <input type="file" id="file-input-blog" multiple class="ocs-feedback-foundation-1">
+            <input type="file" id="file-input-blog" multiple class="feedback-foundation-hidden">
             <div class="file-upload-icon">
               <i class="fas fa-cloud-upload-alt"></i>
             </div>

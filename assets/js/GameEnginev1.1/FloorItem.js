@@ -21,7 +21,7 @@ class FloorItem {
         
         const gameContainer = document.getElementById('gameContainer');
         if (gameContainer) {
-            this.element.classList.add('ocs-bossscythe-1');
+            this.element.classList.add('bossscythe-floating');
             this.element.style.left = `${this.x}px`;
             this.element.style.top = `${this.y}px`;
             this.element.style.zIndex = '1000'; // Make sure it's above other elements

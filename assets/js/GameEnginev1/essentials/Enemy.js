@@ -94,7 +94,7 @@ class Enemy extends Character {
         const shards = 20; // Number of shards
         for (let i = 0; i < shards; i++) {
             const shard = document.createElement('div');
-            shard.classList.add('ocs-deathscreen-4');
+            shard.classList.add('deathscreen-particle');
             shard.style.width = '5px';
             shard.style.height = '5px';
             shard.style.left =  `${x}px`;

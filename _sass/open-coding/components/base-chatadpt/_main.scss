@@ -1,0 +1,13 @@
+// ===========================
+// Base Chatadpt Styles
+// ===========================
+// Styles for _layouts/base_chatadpt.html, _layouts/base_chatog.html, kept here instead of in style attributes.
+
+.base-chatadpt-outlined {
+  border-radius: $radius-sm;
+  margin-bottom: $spacing-xxs;
+}
+
+.base-chatadpt-file-info {
+  margin-bottom: $spacing-xxs;
+}

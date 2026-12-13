@@ -1,65 +1,65 @@
-<div id="sidebar" class="ocs-slim-sidebar-25">
-    <div class="sidebar-button ocs-slim-sidebar-26" id="dictionary-button" data-tooltip="Dictionary">
-        <span class="icon ocs-slim-sidebar-23">📚</span>
-        <span class="label ocs-slim-sidebar-22">Dictionary</span>
+<div id="sidebar" class="slim-sidebar">
+    <div class="sidebar-button slim-sidebar-row-surface" id="dictionary-button" data-tooltip="Dictionary">
+        <span class="icon slim-sidebar-icon">📚</span>
+        <span class="label slim-sidebar-accent-text">Dictionary</span>
     </div>
   
-    <div class="sidebar-separator ocs-slim-sidebar-24"></div>
+    <div class="sidebar-separator slim-sidebar-separator"></div>
   
-    <div class="sidebar-button ocs-slim-sidebar-26" id="notes-button" data-tooltip="Notes">
-        <span class="icon ocs-slim-sidebar-23">📝</span>
-        <span class="label ocs-slim-sidebar-22">Notes</span>
+    <div class="sidebar-button slim-sidebar-row-surface" id="notes-button" data-tooltip="Notes">
+        <span class="icon slim-sidebar-icon">📝</span>
+        <span class="label slim-sidebar-accent-text">Notes</span>
     </div>
-    <div class="sidebar-separator ocs-slim-sidebar-24"></div>
-    <div class="sidebar-button ocs-slim-sidebar-26" id="tts-button" data-tooltip="Read Selected Text">
-        <span class="icon ocs-slim-sidebar-23">🔊</span>
-        <span class="label ocs-slim-sidebar-22">Read Text</span>
+    <div class="sidebar-separator slim-sidebar-separator"></div>
+    <div class="sidebar-button slim-sidebar-row-surface" id="tts-button" data-tooltip="Read Selected Text">
+        <span class="icon slim-sidebar-icon">🔊</span>
+        <span class="label slim-sidebar-accent-text">Read Text</span>
     </div>
-    <div class="sidebar-separator ocs-slim-sidebar-24"></div>
-    <div class="sidebar-separator ocs-slim-sidebar-24"></div>
-    <div class="sidebar-button ocs-slim-sidebar-26" id="highlight-button" data-tooltip="Highlight">
-        <span class="icon ocs-slim-sidebar-23">🎨</span>
-        <span class="label ocs-slim-sidebar-22">Highlight</span>
+    <div class="sidebar-separator slim-sidebar-separator"></div>
+    <div class="sidebar-separator slim-sidebar-separator"></div>
+    <div class="sidebar-button slim-sidebar-row-surface" id="highlight-button" data-tooltip="Highlight">
+        <span class="icon slim-sidebar-icon">🎨</span>
+        <span class="label slim-sidebar-accent-text">Highlight</span>
     </div>
-    <input type="color" id="highlight-color" value="#FFFF00" class="ocs-slim-sidebar-21">
+    <input type="color" id="highlight-color" value="#FFFF00" class="slim-sidebar-highlight-color">
   </div>
   
-  <div id="dictionary-modal" class="ocs-slim-sidebar-20">
-    <div class="ocs-slim-sidebar-13">
-        <div class="ocs-slim-sidebar-12">
-            <h3 class="no_toc ocs-slim-sidebar-11">Dictionary Lookup</h3>
-            <button id="close-dict" class="ocs-slim-sidebar-10">✖</button>
+  <div id="dictionary-modal" class="slim-sidebar-dictionary-modal">
+    <div class="slim-sidebar-stack-2">
+        <div class="slim-sidebar-row-outlined">
+            <h3 class="no_toc slim-sidebar-no-toc">Dictionary Lookup</h3>
+            <button id="close-dict" class="slim-sidebar-close-dict">✖</button>
         </div>
-        <div class="ocs-slim-sidebar-19">
-            <div class="ocs-slim-sidebar-18">
-                <input type="text" id="dict-input" placeholder="Enter a word..." class="ocs-slim-sidebar-17" />
-                <button id="search-dict" class="ocs-slim-sidebar-16">Search</button>
+        <div class="slim-sidebar-spaced">
+            <div class="slim-sidebar-row">
+                <input type="text" id="dict-input" placeholder="Enter a word..." class="slim-sidebar-dict-input" />
+                <button id="search-dict" class="slim-sidebar-search-dict">Search</button>
             </div>
-            <div id="dict-result" class="ocs-slim-sidebar-15"></div>
+            <div id="dict-result" class="slim-sidebar-dict-result"></div>
         </div>
     </div>
   </div>
   
-  <div id="notes-sidebar" class="ocs-slim-sidebar-14">
-      <div class="ocs-slim-sidebar-13">
-          <div class="ocs-slim-sidebar-12">
-              <h3 class="no_toc ocs-slim-sidebar-11">Your Notes</h3>
-              <button id="close-notes-sidebar" class="ocs-slim-sidebar-10">✖</button>
+  <div id="notes-sidebar" class="slim-sidebar-notes-sidebar">
+      <div class="slim-sidebar-stack-2">
+          <div class="slim-sidebar-row-outlined">
+              <h3 class="no_toc slim-sidebar-no-toc">Your Notes</h3>
+              <button id="close-notes-sidebar" class="slim-sidebar-close-dict">✖</button>
           </div>
-          <div class="ocs-slim-sidebar-9">
-              <div class="notes-list ocs-slim-sidebar-8" id="notes-list-container">
+          <div class="slim-sidebar-stack">
+              <div class="notes-list slim-sidebar-notes-list-container" id="notes-list-container">
               </div>
-              <div class="ocs-slim-sidebar-7">
-                  <textarea id="new-note-text" placeholder="Add a new note..." rows="3" class="ocs-slim-sidebar-6"></textarea>
-                  <button id="add-note-btn" class="ocs-slim-sidebar-5">Add Note</button>
-                  <button id="update-note-btn" class="ocs-slim-sidebar-4">Update Note</button>
-                  <button id="cancel-edit-note-btn" class="ocs-slim-sidebar-3">Cancel</button>
+              <div class="slim-sidebar-stack-surface">
+                  <textarea id="new-note-text" placeholder="Add a new note..." rows="3" class="slim-sidebar-new-note-text"></textarea>
+                  <button id="add-note-btn" class="slim-sidebar-add-note-btn">Add Note</button>
+                  <button id="update-note-btn" class="slim-sidebar-update-note-btn">Update Note</button>
+                  <button id="cancel-edit-note-btn" class="slim-sidebar-cancel-edit-note-btn">Cancel</button>
               </div>
           </div>
       </div>
   </div>
   
-  <div id="highlight-note-popover" class="ocs-slim-sidebar-2"></div>
+  <div id="highlight-note-popover" class="slim-sidebar-highlight-note-popover"></div>
   <link rel="stylesheet" href="{{ '/assets/css/includes/slim_sidebar.css' | relative_url }}">
 
 <script>
@@ -157,14 +157,14 @@
                       html += `<b>${meaning.partOfSpeech}</b><br/>`;
                       meaning.definitions.forEach((def, i) => {
                           html += `${i + 1}. ${def.definition}<br/>`;
-                          if (def.example) html += `<i class="ocs-includes-game-8">Example: ${def.example}</i><br/>`;
+                          if (def.example) html += `<i class="includes-game-accent-text">Example: ${def.example}</i><br/>`;
                       });
                       html += '<br/>';
                   });
                   dictResult.innerHTML = html;
               })
               .catch(() => {
-                  dictResult.innerHTML = '<span class="ocs-slim-sidebar-1">No definition found. Try another word.</span>';
+                  dictResult.innerHTML = '<span class="slim-sidebar-red-text">No definition found. Try another word.</span>';
               });
       }
 
@@ -225,11 +225,11 @@
           if (isHighlighting) {
               highlightColor.style.opacity = 1; // Show color picker
               highlightButton.classList.add('highlighting'); // Add class for visual feedback
-              lessonContent.classList.add('ocs-slim-sidebar-27');
+              lessonContent.classList.add('slim-sidebar-lesson-content');
           } else {
               highlightColor.style.opacity = 0; // Hide color picker
               highlightButton.classList.remove('highlighting'); // Remove highlighting class
-              lessonContent.classList.add('ocs-slim-sidebar-28');
+              lessonContent.classList.add('slim-sidebar-lesson-content-action');
           }
       });
 
@@ -353,7 +353,7 @@
           isHighlighting = false; // Turn off highlighting mode after use
           highlightColor.style.opacity = 0;
           highlightButton.classList.remove('highlighting');
-          lessonContent.classList.add('ocs-slim-sidebar-28');
+          lessonContent.classList.add('slim-sidebar-lesson-content-action');
       }
 
       lessonContent.addEventListener('mouseup', () => {
@@ -442,9 +442,9 @@
                           targetHighlight.scrollIntoView({ behavior: 'smooth', block: 'center' });
                           // Optionally, briefly animate or highlight the scrolled-to item
                           targetHighlight.style.transition = 'outline 0.3s ease-in-out';
-                          targetHighlight.classList.add('ocs-slim-sidebar-29');
+                          targetHighlight.classList.add('slim-sidebar-target-highlight');
                           setTimeout(() => {
-                              targetHighlight.classList.add('ocs-slim-sidebar-30');
+                              targetHighlight.classList.add('slim-sidebar-target-highlight-2');
                           }, 1500);
                       } else {
                           alert('Associated highlight not found in the content.');

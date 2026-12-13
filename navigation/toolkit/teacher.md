@@ -13,7 +13,7 @@ show_reading_time: false
 <div class="container">
     {%- include kit/url-feature.html url="/analytics-dashboard" %}
     {%- unless kit_off %}
-    <div class="student-management glowOnHover ocs-chatbot-1" data-feature="{{ kit_feature }}"
+    <div class="student-management glowOnHover chatbot-action" data-feature="{{ kit_feature }}"
         onclick="location.href='{{site.baseurl}}/analytics-dashboard';">
         <div class="student-management-image">
             <img src="{{site.baseurl}}/images/toolkit-nav-buttons/studentmanagement.png" alt="student-management" />

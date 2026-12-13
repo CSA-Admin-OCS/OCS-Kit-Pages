@@ -1,0 +1,132 @@
+// ===========================
+// Nameentry Styles
+// ===========================
+
+// injected by NameEntry.js
+
+#nameentry-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 12000 !important;
+  font-family: 'Press Start 2P', cursive, monospace;
+  backdrop-filter: blur(4px);
+  pointer-events: auto !important;
+}
+
+#nameentry-overlay * {
+  box-sizing: border-box;
+}
+
+#nameentry-overlay .ne-modal {
+  width: min(92%, 460px);
+  padding: 28px 32px;
+  background: linear-gradient(135deg, var(--panel) 0%, var(--panel) 100%);
+  border: 2px solid var(--pref-accent-color);
+  border-radius: $radius-lg;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--pref-accent-color) 50%, transparent),
+                            inset 0 0 15px color-mix(in srgb, var(--pref-accent-color) 20%, transparent);
+  color: var(--pref-accent-color);
+  text-align: center;
+  pointer-events: auto !important;
+}
+
+#nameentry-overlay .ne-title {
+  font-size: 20px;
+  color: var(--warn);
+  margin-bottom: $spacing-xs;
+}
+
+#nameentry-overlay .ne-subtitle {
+  font-size: 11px;
+  color: color-mix(in srgb, var(--pref-accent-color) 80%, transparent);
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+#nameentry-overlay .ne-input {
+  width: 100%;
+  padding: $spacing-sm 14px;
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: 13px;
+  color: var(--pref-text-color);
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--pref-accent-color);
+  border-radius: $radius-xs;
+  outline: none;
+  text-align: center;
+  pointer-events: auto !important;
+}
+
+#nameentry-overlay .ne-input::placeholder {
+  color: color-mix(in srgb, var(--pref-accent-color) 45%, transparent);
+}
+
+#nameentry-overlay .ne-input:focus {
+  border-color: var(--warn);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--warn) 50%, transparent);
+}
+
+#nameentry-overlay .ne-input.ne-invalid {
+  border-color: var(--red) !important;
+  animation: nameentry-ne-shake 0.4s;
+}
+
+@keyframes nameentry-ne-shake {
+                0%, 100% {
+
+                  transform: translateX(0);
+
+                }
+                20%, 60% {
+                  transform: translateX(-6px);
+                }
+                40%, 80% {
+                  transform: translateX(6px);
+                }
+}
+
+#nameentry-overlay .ne-error {
+  display: none;
+  margin-top: $spacing-xs;
+  font-size: $text-xs;
+  color: var(--red);
+}
+
+#nameentry-overlay .ne-submit {
+  display: block !important;
+  width: 100% !important;
+  margin-top: 18px !important;
+  padding: $spacing-sm !important;
+  font-family: 'Press Start 2P', cursive, monospace !important;
+  font-size: 13px !important;
+  color: var(--pref-text-color) !important;
+  background: var(--green) !important;
+  border: 2px solid var(--green) !important;
+  border-radius: $radius-xs !important;
+  cursor: pointer !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--green) 50%, transparent) !important;
+  transition: transform 0.15s !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+}
+
+#nameentry-overlay .ne-submit:hover {
+  background: var(--green) !important;
+  transform: scale(1.02) !important;
+}
+
+#nameentry-overlay .ne-submit:active {
+  transform: scale(0.98) !important;
+  background: var(--green) !important;
+}
+
+#nameentry-overlay .ne-hint {
+  margin-top: $spacing-sm;
+  font-size: $text-xxs;
+  color: color-mix(in srgb, var(--pref-accent-color) 50%, transparent);
+  line-height: 1.6;
+}

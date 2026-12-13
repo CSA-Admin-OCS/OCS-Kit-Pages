@@ -124,7 +124,7 @@ class GameLevelOverworld {
         const explosionMessage = document.createElement('div');
         explosionMessage.innerHTML = 'BOOM! Game Over!<br>Restarting...';
         explosionMessage.id = 'creeperExplosionMessage';
-        explosionMessage.classList.add('ocs-gameleveloverworld-3');
+        explosionMessage.classList.add('gameleveloverworld-explosion-message');
         
         
         const existingMessage = document.getElementById('creeperExplosionMessage');
@@ -386,7 +386,7 @@ class GameLevelOverworld {
         this.canvas.id = 'platformerMiniCanvas';
         this.canvas.width = window.innerWidth;
         this.canvas.height = window.innerHeight;
-        this.canvas.classList.add('ocs-gameleveloverworld-4');
+        this.canvas.classList.add('gameleveloverworld-floating-surface');
         document.body.appendChild(this.canvas);
 
         this.ctx = this.canvas.getContext('2d');
@@ -433,18 +433,18 @@ class GameLevelOverworld {
       showDeathScreen() {
         const deathScreen = document.createElement('div');
         deathScreen.id = 'deathScreen';
-        deathScreen.classList.add('ocs-gameleveloverworld-5');
+        deathScreen.classList.add('gameleveloverworld-death-screen');
 
         // Add death message
         const message = document.createElement('h1');
         message.textContent = 'You have died!';
-        message.classList.add('ocs-gameleveloverworld-1');
+        message.classList.add('gameleveloverworld-spaced');
         deathScreen.appendChild(message);
 
         // Add button to close death screen and resume RPG
         const button = document.createElement('button');
         button.textContent = 'Return to RPG';
-        button.classList.add('ocs-gameleveloverworld-6');
+        button.classList.add('gameleveloverworld-text-surface');
         button.addEventListener('click', () => {
           document.body.removeChild(deathScreen);
           if (this.onExit) this.onExit(); // Fixed: Added missing opening parenthesis
@@ -457,24 +457,24 @@ class GameLevelOverworld {
       showDialogue(message, title, callback) {
         // Create dialogue overlay
         const dialogueOverlay = document.createElement('div');
-        dialogueOverlay.classList.add('ocs-gameleveloverworld-5');
+        dialogueOverlay.classList.add('gameleveloverworld-death-screen');
 
         // Add title
         const titleElement = document.createElement('h1');
         titleElement.textContent = title;
-        titleElement.classList.add('ocs-gameleveloverworld-1');
+        titleElement.classList.add('gameleveloverworld-spaced');
         dialogueOverlay.appendChild(titleElement);
 
         // Add message
         const messageElement = document.createElement('p');
         messageElement.textContent = message;
-        messageElement.classList.add('ocs-gameleveloverworld-1');
+        messageElement.classList.add('gameleveloverworld-spaced');
         dialogueOverlay.appendChild(messageElement);
 
         // Add button to execute callback
         const button = document.createElement('button');
         button.textContent = 'Continue.';
-        button.classList.add('ocs-gameleveloverworld-6');
+        button.classList.add('gameleveloverworld-text-surface');
         button.addEventListener('click', () => {
           document.body.removeChild(dialogueOverlay);
           if (callback) callback();
@@ -780,7 +780,7 @@ class GameLevelOverworld {
           // Create grey particle elements
           for (let i = 0; i < particleCount; i++) {
             const particle = document.createElement('div');
-            particle.classList.add('ocs-gamelevelend-4');
+            particle.classList.add('gamelevelend-floating');
             
             // Convert canvas coordinates to screen coordinates
             const canvasRect = this.canvas.getBoundingClientRect();
@@ -795,7 +795,7 @@ class GameLevelOverworld {
             // Grey color variations
             const greyValue = Math.floor(70 + Math.random() * 130); 
             particle.style.backgroundColor = `rgb(${greyValue}, ${greyValue}, ${greyValue})`;
-            particle.classList.add('ocs-gameleveloverworld-2');
+            particle.classList.add('gameleveloverworld-particle');
             particle.style.zIndex = '10002';
             particle.style.transition = 'all 1.2s ease-out';
             

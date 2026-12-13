@@ -1,0 +1,23 @@
+// ===========================
+// Sprint Styles
+// ===========================
+// Styles for _layouts/sprint.html, kept here instead of in style attributes.
+
+.sprint-red-text {
+  color: var(--red);
+}
+
+.sprint-muted-text {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.sprint-muted-text-2 {
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.sprint-part {
+  align-items: center;
+  justify-content: center;
+}

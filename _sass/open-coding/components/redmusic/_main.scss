@@ -1,0 +1,21 @@
+// ===========================
+// Redmusic Styles
+// ===========================
+// Styles for _projects/games/red-riding/levels/redmusic.js, kept here instead of in style attributes.
+
+.redmusic-floating-text {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 10000;
+  padding: $spacing-xs $spacing-lg;
+  font-size: $text-lg;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  background: var(--panel);
+  color: var(--pref-text-color);
+  border: 2px solid var(--red);
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--red) 50%, transparent);
+}

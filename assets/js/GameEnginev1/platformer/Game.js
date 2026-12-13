@@ -296,44 +296,44 @@ class Game {
         // Create victory overlay
         const victoryOverlay = document.createElement('div');
         victoryOverlay.id = 'victory-overlay';
-        victoryOverlay.classList.add('ocs-platformer-game-1');
+        victoryOverlay.classList.add('platformer-game-victory-overlay');
         
         // Victory message
         const victoryTitle = document.createElement('h3');
         victoryTitle.textContent = 'You have successfully defeated all enemies.';
-        victoryTitle.classList.add('ocs-platformer-game-2');
+        victoryTitle.classList.add('platformer-game-victory-title');
         
         // Victory link button
         const victoryLink = document.createElement('a');
         victoryLink.href = '../../../../gamify/end'; 
         victoryLink.target = '_blank';
         victoryLink.textContent = 'Claim Elytra & Return →';
-        victoryLink.classList.add('ocs-platformer-game-3');
+        victoryLink.classList.add('platformer-game-victory-link');
         
         // Simple hover effect
         victoryLink.addEventListener('mouseenter', () => {
-            victoryLink.classList.add('ocs-platformer-game-5');
+            victoryLink.classList.add('platformer-game-victory-link-surface');
         });
         
         victoryLink.addEventListener('mouseleave', () => {
-            victoryLink.classList.add('ocs-platformer-game-6');
+            victoryLink.classList.add('platformer-game-victory-link-surface-2');
         });
         
         // Close button
         const closeButton = document.createElement('button');
         closeButton.textContent = '×';
-        closeButton.classList.add('ocs-platformer-game-4');
+        closeButton.classList.add('platformer-game-close-button');
         
         closeButton.addEventListener('click', () => {
             document.body.removeChild(victoryOverlay);
         });
         
         closeButton.addEventListener('mouseenter', () => {
-            closeButton.classList.add('ocs-platformer-game-7');
+            closeButton.classList.add('platformer-game-close-button-purple-text');
         });
         
         closeButton.addEventListener('mouseleave', () => {
-            closeButton.classList.add('ocs-platformer-game-8');
+            closeButton.classList.add('platformer-game-close-button-purple-text-2');
         });
         
         // Assemble the overlay

@@ -239,7 +239,7 @@ class GameLevelDesert {
                           
                             // Create fade overlay for transition
                             const fadeOverlay = document.createElement('div');
-                            fadeOverlay.classList.add('ocs-gameleveldesert-4');
+                            fadeOverlay.classList.add('gameleveldesert-fade-overlay');
                             document.body.appendChild(fadeOverlay);
                           
                             console.log("Starting End level transition...");
@@ -433,17 +433,17 @@ class GameLevelDesert {
                 // Create the buttons container
                 const buttonContainer = document.createElement('div');
                 buttonContainer.style.display = 'flex';
-                buttonContainer.classList.add('ocs-dialoguesystem-3');
+                buttonContainer.classList.add('dialoguesystem-button-container');
               
                 // Create the Yes button
                 const yesButton = document.createElement('button');
                 yesButton.textContent = "Stocks";
-                yesButton.classList.add('ocs-gameleveldesert-1');
+                yesButton.classList.add('gameleveldesert-yes-button');
               
                 // Create the No button
                 const noButton = document.createElement('button');
                 noButton.textContent = "Not now";
-                noButton.classList.add('ocs-gameleveldesert-2');
+                noButton.classList.add('gameleveldesert-no-button');
               
                 // Add button functionality
                 yesButton.onclick = () => {
@@ -538,17 +538,17 @@ class GameLevelDesert {
                // Create the buttons container
                const buttonContainer = document.createElement('div');
                buttonContainer.style.display = 'flex';
-               buttonContainer.classList.add('ocs-dialoguesystem-3');
+               buttonContainer.classList.add('dialoguesystem-button-container');
               
                // Create the Yes button
                const yesButton = document.createElement('button');
                yesButton.textContent = "GAMBA !";
-               yesButton.classList.add('ocs-gameleveldesert-1');
+               yesButton.classList.add('gameleveldesert-yes-button');
               
                // Create the No button
                const noButton = document.createElement('button');
                noButton.textContent = "Not today";
-               noButton.classList.add('ocs-gameleveldesert-2');
+               noButton.classList.add('gameleveldesert-no-button');
               
                // Add button functionality
                yesButton.onclick = () => {
@@ -690,14 +690,14 @@ class GameLevelDesert {
         
           // Create and style the fade overlay
           const fadeOverlay = document.createElement('div');
-          fadeOverlay.classList.add('ocs-gameleveldesert-5');
+          fadeOverlay.classList.add('gameleveldesert-fade-overlay-overlay-stack');
     
           const loadingText = document.createElement('div');
           loadingText.textContent = 'Loading...';
           fadeOverlay.appendChild(loadingText);
     
           const loadingBar = document.createElement('div');
-          loadingBar.classList.add('ocs-gameleveldesert-3');
+          loadingBar.classList.add('gameleveldesert-loading-bar');
           loadingBar.textContent = '';
           fadeOverlay.appendChild(loadingBar);
     

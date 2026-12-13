@@ -170,7 +170,7 @@ class AiNpc {
         const container = document.createElement('div');
         container.className = 'ai-npc-container';
         container.style.display = 'flex';
-        container.classList.add('ocs-ainpc-1');
+        container.classList.add('ainpc-container');
 
         const inputField = document.createElement('textarea');
         inputField.className = 'ai-npc-input';
@@ -191,7 +191,7 @@ class AiNpc {
         const entryArea = document.createElement('div');
         entryArea.className = 'ai-npc-entry-area';
         entryArea.style.display = 'flex';
-        entryArea.classList.add('ocs-ainpc-2');
+        entryArea.classList.add('ainpc-entry-area');
 
         const historyBtn = document.createElement('button');
         historyBtn.textContent = '📋 Chat History';
@@ -278,7 +278,7 @@ class AiNpc {
             closeTopLeftBtn.setAttribute('aria-label', 'Close AI panel');
             closeTopLeftBtn.title = 'Close';
             closeTopLeftBtn.textContent = '×';
-            closeTopLeftBtn.classList.add('ocs-ainpc-3');
+            closeTopLeftBtn.classList.add('ainpc-close-top-left-btn');
             closeTopLeftBtn.style.top = '10px';
             closeTopLeftBtn.style.left = '10px';
             closeTopLeftBtn.style.width = '30px';
@@ -287,11 +287,11 @@ class AiNpc {
             closeTopLeftBtn.style.transition = 'transform 120ms ease, background 120ms ease, border-color 120ms ease, box-shadow 120ms ease';
             closeTopLeftBtn.style.zIndex = '10001';
             closeTopLeftBtn.onmouseenter = () => {
-                closeTopLeftBtn.classList.add('ocs-ainpc-4');
+                closeTopLeftBtn.classList.add('ainpc-close-top-left-btn-surface');
                 closeTopLeftBtn.style.transform = 'translateY(-1px)';
             };
             closeTopLeftBtn.onmouseleave = () => {
-                closeTopLeftBtn.classList.add('ocs-ainpc-5');
+                closeTopLeftBtn.classList.add('ainpc-close-top-left-btn-surface-2');
                 closeTopLeftBtn.style.transform = 'translateY(0)';
             };
             closeTopLeftBtn.onmousedown = () => {
@@ -301,10 +301,10 @@ class AiNpc {
                 closeTopLeftBtn.style.transform = 'translateY(-1px)';
             };
             closeTopLeftBtn.onfocus = () => {
-                closeTopLeftBtn.classList.add('ocs-ainpc-6');
+                closeTopLeftBtn.classList.add('ainpc-close-top-left-btn-outlined');
             };
             closeTopLeftBtn.onblur = () => {
-                closeTopLeftBtn.classList.add('ocs-ainpc-7');
+                closeTopLeftBtn.classList.add('ainpc-close-top-left-btn-outlined-2');
             };
             closeTopLeftBtn.onclick = (event) => {
                 event.stopPropagation();

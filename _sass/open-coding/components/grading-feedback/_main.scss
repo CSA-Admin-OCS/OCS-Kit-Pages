@@ -1,0 +1,14 @@
+// ===========================
+// Grading Feedback Styles
+// ===========================
+// Styles for _includes/grading-feedback.html, kept here instead of in style attributes.
+
+.grading-feedback-login-hint {
+  color: var(--text-muted);
+  display: none;
+  margin-top: 0.25rem;
+}
+
+.grading-feedback-name-input {
+  border-color: var(--green);
+}

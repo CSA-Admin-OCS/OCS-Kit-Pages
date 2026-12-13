@@ -8,16 +8,16 @@ class StockMoodModal {
     createModal() {
       this.modal = document.createElement('div');
       this.modal.id = 'stockMoodModal';
-      this.modal.classList.add('ocs-stockmoodmodal-6');
+      this.modal.classList.add('stockmoodmodal-modal');
   
       this.modal.innerHTML = `
-        <div class="ocs-stockmoodmodal-5">
+        <div class="stockmoodmodal-muted-text">
           📈 How are you feeling about the stock market today?
         </div>
-        <div class="ocs-stockmoodmodal-4">
-          <button data-mood="Good" class="ocs-stockmoodmodal-3">Good</button>
-          <button data-mood="Medium" class="ocs-stockmoodmodal-2">Medium</button>
-          <button data-mood="Bad" class="ocs-stockmoodmodal-1">Bad</button>
+        <div class="stockmoodmodal-stack">
+          <button data-mood="Good" class="stockmoodmodal-text-surface-3">Good</button>
+          <button data-mood="Medium" class="stockmoodmodal-text-surface-2">Medium</button>
+          <button data-mood="Bad" class="stockmoodmodal-text-surface">Bad</button>
         </div>
       `;
   

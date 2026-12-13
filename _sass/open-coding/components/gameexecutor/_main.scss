@@ -1,0 +1,18 @@
+// ===========================
+// Gameexecutor Styles
+// ===========================
+// Styles for assets/js/pages/runners/executors/GameExecutor.js, kept here instead of in style attributes.
+
+.gameexecutor-control-header {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.gameexecutor-controls-container {
+  flex-wrap: wrap;
+}
+
+.gameexecutor-game-output {
+  position: relative;
+  flex: 1 1 auto;
+}

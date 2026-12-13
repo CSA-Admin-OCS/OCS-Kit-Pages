@@ -16,7 +16,7 @@ class RedRidingMusic {
     btn.innerHTML = '🎵 Music';
 
     // Styled to match your red theme
-    btn.classList.add('ocs-redmusic-1');
+    btn.classList.add('redmusic-floating-text');
 
     btn.addEventListener('click', (e) => {
       e.stopPropagation();

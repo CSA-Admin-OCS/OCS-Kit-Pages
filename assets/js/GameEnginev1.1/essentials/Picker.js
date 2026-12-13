@@ -138,13 +138,13 @@ class Picker {
       // Create overlay
       const overlay = document.createElement('div');
       overlay.id = `${this.config.id}-overlay`;
-      overlay.classList.add('ocs-picker-2');
+      overlay.classList.add('picker-overlay');
       Object.assign(overlay.style, { background: this.config.theme.overlayBackground || 'rgba(0, 0, 0, 0.7)', zIndex: String(this.config.zIndex) });
 
       // Create panel
       const panel = document.createElement('div');
       panel.id = `${this.config.id}-panel`;
-      panel.classList.add('ocs-picker-3');
+      panel.classList.add('picker-panel');
       Object.assign(panel.style, { background: this.config.theme.background || 'var(--ocs-game-panel-bg, rgba(13,13,26,0.92))', border: `2px solid ${this.config.theme.borderColor || 'var(--ocs-game-accent, #4ecca3)'}`,
         borderRadius: '12px',
         padding: '24px 28px',
@@ -154,7 +154,7 @@ class Picker {
 
       // Title
       const title = document.createElement('div');
-      title.classList.add('ocs-picker-4');
+      title.classList.add('picker-title');
       Object.assign(title.style, { color: this.config.theme.accentColor || 'var(--ocs-game-accent, #4ecca3)' });
       title.textContent = this.config.title;
       panel.appendChild(title);
@@ -162,7 +162,7 @@ class Picker {
       // Description
       if (this.config.description) {
         const description = document.createElement('div');
-        description.classList.add('ocs-picker-5');
+        description.classList.add('picker-description');
         Object.assign(description.style, { color: this.config.theme.secondaryTextColor || 'var(--ocs-game-muted, #c7f2d4)' });
         description.textContent = this.config.description;
         panel.appendChild(description);
@@ -170,7 +170,7 @@ class Picker {
 
       // Item grid
       const itemGrid = document.createElement('div');
-      itemGrid.classList.add('ocs-picker-6');
+      itemGrid.classList.add('picker-item-grid');
       Object.assign(itemGrid.style, { gridTemplateColumns: this.config.gridStyle.columns });
 
       const optionButtons = [];
@@ -253,13 +253,13 @@ class Picker {
         // Label
         const name = document.createElement('div');
         name.textContent = item.label;
-        name.classList.add('ocs-picker-7');
+        name.classList.add('picker-name');
         Object.assign(name.style, { color: this.config.theme.accentColor || 'var(--ocs-game-accent, #4ecca3)' });
 
         // Preview text
         const meta = document.createElement('div');
         meta.textContent = item.previewText;
-        meta.classList.add('ocs-picker-8');
+        meta.classList.add('picker-meta');
         Object.assign(meta.style, { color: this.config.theme.secondaryTextColor || 'var(--ocs-game-muted, #c7f2d4)' });
 
         button.appendChild(imageElement);
@@ -282,7 +282,7 @@ class Picker {
 
       // Button row
       const buttonRow = document.createElement('div');
-      buttonRow.classList.add('ocs-picker-9');
+      buttonRow.classList.add('picker-button-row');
 
       // Cancel button
       if (this.config.showCancel) {
@@ -306,7 +306,7 @@ class Picker {
       const doneBtn = document.createElement('button');
       doneBtn.type = 'button';
       doneBtn.textContent = this.config.confirmLabel;
-      doneBtn.classList.add('ocs-picker-10');
+      doneBtn.classList.add('picker-done-btn');
       Object.assign(doneBtn.style, { background: this.config.theme.buttonBackground || 'var(--ocs-game-accent, #4ecca3)', color: this.config.theme.buttonTextColor || 'var(--ocs-game-surface-contrast, #0d0d1a)', fontFamily: this.config.fontFamily });
       doneBtn.addEventListener('click', () => this.close(selectedItem));
       buttonRow.appendChild(doneBtn);

@@ -1,0 +1,47 @@
+// ===========================
+// Microblog Foundation Styles
+// ===========================
+// Styles for _includes/microblog_foundation.html, kept here instead of in style attributes.
+
+.microblog-foundation-microblog-table {
+  border-collapse: collapse;
+  margin-top: 1em;
+  width: 100%;
+}
+
+.microblog-foundation-overflow-y-auto {
+  max-height: 70vh;
+}
+
+.microblog-foundation-sized {
+  width: 30%;
+}
+
+.microblog-foundation-status-message {
+  color: var(--text-muted);
+}
+
+.microblog-foundation-status-message-green-text {
+  color: var(--green);
+}
+
+.microblog-foundation-status-message-red-text {
+  color: var(--red);
+}
+
+.microblog-foundation-part {
+  align-items: center;
+}
+
+.microblog-foundation-spaced {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.microblog-foundation-page-icon-el {
+  background: var(--purple);
+}
+
+.microblog-foundation-many-pages-icon-el {
+  background: var(--pref-accent-color);
+}

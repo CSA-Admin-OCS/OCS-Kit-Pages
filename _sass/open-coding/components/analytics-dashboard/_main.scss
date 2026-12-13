@@ -1,0 +1,19 @@
+// ===========================
+// Analytics Dashboard Styles
+// ===========================
+// Styles for _layouts/analytics-dashboard.html, kept here instead of in style attributes.
+
+.analytics-dashboard-bg-neutral-900 {
+  font-family: 'Source Code Pro', monospace;
+}
+
+.analytics-dashboard-tab-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--pref-accent-color);
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+  border-radius: 2px;
+}

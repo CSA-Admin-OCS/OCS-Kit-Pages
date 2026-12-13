@@ -7,6 +7,8 @@ Rules (each hit prints file:line):
   external-css    a stylesheet linked or @imported from another host
   css-file        a hand-written .css file
   js-style        a script that writes inline style text (cssText, setAttribute('style'))
+  literal-color   a hex, rgb() or named color in _sass/open-coding/components; use the preference tokens (--pref-*, --panel, --ui-border,
+                  --text-muted) or the palette (--green, --red, ...). Neutral rgba(0, 0, 0, a) shadows and scrims are allowed.
   js-look         a script that gives an element a fixed look (el.style.color = '#fff'); make a class and classList.add it.
                   Runtime state (display, position, size, opacity, transform, transition, animation, z-index) may still be set.
 Usage: ocs_sass_only.py [--summary] [--rule NAME]
@@ -34,6 +36,12 @@ for f in files:
     if f.endswith('.css'):
         hits['css-file'].append((f, 0, ''))
         continue
+    if f.endswith('.scss') and f.startswith('_sass/open-coding/components/'):
+        for n, line in enumerate(open(f'{ROOT}/{f}', encoding='utf-8', errors='ignore').read().splitlines(), 1):
+            code = re.sub(r'(var|url)\((?:[^()]|\([^()]*\))*\)', '', line.split('//')[0])
+            code = re.sub(r'rgba\(\s*0\s*,\s*0\s*,\s*0\s*,[^)]*\)', '', code)
+            if re.search(r'''(#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|:\s*(white|black|red|green|blue|yellow|orange|purple|gray|grey)\b)''', code):
+                hits['literal-color'].append((f, n, line.strip()[:110]))
     if f.endswith('.scss') and not f.startswith('_sass/vendor/'):
         for n, line in enumerate(open(f'{ROOT}/{f}', encoding='utf-8', errors='ignore').read().splitlines(), 1):
             if re.search(r'''(@import\s+url\(|url\([^)]*\.(woff2?|ttf|otf)\b)''', line):

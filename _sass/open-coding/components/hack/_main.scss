@@ -1,0 +1,256 @@
+// ===========================
+// Hack Styles
+// ===========================
+// Styles for _includes/hack.html, kept here instead of in style attributes.
+
+.hack-output {
+  margin-top: $spacing-md;
+  background: var(--panel);
+  color: var(--pref-accent-color);
+  padding: $spacing-sm;
+  border-radius: $radius-sm;
+  font-size: 0.95rem;
+  overflow-x: auto;
+}
+
+.hack-save-status {
+  display: none;
+  color: var(--teal);
+  margin-top: $spacing-sm;
+  background: color-mix(in srgb, var(--teal) 10%, transparent);
+  padding: $spacing-xs 14px;
+  border-radius: $radius-sm;
+  font-weight: 500;
+  border-left: 3px solid var(--teal);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease-in-out;
+}
+
+.hack-layer {
+  position: relative;
+  z-index: 2;
+}
+
+.hack-btn {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green) 100%);
+  color: var(--pref-text-color);
+  border: none;
+  border-radius: $radius-sm;
+  padding: $spacing-xs 18px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--green) 40%, transparent);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(110%);
+  }
+}
+
+.hack-btn-text-surface {
+  background: color-mix(in srgb, var(--pref-accent-color) 85%, transparent);
+  color: var(--text-muted);
+  border: none;
+  border-radius: $radius-sm;
+  padding: $spacing-xs 18px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(110%);
+  }
+}
+
+.hack-btn-text-surface-2 {
+  background: linear-gradient(135deg, var(--teal) 0%, var(--pref-accent-color) 100%);
+  color: var(--pref-text-color);
+  border: none;
+  border-radius: $radius-sm;
+  padding: $spacing-xs 18px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--teal) 40%, transparent);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(110%);
+  }
+}
+
+.hack-row {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.hack-response {
+  margin-top: 0;
+  margin-bottom: $spacing-md;
+  border: 2px solid var(--pref-accent-color);
+  border-radius: $radius-md;
+  resize: vertical;
+  background-color: color-mix(in srgb, var(--pref-accent-color) 80%, transparent);
+  color: var(--pref-accent-color);
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+  width: 100%;
+
+  &:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 25%, transparent);
+    background-color: color-mix(in srgb, var(--pref-text-color) 95%, transparent);
+    color: var(--pref-accent-color);
+    outline: none;
+  }
+}
+
+.hack-fas {
+  margin-right: $spacing-xxxs;
+  color: var(--teal);
+}
+
+.hack-row-text {
+  color: var(--pref-accent-color);
+  font-weight: 600;
+  margin-right: $spacing-xs;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+}
+
+.hack-row-surface {
+  display: flex;
+  align-items: center;
+  background: color-mix(in srgb, var(--pref-text-color) 70%, transparent);
+  backdrop-filter: blur(8px);
+  padding: $spacing-xxs $spacing-sm;
+  border-radius: $radius-md;
+  border: 1px solid color-mix(in srgb, var(--teal) 20%, transparent);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.hack-row-end {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: $spacing-md;
+}
+
+.hack-text-outlined {
+  color: var(--pref-accent-color);
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-left: 4px solid var(--teal);
+  padding-left: $spacing-xs;
+}
+
+.hack-section-content {
+  background: color-mix(in srgb, var(--pref-text-color) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border-radius: $radius-lg;
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.hack-surface {
+  background: linear-gradient(90deg, var(--panel), var(--teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hack-icon-circle {
+  background: color-mix(in srgb, var(--pref-text-color) 15%, transparent);
+  backdrop-filter: blur(10px);
+  border: 2px solid color-mix(in srgb, var(--teal) 30%, transparent);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: $spacing-sm;
+  box-shadow: 0 0 15px color-mix(in srgb, var(--teal) 50%, transparent);
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.hack-section-title {
+  color: var(--pref-text-color);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.hack-floating-surface {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--pref-text-color) 5%, transparent) 0%, transparent 70%);
+  bottom: -50px;
+  left: -50px;
+  border-radius: 50%;
+}
+
+.hack-floating-surface-2 {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--pref-text-color) 5%, transparent) 0%, transparent 70%);
+  top: -100px;
+  right: -50px;
+  border-radius: 50%;
+}
+
+.hack-section-container {
+  background: linear-gradient(125deg, var(--panel) 0%, var(--panel) 50%, var(--panel) 100%);
+  border-radius: $radius-xl;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  animation-delay: 0.15s;
+}
+
+.hack-select {
+  background: var(--panel);
+  border: 2px solid var(--pref-accent-color);
+  border-radius: $radius-xs;
+  padding: $spacing-xxxs 32px $spacing-xxxs $spacing-sm;
+  font-weight: 500;
+  color: var(--pref-accent-color);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234FD1C5' stroke-width='2'><polyline points='6,9 12,15 18,9'></polyline></svg>");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+  appearance: none;
+
+  &:hover {
+    border-color: var(--teal);
+    transform: translateY(-1px);
+  }
+
+  &:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 25%, transparent);
+    outline: none;
+  }
+}

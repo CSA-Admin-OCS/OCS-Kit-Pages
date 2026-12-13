@@ -142,7 +142,7 @@ createDialogueBox() {
   this.dialogueBox = document.createElement("div");
   this.dialogueBox.id = "custom-dialogue-box-" + this.safeId;
    // Set styles for the dialogue box
-  this.dialogueBox.classList.add('ocs-dialoguesystem-14');
+  this.dialogueBox.classList.add('dialoguesystem-dialogue-box-floating-hidden');
 
 
 
@@ -150,7 +150,7 @@ createDialogueBox() {
   // Create the avatar container for character portraits
   const avatarContainer = document.createElement("div");
   avatarContainer.id = "dialogue-avatar-" + this.safeId;
-  avatarContainer.classList.add('ocs-dialoguesystem-10');
+  avatarContainer.classList.add('dialoguesystem-avatar-container');
 
 
 
@@ -158,7 +158,7 @@ createDialogueBox() {
   // Create the header with character name
   const speakerName = document.createElement("div");
   speakerName.id = "dialogue-speaker-" + this.safeId;
-  speakerName.classList.add('ocs-dialoguesystem-15');
+  speakerName.classList.add('dialoguesystem-speaker-name-text');
 
 
 
@@ -166,7 +166,7 @@ createDialogueBox() {
   // Create the text content area
   this.dialogueText = document.createElement("div");
   this.dialogueText.id = "dialogue-text-" + this.safeId;
-  this.dialogueText.classList.add('ocs-dialoguesystem-16');
+  this.dialogueText.classList.add('dialoguesystem-dialogue-text-spaced');
 
 
 
@@ -175,7 +175,7 @@ createDialogueBox() {
   this.closeBtn = document.createElement("button");
   this.closeBtn.id = "dialogue-close-btn-" + this.safeId;
   this.closeBtn.innerText = "Close";
-  this.closeBtn.classList.add('ocs-dialoguesystem-17');
+  this.closeBtn.classList.add('dialoguesystem-close-btn-text-outlined');
    // Add click handler
   this.closeBtn.onclick = () => {
     this.closeDialogue();
@@ -183,10 +183,10 @@ createDialogueBox() {
 
   this.controlsRow = document.createElement("div");
   this.controlsRow.id = "dialogue-controls-" + this.safeId;
-  this.controlsRow.classList.add('ocs-dialoguesystem-18');
+  this.controlsRow.classList.add('dialoguesystem-controls-row');
 
   this.actionButtonGroup = document.createElement("div");
-  this.actionButtonGroup.classList.add('ocs-dialoguesystem-19');
+  this.actionButtonGroup.classList.add('dialoguesystem-action-button-group');
 
 
 
@@ -194,11 +194,11 @@ createDialogueBox() {
   // Create content container to hold text and avatar side by side
   const contentContainer = document.createElement("div");
   contentContainer.style.display = "flex";
-  contentContainer.classList.add('ocs-dialoguesystem-1');
+  contentContainer.classList.add('dialoguesystem-content-container');
   contentContainer.appendChild(avatarContainer);
    // Create text container for speaker + dialogue
   const textContainer = document.createElement("div");
-  textContainer.classList.add('ocs-dialoguesystem-2');
+  textContainer.classList.add('dialoguesystem-text-container');
   textContainer.appendChild(speakerName);
   textContainer.appendChild(this.dialogueText);
   contentContainer.appendChild(textContainer);
@@ -316,7 +316,7 @@ showDialogue(message, speaker = "", avatarSrc = null, spriteData = null) {
         // No orientation data, show entire image
         avatarElement.style.width = "50px";
         avatarElement.style.height = "50px";
-        avatarElement.classList.add('ocs-dialoguesystem-6');
+        avatarElement.classList.add('dialoguesystem-avatar-element');
         avatarElement.style.backgroundPosition = "center";
       }
     } else {
@@ -404,7 +404,7 @@ closeDialogue() {
     this.closeBtn.onclick = () => {
       this.closeDialogue();
     };
-    this.closeBtn.classList.add('ocs-dialoguesystem-7');
+    this.closeBtn.classList.add('dialoguesystem-close-btn');
   }
 }
 
@@ -464,7 +464,7 @@ destroy() {
       const btn = document.createElement('button');
       btn.textContent = button.text;
       btn.className = button.primary ? 'primary-button' : 'secondary-button';
-      btn.classList.add('ocs-dialoguesystem-8');
+      btn.classList.add('dialoguesystem-outlined-action-2');
       
       // Add click handler
       btn.onclick = () => {

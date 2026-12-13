@@ -17,7 +17,7 @@ active_tab: calendar
             <h2 id="eventTitle" class="text-white text-4xl font-bold mb-6"></h2>
             <label for="editDate" class="block mt-2 mb-1 text-lg font-semibold">Date:</label>
             <p id="editDateDisplay" contentEditable='false' class="w-full p-3 rounded-xl border border-gray-700 text-base bg-gray-800 text-white box-border mb-4"></p>
-            <input type="date" id="editDate" class="w-full p-3 rounded-xl border border-gray-700 text-base bg-gray-800 text-white box-border mb-4 ocs-feedback-foundation-1">
+            <input type="date" id="editDate" class="w-full p-3 rounded-xl border border-gray-700 text-base bg-gray-800 text-white box-border mb-4 feedback-foundation-hidden">
             <label for="editTitle" class="block mt-2 mb-1 text-lg font-semibold">Title:</label>
             <p id="editTitle" contentEditable='false' class="w-full p-3 rounded-xl border border-gray-700 text-base bg-gray-800 text-white box-border mb-4"></p>
             <label for="editDescription" class="block mt-2 mb-1 text-lg font-semibold">Description:</label>

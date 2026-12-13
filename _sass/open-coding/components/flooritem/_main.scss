@@ -1,0 +1,31 @@
+// ===========================
+// Flooritem Styles
+// ===========================
+
+// injected by FloorItem.js
+.floor-item {
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid var(--warn);
+  border-radius: $radius-sm;
+  padding: $spacing-xs;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.item-emoji {
+  font-size: 32px;
+}
+
+.item-name {
+  color: var(--pref-text-color);
+  font-size: $text-md;
+  text-align: center;
+}

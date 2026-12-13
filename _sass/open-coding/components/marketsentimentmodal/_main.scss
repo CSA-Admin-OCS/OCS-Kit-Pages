@@ -1,0 +1,192 @@
+// ===========================
+// Marketsentimentmodal Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/MarketSentimentModal.js, kept here instead of in style attributes.
+
+.marketsentimentmodal-muted-text {
+  color: var(--text-muted);
+}
+
+.marketsentimentmodal-mb-2 {
+  color: var(--pref-text-color);
+  font-size: 0.9em;
+  word-break: break-word;
+}
+
+.marketsentimentmodal-vote-content {
+  flex: 1;
+  margin-right: $spacing-xs;
+}
+
+.marketsentimentmodal-vote-history {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.marketsentimentmodal-btn {
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding-bottom: $spacing-xxs;
+}
+
+.marketsentimentmodal-btn-outlined {
+  color: var(--pref-text-color);
+  text-decoration: none;
+  border-bottom: 2px solid var(--green);
+  border-radius: 0;
+  padding-bottom: $spacing-xxs;
+}
+
+.marketsentimentmodal-bearish-btn {
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  border: 1px solid var(--red);
+  color: var(--red);
+  border-radius: $radius-sm;
+  padding: $spacing-xs;
+  transition: all 0.3s ease;
+}
+
+.marketsentimentmodal-bullish-btn {
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+  border: 1px solid var(--green);
+  color: var(--green);
+  border-radius: $radius-sm;
+  padding: $spacing-xs;
+  transition: all 0.3s ease;
+}
+
+.marketsentimentmodal-sentiment-arrow {
+  color: var(--red);
+  margin-left: $spacing-xxs;
+}
+
+.marketsentimentmodal-bearish-percentage {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.marketsentimentmodal-bullish-percentage {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.marketsentimentmodal-sentiment-arrow-green-text {
+  color: var(--green);
+  margin-right: $spacing-xxs;
+}
+
+.marketsentimentmodal-bearish-progress {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  background: var(--red);
+  transition: width 0.3s ease;
+}
+
+.marketsentimentmodal-bullish-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: var(--green);
+  transition: width 0.3s ease;
+}
+
+.marketsentimentmodal-sentiment-progress-container {
+  position: relative;
+  height: 8px;
+  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  border-radius: $radius-xxs;
+  overflow: hidden;
+}
+
+.marketsentimentmodal-text-muted {
+  font-size: 0.9rem;
+}
+
+.marketsentimentmodal-mb-0 {
+  color: var(--pref-text-color);
+  font-size: 1.2rem;
+}
+
+.marketsentimentmodal-stats-container {
+  background: rgba(0, 0, 0, 0.95);
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+}
+
+.marketsentimentmodal-reasoning {
+  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  border: 1px solid var(--green);
+  color: var(--pref-text-color);
+}
+
+.marketsentimentmodal-card {
+  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  border: 1px solid var(--green);
+}
+
+.sentiment-pill {
+  padding: 4px $spacing-xxs;
+  border-radius: $radius-xxs;
+  font-size: 0.8em;
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+  color: var(--green);
+  border: 1px solid var(--green);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+.marketsentimentmodal-sentiment-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.95);
+  padding: $spacing-lg;
+  border-radius: $radius-md;
+  color: var(--pref-text-color);
+  z-index: 1000;
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.marketsentimentmodal-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.marketsentimentmodal-close-button {
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+}
+
+.marketsentimentmodal-part {
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--green) 20%, transparent);
+}
+
+.marketsentimentmodal-part-2 {
+  box-shadow: none;
+}
+
+.marketsentimentmodal-vote-element {
+  background: color-mix(in srgb, var(--pref-text-color) 5%, transparent);
+  border-radius: $radius-sm;
+  padding: $spacing-sm;
+}

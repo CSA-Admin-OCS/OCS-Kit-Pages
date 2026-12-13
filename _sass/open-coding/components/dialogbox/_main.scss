@@ -1,0 +1,206 @@
+// ===========================
+// Dialogbox Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/essentials/DialogBox.js, assets/js/GameEnginev1/DialogBox.js, kept here instead of in style attributes.
+
+// injected by DialogBox.js
+
+@keyframes dialogbox-dialogAppear {
+    0% {
+
+      transform: translate(-50%, -40%) scale(0.9);
+
+      opacity: 0;
+
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+}
+
+@keyframes dialogbox-textType {
+    from {
+
+      width: 0;
+
+    }
+    to {
+      width: 100%;
+    }
+}
+
+@keyframes dialogbox-buttonPulse {
+    0% {
+
+      transform: scale(1) translateX(0);
+
+    }
+    100% {
+      transform: scale(1.03) translateX(3px);
+    }
+}
+
+@keyframes dialogbox-glowBorder {
+    0% {
+
+      box-shadow: 0 0 5px color-mix(in srgb, var(--pref-text-color) 99%, transparent), inset 0 0 5px color-mix(in srgb, var(--pref-text-color) 99%, transparent);
+
+    }
+    100% {
+      box-shadow: 0 0 15px color-mix(in srgb, var(--pref-text-color) 99%, transparent), inset 0 0 8px color-mix(in srgb, var(--pref-text-color) 99%, transparent);
+    }
+}
+
+@keyframes dialogbox-scanline {
+    0% {
+
+      transform: translateY(-100%);
+
+    }
+    100% {
+      transform: translateY(100%);
+    }
+}
+
+.dialog-text {
+  overflow: hidden;
+  white-space: pre-wrap;
+  position: relative;
+  text-shadow: 2px 2px rgba(0, 0, 0, 1);
+}
+
+.dialog-text.typing {
+  border-right: 4px solid var(--ui-border);
+  animation: dialogbox-textBlink 0.7s infinite;
+}
+
+@keyframes dialogbox-textBlink {
+    0%, 100% {
+
+      border-color: transparent;
+
+    }
+    50% {
+      border-color: var(--ui-border);
+    }
+}
+
+.dialog-button {
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    animation: dialogbox-buttonPulse 1s infinite;
+    text-shadow: 0 0 5px color-mix(in srgb, var(--pref-text-color) 99%, transparent);
+  }
+}
+
+.dialog-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: color-mix(in srgb, var(--pref-text-color) 50%, transparent);
+  animation: dialogbox-scanline 2s linear infinite;
+}
+
+.pixel-corners {
+  clip-path: polygon(
+      0 4px, 4px 4px, 4px 0,
+      calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+      100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+      4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+    );
+}
+
+// injected by DialogBox.js
+
+@keyframes dialogbox-buttonAppear {
+        0% {
+
+          opacity: 0;
+
+          transform: translateX(-20px);
+
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+}
+
+.dialogbox-dialog-container {
+  position: fixed;
+  background-color: var(--pref-bg-color);
+  padding: 4px;
+  border: 4px solid var(--ui-border);
+  outline: 4px solid var(--ui-border);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--pref-text-color) 99%, transparent), inset 0 0 0 2px rgba(0, 0, 0, 1);
+  text-align: left;
+  font-family: "Press Start 2P", cursive;
+  color: var(--pref-text-color);
+  image-rendering: pixelated;
+}
+
+.dialogbox-inner-container {
+  background-color: var(--pref-bg-color);
+  padding: $spacing-lg;
+  border: 2px solid var(--ui-border);
+}
+
+.dialogbox-scanline {
+  position: absolute;
+  background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.5) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+.dialogbox-title-element {
+  margin-bottom: $spacing-lg;
+  color: var(--warn);
+  font-size: $text-lg;
+  text-transform: uppercase;
+  text-shadow: 2px 2px rgba(0, 0, 0, 1), -2px -2px rgba(0, 0, 0, 1), 2px -2px rgba(0, 0, 0, 1), -2px 2px rgba(0, 0, 0, 1);
+  text-align: center;
+}
+
+.dialogbox-message-element {
+  margin-bottom: 24px;
+  font-size: $text-md;
+  line-height: 1.5;
+  letter-spacing: 1px;
+}
+
+.dialogbox-button-container {
+  flex-direction: column;
+  gap: $spacing-xs;
+  align-items: flex-start;
+  margin-top: $spacing-lg;
+}
+
+.dialogbox-text-surface {
+  margin: 0;
+  padding: $spacing-sm;
+  border: 2px solid var(--ui-border);
+  background-color: var(--pref-bg-color);
+  color: var(--pref-text-color);
+  cursor: pointer;
+  font-size: $text-sm;
+  font-family: "Press Start 2P", cursive;
+  text-align: left;
+  position: relative;
+}
+
+.dialogbox-text-surface-2 {
+  background-color: var(--panel);
+  color: var(--pref-text-color);
+}
+
+.dialogbox-text-surface-3 {
+  background-color: var(--pref-bg-color);
+  color: var(--pref-text-color);
+}

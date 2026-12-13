@@ -306,7 +306,7 @@ class Inventory {
                     </div>
                 </div>
 
-                <div class="calculator-content ocs-feedback-foundation-1" data-page="2">
+                <div class="calculator-content feedback-foundation-hidden" data-page="2">
                     <h3>Compound Interest</h3>
                     <div class="tip-section">
                         <input type="number" class="calculator-input" id="principal" placeholder="Principal Amount">
@@ -318,7 +318,7 @@ class Inventory {
                     </div>
                 </div>
 
-                <div class="calculator-content ocs-feedback-foundation-1" data-page="3">
+                <div class="calculator-content feedback-foundation-hidden" data-page="3">
                     <h3>Profit/Loss Calculator</h3>
                     <div class="tip-section">
                         <input type="number" class="calculator-input" id="buyPrice" placeholder="Buy Price">
@@ -473,7 +473,7 @@ class Inventory {
                         </div>
                     </div>
 
-                    <div class="manual-page ocs-feedback-foundation-1" data-page="2">
+                    <div class="manual-page feedback-foundation-hidden" data-page="2">
                         <h3>Risk Management Strategies</h3>
                         <div class="tip-section">
                             <h4>💰 Position Sizing</h4>
@@ -501,7 +501,7 @@ class Inventory {
                         </div>
                     </div>
 
-                    <div class="manual-page ocs-feedback-foundation-1" data-page="3">
+                    <div class="manual-page feedback-foundation-hidden" data-page="3">
                         <h3>Advanced Trading Strategies</h3>
                         <div class="tip-section">
                             <h4>⚡ Day Trading</h4>
@@ -529,7 +529,7 @@ class Inventory {
                         </div>
                     </div>
 
-                    <div class="manual-page ocs-feedback-foundation-1" data-page="4">
+                    <div class="manual-page feedback-foundation-hidden" data-page="4">
                         <h3>Psychology & Mindset</h3>
                         <div class="tip-section">
                             <h4>🧠 Trading Psychology</h4>

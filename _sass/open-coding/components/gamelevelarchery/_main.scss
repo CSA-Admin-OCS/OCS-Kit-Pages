@@ -1,0 +1,13 @@
+// ===========================
+// Gamelevelarchery Styles
+// ===========================
+// Styles for _projects/games/castle-game/levels/GameLevelArchery.js, kept here instead of in style attributes.
+
+.gamelevelarchery-counter-el {
+  position: absolute;
+  color: var(--red);
+  font: bold 18px monospace;
+  text-align: right;
+  pointer-events: none;
+  user-select: none;
+}

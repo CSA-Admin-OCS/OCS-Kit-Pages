@@ -85,7 +85,7 @@ export default function showEndScreen(gameEnv) {
 
     const overlay = document.createElement('div');
     overlay.id = 'archery-victory-overlay';
-    overlay.classList.add('ocs-archeryendscreen-1');
+    overlay.classList.add('archeryendscreen-overlay');
     overlay.style.top = '0';
     overlay.style.left = '0';
     overlay.style.width = '100%';
@@ -99,12 +99,12 @@ export default function showEndScreen(gameEnv) {
     img.alt = 'Victory';
     img.style.maxWidth = '95%';
     img.style.maxHeight = '95%';
-    img.classList.add('ocs-archeryendscreen-2');
+    img.classList.add('archeryendscreen-part');
     overlay.appendChild(img);
 
     const timeLabel = document.createElement('div');
     timeLabel.textContent = `Time taken: ${formattedTime}`;
-    timeLabel.classList.add('ocs-archeryendscreen-3');
+    timeLabel.classList.add('archeryendscreen-time-label');
     timeLabel.style.left = '50%';
     timeLabel.style.bottom = '40%';
     timeLabel.style.transform = 'translateX(-50%)';
@@ -132,7 +132,7 @@ export default function showEndScreen(gameEnv) {
     }
     const commentaryLabel = document.createElement('div');
     commentaryLabel.textContent = commentary;
-    commentaryLabel.classList.add('ocs-archeryendscreen-4');
+    commentaryLabel.classList.add('archeryendscreen-commentary-label');
     commentaryLabel.style.left = '50%';
     commentaryLabel.style.bottom = '35%';
     commentaryLabel.style.transform = 'translateX(-50%)';
@@ -141,7 +141,7 @@ export default function showEndScreen(gameEnv) {
     const actionButton = document.createElement('button');
     actionButton.type = 'button';
     actionButton.textContent = 'Enter the castle';
-    actionButton.classList.add('ocs-archeryendscreen-5');
+    actionButton.classList.add('archeryendscreen-action-button');
     actionButton.style.left = '50%';
     actionButton.style.bottom = '15%';
     actionButton.style.transform = 'translateX(-50%)';
@@ -155,14 +155,14 @@ export default function showEndScreen(gameEnv) {
         // Prevent double-click transitions.
         actionButton.disabled = true;
         actionButton.style.opacity = '0.65';
-        actionButton.classList.add('ocs-slim-sidebar-28');
+        actionButton.classList.add('slim-sidebar-lesson-content-action');
 
         const gameControl = gameEnv.gameControl;
         const fadeOverlay = document.createElement('div');
         const fadeInMs = 700;
         const fadeOutMs = 700;
 
-        fadeOverlay.classList.add('ocs-archeryendscreen-6');
+        fadeOverlay.classList.add('archeryendscreen-fade-overlay');
         Object.assign(fadeOverlay.style, { transition: `opacity ${fadeInMs}ms ease-in-out` });
 
         const gameContainer = gameEnv.canvasContainer || gameEnv.container || document.body;

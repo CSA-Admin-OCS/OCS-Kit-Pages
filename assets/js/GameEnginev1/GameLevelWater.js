@@ -156,12 +156,12 @@ class GameLevelWater {
             particle.className = 'splash-particle';
         
             // Random position and direction
-            particle.classList.add('ocs-bossscythe-1');
+            particle.classList.add('bossscythe-floating');
             particle.style.left = `${spriteElement.offsetLeft + spriteElement.offsetWidth / 3}px`;
             particle.style.top = `${spriteElement.offsetTop + spriteElement.offsetHeight / 3}px`;
             particle.style.width = '6px';
             particle.style.height = '6px';
-            particle.classList.add('ocs-gamelevelwater-1');
+            particle.classList.add('gamelevelwater-particle');
             particle.style.zIndex = 1000;
             particle.style.opacity = 1;
             particle.style.transition = 'transform 1s ease-out, opacity 1s ease-out';

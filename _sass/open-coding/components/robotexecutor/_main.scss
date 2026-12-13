@@ -1,0 +1,20 @@
+// ===========================
+// Robotexecutor Styles
+// ===========================
+// Styles for assets/js/pages/runners/executors/Pseudosystem_Executors/RobotExecutor.js, kept here instead of in style attributes.
+
+.robotexecutor-err {
+  color: var(--pink);
+  margin-top: $spacing-xxxs;
+  font-size: 0.85em;
+}
+
+.robotexecutor-block-outlined {
+  display: block;
+  max-width: 100%;
+  border-radius: $radius-sm;
+}
+
+.robotexecutor-output-div {
+  overflow-y: visible;
+}

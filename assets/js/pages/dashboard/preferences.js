@@ -374,8 +374,8 @@ export class ThemeRenderer {
             const p = PreferencesConfig.PRESETS[name];
             const btn = document.createElement('button');
             btn.className = 'px-3 py-2 rounded bg-neutral-700 hover:bg-neutral-600 text-white text-sm flex items-center gap-2';
-            btn.innerHTML = `<span class="w-3 h-3 rounded-full ocs-swatch"></span> ${name}`;
-            btn.querySelector('.ocs-swatch').style.setProperty('--swatch', p.accent);
+            btn.innerHTML = `<span class="w-3 h-3 rounded-full ocs__swatch"></span> ${name}`;
+            btn.querySelector('.ocs__swatch').style.setProperty('--swatch', p.accent);
             btn.addEventListener('click', async () => {
                 const currentLang = document.getElementById('pref-language')?.value || PreferencesStore.cachedPrefs?.language || '';
                 const currentTTS = {
@@ -417,8 +417,8 @@ export class ThemeRenderer {
 
             const btn = document.createElement('button');
             btn.className = 'flex-1 px-3 py-2 rounded bg-neutral-700 hover:bg-neutral-600 text-white text-sm text-left flex items-center gap-2';
-            btn.innerHTML = `<span class="w-3 h-3 rounded-full ocs-swatch"></span> ${name}`;
-            btn.querySelector('.ocs-swatch').style.setProperty('--swatch', theme.accent || '#3b82f6');
+            btn.innerHTML = `<span class="w-3 h-3 rounded-full ocs__swatch"></span> ${name}`;
+            btn.querySelector('.ocs__swatch').style.setProperty('--swatch', theme.accent || '#3b82f6');
             btn.addEventListener('click', async () => {
                 const currentLang = document.getElementById('pref-language')?.value || PreferencesStore.cachedPrefs?.language || '';
                 const currentTTS = {
@@ -956,7 +956,7 @@ export class HeadTrackingController {
         if (HeadTrackingController.cursorEl) return;
         const el = document.createElement('div');
         el.id = 'head-tracking-cursor';
-        el.classList.add('ocs-preferences-1');
+        el.classList.add('preferences-floating-surface');
         el.style.width = '18px';
         el.style.height = '18px';
         el.style.zIndex = '99999';
@@ -1106,7 +1106,7 @@ export class HeadTrackingController {
                 v.autoplay = true;
                 v.muted = true;
                 v.playsInline = true;
-                v.classList.add('ocs-preferences-2');
+                v.classList.add('preferences-floating');
                 v.style.width = '1px';
                 v.style.height = '1px';
                 v.style.opacity = '0';

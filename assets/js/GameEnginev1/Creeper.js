@@ -133,7 +133,7 @@ class Creeper extends Enemy {
 
         playerElement.style.transition = 'filter 0.5s ease-out';
         playerElement.style.filter = 'brightness(1.2) saturate(3) hue-rotate(-20deg) contrast(1.5)';
-        playerElement.classList.add('ocs-creeper-1');
+        playerElement.classList.add('creeper-player-element');
 
         setTimeout(() => {
             playerElement.style.transition = 'opacity 0.1s ease-out';
@@ -144,13 +144,13 @@ class Creeper extends Enemy {
 
             for (let i = 0; i < particleCount; i++) {
                 const particle = document.createElement('div');
-                particle.classList.add('ocs-gamelevelend-4');
+                particle.classList.add('gamelevelend-floating');
                 particle.style.left = `${playerCenterX}px`;
                 particle.style.top = `${playerCenterY}px`;
                 particle.style.width = `${6 + Math.random() * 4}px`;
                 particle.style.height = particle.style.width;
                 particle.style.backgroundColor = `rgb(${255 - Math.random() * 80}, ${Math.random() * 60}, 0)`;
-                particle.classList.add('ocs-creeper-2');
+                particle.classList.add('creeper-particle');
                 particle.style.zIndex = '9999';
                 particle.style.transition = 'all 1.2s ease-out';
                 
@@ -193,7 +193,7 @@ class Creeper extends Enemy {
         const explosionMessage = document.createElement('div');
         explosionMessage.innerHTML = 'BOOM! You got too close to the Creeper and blew up!<br>Restarting...';
         explosionMessage.id = 'creeperExplosionMessage';
-        explosionMessage.classList.add('ocs-creeper-3');
+        explosionMessage.classList.add('creeper-explosion-message');
         
         
         const existingMessage = document.getElementById('creeperExplosionMessage');

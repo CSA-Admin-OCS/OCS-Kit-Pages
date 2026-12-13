@@ -1,0 +1,61 @@
+// ===========================
+// Stockmoodmodal Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/StockMoodModal.js, kept here instead of in style attributes.
+
+.stockmoodmodal-text-surface {
+  padding: $spacing-xs;
+  background-color: var(--red);
+  color: var(--pref-text-color);
+  border: none;
+  border-radius: $radius-xs;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.stockmoodmodal-text-surface-2 {
+  padding: $spacing-xs;
+  background-color: var(--orange);
+  color: var(--pref-text-color);
+  border: none;
+  border-radius: $radius-xs;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.stockmoodmodal-text-surface-3 {
+  padding: $spacing-xs;
+  background-color: var(--green);
+  color: var(--pref-text-color);
+  border: none;
+  border-radius: $radius-xs;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.stockmoodmodal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.stockmoodmodal-muted-text {
+  margin-bottom: $spacing-sm;
+  font-size: $text-lg;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stockmoodmodal-modal {
+  position: fixed;
+  top: 80px;
+  left: 20px;
+  background-color: var(--panel);
+  border: 1px solid var(--ui-border);
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  font-family: Segoe UI, sans-serif;
+  z-index: 1000;
+  width: 260px;
+}

@@ -1,0 +1,61 @@
+// ===========================
+// Leaderboard Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/essentials/Leaderboard.js, features/media-literacy/leaderboard.md, kept here instead of in style attributes.
+
+.leaderboard-elementary-form {
+  border-top: 2px solid var(--ui-border);
+  margin-top: $spacing-sm;
+}
+
+.leaderboard-content {
+  padding: $spacing-sm 16px;
+}
+
+.leaderboard-row {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xxs;
+}
+
+.leaderboard-preview {
+  font-size: 13px;
+  color: var(--text-muted);
+  display: none;
+}
+
+.leaderboard-current-score {
+  font-size: $text-md;
+  font-weight: 700;
+  color: var(--pref-text-color);
+}
+
+.leaderboard-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.leaderboard-title {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.leaderboard-stack-2 {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xxxs;
+}
+
+.leaderboard-header {
+  padding: $spacing-sm 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $spacing-sm;
+}
+
+.leaderboard-table {
+  width: 50%;
+  margin: 0 auto;
+}

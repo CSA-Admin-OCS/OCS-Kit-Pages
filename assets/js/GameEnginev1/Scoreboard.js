@@ -2,7 +2,7 @@ class Scoreboard {
     static initUI() {
         const statsContainer = document.createElement('div');
         statsContainer.id = 'stats-container';
-        statsContainer.classList.add('ocs-scoreboard-1');
+        statsContainer.classList.add('scoreboard-stats-container');
         statsContainer.style.top = '75px';
         statsContainer.style.right = '10px';
 

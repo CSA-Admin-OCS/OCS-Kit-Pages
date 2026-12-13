@@ -29,17 +29,17 @@ class GameLevelRedRidingHood1 {
     this.gameEnv.stats = { coinsCollected: 0 };
 
     this.titleElement = document.createElement('div');
-    this.titleElement.classList.add('ocs-level1-5');
+    this.titleElement.classList.add('level1-title-element');
     this.titleElement.innerHTML = "The Revelation of Little Red Riding Hood";
     document.body.appendChild(this.titleElement);
 
     this.scoreElement = document.createElement('div');
-    this.scoreElement.classList.add('ocs-level1-6');
+    this.scoreElement.classList.add('level1-score-element');
     this.scoreElement.innerHTML = "Cookies Collected: 0";
     document.body.appendChild(this.scoreElement);
 
     this.successElement = document.createElement('div');
-    this.successElement.classList.add('ocs-level1-7');
+    this.successElement.classList.add('level1-success-element');
     document.body.appendChild(this.successElement);
 
     const image_data_wood = { name: 'woods', src: gameEnv.path + "/images/projects/red-riding/woods.png", pixels: { height: 580, width: 1038 } };
@@ -109,12 +109,12 @@ class GameLevelRedRidingHood1 {
         this.scoreSubmitted = true; 
         const timeTaken = ((Date.now() - this.startTime) / 1000).toFixed(2);
         this.successElement.innerHTML = `
-            <h1 class="ocs-level1-4">VICTORY!</h1>
-            <p class="ocs-level1-3">Time: ${timeTaken}s</p>
+            <h1 class="level1-red-text">VICTORY!</h1>
+            <p class="level1-plain-text">Time: ${timeTaken}s</p>
             <div id="inputArea">
-                <input type="text" id="playerName" placeholder="Enter Name" class="ocs-level1-2"><br><br>
+                <input type="text" id="playerName" placeholder="Enter Name" class="level1-player-name"><br><br>
             </div>
-            <button id="finalBtn" class="ocs-level1-1">SUBMIT SCORE</button>
+            <button id="finalBtn" class="level1-final-btn">SUBMIT SCORE</button>
         `;
         this.successElement.style.display = 'block';
         const finalBtn = this.successElement.querySelector('#finalBtn');
@@ -131,12 +131,12 @@ class GameLevelRedRidingHood1 {
                 this.leaderboard.submitScore(name, parseFloat(timeTaken), "RedRidingHood")
                     .then(() => {
                         this.successElement.querySelector('#inputArea').style.display = 'none';
-                        finalBtn.disabled = false; finalBtn.classList.add('ocs-level-btn-ok'); 
+                        finalBtn.disabled = false; finalBtn.classList.add('level-btn-ok'); 
                         finalBtn.innerHTML = "GO TO LEVEL 2 →";
                     })
                     .catch(() => {
                         this.successElement.querySelector('#inputArea').style.display = 'none';
-                        finalBtn.disabled = false; finalBtn.classList.add('ocs-level-btn-warn'); 
+                        finalBtn.disabled = false; finalBtn.classList.add('level-btn-warn'); 
                         finalBtn.innerHTML = "CONTINUE →";
                     });
             }

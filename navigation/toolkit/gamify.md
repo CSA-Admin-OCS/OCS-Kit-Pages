@@ -31,7 +31,7 @@ menu: nav/home.html
       } else {
         // Create a blurred background overlay
         const overlay = document.createElement('div');
-        overlay.classList.add('ocs-gamify-1');
+        overlay.classList.add('gamify-overlay');
         overlay.style.top = '0';
         overlay.style.left = '0';
         overlay.style.width = '100%';
@@ -41,7 +41,7 @@ menu: nav/home.html
 
         // Create the "Please login" message box
         const message = document.createElement('div');
-        message.classList.add('ocs-gamify-2');
+        message.classList.add('gamify-message');
         message.style.top = '50%';
         message.style.left = '50%';
         message.style.transform = 'translate(-50%, -50%)';

@@ -1,0 +1,24 @@
+// ===========================
+// Login Styles
+// ===========================
+// Styles for assets/api/login.js, kept here instead of in style attributes.
+
+.login-hr {
+  margin: 4px 0;
+}
+
+.login-roles-list {
+  padding: $spacing-xxs 16px;
+  color: var(--text-muted);
+  font-size: 0.95em;
+}
+
+.login-dropbtn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  font-size: inherit;
+  font-family: inherit;
+  padding: 0;
+}

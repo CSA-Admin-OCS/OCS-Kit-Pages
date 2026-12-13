@@ -1,0 +1,16 @@
+// ===========================
+// Ultrascythe Styles
+// ===========================
+// Styles for _projects/games/castle-game/levels/UltraScythe.js, kept here instead of in style attributes.
+
+.ultrascythe-explosion {
+  background: radial-gradient(circle, var(--warn), var(--pink), var(--teal));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ultrascythe-explosion-surface {
+  background-color: var(--pink);
+  border-radius: 50%;
+  pointer-events: none;
+}

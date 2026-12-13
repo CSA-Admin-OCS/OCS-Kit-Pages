@@ -636,7 +636,7 @@ function openReusableModal(modalId, frameId, url) {
   if (!modal) {
     modal = document.createElement("div");
     modal.id = modalId;
-    modal.classList.add('ocs-gamelevelairport-1');
+    modal.classList.add('gamelevelairport-modal');
     modal.style.top = "0";
     modal.style.left = "0";
     modal.style.width = "100vw";
@@ -648,7 +648,7 @@ function openReusableModal(modalId, frameId, url) {
     // Create iframe wrapper
     const iframeWrapper = document.createElement("div");
     iframeWrapper.id = `${frameId}Wrapper`;
-    iframeWrapper.classList.add('ocs-gamelevelairport-2');
+    iframeWrapper.classList.add('gamelevelairport-iframe-wrapper');
     iframeWrapper.style.width = "90%";
     iframeWrapper.style.maxWidth = "1000px";
     iframeWrapper.style.height = "80%";
@@ -659,7 +659,7 @@ function openReusableModal(modalId, frameId, url) {
     frame.id = frameId;
     frame.style.width = "100%";
     frame.style.height = "110%";
-    frame.classList.add('ocs-gamelevelairport-3');
+    frame.classList.add('gamelevelairport-frame');
     frame.style.top = "0%";
     frame.style.left = "0";
     iframeWrapper.appendChild(frame);
@@ -667,17 +667,17 @@ function openReusableModal(modalId, frameId, url) {
     // Add close button
     const closeBtn = document.createElement("button");
     closeBtn.innerText = "✖";
-    closeBtn.classList.add('ocs-gamelevelairport-4');
+    closeBtn.classList.add('gamelevelairport-close-btn');
     closeBtn.style.top = "10px";
     closeBtn.style.right = "10px";
     closeBtn.style.zIndex = "1100";
     closeBtn.style.transition = "all 0.3s ease";
     closeBtn.onmouseover = () => {
-      closeBtn.classList.add('ocs-gamelevelairport-5');
+      closeBtn.classList.add('gamelevelairport-close-btn-surface');
       closeBtn.style.transform = "scale(1.1)";
     };
     closeBtn.onmouseout = () => {
-      closeBtn.classList.add('ocs-gamelevelairport-6');
+      closeBtn.classList.add('gamelevelairport-close-btn-surface-2');
       closeBtn.style.transform = "scale(1)";
     };
     closeBtn.onclick = () => {

@@ -1,0 +1,67 @@
+// ===========================
+// Archeryendscreen Styles
+// ===========================
+// Styles for _projects/games/castle-game/levels/ArcheryEndScreen.js, _projects/games/castle-game/levels/EndScreen.js, kept here instead of in style attributes.
+
+.archeryendscreen-overlay {
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+.archeryendscreen-part {
+  box-shadow: 0 0 40px color-mix(in srgb, var(--pref-text-color) 20%, transparent);
+}
+
+.archeryendscreen-time-label {
+  position: absolute;
+  color: var(--pref-text-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  text-align: center;
+}
+
+.archeryendscreen-commentary-label {
+  position: absolute;
+  color: var(--warn);
+  font-size: 0.55rem;
+  font-weight: 700;
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  text-align: center;
+}
+
+.archeryendscreen-action-button {
+  position: absolute;
+  padding: $spacing-sm 22px;
+  border: 2px solid var(--ui-border);
+  border-radius: $radius-sm;
+  background: var(--panel);
+  color: var(--pref-text-color);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.archeryendscreen-fade-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--pref-bg-color);
+  opacity: 0;
+  z-index: 10002;
+  pointer-events: none;
+}

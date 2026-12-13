@@ -1,0 +1,76 @@
+// ===========================
+// Picker Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/essentials/Picker.js, kept here instead of in style attributes.
+
+.picker-row-end {
+  display: flex;
+  gap: $spacing-xs;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(3px);
+}
+
+.picker-panel {
+  max-width: 600px;
+  min-width: 320px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.picker-title {
+  font-size: $text-lg;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.picker-description {
+  font-size: 13px;
+  margin-bottom: 18px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.picker-item-grid {
+  display: grid;
+  gap: $spacing-sm;
+  margin-bottom: 18px;
+}
+
+.picker-name {
+  font-size: 11px;
+  word-break: break-word;
+}
+
+.picker-meta {
+  font-size: $text-xxs;
+  margin-top: 4px;
+}
+
+.picker-button-row {
+  display: flex;
+  gap: $spacing-xs;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.picker-done-btn {
+  border: none;
+  border-radius: $radius-xxs;
+  padding: $spacing-sm 16px;
+  font-weight: bold;
+  cursor: pointer;
+}

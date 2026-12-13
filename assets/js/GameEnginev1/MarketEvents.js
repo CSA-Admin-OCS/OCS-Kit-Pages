@@ -327,7 +327,7 @@ class MarketEvents {
         // Create and show event notification
         const notification = document.createElement('div');
         notification.className = 'market-event-notification';
-        notification.classList.add('ocs-marketevents-4');
+        notification.classList.add('marketevents-notification');
 
         // Add frog emojis based on event type
         let frogEmoji = '🐸';
@@ -365,11 +365,11 @@ class MarketEvents {
         }
 
         notification.innerHTML = `
-            <h3 class="ocs-marketevents-3">
+            <h3 class="marketevents-green-text">
                 ${frogEmoji} ${event.title} ${frogEmoji}
             </h3>
-            <p class="ocs-marketevents-2">${event.description}</p>
-            <div class="ocs-marketevents-1">
+            <p class="marketevents-text">${event.description}</p>
+            <div class="marketevents-plain-text">
                 Duration: ${event.duration / 60} minutes
             </div>
         `;
@@ -403,9 +403,9 @@ class MarketEvents {
         const frogEmoji = document.createElement('div');
         frogEmoji.className = 'frog-emoji';
         frogEmoji.textContent = '🐸';
-        frogEmoji.classList.add('ocs-marketevents-5');
+        frogEmoji.classList.add('marketevents-frog-emoji');
         
-        effect.classList.add('ocs-marketevents-6');
+        effect.classList.add('marketevents-effect');
 effect.style.setProperty('animation', `${effectType} 1s ease forwards`);
         
         effect.appendChild(frogEmoji);

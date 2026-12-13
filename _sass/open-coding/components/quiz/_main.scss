@@ -1,0 +1,270 @@
+// ===========================
+// Quiz Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/Quiz.js, assets/js/GameEnginev1/Quiz.js, kept here instead of in style attributes.
+
+// injected by Quiz.js
+
+/* Pixelated font */
+
+            /************************************************
+             * EXTREME, PARTY-TIME THEME
+             * Multiple waves of confetti, swirling background,
+             * spinning container, and rainbow glow edges!
+             ************************************************/
+
+            /* SCROLL APPEARANCE & RAINBOW GLOW ANIMATION */
+            .scroll-edge {
+  position: relative;
+  border: 8px solid var(--orange);
+  padding: $spacing-md;
+  background: repeating-linear-gradient(
+                    45deg,
+                    color-mix(in srgb, var(--warn) 15%, transparent) 0px,
+                    color-mix(in srgb, var(--warn) 15%, transparent) 20px,
+                    color-mix(in srgb, var(--warn) 20%, transparent) 20px,
+                    color-mix(in srgb, var(--warn) 20%, transparent) 40px
+                );
+  border-radius: $radius-md;
+  animation: quiz-rainbowGlow 3s infinite;
+  box-shadow: 0px 0px 20px color-mix(in srgb, var(--pref-text-color) 40%, transparent),
+                    0px 0px 50px color-mix(in srgb, var(--pref-text-color) 20%, transparent) inset;
+}
+
+/* Rainbow Glow: cycles through the hue spectrum */
+            @keyframes quiz-rainbowGlow {
+  box-shadow: 0 0 20px var(--red),
+                        0 0 50px color-mix(in srgb, var(--pref-text-color) 20%, transparent) inset;
+  border-color: var(--red);
+  box-shadow: 0 0 20px var(--green),
+                        0 0 50px color-mix(in srgb, var(--pref-text-color) 20%, transparent) inset;
+  border-color: var(--green);
+  box-shadow: 0 0 20px var(--teal),
+                        0 0 50px color-mix(in srgb, var(--pref-text-color) 20%, transparent) inset;
+  border-color: var(--teal);
+  box-shadow: 0 0 20px var(--purple),
+                        0 0 50px color-mix(in srgb, var(--pref-text-color) 20%, transparent) inset;
+  border-color: var(--purple);
+  box-shadow: 0 0 20px var(--red),
+                        0 0 50px color-mix(in srgb, var(--pref-text-color) 20%, transparent) inset;
+  border-color: var(--red);
+}
+
+/* Optional circles for "scroll corners" */
+            .scroll-edge::before,
+            .scroll-edge::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: var(--panel);
+  border: 8px solid var(--orange);
+  border-radius: 50%;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+.scroll-edge::before {
+  top: -38px;
+  left: -38px;
+}
+
+.scroll-edge::after {
+  bottom: -38px;
+  right: -38px;
+}
+
+/* QUIZ POPUP (NOW WITH SPIN) */
+            .quiz-popup {
+  position: fixed;
+  width: 50%;
+  top: 15%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 9999;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Press Start 2P', cursive;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--warn);
+  opacity: 0;
+  animation: quiz-fadeIn 0.3s ease-in-out forwards;
+}
+
+/* Spin it after submission */
+            .celebration-spin {
+  animation: quiz-spinMe 1s ease-in-out forwards;
+}
+
+@keyframes quiz-spinMe {
+                0% {
+
+                  transform: translate(-50%, 0) rotate(0deg);
+
+                }
+                100% {
+                  transform: translate(-50%, 0) rotate(360deg) scale(1.1);
+                }
+}
+
+/* Fade-in animation for the panel */
+            @keyframes quiz-fadeIn {
+  opacity: 1;
+}
+
+/* SCROLLABLE QUESTION AREA WITH SWIRLING BG */
+            .quiz-content {
+  overflow-y: auto;
+  max-height: 50vh;
+  padding: $spacing-xs;
+  border-radius: 5px;
+  animation: quiz-swirlBG 6s linear infinite;
+}
+
+/* Swirl BG: moves from top-left to bottom-right in a cyclical pattern */
+            @keyframes quiz-swirlBG {
+  background: radial-gradient(circle at 0% 0%, var(--pref-bg-color), var(--pref-bg-color), var(--panel));
+  background: radial-gradient(circle at 100% 0%, var(--panel), var(--panel), var(--panel));
+  background: radial-gradient(circle at 100% 100%, var(--pref-bg-color), var(--panel), var(--panel));
+  background: radial-gradient(circle at 0% 100%, var(--pref-bg-color), var(--pref-bg-color), var(--panel));
+  background: radial-gradient(circle at 0% 0%, var(--pref-bg-color), var(--pref-bg-color), var(--panel));
+}
+
+/* TABLE */
+            .quiz-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.quiz-table th {
+  background: color-mix(in srgb, var(--warn) 30%, transparent);
+  color: var(--warn);
+  padding: $spacing-sm;
+  text-align: left;
+  font-size: $text-xl;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--warn) 80%, transparent);
+  border-bottom: 3px solid var(--warn);
+}
+
+.quiz-table td {
+  padding: $spacing-sm;
+  border-bottom: 1px solid color-mix(in srgb, var(--warn) 20%, transparent);
+  color: var(--pref-text-color);
+  font-size: $text-lg;
+}
+
+/* INPUT FIELDS */
+            .quiz-input {
+  width: 95%;
+  padding: $spacing-xxs;
+  border: 2px solid var(--ui-border);
+  background: var(--warn);
+  border-radius: 5px;
+  font-size: $text-lg;
+  margin-top: 5px;
+  font-family: 'Press Start 2P', cursive;
+  transition: all 0.2s ease-in-out;
+}
+
+.quiz-input:focus {
+  outline: none;
+  border: 2px solid var(--warn);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--warn) 60%, transparent);
+  background: var(--warn);
+}
+
+/* SUBMIT BUTTON */
+            .quiz-submit {
+  background-color: var(--green);
+  color: var(--pref-text-color);
+  border: none;
+  padding: $spacing-sm $spacing-lg;
+  font-size: $text-xl;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-top: $spacing-md;
+  transition: 0.3s ease-in-out;
+  font-family: 'Press Start 2P', cursive;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 0 6px var(--green);
+}
+
+.quiz-submit:hover {
+  background-color: var(--green);
+  box-shadow: 0 0 15px var(--green);
+  transform: translateY(-2px);
+}
+
+/* DIMMED BACKGROUND (click to close) */
+            #dim {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9998;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+}
+
+/************************************************
+             * CONFETTI & STAR CONFETTI STYLES
+             ************************************************/
+            .confetti-piece, .star-confetti {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  opacity: 0.8;
+  z-index: 10000;
+  pointer-events: none;
+  animation: quiz-confettiFall linear forwards;
+}
+
+/* Square confetti default color */
+            .confetti-piece {
+  background-color: var(--warn);
+}
+
+/* We'll override each piece's animation-duration 
+               and horizontal movement with inline styles in JS */
+            @keyframes quiz-confettiFall {
+  transform: translateY(-100px) rotateZ(0deg);
+  transform: translateY(110vh) rotateZ(720deg);
+}
+
+/* STAR confetti: using a star shape trick with clip-path */
+            .star-confetti {
+  background: none;
+  clip-path: polygon(
+                    50% 0%,
+                    61% 35%,
+                    98% 35%,
+                    68% 57%,
+                    79% 91%,
+                    50% 70%,
+                    21% 91%,
+                    32% 57%,
+                    2% 35%,
+                    39% 35%
+                );
+  background-color: var(--pink);
+}
+
+.quiz-option-div {
+  margin-bottom: $spacing-xs;
+}
+
+.quiz-spaced {
+  margin-left: $spacing-xs;
+}
+
+.quiz-submit-cell {
+  text-align: center;
+}
+
+.quiz-submit-button {
+  background-color: var(--green);
+}

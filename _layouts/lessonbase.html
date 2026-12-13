@@ -83,8 +83,8 @@ layout: opencs
       <h3>🗂️ Flashcards</h3>
       
       {% if cards %}
-      <div class="ocs-lessonbase-2">
-        <div class="ocs-includes-game-36" id="flashcard-progress"></div>
+      <div class="lessonbase-surface">
+        <div class="includes-game-flashcard-progress" id="flashcard-progress"></div>
       </div>
       
       <div class="flashcard-deck">
@@ -174,7 +174,7 @@ layout: opencs
         </script>
       </div>
       <!-- Instead of writing '<' or '>' for brackets, use '&lt;' and '&gt;' else the HTML will actually be run instead of displayed. -->
-      <pre id="demo-code" class="ocs-lessonbase-1">
+      <pre id="demo-code" class="lessonbase-demo-code">
         <code>
           <!-- Need to use multiline YAML content in the frontmatter for the javascript -->
           {{ page.demo_display_code }}

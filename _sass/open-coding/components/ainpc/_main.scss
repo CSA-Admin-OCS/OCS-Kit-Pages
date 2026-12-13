@@ -1,0 +1,54 @@
+// ===========================
+// Ainpc Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/essentials/AiNpc.js, kept here instead of in style attributes.
+
+.ainpc-container {
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.ainpc-entry-area {
+  flex-direction: column;
+  gap: $spacing-xxs;
+  margin-top: auto;
+}
+
+.ainpc-close-top-left-btn {
+  position: absolute;
+  border-radius: $radius-pill;
+  border: 1px solid var(--ui-border);
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(2px);
+  color: var(--pref-text-color);
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.ainpc-close-top-left-btn-surface {
+  background: rgba(0, 0, 0, 0.86);
+  border-color: var(--ui-border);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.ainpc-close-top-left-btn-surface-2 {
+  background: rgba(0, 0, 0, 0.68);
+  border-color: var(--ui-border);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.ainpc-close-top-left-btn-outlined {
+  border-color: color-mix(in srgb, var(--pref-accent-color) 90%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pref-accent-color) 25%, transparent), 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.ainpc-close-top-left-btn-outlined-2 {
+  border-color: var(--ui-border);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}

@@ -116,7 +116,7 @@ class PlatformerMini {
       this.canvas.id = 'platformerMiniCanvas';
       this.canvas.width = window.innerWidth;
       this.canvas.height = window.innerHeight;
-      this.canvas.classList.add('ocs-gameleveloverworld-4');
+      this.canvas.classList.add('gameleveloverworld-floating-surface');
       document.body.appendChild(this.canvas);
 
       this.ctx = this.canvas.getContext('2d');
@@ -169,16 +169,16 @@ class PlatformerMini {
     showDeathScreen() {
       const deathScreen = document.createElement('div');
       deathScreen.id = 'deathScreen';
-      deathScreen.classList.add('ocs-gameleveloverworld-5');
+      deathScreen.classList.add('gameleveloverworld-death-screen');
 
       const message = document.createElement('h1');
       message.textContent = 'You have died!';
-      message.classList.add('ocs-gameleveloverworld-1');
+      message.classList.add('gameleveloverworld-spaced');
       deathScreen.appendChild(message);
 
       const button = document.createElement('button');
       button.textContent = 'Return to RPG';
-      button.classList.add('ocs-gameleveloverworld-6');
+      button.classList.add('gameleveloverworld-text-surface');
       button.addEventListener('click', () => {
         document.body.removeChild(deathScreen);
         if (this.onExit) this.onExit();
@@ -190,21 +190,21 @@ class PlatformerMini {
 
     showDialogue(message, title, callback) {
       const dialogueOverlay = document.createElement('div');
-      dialogueOverlay.classList.add('ocs-gameleveloverworld-5');
+      dialogueOverlay.classList.add('gameleveloverworld-death-screen');
 
       const titleElement = document.createElement('h1');
       titleElement.textContent = title;
-      titleElement.classList.add('ocs-gameleveloverworld-1');
+      titleElement.classList.add('gameleveloverworld-spaced');
       dialogueOverlay.appendChild(titleElement);
 
       const messageElement = document.createElement('p');
       messageElement.textContent = message;
-      messageElement.classList.add('ocs-gameleveloverworld-1');
+      messageElement.classList.add('gameleveloverworld-spaced');
       dialogueOverlay.appendChild(messageElement);
 
       const button = document.createElement('button');
       button.textContent = 'Continue.';
-      button.classList.add('ocs-gameleveloverworld-6');
+      button.classList.add('gameleveloverworld-text-surface');
       button.addEventListener('click', () => {
         document.body.removeChild(dialogueOverlay);
         if (callback) callback();
@@ -471,7 +471,7 @@ class PlatformerMini {
         // Create particles
         for (let i = 0; i < particleCount; i++) {
           const particle = document.createElement('div');
-          particle.classList.add('ocs-gamelevelend-4');
+          particle.classList.add('gamelevelend-floating');
           
           const canvasRect = this.canvas.getBoundingClientRect();
           const screenX = canvasRect.left + zombieCenterX;
@@ -484,7 +484,7 @@ class PlatformerMini {
           
           const greyValue = Math.floor(70 + Math.random() * 130); 
           particle.style.backgroundColor = `rgb(${greyValue}, ${greyValue}, ${greyValue})`;
-          particle.classList.add('ocs-gameleveloverworld-2');
+          particle.classList.add('gameleveloverworld-particle');
           particle.style.zIndex = '10002';
           particle.style.transition = 'all 1.2s ease-out';
           

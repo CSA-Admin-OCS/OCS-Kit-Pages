@@ -1,0 +1,50 @@
+// ===========================
+// Study Tracker Styles
+// ===========================
+// Styles for features/predictors/study-tracker.html, kept here instead of in style attributes.
+
+.study-tracker-ms-2 {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.study-tracker-bi {
+  color: var(--primary-color);
+}
+
+.study-tracker-navbar {
+  background-color: var(--card-bg);
+}
+
+.study-tracker-collapse-button {
+  color: var(--primary-color);
+}
+
+.study-tracker-topic-title {
+  color: var(--pref-text-color);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--pref-accent-color) 30%, transparent);
+  letter-spacing: 0.5px;
+}
+
+.study-tracker-progress-badge {
+  background-color: var(--border-color);
+  color: var(--primary-color);
+  font-weight: 600;
+  padding: $spacing-xxxs $spacing-xs;
+}
+
+.study-tracker-subtopic-item {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.study-tracker-subtopic-text {
+  font-weight: 500;
+}
+
+.study-tracker-badge {
+  background-color: var(--success-color);
+  color: var(--pref-text-color);
+  font-weight: 600;
+}

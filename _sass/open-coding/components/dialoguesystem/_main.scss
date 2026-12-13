@@ -1,0 +1,198 @@
+// ===========================
+// Dialoguesystem Styles
+// ===========================
+// Styles for _projects/games/castle-game/levels/DialogueSystem.js, assets/js/GameEnginev1.1/essentials/DialogueSystem.js, assets/js/GameEnginev1/DialogueSystem.js, kept here instead of in style attributes.
+
+// The typed-out characters of the dialogue box pop in one by one.
+
+@keyframes dialoguesystem-char-pop {
+  0% {
+
+    opacity: 0;
+
+    transform: scale(0.5) translateY(-10px);
+
+  }
+  50% {
+    transform: scale(1.1) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.dialogue-char {
+  display: inline-block;
+  animation: dialoguesystem-char-pop 0.3s ease-out;
+}
+
+.dialoguesystem-content-container {
+  align-items: flex-start;
+  margin-bottom: $spacing-xs;
+}
+
+.dialoguesystem-text-container {
+  flex-grow: 1;
+}
+
+.dialoguesystem-button-container {
+  justify-content: space-between;
+  margin-top: $spacing-xs;
+}
+
+.dialoguesystem-spaced {
+  padding: $spacing-xxs $spacing-md;
+}
+
+.dialoguesystem-outlined-action {
+  color: var(--pref-text-color);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: $spacing-xs;
+}
+
+.dialoguesystem-avatar-element {
+  background-size: contain;
+}
+
+.dialoguesystem-close-btn {
+  margin-right: 0;
+  margin-left: 0;
+  float: none;
+}
+
+.dialoguesystem-outlined-action-2 {
+  padding: $spacing-xxs $spacing-md;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.dialoguesystem-dialogue-box {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: $spacing-lg;
+  max-width: 80%;
+  background: rgba(0, 0, 0, 0.85);
+  color: var(--teal);
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: $text-md;
+  text-align: center;
+  border: 2px solid var(--pref-accent-color);
+  border-radius: $radius-lg;
+  z-index: 9999;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--teal) 70%, transparent);
+  display: none;
+}
+
+.dialoguesystem-avatar-container {
+  width: 50px;
+  height: 50px;
+  margin-right: $spacing-md;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: none;
+}
+
+.dialoguesystem-speaker-name {
+  font-weight: bold;
+  color: var(--pref-accent-color);
+  margin-bottom: $spacing-xs;
+  font-size: $text-lg;
+}
+
+.dialoguesystem-dialogue-text {
+  margin-bottom: $spacing-md;
+  line-height: 1.5;
+}
+
+.dialoguesystem-close-btn-text-surface {
+  margin-top: $spacing-md;
+  padding: $spacing-xs $spacing-lg;
+  background: var(--pref-accent-color);
+  color: var(--pref-text-color);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: $text-sm;
+}
+
+.dialoguesystem-dialogue-box-floating-hidden {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: $spacing-lg;
+  max-width: 80%;
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: $text-md;
+  text-align: center;
+  border-radius: $radius-lg;
+  z-index: 9999;
+  display: none;
+}
+
+.dialoguesystem-speaker-name-text {
+  font-weight: bold;
+  margin-bottom: $spacing-xs;
+  font-size: $text-lg;
+}
+
+.dialoguesystem-dialogue-text-spaced {
+  margin-bottom: $spacing-md;
+  line-height: 1.5;
+  min-height: 40px;
+}
+
+.dialoguesystem-close-btn-text-outlined {
+  margin-top: 0;
+  padding: $spacing-xs $spacing-lg;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: $text-sm;
+  flex-shrink: 0;
+}
+
+.dialoguesystem-controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-xs;
+  margin-top: $spacing-xs;
+  flex-wrap: wrap;
+}
+
+.dialoguesystem-action-button-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-xs;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.dialoguesystem-dialogue-box-floating-hidden-2 {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: $spacing-lg;
+  max-width: 80%;
+  background: rgba(0, 0, 0, 0.85);
+  color: var(--teal);
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: $text-md;
+  text-align: center;
+  border: 2px solid var(--pref-accent-color);
+  border-radius: $radius-lg;
+  z-index: 9999;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--teal) 70%, transparent);
+  display: none;
+}

@@ -143,7 +143,7 @@ class StatsManager {
     initStatsUI() {
         const statsWrapper = document.createElement('div');
         statsWrapper.id = 'stats-wrapper';
-        statsWrapper.classList.add('ocs-fintech-45');
+        statsWrapper.classList.add('fintech-stats-wrapper');
         Object.assign(statsWrapper.style, { right: '0', zIndex: 9999, display: 'flex' });
 
         // Add pixel font if not present
@@ -184,7 +184,7 @@ class StatsManager {
         // Create the button with retro styling
         const statsButton = document.createElement('div');
         statsButton.id = 'stats-button';
-        statsButton.innerHTML = `<img src="${statsIcon}" alt="Stats" title="Show Player Stats" class="ocs-fintech-26" />`;
+        statsButton.innerHTML = `<img src="${statsIcon}" alt="Stats" title="Show Player Stats" class="fintech-sized" />`;
 
         // Create the panel with retro styling
         const statsContainer = document.createElement('div');
@@ -196,16 +196,16 @@ class StatsManager {
         pinButton.id = 'stats-pin-btn';
         pinButton.innerHTML = '📌';
         pinButton.title = 'Pin/unpin';
-        pinButton.classList.add('ocs-fintech-46');
+        pinButton.classList.add('fintech-pin-button-floating-text');
         Object.assign(pinButton.style, { right: '10px', zIndex: '10002' });
 
         pinButton.addEventListener('mouseenter', () => {
             pinButton.style.transform = 'scale(1.2)';
-            pinButton.classList.add('ocs-fintech-39');
+            pinButton.classList.add('fintech-pin-button');
         });
         pinButton.addEventListener('mouseleave', () => {
             pinButton.style.transform = '';
-            pinButton.classList.add('ocs-fintech-40');
+            pinButton.classList.add('fintech-pin-button-plain-text');
         });
         pinButton.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -218,24 +218,24 @@ class StatsManager {
 
         statsContainer.innerHTML = `
             <div class="pixel-title">
-                <img class="pixel-icon ocs-fintech-25" src="${statsIcon}" alt="Game" />
+                <img class="pixel-icon fintech-pixel-icon-spaced-2" src="${statsIcon}" alt="Game" />
                 <span>PLAYER STATS</span>
-                <img class="pixel-icon ocs-fintech-24" src="${statsIcon}" alt="Game" />
+                <img class="pixel-icon fintech-pixel-icon-spaced" src="${statsIcon}" alt="Game" />
             </div>
             <div class="pixel-stat-box">
-                <img class="pixel-icon ocs-fintech-23" src="${coinIcon}" alt="Coin" />
-                <span class="ocs-fintech-22">Balance:</span> <span id="balance" class="ocs-fintech-21">0</span>
+                <img class="pixel-icon fintech-pixel-icon" src="${coinIcon}" alt="Coin" />
+                <span class="fintech-orange-text">Balance:</span> <span id="balance" class="fintech-spaced">0</span>
             </div>
             <div class="pixel-stat-box">
-                <img class="pixel-icon ocs-fintech-23" src="${accuracyIcon}" alt="Accuracy" />
-                <span class="ocs-fintech-22">Question Accuracy:</span> <span id="questionAccuracy" class="ocs-fintech-21">0%</span>
+                <img class="pixel-icon fintech-pixel-icon" src="${accuracyIcon}" alt="Accuracy" />
+                <span class="fintech-orange-text">Question Accuracy:</span> <span id="questionAccuracy" class="fintech-spaced">0%</span>
             </div>
             <div class="pixel-stat-box">
-                <img class="pixel-icon ocs-fintech-23" src="${npcIcon}" alt="NPC" />
-                <span class="ocs-fintech-22">NPC Cookies:</span> <span id="npcsTalkedTo" class="ocs-fintech-21">${npcCookiesCount}</span>
+                <img class="pixel-icon fintech-pixel-icon" src="${npcIcon}" alt="NPC" />
+                <span class="fintech-orange-text">NPC Cookies:</span> <span id="npcsTalkedTo" class="fintech-spaced">${npcCookiesCount}</span>
             </div>
             <div id="npcs-progress-bar-container">
-                <div id="npcs-progress-bar" class="ocs-pct-${Math.max(0, Math.min(100, Math.round(progressPercentage)))}"></div>
+                <div id="npcs-progress-bar" class="ocs__pct-${Math.max(0, Math.min(100, Math.round(progressPercentage)))}"></div>
                 <span id="npcs-progress-label">${npcCookiesCount} / ${totalAvailable}</span>
             </div>
         `;
@@ -265,7 +265,7 @@ class StatsManager {
             if (pinned) {
                 statsWrapper.classList.add('pinned');
                 pinButton.classList.add('pinned');
-                statsContainer.classList.add('ocs-fintech-41');
+                statsContainer.classList.add('fintech-stats-container');
                 statsContainer.style.right = '0';
                 statsContainer.style.left = '';
                 statsContainer.style.display = 'block';
@@ -275,7 +275,7 @@ class StatsManager {
             } else {
                 statsWrapper.classList.remove('pinned');
                 pinButton.classList.remove('pinned');
-                statsContainer.classList.remove('ocs-fintech-41');
+                statsContainer.classList.remove('fintech-stats-container');
                 statsContainer.style.right = '';
                 statsContainer.style.left = '';
                 statsContainer.style.display = '';
@@ -452,7 +452,7 @@ class StatsManager {
         
         // Create notification element
         const notification = document.createElement('div');
-        notification.classList.add('ocs-fintech-27');
+        notification.classList.add('fintech-notification');
         
         // Add glowing animation keyframes if not already present
         if (!document.querySelector('#notification-styles')) {
@@ -467,43 +467,43 @@ class StatsManager {
         const npcDisplayName = npcId.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
         
         notification.innerHTML = `
-            <div class="ocs-fintech-20">
+            <div class="fintech-stack">
                 <!-- Header with cookie earned -->
-                <div class="ocs-fintech-19">
-                    <span class="notification-icon ocs-fintech-18">${cookieEmoji}</span>
-                    <div class="ocs-fintech-17">
-                        <div class="ocs-fintech-16">
+                <div class="fintech-row-outlined-2">
+                    <span class="notification-icon fintech-notification-icon">${cookieEmoji}</span>
+                    <div class="fintech-part">
+                        <div class="fintech-warn-text">
                             🎉 COOKIE EARNED!
                         </div>
-                        <div class="ocs-fintech-15">
+                        <div class="fintech-plain-text">
                             <strong>${npcDisplayName}</strong><br>
-                            <span class="ocs-fintech-1">${reward.replace(/_/g, ' ')}</span>
+                            <span class="fintech-green-text">${reward.replace(/_/g, ' ')}</span>
                         </div>
                     </div>
-                    <div class="ocs-fintech-14">
+                    <div class="fintech-text-surface">
                         +1 XP
                     </div>
                 </div>
                 
                 ${objective ? `
                     <!-- Objective section -->
-                    <div class="ocs-fintech-13">
-                        <div class="ocs-fintech-12">
-                            <span class="ocs-fintech-11">🎯</span>
-                            <span class="ocs-fintech-10">NEW OBJECTIVE</span>
+                    <div class="fintech-surface">
+                        <div class="fintech-row-3">
+                            <span class="fintech-text">🎯</span>
+                            <span class="fintech-green-text-2">NEW OBJECTIVE</span>
                         </div>
-                        <div class="objective-text ocs-fintech-9">
+                        <div class="objective-text fintech-objective-text">
                             ${objective}
                         </div>
                     </div>
                 ` : ''}
                 
                 <!-- Progress indicator -->
-                <div class="ocs-fintech-8">
-                    <div class="ocs-fintech-7">
+                <div class="fintech-row-outlined">
+                    <div class="fintech-row-2">
                         ${this.generateProgressDots()}
                     </div>
-                    <div class="ocs-fintech-6">
+                    <div class="fintech-muted-text-2">
                         Press Enter to continue
                     </div>
                 </div>
@@ -599,7 +599,7 @@ class StatsManager {
         
         for (let i = 0; i < particleCount; i++) {
             const particle = document.createElement('div');
-            particle.classList.add('ocs-fintech-36');
+            particle.classList.add('fintech-particle');
 particle.style.setProperty('background', `${this.getRandomSparkleColor()}`);
 particle.style.setProperty('box-shadow', `0 0 6px ${this.getRandomSparkleColor()}`);
             
@@ -669,18 +669,18 @@ particle.style.setProperty('box-shadow', `0 0 6px ${this.getRandomSparkleColor()
         // Create audio toggle button container
         const audioToggleContainer = document.createElement('div');
         audioToggleContainer.id = 'audio-toggle-container';
-        audioToggleContainer.classList.add('ocs-fintech-28');
+        audioToggleContainer.classList.add('fintech-audio-toggle-container');
         
         // Create the toggle button
         const audioButton = document.createElement('button');
         audioButton.id = 'audio-toggle-button';
         audioButton.innerHTML = isAudioEnabled ? '🔊' : '🔇';
         audioButton.title = isAudioEnabled ? 'Click to mute audio' : 'Click to enable audio';
-        audioButton.classList.add('ocs-fintech-29');
+        audioButton.classList.add('fintech-audio-button');
         
         // Add label
         const audioLabel = document.createElement('span');
-        audioLabel.classList.add('ocs-fintech-30');
+        audioLabel.classList.add('fintech-audio-label');
         audioLabel.textContent = isAudioEnabled ? 'AUDIO ON' : 'AUDIO OFF';
         
         // Add click functionality
@@ -711,12 +711,12 @@ particle.style.setProperty('box-shadow', `0 0 6px ${this.getRandomSparkleColor()
         // Add hover effects
         audioButton.addEventListener('mouseenter', () => {
             audioButton.style.transform = 'scale(1.05)';
-            audioButton.classList.add('ocs-fintech-43');
+            audioButton.classList.add('fintech-audio-button-outlined');
         });
         
         audioButton.addEventListener('mouseleave', () => {
             audioButton.style.transform = 'scale(1)';
-            audioButton.classList.add('ocs-fintech-44');
+            audioButton.classList.add('fintech-audio-button-outlined-2');
         });
         
         // Assemble and add to page
@@ -758,7 +758,7 @@ particle.style.setProperty('box-shadow', `0 0 6px ${this.getRandomSparkleColor()
     showAudioToggleFeedback(isEnabled) {
         // Show visual feedback when audio is toggled
         const feedback = document.createElement('div');
-        feedback.classList.add('ocs-fintech-37');
+        feedback.classList.add('fintech-feedback');
 feedback.style.setProperty('color', `${isEnabled ? '#4CAF50' : '#f44336'}`);
 feedback.style.setProperty('border', `2px solid ${isEnabled ? '#4CAF50' : '#f44336'}`);
 feedback.style.setProperty('box-shadow', `0 0 20px rgba(${isEnabled ? '76, 175, 80' : '244, 67, 54'}, 0.5)`);
@@ -1592,14 +1592,14 @@ class FinTech extends Game {
     showGameInstructions() {
         // Create modal container
         const modal = document.createElement('div');
-        modal.classList.add('ocs-fintech-31');
+        modal.classList.add('fintech-modal');
 
 
         // Add content
         modal.innerHTML = `
             <div class="scanline"></div>
             <h2 class="fintech-modal-title">
-                <span class="ocs-fintech-1">⚡</span> HOW TO PLAY <span class="ocs-fintech-1">⚡</span>
+                <span class="fintech-green-text">⚡</span> HOW TO PLAY <span class="fintech-green-text">⚡</span>
             </h2>
             <div class="fintech-instruction-box">
                 <span class="instruction-icon">🎮</span>
@@ -1633,12 +1633,12 @@ class FinTech extends Game {
             </div>
             
             <!-- NPC Cookies Section -->
-            <div class="fintech-instruction-box ocs-fintech-5">
-                <div class="ocs-fintech-4">
+            <div class="fintech-instruction-box fintech-instruction-box">
+                <div class="fintech-row">
                     <span class="instruction-icon">🍪</span>
                     <span class="instruction-label">NPC Cookies Earned:</span>
                 </div>
-                <div id="npcCookiesDisplay" class="ocs-fintech-3">
+                <div id="npcCookiesDisplay" class="fintech-npc-cookies-display">
                     ${this.getNpcCookiesDisplayHTML()}
                 </div>
             </div>
@@ -1684,12 +1684,12 @@ class FinTech extends Game {
     getNpcCookiesDisplayHTML() {
         const cookies = this.getAllNpcCookies();
         if (Object.keys(cookies).length === 0) {
-            return '<span class="ocs-fintech-2">No NPC cookies yet! Talk to NPCs to earn cookies.</span>';
+            return '<span class="fintech-muted-text">No NPC cookies yet! Talk to NPCs to earn cookies.</span>';
         }
         
         return Object.entries(cookies).map(([npcId, reward]) => {
             const emoji = '✅'; // Consistent emoji since all cookies are now "completed"
-            return `<span class="ocs-fintech-1">${emoji} ${npcId.replace(/-/g, ' ')}: completed</span>`;
+            return `<span class="fintech-green-text">${emoji} ${npcId.replace(/-/g, ' ')}: completed</span>`;
         }).join('<br>');
     }
 
@@ -1697,17 +1697,17 @@ class FinTech extends Game {
         // Create progress bar container
         const progressContainer = document.createElement('div');
         progressContainer.id = 'game-progress-bar';
-        progressContainer.classList.add('ocs-fintech-32');
+        progressContainer.classList.add('fintech-progress-container');
 
         // Create progress emoji container
         const progressEmojis = document.createElement('div');
         progressEmojis.id = 'game-progress-emojis';
-        progressEmojis.classList.add('ocs-fintech-33');
+        progressEmojis.classList.add('fintech-progress-emojis');
 
         // Add progress text
         const progressText = document.createElement('div');
         progressText.id = 'game-progress-text';
-        progressText.classList.add('ocs-fintech-34');
+        progressText.classList.add('fintech-progress-text');
 
         progressContainer.appendChild(progressEmojis);
         document.body.appendChild(progressContainer);
@@ -1757,7 +1757,7 @@ class FinTech extends Game {
             const isCompleted = i < completedNpcs;
             const isNewlyCompleted = i < completedNpcs && i >= previousCompleted;
             
-            controllerEmoji.classList.add('ocs-fintech-35');
+            controllerEmoji.classList.add('fintech-controller-emoji');
             
             if (isCompleted) {
                 controllerEmoji.textContent = '🎮'; // Completed controller
@@ -1798,7 +1798,7 @@ class FinTech extends Game {
         // Special effect when completed
         if (completedNpcs === totalNpcs) {
             progressText.textContent = '🎉 ALL CONTROLLERS UNLOCKED! 🎉';
-            progressText.classList.add('ocs-fintech-39');
+            progressText.classList.add('fintech-pin-button');
             
             // Add celebration effect to all controllers
             const controllers = progressEmojis.querySelectorAll('span');
@@ -1832,7 +1832,7 @@ class FinTech extends Game {
         
         for (let i = 0; i < particleCount; i++) {
             const particle = document.createElement('div');
-            particle.classList.add('ocs-fintech-38');
+            particle.classList.add('fintech-particle-floating-outlined');
 particle.style.setProperty('left', `${x}px`);
 particle.style.setProperty('top', `${y}px`);
 particle.style.setProperty('background', `${colors[Math.floor(Math.random() * colors.length)]}`);
@@ -1888,18 +1888,18 @@ particle.style.setProperty('background', `${colors[Math.floor(Math.random() * co
         // Create audio toggle button container
         const audioToggleContainer = document.createElement('div');
         audioToggleContainer.id = 'audio-toggle-container';
-        audioToggleContainer.classList.add('ocs-fintech-28');
+        audioToggleContainer.classList.add('fintech-audio-toggle-container');
         
         // Create the toggle button
         const audioButton = document.createElement('button');
         audioButton.id = 'audio-toggle-button';
         audioButton.innerHTML = isAudioEnabled ? '🔊' : '🔇';
         audioButton.title = isAudioEnabled ? 'Click to mute audio' : 'Click to enable audio';
-        audioButton.classList.add('ocs-fintech-29');
+        audioButton.classList.add('fintech-audio-button');
         
         // Add label
         const audioLabel = document.createElement('span');
-        audioLabel.classList.add('ocs-fintech-30');
+        audioLabel.classList.add('fintech-audio-label');
         audioLabel.textContent = isAudioEnabled ? 'AUDIO ON' : 'AUDIO OFF';
         
         // Add click functionality
@@ -1930,12 +1930,12 @@ particle.style.setProperty('background', `${colors[Math.floor(Math.random() * co
         // Add hover effects
         audioButton.addEventListener('mouseenter', () => {
             audioButton.style.transform = 'scale(1.05)';
-            audioButton.classList.add('ocs-fintech-43');
+            audioButton.classList.add('fintech-audio-button-outlined');
         });
         
         audioButton.addEventListener('mouseleave', () => {
             audioButton.style.transform = 'scale(1)';
-            audioButton.classList.add('ocs-fintech-44');
+            audioButton.classList.add('fintech-audio-button-outlined-2');
         });
         
         // Assemble and add to page
@@ -1977,7 +1977,7 @@ particle.style.setProperty('background', `${colors[Math.floor(Math.random() * co
     showAudioToggleFeedback(isEnabled) {
         // Show visual feedback when audio is toggled
         const feedback = document.createElement('div');
-        feedback.classList.add('ocs-fintech-37');
+        feedback.classList.add('fintech-feedback');
 feedback.style.setProperty('color', `${isEnabled ? '#4CAF50' : '#f44336'}`);
 feedback.style.setProperty('border', `2px solid ${isEnabled ? '#4CAF50' : '#f44336'}`);
 feedback.style.setProperty('box-shadow', `0 0 20px rgba(${isEnabled ? '76, 175, 80' : '244, 67, 54'}, 0.5)`);

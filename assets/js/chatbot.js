@@ -84,7 +84,7 @@ elements.form.addEventListener("submit", (event) => {
 
 // Function to append a message to the chat display area
 function appendMessage(name, img, side, text, title, chatid, chattime) {
-  const deleteChatDiv = `<div class="ocs-chatbot-1"><i class="fa fa-trash" title="Delete Chat" onclick="deleteChat(${chatid})"></i></div>`;
+  const deleteChatDiv = `<div class="chatbot-action"><i class="fa fa-trash" title="Delete Chat" onclick="deleteChat(${chatid})"></i></div>`;
   const msgHTML = `
     <div class="msg ${side}-msg">
       <img class="msg-img" src="${img}" alt="" title="${title}">

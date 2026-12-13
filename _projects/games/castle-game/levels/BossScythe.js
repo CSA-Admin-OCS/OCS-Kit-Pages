@@ -195,12 +195,12 @@ class BossScythe extends Enemy {
         for (let i = 0; i < 15; i++) {
             setTimeout(() => {
                 const explosion = document.createElement('div');
-                explosion.classList.add('ocs-bossscythe-1');
+                explosion.classList.add('bossscythe-floating');
                 explosion.style.left = x + 'px';
                 explosion.style.top = y + 'px';
                 explosion.style.width = '80px';
                 explosion.style.height = '80px';
-                explosion.classList.add('ocs-bossscythe-2');
+                explosion.classList.add('bossscythe-explosion');
                 explosion.style.transform = 'translate(-50%, -50%)';
                 explosion.style.zIndex = '1000';
                 
@@ -233,12 +233,12 @@ class BossScythe extends Enemy {
         for (let i = 0; i < 20; i++) {
             setTimeout(() => {
                 const explosion = document.createElement('div');
-                explosion.classList.add('ocs-bossscythe-1');
+                explosion.classList.add('bossscythe-floating');
                 explosion.style.left = x + 'px';
                 explosion.style.top = y + 'px';
                 explosion.style.width = '100px';
                 explosion.style.height = '100px';
-                explosion.classList.add('ocs-bossscythe-3');
+                explosion.classList.add('bossscythe-explosion-surface');
                 explosion.style.transform = 'translate(-50%, -50%)';
                 explosion.style.zIndex = '1000';
                 
@@ -269,12 +269,12 @@ class BossScythe extends Enemy {
     createInterceptorDestroyEffect(x, y) {
         // Create diamond blue effect for interceptor destruction
         const explosion = document.createElement('div');
-        explosion.classList.add('ocs-bossscythe-1');
+        explosion.classList.add('bossscythe-floating');
         explosion.style.left = x + 'px';
         explosion.style.top = y + 'px';
         explosion.style.width = '25px';
         explosion.style.height = '25px';
-        explosion.classList.add('ocs-bossscythe-4');
+        explosion.classList.add('bossscythe-explosion-surface-2');
         explosion.style.transform = 'translate(-50%, -50%)';
         explosion.style.zIndex = '1000';
         
@@ -302,12 +302,12 @@ class BossScythe extends Enemy {
 
     createBossExplosion(x, y) {
         const explosion = document.createElement('div');
-        explosion.classList.add('ocs-bossscythe-1');
+        explosion.classList.add('bossscythe-floating');
         explosion.style.left = x + 'px';
         explosion.style.top = y + 'px';
         explosion.style.width = '40px';
         explosion.style.height = '40px';
-        explosion.classList.add('ocs-bossscythe-5');
+        explosion.classList.add('bossscythe-explosion-surface-3');
         explosion.style.transform = 'translate(-50%, -50%)';
         explosion.style.zIndex = '1000';
         

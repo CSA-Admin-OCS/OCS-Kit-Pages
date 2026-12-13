@@ -1,0 +1,63 @@
+// ===========================
+// Platformer Game Styles
+// ===========================
+// Styles for assets/js/GameEnginev1/platformer/Game.js, kept here instead of in style attributes.
+
+.platformer-game-victory-overlay {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: rgba(0, 0, 0, 0.95);
+  border: 1px solid var(--purple);
+  border-radius: $radius-xs;
+  padding: $spacing-md;
+  z-index: 1000;
+  font-family: 'Minecraft', 'Courier New', monospace;
+  max-width: 250px;
+}
+
+.platformer-game-victory-title {
+  color: var(--purple);
+  font-size: $text-lg;
+  margin: 0 0 $spacing-xs 0;
+}
+
+.platformer-game-victory-link {
+  display: inline-block;
+  background-color: var(--purple);
+  color: var(--pref-text-color);
+  text-decoration: none;
+  padding: $spacing-xxs $spacing-md;
+  border-radius: $radius-xxs;
+  font-weight: bold;
+  font-size: $text-md;
+  margin-right: $spacing-xxs;
+  transition: background-color 0.2s ease;
+}
+
+.platformer-game-close-button {
+  background: none;
+  color: var(--purple);
+  border: none;
+  font-size: $text-xl;
+  cursor: pointer;
+  padding: 0;
+  margin-left: $spacing-xxs;
+  transition: color 0.2s ease;
+}
+
+.platformer-game-victory-link-surface {
+  background-color: var(--purple);
+}
+
+.platformer-game-victory-link-surface-2 {
+  background-color: var(--purple);
+}
+
+.platformer-game-close-button-purple-text {
+  color: var(--purple);
+}
+
+.platformer-game-close-button-purple-text-2 {
+  color: var(--purple);
+}

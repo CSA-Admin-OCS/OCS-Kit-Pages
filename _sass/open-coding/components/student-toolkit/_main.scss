@@ -1,0 +1,14 @@
+// ===========================
+// Student Toolkit Styles
+// ===========================
+// Styles for _layouts/student_toolkit.html, kept here instead of in style attributes.
+
+.student-toolkit-message {
+  position: absolute;
+  background-color: var(--panel);
+  padding: $spacing-lg;
+  font-size: 20px;
+  color: var(--pref-text-color);
+  border-radius: $radius-md;
+  backdrop-filter: blur(30px);
+}

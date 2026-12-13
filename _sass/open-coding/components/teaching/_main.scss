@@ -1,0 +1,18 @@
+// ===========================
+// Teaching Styles
+// ===========================
+// Styles for _layouts/teaching.html, kept here instead of in style attributes.
+
+.teaching-copy-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  border: none;
+  color: var(--pref-text-color);
+  border-radius: $radius-xxs;
+  padding: 5px $spacing-xs;
+  cursor: pointer;
+  font-size: $text-sm;
+  transition: all 0.3s ease;
+}

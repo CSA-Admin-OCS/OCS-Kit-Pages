@@ -1,0 +1,32 @@
+// ===========================
+// UI Runner Examples Styles
+// ===========================
+// Styles for _posts/2026-01-03-ui-runner-examples.md, kept here instead of in style attributes.
+
+.ui-runner-examples-outlined {
+  border: 2px solid var(--pref-accent-color);
+}
+
+.ui-runner-examples-hint {
+  padding: $spacing-sm;
+  color: var(--text-muted);
+  font-size: $text-md;
+}
+
+.ui-runner-examples-text-surface {
+  padding: $spacing-lg 40px;
+  font-size: $text-xl;
+  border: none;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  background-color: var(--pref-accent-color);
+  color: var(--pref-text-color);
+}
+
+.ui-runner-examples-surface {
+  background-color: var(--red);
+}
+
+.ui-runner-examples-surface-2 {
+  background-color: var(--pref-accent-color);
+}

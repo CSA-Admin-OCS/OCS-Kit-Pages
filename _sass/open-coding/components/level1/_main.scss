@@ -1,0 +1,73 @@
+// ===========================
+// Level1 Styles
+// ===========================
+// Styles for _projects/games/red-riding/levels/level1.js, kept here instead of in style attributes.
+
+.level1-final-btn {
+  padding: $spacing-md $spacing-xl;
+  font-size: 20px;
+  cursor: pointer;
+  background: var(--red);
+  color: var(--pref-text-color);
+  border: none;
+  font-weight: bold;
+  border-radius: $radius-sm;
+}
+
+.level1-player-name {
+  padding: $spacing-xs;
+  width: 200px;
+  text-align: center;
+  border-radius: 5px;
+}
+
+.level1-plain-text {
+  color: var(--pref-text-color);
+  font-size: $text-xxl;
+  margin-bottom: $spacing-lg;
+}
+
+.level1-red-text {
+  color: var(--red);
+  font-size: 40px;
+  margin-bottom: $spacing-xs;
+}
+
+.level1-title-element {
+  position: absolute;
+  top: 60px;
+  width: 100%;
+  text-align: center;
+  color: var(--red);
+  font-size: 40px;
+  font-weight: 900;
+  font-family: monospace;
+  z-index: 9999;
+  text-shadow: 2px 2px rgba(0, 0, 0, 1);
+}
+
+.level1-score-element {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: var(--red);
+  font-size: 28px;
+  font-weight: bold;
+  font-family: monospace;
+  z-index: 9999;
+  text-shadow: 1px 1px rgba(0, 0, 0, 1);
+}
+
+.level1-success-element {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.95);
+  padding: 50px;
+  border: 4px solid var(--red);
+  border-radius: 15px;
+  text-align: center;
+  display: none;
+  z-index: 999999;
+}

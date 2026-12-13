@@ -1,0 +1,10 @@
+// ===========================
+// Header Styles
+// ===========================
+// Styles for _includes/aesthetihawk/header.html, kept here instead of in style attributes.
+
+.header-spaced {
+  height: 40px;
+  vertical-align: middle;
+  margin-right: $spacing-xs;
+}

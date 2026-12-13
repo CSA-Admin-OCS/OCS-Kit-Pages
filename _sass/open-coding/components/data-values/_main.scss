@@ -1,0 +1,17 @@
+// ===========================
+// Data Values
+// ===========================
+// Widths and colors a script takes from data (a progress percentage, a chosen swatch)
+// reach the page through these classes and custom properties instead of style attributes.
+
+// A width on a 0-100 scale: add ocs__pct-<n> to a bar's fill.
+@for $i from 0 through 100 {
+  .ocs__pct-#{$i} {
+    width: #{$i}#{'%'};
+  }
+}
+
+// A swatch takes its color from --swatch, which a script sets on the element.
+.ocs__swatch {
+  background: var(--swatch, currentColor);
+}

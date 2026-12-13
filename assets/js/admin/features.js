@@ -226,12 +226,12 @@ function askKit(title, bodyHtml, okLabel) {
     $('kit-dialog-body').innerHTML = bodyHtml;
     $('kit-dialog-ok').textContent = okLabel;
     dlg.hidden = false;
-    document.body.classList.add('ocs-modal-open');
+    document.body.classList.add('ocs__modal-open');
     return new Promise(resolve => {
         let release = null;
         const done = (ok) => {
             dlg.hidden = true;
-            document.body.classList.remove('ocs-modal-open');
+            document.body.classList.remove('ocs__modal-open');
             $('kit-dialog-ok').onclick = null;
             $('kit-dialog-cancel').onclick = null;
             dlg.onclick = null;
@@ -346,12 +346,12 @@ function askConfirm(f) {
     $('confirm-body').innerHTML = `<p>Please check before turning this on for everyone:</p><ul>${reasons.join('')}</ul>`
         + (f.settings.some(s => s.required) ? '<p>It needs setup before it fully works. The setup guide opens after you turn it on.</p>' : '');
     dlg.hidden = false;
-    document.body.classList.add('ocs-modal-open');
+    document.body.classList.add('ocs__modal-open');
     return new Promise(resolve => {
         let release = null;
         const done = (ok) => {
             dlg.hidden = true;
-            document.body.classList.remove('ocs-modal-open');
+            document.body.classList.remove('ocs__modal-open');
             $('confirm-ok').onclick = null;
             $('confirm-cancel').onclick = null;
             dlg.onclick = null;
@@ -589,7 +589,7 @@ function openGuide(id, fromHistory) {
     renderGuide(id);
     const dlg = $('guide-dialog');
     dlg.hidden = false;
-    document.body.classList.add('ocs-modal-open');
+    document.body.classList.add('ocs__modal-open');
     if (releaseGuide) releaseGuide();
     releaseGuide = trapFocus(dlg, closeGuide);
     $('guide-close').focus();
@@ -605,7 +605,7 @@ function closeGuide(fromHistory) {
     if (dlg.hidden) return;
     const id = state.guideId;
     dlg.hidden = true;
-    document.body.classList.remove('ocs-modal-open');
+    document.body.classList.remove('ocs__modal-open');
     state.guideId = null;
     if (releaseGuide) { releaseGuide(); releaseGuide = null; }
     if (fromHistory !== true) {

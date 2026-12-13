@@ -16,7 +16,7 @@ class Market {
     createStatusElement() {
       const status = document.createElement('div');
       status.id = 'marketStatusIndicator';
-      status.classList.add('ocs-market-3');
+      status.classList.add('market-status');
       status.textContent = '📈 Market Stable';
       document.body.appendChild(status);
       return status;
@@ -57,10 +57,10 @@ class Market {
     updateStatus() {
       if (this.crashed) {
         this.statusElement.textContent = '💥 Market Crashed';
-        this.statusElement.classList.add('ocs-market-1');
+        this.statusElement.classList.add('market-status-element');
       } else {
         this.statusElement.textContent = '📈 Market Stable';
-        this.statusElement.classList.add('ocs-market-2');
+        this.statusElement.classList.add('market-status-element-surface');
       }
     }
   

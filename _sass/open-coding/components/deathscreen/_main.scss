@@ -1,0 +1,35 @@
+// ===========================
+// Deathscreen Styles
+// ===========================
+// Styles for _projects/games/castle-game/levels/DeathScreen.js, kept here instead of in style attributes.
+
+.deathscreen-text {
+  font-size: $text-md;
+}
+
+.deathscreen-text-2 {
+  font-size: $text-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.deathscreen-spaced {
+  margin-bottom: $spacing-lg;
+}
+
+.deathscreen-particle {
+  position: absolute;
+  background-color: var(--red);
+}
+
+.deathscreen-death-message {
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: var(--purple);
+  padding: $spacing-xl;
+  border-radius: $radius-md;
+  font-family: 'Press Start 2P', sans-serif;
+  font-size: 24px;
+  text-align: center;
+  border: 3px solid var(--purple);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--purple) 50%, transparent);
+}

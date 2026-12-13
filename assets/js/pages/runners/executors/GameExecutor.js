@@ -417,7 +417,7 @@ export class GameExecutor {
       // Create collapsible control panel header
       const controlHeader = document.createElement('div');
       controlHeader.className = 'fullscreen-control-header';
-      controlHeader.classList.add('ocs-gameexecutor-1');
+      controlHeader.classList.add('gameexecutor-control-header');
       controlHeader.style.zIndex = '2';
 
       // Add collapse toggle button
@@ -428,7 +428,7 @@ export class GameExecutor {
 
       const controlsContainer = document.createElement('div');
       controlsContainer.className = 'fullscreen-controls-container';
-      controlsContainer.classList.add('ocs-gameexecutor-2');
+      controlsContainer.classList.add('gameexecutor-controls-container');
 
       // Clone control buttons
       const clonedRunButton = this.runButton ? this.runButton.cloneNode(true) : null;
@@ -503,7 +503,7 @@ export class GameExecutor {
       // Assemble fullscreen overlay
       this.fullscreenOverlay.appendChild(controlHeader);
       this.fullscreenOverlay.appendChild(gameOutput);
-      gameOutput.classList.add('ocs-gameexecutor-3');
+      gameOutput.classList.add('gameexecutor-game-output');
       gameOutput.style.minHeight = '0';
       gameOutput.style.width = '100%';
       gameOutput.style.zIndex = '1';

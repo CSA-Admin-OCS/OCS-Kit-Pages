@@ -87,7 +87,7 @@ class Quiz {
             // Create radio buttons for multiple choice
             this.currentNpc.options.forEach((option, index) => {
                 const optionDiv = document.createElement("div");
-                optionDiv.classList.add('ocs-quiz-1');
+                optionDiv.classList.add('quiz-option-div');
                 
                 const radio = document.createElement("input");
                 radio.type = "radio";
@@ -98,7 +98,7 @@ class Quiz {
                 const label = document.createElement("label");
                 label.htmlFor = `option${index}`;
                 label.textContent = option;
-                label.classList.add('ocs-quiz-2');
+                label.classList.add('quiz-spaced');
                 
                 optionDiv.appendChild(radio);
                 optionDiv.appendChild(label);
@@ -120,7 +120,7 @@ class Quiz {
         const submitRow = document.createElement("tr");
         const submitCell = document.createElement("td");
         submitCell.colSpan = 2;
-        submitCell.classList.add('ocs-quiz-3');
+        submitCell.classList.add('quiz-submit-cell');
 
         const submitButton = document.createElement("button");
         submitButton.className = "quiz-submit";
@@ -270,7 +270,7 @@ async openPanel(npcData, callback) {
   this.callback   = callback;
 
   promptDropDown.style.display   = "block";
-  promptDropDown.classList.add('ocs-gamelevelend-4');
+  promptDropDown.classList.add('gamelevelend-floating');
   promptDropDown.style.width     = "50%";
   promptDropDown.style.left      = "50%";
   promptDropDown.style.top       = "15%";
@@ -376,7 +376,7 @@ async openPanel(npcData, callback) {
         
         if (submitButton) {
             submitButton.disabled = false;
-            submitButton.classList.add('ocs-quiz-4');
+            submitButton.classList.add('quiz-submit-button');
             submitButton.textContent = "Submit Answer";
         }
 
@@ -410,7 +410,7 @@ async openPanel(npcData, callback) {
         }
 
         // Ensure promptDropDown has necessary styles
-        promptDropDown.classList.add('ocs-gamelevelend-4');
+        promptDropDown.classList.add('gamelevelend-floating');
         promptDropDown.style.width = "50%";
         promptDropDown.style.left = "50%";
         promptDropDown.style.top = "15%";

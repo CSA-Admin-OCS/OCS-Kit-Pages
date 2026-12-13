@@ -3,34 +3,34 @@
 
 
 <!-- Quiz Game HTML -->
-<div class="ocs-includes-game-38">
+<div class="includes-game-spaced-9">
   <!-- Progress Bar -->
-  <div class="ocs-includes-game-37">
-    <div id="quiz-progress" class="ocs-includes-game-36"></div>
+  <div class="includes-game-surface-2">
+    <div id="quiz-progress" class="includes-game-flashcard-progress"></div>
   </div>
   
   <!-- Login Screen -->
-  <div id="quiz-login" class="ocs-includes-game-35">
-    <div class="ocs-includes-game-19">
-      <h2 class="ocs-includes-game-18">Join Quiz Game</h2>
-      <p class="ocs-includes-game-8">Test your knowledge</p>
+  <div id="quiz-login" class="includes-game-quiz-login">
+    <div class="includes-game-spaced-5">
+      <h2 class="includes-game-spaced-4">Join Quiz Game</h2>
+      <p class="includes-game-accent-text">Test your knowledge</p>
     </div>
     
-    <div class="ocs-includes-game-34">
-      <div class="ocs-includes-game-33">
-        <span class="ocs-includes-game-32">
+    <div class="includes-game-spaced-8">
+      <div class="includes-game-row-outlined">
+        <span class="includes-game-row-surface">
           <i class="fas fa-user"></i>
         </span>
-        <input type="text" id="playerName" placeholder="Your Name" class="ocs-includes-game-31" onkeyup="this.style.color = this.value ? '#f8fafc' : '#64748b'">
+        <input type="text" id="playerName" placeholder="Your Name" class="includes-game-player-name" onkeyup="this.style.color = this.value ? '#f8fafc' : '#64748b'">
       </div>
     </div>
     
-    <div class="ocs-includes-game-34">
-      <div class="ocs-includes-game-33">
-        <span class="ocs-includes-game-32">
+    <div class="includes-game-spaced-8">
+      <div class="includes-game-row-outlined">
+        <span class="includes-game-row-surface">
           <i class="fas fa-gamepad"></i>
         </span>
-        <select id="difficultyLevel" class="ocs-includes-game-31">
+        <select id="difficultyLevel" class="includes-game-player-name">
           <option value="easy">Easy (15 seconds per question)</option>
           <option value="medium" selected>Medium (10 seconds per question)</option>
           <option value="hard">Hard (5 seconds per question)</option>
@@ -38,18 +38,18 @@
       </div>
     </div>
     
-    <button id="startQuizBtn" class="ocs-includes-game-30">
+    <button id="startQuizBtn" class="includes-game-start-quiz-btn">
       Start Quiz
     </button>
 
-    <button id="viewLeaderboardBtn" class="ocs-includes-game-29">
+    <button id="viewLeaderboardBtn" class="includes-game-view-leaderboard-btn">
       View Leaderboard
     </button>
 
-    <div id="live-leaderboard" class="ocs-includes-game-28"></div>
+    <div id="live-leaderboard" class="includes-game-live-leaderboard"></div>
 
-    <div class="ocs-includes-game-27">
-      <p class="ocs-includes-game-26">
+    <div class="includes-game-spaced-7">
+      <p class="includes-game-accent-text-3">
         <i class="fas fa-info-circle"></i>
         Answer quickly for higher scores!
       </p>
@@ -57,19 +57,19 @@
   </div>
   
   <!-- Active Quiz -->
-  <div id="active-quiz" class="ocs-includes-game-20">
-    <div class="ocs-includes-game-25">
+  <div id="active-quiz" class="includes-game-active-quiz">
+    <div class="includes-game-row-between-3">
       <h3 id="quiz-title">Python Functions Quiz</h3>
       <div>
-        <span id="question-counter" class="ocs-includes-game-24">Question 1/10</span>
+        <span id="question-counter" class="includes-game-question-counter">Question 1/10</span>
       </div>
     </div>
     
-    <div class="ocs-includes-game-23">
-      <div id="countdown" class="ocs-includes-game-22">10</div>
+    <div class="includes-game-spaced-6">
+      <div id="countdown" class="includes-game-countdown">10</div>
     </div>
     
-    <div class="ocs-includes-game-gap">
+    <div class="game-gap">
       <h3 id="question-text"></h3>
     </div>
     
@@ -77,41 +77,41 @@
       <!-- Options will be generated here -->
     </div>
     
-    <div id="question-feedback" class="ocs-includes-game-21"></div>
+    <div id="question-feedback" class="includes-game-question-feedback"></div>
   </div>
   
   <!-- Results Screen -->
-  <div id="quiz-results" class="ocs-includes-game-20">
-    <div class="ocs-includes-game-19">
-      <h2 class="ocs-includes-game-18">Quiz Completed!</h2>
-      <p id="results-summary" class="ocs-includes-game-8">You scored 0 points</p>
+  <div id="quiz-results" class="includes-game-active-quiz">
+    <div class="includes-game-spaced-5">
+      <h2 class="includes-game-spaced-4">Quiz Completed!</h2>
+      <p id="results-summary" class="includes-game-accent-text">You scored 0 points</p>
     </div>
     
-    <div class="ocs-includes-game-17">
-      <div class="ocs-includes-game-16">
-        <div id="stats-correct" class="ocs-includes-game-15">0</div>
-        <div class="ocs-includes-game-14">Correct</div>
+    <div class="includes-game-row-between-2">
+      <div class="includes-game-surface">
+        <div id="stats-correct" class="includes-game-text-2">0</div>
+        <div class="includes-game-accent-text-2">Correct</div>
       </div>
-      <div class="ocs-includes-game-16">
-        <div id="stats-wrong" class="ocs-includes-game-15">0</div>
-        <div class="ocs-includes-game-14">Wrong</div>
+      <div class="includes-game-surface">
+        <div id="stats-wrong" class="includes-game-text-2">0</div>
+        <div class="includes-game-accent-text-2">Wrong</div>
       </div>
-      <div class="ocs-includes-game-16">
-        <div id="stats-points" class="ocs-includes-game-15">0</div>
-        <div class="ocs-includes-game-14">Points</div>
+      <div class="includes-game-surface">
+        <div id="stats-points" class="includes-game-text-2">0</div>
+        <div class="includes-game-accent-text-2">Points</div>
       </div>
     </div>
     
-    <div class="ocs-includes-game-13">
-      <h3 class="ocs-includes-game-12">Leaderboard</h3>
+    <div class="includes-game-align">
+      <h3 class="includes-game-spaced-3">Leaderboard</h3>
     </div>
     
-    <div id="leaderboard-container" class="ocs-includes-game-11">
+    <div id="leaderboard-container" class="includes-game-leaderboard-container">
       <!-- Leaderboard items will be generated here -->
     </div>
     
-    <div class="ocs-includes-game-10">
-      <button id="play-again-btn" class="ocs-includes-game-9">
+    <div class="includes-game-spaced-2">
+      <button id="play-again-btn" class="includes-game-play-again-btn">
         Play Again
       </button>
     </div>
@@ -125,15 +125,15 @@ function updateLeaderboardUI(serverLeaderboard) {
 
   serverLeaderboard.forEach((player, index) => {
     const item = document.createElement('div');
-    item.classList.add('ocs-includes-game-39');
+    item.classList.add('includes-game-row-surface-2');
     item.style.animationDelay = (index * 0.1) + 's';
     
     const rankClass = ['is-gold', 'is-silver', 'is-bronze'][index] || '';
     
     item.innerHTML = `
       <div class="quiz-rank ${rankClass}">${index + 1}</div>
-      <div class="ocs-includes-game-7">
-        <div class="ocs-includes-game-6">${player.name}</div>
+      <div class="includes-game-row-between">
+        <div class="includes-game-text">${player.name}</div>
         <div>${player.score} pts</div>
       </div>
     `;
@@ -222,20 +222,20 @@ function updateLeaderboardUI(serverLeaderboard) {
         leaderboardDiv.innerHTML = ""; // Clear previous content
 
         if (data.length === 0) {
-          leaderboardDiv.innerHTML = "<p class='ocs-includes-game-8'>No players yet.</p>";
+          leaderboardDiv.innerHTML = "<p class='includes-game-accent-text'>No players yet.</p>";
           return;
         }
 
         data.forEach((player, index) => {
           const item = document.createElement("div");
-          item.classList.add('ocs-includes-game-39');
+          item.classList.add('includes-game-row-surface-2');
           
           const rankClass = ['is-gold', 'is-silver', 'is-bronze'][index] || '';
           
           item.innerHTML = `
             <div class="quiz-rank ${rankClass}">${index + 1}</div>
-            <div class="ocs-includes-game-7">
-              <div class="ocs-includes-game-6">${player.name}</div>
+            <div class="includes-game-row-between">
+              <div class="includes-game-text">${player.name}</div>
               <div>${player.score} pts</div>
             </div>
           `;
@@ -300,26 +300,26 @@ function updateLeaderboardUI(serverLeaderboard) {
         const optionLetters = ['A', 'B', 'C', 'D'];
         currentQuestion.options.forEach((option, index) => {
           const optionEl = document.createElement('div');
-          optionEl.classList.add('ocs-includes-game-40');
+          optionEl.classList.add('includes-game-option-el');
           optionEl.dataset.option = optionLetters[index];
           optionEl.dataset.value = option;
 
           optionEl.addEventListener('mouseenter', () => {
-            optionEl.classList.add('ocs-includes-game-42');
+            optionEl.classList.add('includes-game-option-el-surface');
             optionEl.style.transform = 'translateY(-2px)';
           });
           
           optionEl.addEventListener('mouseleave', () => {
             if (!optionEl.classList.contains('selected')) {
-              optionEl.classList.add('ocs-includes-game-43');
+              optionEl.classList.add('includes-game-option-el-surface-2');
               optionEl.style.transform = 'translateY(0)';
             }
           });
   
           optionEl.innerHTML = `
-            <div class="ocs-includes-game-5">
-              <div class="ocs-includes-game-4">${optionLetters[index]}</div>
-              <div class="ocs-includes-game-3">${option}</div>
+            <div class="includes-game-row">
+              <div class="includes-game-row-text">${optionLetters[index]}</div>
+              <div class="includes-game-spaced">${option}</div>
             </div>
           `;
   
@@ -333,7 +333,7 @@ function updateLeaderboardUI(serverLeaderboard) {
       function startTimer() {
         timeLeft = timerDuration;
         countdownEl.textContent = timeLeft;
-        countdownEl.classList.add('ocs-includes-game-41');
+        countdownEl.classList.add('includes-game-countdown-el');
   
         if (timer) clearInterval(timer);
   
@@ -342,9 +342,9 @@ function updateLeaderboardUI(serverLeaderboard) {
           countdownEl.textContent = timeLeft;
   
           if (timeLeft <= 3) {
-            countdownEl.classList.add('ocs-includes-game-44');
+            countdownEl.classList.add('includes-game-countdown-el-text-surface');
           } else if (timeLeft <= 5) {
-            countdownEl.classList.add('ocs-includes-game-45');
+            countdownEl.classList.add('includes-game-countdown-el-text-surface-2');
           }
   
           if (timeLeft <= 0) {
@@ -356,13 +356,13 @@ function updateLeaderboardUI(serverLeaderboard) {
   
       function timeUp() {
         document.querySelectorAll('[data-option]').forEach(option => {
-          option.classList.add('ocs-includes-game-46');
+          option.classList.add('includes-game-part');
           if (option.dataset.value === quizQuestions[currentQuestionIndex].correctAnswer) {
-            option.classList.add('ocs-includes-game-47');
+            option.classList.add('includes-game-option');
           }
         });
   
-        questionFeedbackEl.innerHTML = `<span class="ocs-includes-game-1">Time's up! The correct answer was: ${quizQuestions[currentQuestionIndex].correctAnswer}</span>`;
+        questionFeedbackEl.innerHTML = `<span class="includes-game-red-text">Time's up! The correct answer was: ${quizQuestions[currentQuestionIndex].correctAnswer}</span>`;
         wrongAnswers++;
   
         setTimeout(() => {
@@ -377,25 +377,25 @@ function updateLeaderboardUI(serverLeaderboard) {
   
         const currentQuestion = quizQuestions[currentQuestionIndex];
         const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
-        optionEl.classList.add('ocs-includes-game-48');
+        optionEl.classList.add('includes-game-option-el-surface-3');
         optionEl.classList.add('selected');
   
         setTimeout(() => {
           if (isCorrect) {
-            optionEl.classList.add('ocs-includes-game-47');
+            optionEl.classList.add('includes-game-option');
             const points = Math.max(50, 100 + (timeLeft * 10));
             score += points;
             correctAnswers++;
-            questionFeedbackEl.innerHTML = `<span class="ocs-includes-game-2">Correct! +${points} points</span>`;
+            questionFeedbackEl.innerHTML = `<span class="includes-game-green-text">Correct! +${points} points</span>`;
           } else {
-            optionEl.classList.add('ocs-includes-game-49');
+            optionEl.classList.add('includes-game-option-el-surface-4');
             wrongAnswers++;
             document.querySelectorAll('[data-option]').forEach(option => {
               if (option.dataset.value === currentQuestion.correctAnswer) {
-                option.classList.add('ocs-includes-game-47');
+                option.classList.add('includes-game-option');
               }
             });
-            questionFeedbackEl.innerHTML = `<span class="ocs-includes-game-1">Wrong! The correct answer was: ${currentQuestion.correctAnswer}</span>`;
+            questionFeedbackEl.innerHTML = `<span class="includes-game-red-text">Wrong! The correct answer was: ${currentQuestion.correctAnswer}</span>`;
           }
   
           setTimeout(() => {

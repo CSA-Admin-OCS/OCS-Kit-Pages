@@ -1,0 +1,23 @@
+// ===========================
+// Specialscythe Styles
+// ===========================
+// Styles for _projects/games/castle-game/levels/SpecialScythe.js, kept here instead of in style attributes.
+
+.specialscythe-fusion-flash {
+  background-color: var(--panel);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 30px 15px color-mix(in srgb, var(--pink) 90%, transparent);
+}
+
+.specialscythe-ring {
+  border: 3px solid var(--orange);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.specialscythe-explosion {
+  background-color: var(--warn);
+  border-radius: 50%;
+  pointer-events: none;
+}

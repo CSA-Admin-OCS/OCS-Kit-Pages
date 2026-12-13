@@ -222,12 +222,12 @@ layout: opencs
                 img.alt = file.name;
                 img.style.maxWidth = '150px';
                 img.style.maxHeight = '150px';
-                img.classList.add('ocs-base-chatadpt-1');
+                img.classList.add('base-chatadpt-outlined');
                 messageElement.appendChild(img);
             } else {
                 const fileInfo = document.createElement('div');
                 fileInfo.textContent = `📎 ${file.name}`;
-                fileInfo.classList.add('ocs-base-chatadpt-2');
+                fileInfo.classList.add('base-chatadpt-file-info');
                 messageElement.appendChild(fileInfo);
             }
             

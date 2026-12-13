@@ -1,0 +1,56 @@
+// ===========================
+// Level4 Styles
+// ===========================
+// Styles for _projects/games/red-riding/levels/level4.js, kept here instead of in style attributes.
+
+.level4-red-text {
+  color: var(--red);
+  font-size: $text-xl;
+  font-family: 'Courier New', monospace;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.level4-red-text-2 {
+  color: var(--red);
+  font-size: 28px;
+  font-weight: normal;
+  font-family: 'Courier New', monospace;
+  margin-bottom: $spacing-md;
+}
+
+.level4-red-text-3 {
+  color: var(--red);
+  font-size: 24px;
+  font-family: 'Courier New', monospace;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.level4-red-text-4 {
+  color: var(--red);
+  font-size: 32px;
+  font-weight: normal;
+  font-family: 'Courier New', monospace;
+  margin-bottom: $spacing-md;
+}
+
+.level4-score-display {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--warn);
+  padding: $spacing-xs;
+  border-radius: 5px;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.level4-secret-banner {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--red);
+  padding: $spacing-xs 18px;
+  border-radius: $radius-xs;
+  font-size: 32px;
+  font-weight: bold;
+}

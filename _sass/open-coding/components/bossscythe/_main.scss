@@ -1,0 +1,32 @@
+// ===========================
+// Bossscythe Styles
+// ===========================
+// Styles for _projects/games/castle-game/levels/BossScythe.js, _projects/games/castle-game/levels/SpecialScythe.js, _projects/games/castle-game/levels/SplineBarrier.js and others, kept here instead of in style attributes.
+
+.bossscythe-floating {
+  position: absolute;
+}
+
+.bossscythe-explosion {
+  background: radial-gradient(circle, var(--panel), var(--red), var(--warn));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bossscythe-explosion-surface {
+  background: radial-gradient(circle, var(--panel), var(--panel), var(--red));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bossscythe-explosion-surface-2 {
+  background: radial-gradient(circle, var(--pref-accent-color), var(--panel));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bossscythe-explosion-surface-3 {
+  background-color: var(--panel);
+  border-radius: 50%;
+  pointer-events: none;
+}

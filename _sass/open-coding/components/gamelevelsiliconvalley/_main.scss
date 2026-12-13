@@ -1,0 +1,92 @@
+// ===========================
+// Gamelevelsiliconvalley Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/GameLevelSiliconValley.js, kept here instead of in style attributes.
+
+.gamelevelsiliconvalley-surface-action {
+  background: var(--green);
+  border: none;
+  padding: $spacing-xs $spacing-lg;
+  color: var(--pref-text-color);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.gamelevelsiliconvalley-green-text {
+  color: var(--green);
+  text-decoration: none;
+  font-size: 0.9em;
+}
+
+.gamelevelsiliconvalley-spaced {
+  line-height: 1.6;
+  margin-bottom: $spacing-xs;
+}
+
+.gamelevelsiliconvalley-row-text {
+  display: flex;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-xxs;
+  font-size: 0.9em;
+  color: var(--text-muted);
+}
+
+.gamelevelsiliconvalley-accent-text {
+  color: var(--pref-accent-color);
+  margin-bottom: $spacing-xs;
+  font-size: 1.1em;
+}
+
+.gamelevelsiliconvalley-muted-text {
+  color: var(--text-muted);
+  margin: 5px 0 0 0;
+}
+
+.gamelevelsiliconvalley-green-text-2 {
+  color: var(--green);
+  margin: 0;
+}
+
+.silicon-news-item {
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-lg;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.gamelevelsiliconvalley-modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.95);
+  padding: $spacing-lg;
+  border-radius: $radius-md;
+  color: var(--pref-text-color);
+  z-index: 1000;
+  max-width: 800px;
+  width: 90%;
+  max-height: 80vh;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.gamelevelsiliconvalley-outlined {
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-xs;
+  border-bottom: 1px solid var(--green);
+}
+
+.gamelevelsiliconvalley-news-container {
+  overflow-y: auto;
+  flex-grow: 1;
+  margin: 0 -10px;
+  padding: 0 $spacing-xs;
+}
+
+.gamelevelsiliconvalley-outlined-2 {
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1px solid var(--ui-border);
+  text-align: right;
+}

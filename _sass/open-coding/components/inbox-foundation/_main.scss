@@ -1,0 +1,71 @@
+// ===========================
+// Inbox Foundation Styles
+// ===========================
+// Styles for _includes/inbox_foundation.html, kept here instead of in style attributes.
+
+.inbox-foundation-em {
+  color: var(--white);
+  padding: 0.5rem;
+  display: block;
+}
+
+.inbox-foundation-inbox-form-divider {
+  border-color: var(--ui-border);
+  margin: 0.75rem 0;
+  display: none;
+}
+
+.inbox-foundation-spaced {
+  margin-top: 0.5rem;
+}
+
+.inbox-foundation-inbox-title {
+  width: 100%;
+}
+
+.inbox-foundation-tab-announcements {
+  padding: 0.35rem 0.6rem;
+  background: transparent;
+  border-radius: $radius-xs;
+}
+
+.inbox-foundation-inbox-tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+.inbox-foundation-note {
+  color: var(--white);
+  padding: 0.5rem;
+  display: block;
+}
+
+.inbox-foundation-text {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.inbox-foundation-part {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.inbox-foundation-text-2 {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.inbox-foundation-controls {
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.inbox-foundation-spaced-2 {
+  margin-bottom: 0.5rem;
+}
+
+.inbox-foundation-spaced-3 {
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}

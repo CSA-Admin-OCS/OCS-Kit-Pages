@@ -1,0 +1,28 @@
+// ===========================
+// Superscythe Styles
+// ===========================
+// Styles for _projects/games/castle-game/levels/SuperScythe.js, kept here instead of in style attributes.
+
+.superscythe-explosion {
+  background: radial-gradient(circle, var(--panel), var(--warn), var(--pink), var(--teal));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.superscythe-explosion-surface {
+  background: radial-gradient(circle, var(--warn), var(--orange), var(--pink));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.superscythe-explosion-surface-2 {
+  background: radial-gradient(circle, var(--panel), var(--warn), var(--orange));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.superscythe-explosion-surface-3 {
+  background-color: var(--warn);
+  border-radius: 50%;
+  pointer-events: none;
+}

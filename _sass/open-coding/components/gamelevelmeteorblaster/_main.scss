@@ -1,0 +1,76 @@
+// ===========================
+// Gamelevelmeteorblaster Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/GameLevelMeteorBlaster.js, kept here instead of in style attributes.
+
+.gamelevelmeteorblaster-text {
+  font-size: 24px;
+}
+
+.gamelevelmeteorblaster-orange-text {
+  font-size: 20px;
+  color: var(--orange);
+}
+
+.gamelevelmeteorblaster-green-text {
+  font-size: 24px;
+  color: var(--green);
+}
+
+.gamelevelmeteorblaster-green-text-2 {
+  color: var(--green);
+}
+
+.gamelevelmeteorblaster-warn-text {
+  color: var(--warn);
+}
+
+.gamelevelmeteorblaster-score-element {
+  position: absolute;
+  color: var(--pref-text-color);
+  font-size: 28px;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: $spacing-xs $spacing-lg;
+  border-radius: 15px;
+  gap: $spacing-lg;
+  align-items: center;
+}
+
+.gamelevelmeteorblaster-lives-element {
+  position: absolute;
+  color: var(--pref-text-color);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.gamelevelmeteorblaster-key-msg {
+  position: absolute;
+  color: var(--warn);
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 0 10px var(--warn);
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: $spacing-lg;
+  border-radius: $radius-md;
+  border: 2px solid var(--warn);
+}
+
+.gamelevelmeteorblaster-life-msg {
+  position: absolute;
+  color: var(--green);
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 0 10px var(--green);
+}
+
+.gamelevelmeteorblaster-game-over-msg {
+  position: absolute;
+  color: var(--pref-text-color);
+  font-size: 48px;
+  font-weight: bold;
+  text-align: center;
+}

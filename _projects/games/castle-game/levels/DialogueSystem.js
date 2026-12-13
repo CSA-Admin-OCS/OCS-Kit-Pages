@@ -37,27 +37,27 @@ class DialogueSystem {
     this.dialogueBox.id = "custom-dialogue-box-" + this.id;
     
     // Set styles for the dialogue box
-    this.dialogueBox.classList.add('ocs-dialoguesystem-9');
+    this.dialogueBox.classList.add('dialoguesystem-dialogue-box');
 
     // Create the avatar container for character portraits
     const avatarContainer = document.createElement("div");
     avatarContainer.id = "dialogue-avatar-" + this.id;
-    avatarContainer.classList.add('ocs-dialoguesystem-10');
+    avatarContainer.classList.add('dialoguesystem-avatar-container');
 
     // Create the header with character name
     const speakerName = document.createElement("div");
     speakerName.id = "dialogue-speaker-" + this.id;
-    speakerName.classList.add('ocs-dialoguesystem-11');
+    speakerName.classList.add('dialoguesystem-speaker-name');
 
     // Create the text content area
     this.dialogueText = document.createElement("div");
     this.dialogueText.id = "dialogue-text-" + this.id;
-    this.dialogueText.classList.add('ocs-dialoguesystem-12');
+    this.dialogueText.classList.add('dialoguesystem-dialogue-text');
 
     // Create close button
     this.closeBtn = document.createElement("button");
     this.closeBtn.innerText = "Close";
-    this.closeBtn.classList.add('ocs-dialoguesystem-13');
+    this.closeBtn.classList.add('dialoguesystem-close-btn-text-surface');
     
     // Add click handler
     this.closeBtn.onclick = () => {
@@ -67,12 +67,12 @@ class DialogueSystem {
     // Create content container to hold text and avatar side by side
     const contentContainer = document.createElement("div");
     contentContainer.style.display = "flex";
-    contentContainer.classList.add('ocs-dialoguesystem-1');
+    contentContainer.classList.add('dialoguesystem-content-container');
     contentContainer.appendChild(avatarContainer);
     
     // Create text container for speaker + dialogue
     const textContainer = document.createElement("div");
-    textContainer.classList.add('ocs-dialoguesystem-2');
+    textContainer.classList.add('dialoguesystem-text-container');
     textContainer.appendChild(speakerName);
     textContainer.appendChild(this.dialogueText);
     contentContainer.appendChild(textContainer);
@@ -211,7 +211,7 @@ class DialogueSystem {
       
       const buttonContainer = document.createElement('div');
       buttonContainer.style.display = 'flex';
-      buttonContainer.classList.add('ocs-dialoguesystem-3');
+      buttonContainer.classList.add('dialoguesystem-button-container');
       
       // Add each button
       buttons.forEach(button => {
@@ -219,9 +219,9 @@ class DialogueSystem {
           
           const btn = document.createElement('button');
           btn.textContent = button.text;
-          btn.classList.add('ocs-dialoguesystem-4');
+          btn.classList.add('dialoguesystem-spaced');
           btn.style.background = button.primary ? '#4a86e8' : '#666';
-          btn.classList.add('ocs-dialoguesystem-5');
+          btn.classList.add('dialoguesystem-outlined-action');
           
           // Add click handler
           btn.onclick = () => {

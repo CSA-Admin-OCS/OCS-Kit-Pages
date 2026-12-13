@@ -35,7 +35,7 @@ Hi! My name is [Your Full Name]
 
 > Fixed 3-column grid that collapses to 2 on mobile. Hover on desktop, tap on touch — both give the same visual feedback.
 
-<div class="ocs__grid ocs__grid--standard ocs-includes-game-34">
+<div class="ocs__grid ocs__grid--standard includes-game-spaced-8">
     <div class="ocs__grid-cell ocs__grid-cell--header">Learning Resources</div>
     <div class="ocs__grid-cell">
         <strong>JavaScript</strong><br>
@@ -65,12 +65,12 @@ Hi! My name is [Your Full Name]
 
 **2-column** (`.cols-2`) and **4-column** (`.cols-4`) variants:
 
-<div class="ocs__grid ocs__grid--standard cols-2 ocs-includes-game-12">
+<div class="ocs__grid ocs__grid--standard cols-2 includes-game-spaced-3">
     <div class="ocs__grid-cell">Frontend</div>
     <div class="ocs__grid-cell">Backend</div>
 </div>
 
-<div class="ocs__grid ocs__grid--standard cols-4 ocs-includes-game-34">
+<div class="ocs__grid ocs__grid--standard cols-4 includes-game-spaced-8">
     <div class="ocs__grid-cell">HTML</div>
     <div class="ocs__grid-cell">CSS</div>
     <div class="ocs__grid-cell">JS</div>
@@ -83,7 +83,7 @@ Hi! My name is [Your Full Name]
 
 > Auto-fill responsive grid — fits as many 200 px cards as possible per row. Cards lift on hover/tap.
 
-<div class="ocs__grid ocs__grid--card ocs-includes-game-34">
+<div class="ocs__grid ocs__grid--card includes-game-spaced-8">
     <div class="ocs__grid-cell">
         <strong>OCS</strong><br>
         Open Coding Society home and resources.
@@ -116,7 +116,7 @@ Hi! My name is [Your Full Name]
 
 > Each box reveals its own unique color on hover or tap. The base state is fully themed; the color appears on interaction.
 
-<div class="ocs__grid ocs__grid--color ocs-includes-game-34">
+<div class="ocs__grid ocs__grid--color includes-game-spaced-8">
     <div class="ocs__grid-cell">Red</div>
     <div class="ocs__grid-cell">Orange</div>
     <div class="ocs__grid-cell">Yellow</div>
@@ -134,7 +134,7 @@ Hi! My name is [Your Full Name]
 
 > All cells are identical but continuously cycle through the rainbow with staggered timing, so the color wave flows across the grid.
 
-<div class="ocs__grid ocs__grid--holographic ocs-includes-game-34">
+<div class="ocs__grid ocs__grid--holographic includes-game-spaced-8">
     <div class="ocs__grid-cell">✦</div>
     <div class="ocs__grid-cell">✦</div>
     <div class="ocs__grid-cell">✦</div>
@@ -152,7 +152,7 @@ Hi! My name is [Your Full Name]
 
 > Equal square tiles in a 4-column keypad — same structure as the OCS calculator, fully theme-aware.
 
-<div class="ocs__grid ocs__grid--calculator ocs-includes-game-34">
+<div class="ocs__grid ocs__grid--calculator includes-game-spaced-8">
     <div class="ocs__grid-cell ocs__grid-cell--muted">C</div>
     <div class="ocs__grid-cell ocs__grid-cell--muted">+/-</div>
     <div class="ocs__grid-cell ocs__grid-cell--muted">%</div>
@@ -184,24 +184,24 @@ Hi! My name is [Your Full Name]
 
 > Auto-fill grid of square tiles for images, icons, or visual content.
 
-<div class="ocs__grid ocs__grid--gallery ocs-includes-game-34">
+<div class="ocs__grid ocs__grid--gallery includes-game-spaced-8">
     <div class="ocs__grid-cell ocs__grid-cell--wide">
-        <span class="ocs-grids-1">🐍</span><br>Snake
+        <span class="grids-text">🐍</span><br>Snake
     </div>
     <div class="ocs__grid-cell">
-        <span class="ocs-grids-1">🐟</span><br>Fish
+        <span class="grids-text">🐟</span><br>Fish
     </div>
     <div class="ocs__grid-cell">
-        <span class="ocs-grids-1">🎮</span><br>Gamify
+        <span class="grids-text">🎮</span><br>Gamify
     </div>
     <div class="ocs__grid-cell">
-        <span class="ocs-grids-1">🧮</span><br>Calc
+        <span class="grids-text">🧮</span><br>Calc
     </div>
     <div class="ocs__grid-cell">
-        <span class="ocs-grids-1">🌐</span><br>Network
+        <span class="grids-text">🌐</span><br>Network
     </div>
     <div class="ocs__grid-cell">
-        <span class="ocs-grids-1">💻</span><br>Code
+        <span class="grids-text">💻</span><br>Code
     </div>
 </div>
 

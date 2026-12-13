@@ -1,0 +1,181 @@
+// ===========================
+// Gameleaderboard Styles
+// ===========================
+
+// injected by GameLeaderboard.js
+.gl-trigger {
+  position: fixed;
+  top: 80px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  background: rgba(0, 0, 0, 0.92);
+  color: var(--warn);
+  border: 2px solid var(--warn);
+  border-radius: $radius-sm;
+  font-size: $text-xxl;
+  cursor: pointer;
+  z-index: 10050;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--warn) 40%, transparent);
+  transition: transform 0.15s, background 0.15s;
+
+  &:hover {
+    transform: scale(1.08);
+    background: rgba(0, 0, 0, 0.95);
+  }
+}
+
+.gl-modal {
+  position: fixed;
+  background: rgba(0, 0, 0, 0.88);
+  display: none;
+  align-items: center;
+  z-index: 11000;
+  font-family: 'Press Start 2P', cursive, monospace;
+  backdrop-filter: blur(3px);
+}
+
+.gl-content {
+  width: min(94%, 900px);
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, var(--panel) 0%, var(--panel) 100%);
+  border: 2px solid var(--warn);
+  border-radius: 14px;
+  box-shadow: 0 0 50px color-mix(in srgb, var(--warn) 40%, transparent);
+  color: var(--pref-accent-color);
+}
+
+.gl-header {
+  display: flex;
+  margin-bottom: 22px;
+  border-bottom: 2px solid color-mix(in srgb, var(--warn) 30%, transparent);
+  padding-bottom: 14px;
+}
+
+.gl-title {
+  font-size: $text-xxl;
+  color: var(--warn);
+}
+
+.gl-close {
+  background: transparent;
+  color: var(--red);
+  border: 2px solid var(--red);
+  border-radius: $radius-xs;
+  width: 34px;
+  font-size: $text-md;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    background: color-mix(in srgb, var(--red) 15%, transparent);
+  }
+}
+
+.gl-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 720px) {
+                .gl-columns {
+
+                  grid-template-columns: 1fr;
+
+                }
+}
+
+.gl-column {
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--pref-accent-color);
+  border-radius: $radius-sm;
+  padding: $spacing-sm $spacing-xs;
+  min-height: 240px;
+}
+
+.gl-col-header {
+  font-size: 13px;
+  color: var(--warn);
+  text-align: center;
+  padding-bottom: $spacing-xs;
+  margin-bottom: $spacing-xs;
+  border-bottom: 1px solid color-mix(in srgb, var(--pref-accent-color) 30%, transparent);
+}
+
+.gl-col-subheader {
+  display: block;
+  font-size: 8px;
+  color: color-mix(in srgb, var(--pref-accent-color) 55%, transparent);
+  margin-top: 4px;
+}
+
+.gl-entry {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  gap: $spacing-xxs;
+  padding: 7px $spacing-xxxs;
+  font-size: $text-xs;
+  border-radius: $radius-xxs;
+}
+
+.gl-entry:nth-child(even) {
+  background: color-mix(in srgb, var(--pref-accent-color) 6%, transparent);
+}
+
+.gl-entry-top {
+  background: color-mix(in srgb, var(--warn) 10%, transparent) !important;
+  color: var(--warn);
+}
+
+.gl-rank {
+  text-align: center;
+}
+
+.gl-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gl-value {
+  text-align: right;
+  color: var(--green);
+  font-weight: bold;
+}
+
+.gl-entry-top .gl-value {
+  color: var(--warn);
+}
+
+.gl-empty {
+  text-align: center;
+  font-size: $text-xs;
+  color: color-mix(in srgb, var(--pref-accent-color) 40%, transparent);
+  padding: $spacing-xl $spacing-xs;
+}
+
+.gl-footer {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--pref-accent-color) 20%, transparent);
+  text-align: center;
+}
+
+.gl-reset {
+  padding: $spacing-xxs 18px;
+  font-family: inherit;
+  font-size: $text-xs;
+  color: var(--red);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--red) 50%, transparent);
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--red) 10%, transparent);
+  }
+}

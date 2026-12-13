@@ -12,13 +12,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (data) { // Update the login area based on the data
                     loginArea.innerHTML = `
                         <div class="dropdown">
-                            <button class="dropbtn page-link ocs-login-3">${data.name}</button>
+                            <button class="dropbtn page-link login-dropbtn">${data.name}</button>
                             <div class="dropdown-content hidden">
                                 ${data.roles && Array.isArray(data.roles) && data.roles.length > 0
-                            ? `<div class="roles-list ocs-login-2">
+                            ? `<div class="roles-list login-roles-list">
                                             Roles: ${data.roles.map(role => role.name).join(", ")}
                                            </div>
-                                           <hr class="ocs-login-1">`
+                                           <hr class="login-hr">`
                             : ''
                         }
                                 <a href="${baseurl}/profile">Profile</a>

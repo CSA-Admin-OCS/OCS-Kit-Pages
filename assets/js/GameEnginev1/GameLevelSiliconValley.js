@@ -148,31 +148,31 @@ class GameLevelSiliconValley {
           if (data.feed && data.feed.length > 0) {
             // Create modal container
             const modalContainer = document.createElement('div');
-            modalContainer.classList.add('ocs-gamelevelsiliconvalley-8');
+            modalContainer.classList.add('gamelevelsiliconvalley-modal-container');
 
             // Create header
             const header = document.createElement('div');
-            header.classList.add('ocs-gamelevelsiliconvalley-9');
+            header.classList.add('gamelevelsiliconvalley-outlined');
             header.innerHTML = `
-              <h2 class="ocs-gamelevelsiliconvalley-7">Latest Market News</h2>
-              <p class="ocs-gamelevelsiliconvalley-6">${data.feed.length} articles found</ >
+              <h2 class="gamelevelsiliconvalley-green-text-2">Latest Market News</h2>
+              <p class="gamelevelsiliconvalley-muted-text">${data.feed.length} articles found</ >
             `;
 
             // Create scrollable news container
             const newsContainer = document.createElement('div');
-            newsContainer.classList.add('ocs-gamelevelsiliconvalley-10');
+            newsContainer.classList.add('gamelevelsiliconvalley-news-container');
 
             // Add all news articles
             const newsContent = data.feed.map((article, index) => `
               <div class="silicon-news-item${index === data.feed.length - 1 ? ' is-last' : ''}">
-                <h3 class="ocs-gamelevelsiliconvalley-5">${article.title}</h3>
-                <div class="ocs-gamelevelsiliconvalley-4">
+                <h3 class="gamelevelsiliconvalley-accent-text">${article.title}</h3>
+                <div class="gamelevelsiliconvalley-row-text">
                   <span>Source: ${article.source}</span>
                   <span>|</span>
                   <span>${new Date(article.time_published).toLocaleDateString()}</span>
                 </div>
-                <p class="ocs-gamelevelsiliconvalley-3">${article.summary}</p>
-                <a href="${article.url}" target="_blank" class="ocs-gamelevelsiliconvalley-2">Read full article →</a>
+                <p class="gamelevelsiliconvalley-spaced">${article.summary}</p>
+                <a href="${article.url}" target="_blank" class="gamelevelsiliconvalley-green-text">Read full article →</a>
               </div>
             `).join('');
 
@@ -180,9 +180,9 @@ class GameLevelSiliconValley {
 
             // Create footer with close button
             const footer = document.createElement('div');
-            footer.classList.add('ocs-gamelevelsiliconvalley-11');
+            footer.classList.add('gamelevelsiliconvalley-outlined-2');
             footer.innerHTML = `
-              <button class="ocs-gamelevelsiliconvalley-1">Close</button>
+              <button class="gamelevelsiliconvalley-surface-action">Close</button>
             `;
 
             // Assemble modal

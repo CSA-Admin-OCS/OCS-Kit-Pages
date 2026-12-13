@@ -244,7 +244,7 @@
     if (!document.getElementById('google_translate_element')) {
       const container = document.createElement('div');
       container.id = 'google_translate_element';
-      container.classList.add('ocs-user-preferences-1');
+      container.classList.add('user-preferences-container');
       document.body.appendChild(container);
     }
 

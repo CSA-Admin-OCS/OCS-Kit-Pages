@@ -54,9 +54,9 @@ class Barrier extends GameObject {
         this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
         const container = this.gameEnv?.container;
         if (container) container.appendChild(this.canvas);
-        this.canvas.classList.add('ocs-barrier-1');
+        this.canvas.classList.add('barrier-part');
         this.canvas.style.zIndex = (data.zIndex !== undefined) ? String(data.zIndex) : '11';
-        this.canvas.classList.add('ocs-bossscythe-1');
+        this.canvas.classList.add('bossscythe-floating');
 
         // Initial draw and position
         this.update();

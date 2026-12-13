@@ -8,7 +8,7 @@
     <div class="form-group">
       <label for="studentName">Student Name *</label>
       <input type="text" id="studentName" name="studentName" placeholder="Enter your name" required>
-      <small id="loginHint" class="ocs-grading-feedback-1">✓ Auto-filled from your login</small>
+      <small id="loginHint" class="grading-feedback-login-hint">✓ Auto-filled from your login</small>
     </div>
 
     <div class="form-group">
@@ -40,7 +40,7 @@
 
   <div id="feedbackMessage" class="feedback-message"></div>
 
-  <div class="feedback-history ocs-feedback-foundation-1" id="feedbackHistory">
+  <div class="feedback-history feedback-foundation-hidden" id="feedbackHistory">
     <h4>💬 Submission Threads</h4>
     <div id="feedbackThreadsList"></div>
     <button class="clear-history-btn" onclick="clearFeedbackHistory()">Clear All Threads</button>
@@ -105,7 +105,7 @@
       const nameInput = form.querySelector('.reply-name-input');
       if (window.user && window.user.name && !nameInput.value) {
         nameInput.value = window.user.name;
-        nameInput.classList.add('ocs-grading-feedback-2');
+        nameInput.classList.add('grading-feedback-name-input');
       }
       
       form.querySelector('textarea').focus();
@@ -190,7 +190,7 @@
         <div class="feedback-submission">${thread.additionalComments}</div>
         ${repliesHtml}
         <button class="add-reply-btn" onclick="showReplyForm('${thread.id}')">💬 Add Reply / Feedback</button>
-        <div class="reply-form ocs-feedback-foundation-1" data-thread-id="${thread.id}">
+        <div class="reply-form feedback-foundation-hidden" data-thread-id="${thread.id}">
           <input type="text" class="reply-name-input${window.user && window.user.name ? ' is-signed-in' : ''}" placeholder="Your name" value="${window.user && window.user.name ? window.user.name : ''}">
           <textarea class="reply-content-input" placeholder="Write your feedback or reply..."></textarea>
           <div class="reply-actions">
@@ -224,7 +224,7 @@
     if (window.user && window.user.name) {
       nameInput.value = window.user.name;
       loginHint.style.display = 'block';
-      nameInput.classList.add('ocs-grading-feedback-2');
+      nameInput.classList.add('grading-feedback-name-input');
     }
   }
   

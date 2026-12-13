@@ -281,7 +281,7 @@ class GameLevelOutside {
                                 let starResizeHandler = null;
                                 // Reset the battle room fade flag
                                 window.__startFadeComplete = false;
-                                fadeOverlay.classList.add('ocs-gameleveloutside-2');
+                                fadeOverlay.classList.add('gameleveloutside-fade-overlay');
                                 Object.assign(fadeOverlay.style, { transition: `opacity ${fadeInMs}ms ease-in-out`,
                                     zIndex: '9999' });
                                 document.body.appendChild(fadeOverlay);
@@ -289,7 +289,7 @@ class GameLevelOutside {
                                 // Parallax starfield backdrop for the transition screen.
                                 const starCanvas = document.createElement('canvas');
                                 const starCtx = starCanvas.getContext('2d');
-                                starCanvas.classList.add('ocs-gameleveloutside-3');
+                                starCanvas.classList.add('gameleveloutside-star-canvas');
                                 document.body.appendChild(starCanvas);
 
                                 const starLayers = [
@@ -383,7 +383,7 @@ class GameLevelOutside {
                                     const erasingSpeed = 35;
                                     const letterFadeMs = 1000;
                                     const lineHoldMs = 1200;
-                                    transitionText.classList.add('ocs-gameleveloutside-4');
+                                    transitionText.classList.add('gameleveloutside-transition-text');
                                     Object.assign(transitionText.style, { transition: `opacity ${Math.min(600, fadeOutMs)}ms ease-in-out`,
                                         letterSpacing: '0.04em',
                                         textShadow: '0 0 12px rgba(0, 0, 0, 0.7), 0 0 24px rgba(166, 124, 82, 0.35)',

@@ -1,0 +1,144 @@
+// ===========================
+// Touchcontrols Styles
+// ===========================
+
+// from the <style> inside TouchControls.js
+.touch-controls {
+  position: fixed;
+  bottom: 20px;
+  z-index: 1000;
+  display: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.dpad-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.dpad-button {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  background: color-mix(in srgb, var(--pref-text-color) 80%, transparent);
+  border: 2px solid var(--ui-border);
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $text-xl;
+  font-weight: bold;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  touch-action: none;
+}
+
+.interact-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 45px;
+  height: 45px;
+  background: color-mix(in srgb, var(--green) 80%, transparent);
+  border: 2px solid color-mix(in srgb, var(--green) 50%, transparent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $text-xl;
+  font-weight: bold;
+  color: var(--green);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  touch-action: none;
+}
+
+@keyframes touchcontrols-pulse {
+                    0% {
+
+                      box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 70%, transparent);
+
+                    }
+                    70% {
+                      box-shadow: 0 0 0 10px transparent;
+                    }
+                    100% {
+                      box-shadow: 0 0 0 0 transparent;
+                    }
+}
+
+.interact-button.touchcontrols-pulse {
+  animation: touchcontrols-pulse 2s infinite;
+}
+
+.dpad-button:active, .dpad-button.pressed {
+  background: color-mix(in srgb, var(--pref-accent-color) 90%, transparent);
+  color: var(--pref-text-color);
+  transform: scale(0.95);
+}
+
+.interact-button:active, .interact-button.pressed {
+  background: color-mix(in srgb, var(--green) 90%, transparent);
+  color: var(--pref-text-color);
+  transform: scale(0.95);
+}
+
+.dpad-up {
+  top: 0;
+  left: 52px;
+}
+
+.dpad-left {
+  top: 52px;
+  left: 0;
+}
+
+.dpad-right {
+  top: 52px;
+  right: 0;
+}
+
+.dpad-down {
+  bottom: 0;
+  left: 52px;
+}
+
+@media (max-width: 480px) {
+                    .dpad-container {
+
+                      width: 120px;
+
+                      height: 120px;
+
+                    }
+                    .dpad-button {
+                      width: 36px;
+                      height: 36px;
+                      font-size: $text-md;
+                    }
+                    .interact-button {
+                      width: 45px;
+                      height: 45px;
+                      font-size: $text-md;
+                    }
+                    .dpad-up, .dpad-down {
+                      left: 42px;
+                    }
+                    .dpad-left, .dpad-right {
+                      top: 42px;
+                    }
+}
+
+.touch-controls--right {
+  right: 20px;
+}
+
+.touch-controls--left {
+  left: 20px;
+}

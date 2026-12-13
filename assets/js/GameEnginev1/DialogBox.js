@@ -27,7 +27,7 @@ function showDialogBox(title, message, options = []) {
 
   const dialogContainer = document.createElement('div');
   dialogContainer.id = 'custom-dialog-box';
-  dialogContainer.classList.add('ocs-dialogbox-1');
+  dialogContainer.classList.add('dialogbox-dialog-container');
   dialogContainer.style.top = '50%';
   dialogContainer.style.left = '50%';
   dialogContainer.style.transform = 'translate(-50%, -50%)';
@@ -38,13 +38,13 @@ function showDialogBox(title, message, options = []) {
   dialogContainer.classList.add('pixel-corners');
 
   const innerContainer = document.createElement('div');
-  innerContainer.classList.add('ocs-dialogbox-2');
+  innerContainer.classList.add('dialogbox-inner-container');
   innerContainer.style.animation = 'dialogbox-glowBorder 1s infinite alternate';
   innerContainer.classList.add('pixel-corners');
 
   // Add scanline effect
   const scanline = document.createElement('div');
-  scanline.classList.add('ocs-dialogbox-3');
+  scanline.classList.add('dialogbox-scanline');
   scanline.style.top = '0';
   scanline.style.left = '0';
   scanline.style.width = '100%';
@@ -54,12 +54,12 @@ function showDialogBox(title, message, options = []) {
 
   const titleElement = document.createElement('h2');
   titleElement.innerText = '★ ' + title + ' ★';
-  titleElement.classList.add('ocs-dialogbox-4');
+  titleElement.classList.add('dialogbox-title-element');
   innerContainer.appendChild(titleElement);
 
   const messageElement = document.createElement('div');
   messageElement.className = 'dialog-text typing';
-  messageElement.classList.add('ocs-dialogbox-5');
+  messageElement.classList.add('dialogbox-message-element');
   innerContainer.appendChild(messageElement);
 
   // Typewriter effect with sound
@@ -84,13 +84,13 @@ function showDialogBox(title, message, options = []) {
 
   const buttonContainer = document.createElement('div');
   buttonContainer.style.display = 'flex';
-  buttonContainer.classList.add('ocs-dialogbox-6');
+  buttonContainer.classList.add('dialogbox-button-container');
 
   options.forEach((option, index) => {
     const button = document.createElement('button');
     button.className = 'dialog-button pixel-corners';
     button.innerText = '► ' + option.label;
-    button.classList.add('ocs-dialogbox-7');
+    button.classList.add('dialogbox-text-surface');
     button.style.minWidth = '200px';
     button.style.opacity = '0';
     button.style.transform = 'translateX(-20px)';
@@ -99,12 +99,12 @@ function showDialogBox(title, message, options = []) {
     // Add button appear animation
 
     button.onmouseover = () => {
-      button.classList.add('ocs-dialogbox-8');
+      button.classList.add('dialogbox-text-surface-2');
       sounds.select.currentTime = 0;
       sounds.select.play();
     };
     button.onmouseout = () => {
-      button.classList.add('ocs-dialogbox-9');
+      button.classList.add('dialogbox-text-surface-3');
     };
     button.onclick = () => {
       // Play click sound
@@ -131,7 +131,7 @@ export function showYellenModal(url) {
   if (!modal) {
     modal = document.createElement("div");
     modal.id = "yellenModal";
-    modal.classList.add('ocs-gamelevelairport-1');
+    modal.classList.add('gamelevelairport-modal');
     modal.style.top = "0";
     modal.style.left = "0";
     modal.style.width = "100vw";
@@ -143,7 +143,7 @@ export function showYellenModal(url) {
     // Iframe wrapper
     const iframeWrapper = document.createElement("div");
     iframeWrapper.id = "yellenFrameWrapper";
-    iframeWrapper.classList.add('ocs-gamelevelairport-2');
+    iframeWrapper.classList.add('gamelevelairport-iframe-wrapper');
     iframeWrapper.style.width = "90%";
     iframeWrapper.style.maxWidth = "1000px";
     iframeWrapper.style.height = "80%";
@@ -154,7 +154,7 @@ export function showYellenModal(url) {
     yellenFrame.id = "yellenFrame";
     yellenFrame.style.width = "100%";
     yellenFrame.style.height = "110%";
-    yellenFrame.classList.add('ocs-gamelevelairport-3');
+    yellenFrame.classList.add('gamelevelairport-frame');
     yellenFrame.style.top = "-10%";
     yellenFrame.style.left = "0";
     iframeWrapper.appendChild(yellenFrame);
@@ -162,17 +162,17 @@ export function showYellenModal(url) {
     // Close button
     const closeBtn = document.createElement("button");
     closeBtn.innerText = "✖";
-    closeBtn.classList.add('ocs-gamelevelairport-4');
+    closeBtn.classList.add('gamelevelairport-close-btn');
     closeBtn.style.top = "10px";
     closeBtn.style.right = "10px";
     closeBtn.style.zIndex = "1100";
     closeBtn.style.transition = "all 0.3s ease";
     closeBtn.onmouseover = () => {
-      closeBtn.classList.add('ocs-gamelevelairport-5');
+      closeBtn.classList.add('gamelevelairport-close-btn-surface');
       closeBtn.style.transform = "scale(1.1)";
     };
     closeBtn.onmouseout = () => {
-      closeBtn.classList.add('ocs-gamelevelairport-6');
+      closeBtn.classList.add('gamelevelairport-close-btn-surface-2');
       closeBtn.style.transform = "scale(1)";
     };
     closeBtn.onclick = () => {

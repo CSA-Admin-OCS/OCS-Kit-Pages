@@ -62,7 +62,7 @@ permalink: /gamebuilderv1-1
 <div class="creator-layout">
     <div class="col-asset">
         <!-- assets panel: background, player, NPCs, and walls inputs -->
-        <div class="glass-panel creator-panel ocs-gamebuilder-14">
+        <div class="glass-panel creator-panel gamebuilder-glass-panel">
             <div class="panel-header">
                 <span>Assets</span>
                 <div class="panel-controls">
@@ -92,11 +92,11 @@ permalink: /gamebuilderv1-1
                         <option value="alien">Alien Planet</option>
                         <option value="skykingdom">Sky Kingdom</option>
                     </select>
-                    <div class="upload-instructions ocs-gamebuilder-4">
+                    <div class="upload-instructions gamebuilder-upload-instructions">
                         <button id="bg-instructions-btn" class="btn btn-sm">Upload Instructions ▸</button>
-                        <div id="bg-instructions-panel" class="instructions-panel ocs-gamebuilder-6">
+                        <div id="bg-instructions-panel" class="instructions-panel gamebuilder-hidden-text">
                             To add your own backgrounds, place files under <code>images/gamebuilder/bg</code> and then press the Refresh Assets button. See <a href="{{ site.baseurl }}/gamebuilder/doc" target="_blank" rel="noopener noreferrer">upload instructions</a>.
-                            <div class="ocs-gamebuilder-5">Backgrounds json: <a href="{{ site.baseurl }}/images/gamebuilder/bg/index.json" target="_blank" rel="noopener noreferrer">images/gamebuilder/bg/index.json</a></div>
+                            <div class="gamebuilder-spaced">Backgrounds json: <a href="{{ site.baseurl }}/images/gamebuilder/bg/index.json" target="_blank" rel="noopener noreferrer">images/gamebuilder/bg/index.json</a></div>
                         </div>
                     </div>
                 </div>
@@ -111,11 +111,11 @@ permalink: /gamebuilderv1-1
                         <option value="chillguy">Chill Guy</option>
                         <option value="tux">Tux</option>
                     </select>
-                    <div class="upload-instructions ocs-gamebuilder-4">
+                    <div class="upload-instructions gamebuilder-upload-instructions">
                         <button id="sprite-instructions-btn" class="btn btn-sm">Upload Instructions ▸</button>
-                        <div id="sprite-instructions-panel" class="instructions-panel ocs-gamebuilder-6">
+                        <div id="sprite-instructions-panel" class="instructions-panel gamebuilder-hidden-text">
                             To add your own spritesheets, place files under <code>images/gamebuilder/sprites</code> (and set rows/cols in index.json). Then press Refresh Assets. See <a href="{{ site.baseurl }}/gamebuilder/doc" target="_blank" rel="noopener noreferrer">upload instructions</a>.
-                            <div class="ocs-gamebuilder-5">Sprites json: <a href="{{ site.baseurl }}/images/gamebuilder/sprites/index.json" target="_blank" rel="noopener noreferrer">images/gamebuilder/sprites/index.json</a></div>
+                            <div class="gamebuilder-spaced">Sprites json: <a href="{{ site.baseurl }}/images/gamebuilder/sprites/index.json" target="_blank" rel="noopener noreferrer">images/gamebuilder/sprites/index.json</a></div>
                         </div>
                     </div>
                     <label>X Position</label>
@@ -128,10 +128,10 @@ permalink: /gamebuilderv1-1
                         <option value="wasd">WASD</option>
                         <option value="arrows">Arrow Keys</option>
                     </select>
-                    <div class="upload-instructions ocs-gamebuilder-4">
+                    <div class="upload-instructions gamebuilder-upload-instructions">
                         <button id="player-advanced-btn" class="btn btn-sm">Advanced ▸</button>
-                        <div id="player-advanced-panel" class="instructions-panel ocs-gamebuilder-13">
-                            <div class="ocs-gamebuilder-3">
+                        <div id="player-advanced-panel" class="instructions-panel gamebuilder-player-advanced-panel">
+                            <div class="gamebuilder-grid-2">
                                 <div>
                                     <label>Scale Factor</label>
                                     <input type="number" id="player-scale" min="1" max="20" value="5">
@@ -153,9 +153,9 @@ permalink: /gamebuilderv1-1
                                     <input type="number" id="player-cols" min="1" value="1">
                                 </div>
                             </div>
-                            <div class="ocs-gamebuilder-12">
-                                <div class="ocs-gamebuilder-8">Directional Rows</div>
-                                <div class="ocs-gamebuilder-11">
+                            <div class="gamebuilder-outlined-2">
+                                <div class="gamebuilder-text-2">Directional Rows</div>
+                                <div class="gamebuilder-grid-4">
                                     <div>
                                         <label>Down Row</label>
                                         <input type="number" id="player-dir-down-row" min="0" value="0">
@@ -189,15 +189,15 @@ permalink: /gamebuilderv1-1
                                         <input type="number" id="player-dir-downleft-row" min="0" value="0">
                                     </div>
                                 </div>
-                                <div class="ocs-gamebuilder-10">
+                                <div class="gamebuilder-grid-3">
                                     <div>
                                         <label>Direction Frames (columns)</label>
                                         <input type="number" id="player-dir-columns" min="1" value="3">
                                     </div>
                                 </div>
-                                <div class="ocs-gamebuilder-9">
-                                    <div class="ocs-gamebuilder-8">Hitbox (collision box)</div>
-                                    <div class="ocs-gamebuilder-3">
+                                <div class="gamebuilder-outlined">
+                                    <div class="gamebuilder-text-2">Hitbox (collision box)</div>
+                                    <div class="gamebuilder-grid-2">
                                         <div>
                                             <label>Width Reduction (%)</label>
                                             <input type="number" id="player-hitbox-width" min="0" max="0.9" step="0.01" value="0.00">
@@ -207,7 +207,7 @@ permalink: /gamebuilderv1-1
                                             <input type="number" id="player-hitbox-height" min="0" max="0.9" step="0.01" value="0.00">
                                         </div>
                                     </div>
-                                    <div class="ocs-gamebuilder-7">
+                                    <div class="gamebuilder-text">
                                         Smaller values mean a larger collision box (closer to sprite edges). Larger values trim the box inward symmetrically.
                                     </div>
                                 </div>
@@ -221,12 +221,12 @@ permalink: /gamebuilderv1-1
                         <span>NPC</span>
                         <button class="add-item-btn" id="add-npc">+</button>
                     </div>
-                    <div class="upload-instructions ocs-gamebuilder-4">
+                    <div class="upload-instructions gamebuilder-upload-instructions">
                         <button id="npc-sprite-instructions-btn" class="btn btn-sm">Upload Instructions ▸</button>
-                        <div id="npc-sprite-instructions-panel" class="instructions-panel ocs-gamebuilder-6">
+                        <div id="npc-sprite-instructions-panel" class="instructions-panel gamebuilder-hidden-text">
                             NPCs use the same spritesheet system as the Player. Place files under <code>images/gamebuilder/sprites</code> and set <code>rows</code>/<code>cols</code> in index.json, then press Refresh Assets. See <a href="{{ site.baseurl }}/gamebuilder/doc" target="_blank" rel="noopener noreferrer">upload instructions</a>.
-                            <div class="ocs-gamebuilder-5">Sprites json: <a href="{{ site.baseurl }}/images/gamebuilder/sprites/index.json" target="_blank" rel="noopener noreferrer">images/gamebuilder/sprites/index.json</a></div>
-                            <div class="ocs-gamebuilder-4">
+                            <div class="gamebuilder-spaced">Sprites json: <a href="{{ site.baseurl }}/images/gamebuilder/sprites/index.json" target="_blank" rel="noopener noreferrer">images/gamebuilder/sprites/index.json</a></div>
+                            <div class="gamebuilder-upload-instructions">
                                 Interaction: Walk up to an NPC and press <strong>E</strong> to open their dialogue. Interactions trigger on collision or close proximity. Ensure the NPC has either a <code>greeting</code> or <code>dialogues</code> set for text to appear.
                             </div>
                         </div>
@@ -735,7 +735,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <input type="text" placeholder="Message when interacted with" class="npc-msg">
             <label>Sprite</label>
             <select class="npc-sprite"></select>
-            <div class="ocs-gamebuilder-3">
+            <div class="gamebuilder-grid-2">
                 <div>
                     <label>Rows</label>
                     <input type="number" min="1" value="1" class="npc-rows">
@@ -745,7 +745,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <input type="number" min="1" value="1" class="npc-cols">
                 </div>
             </div>
-            <div class="ocs-gamebuilder-2">
+            <div class="gamebuilder-grid">
                 <div>
                     <label>Scale Factor</label>
                     <input type="number" min="1" max="20" value="8" class="npc-scale">
@@ -759,7 +759,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <input type="range" min="0" max="800" value="500" class="npc-x">
             <label>Position Y</label>
             <input type="range" min="0" max="600" value="300" class="npc-y">
-            <div class="ocs-gamebuilder-1">
+            <div class="gamebuilder-row">
                 <button class="btn btn-sm btn-danger npc-delete">Delete</button>
             </div>
         `;
@@ -880,7 +880,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <input type="range" min="10" max="800" value="150" class="wall-w">
             <label>Height</label>
             <input type="range" min="10" max="600" value="20" class="wall-h">
-            <div class="ocs-gamebuilder-1">
+            <div class="gamebuilder-row">
                 <button class="btn btn-sm btn-danger wall-delete">Delete</button>
             </div>
         `;

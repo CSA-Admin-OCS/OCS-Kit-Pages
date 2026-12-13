@@ -1,0 +1,371 @@
+// ===========================
+// Includes Game Styles
+// ===========================
+// Styles for _includes/game.html, kept here instead of in style attributes.
+
+.includes-game-red-text {
+  color: var(--red);
+}
+
+.includes-game-green-text {
+  color: var(--green);
+}
+
+.includes-game-spaced {
+  margin-left: 1rem;
+}
+
+.includes-game-row-text {
+  background: color-mix(in srgb, var(--pref-accent-color) 20%, transparent);
+  color: var(--pref-accent-color);
+  font-weight: 600;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.includes-game-row {
+  display: flex;
+  align-items: center;
+}
+
+.includes-game-text {
+  font-weight: 700;
+}
+
+.includes-game-row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.includes-game-accent-text {
+  color: var(--pref-accent-color);
+}
+
+.includes-game-play-again-btn {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: $radius-sm;
+  border: none;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, var(--pref-accent-color) 0%, var(--pref-accent-color) 100%);
+  color: var(--pref-text-color);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px color-mix(in srgb, var(--pref-accent-color) 30%, transparent);
+  }
+}
+
+.includes-game-spaced-2 {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.includes-game-leaderboard-container {
+  margin-top: 1.5rem;
+}
+
+.includes-game-spaced-3 {
+  margin-bottom: 1rem;
+}
+
+.includes-game-align {
+  text-align: center;
+}
+
+.includes-game-accent-text-2 {
+  font-size: 0.9rem;
+  color: var(--pref-accent-color);
+}
+
+.includes-game-text-2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.includes-game-surface {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: $radius-sm;
+  padding: 1rem;
+  text-align: center;
+  flex: 1;
+  margin: 0 0.5rem;
+}
+
+.includes-game-row-between-2 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.includes-game-spaced-4 {
+  margin-bottom: 0.5rem;
+}
+
+.includes-game-spaced-5 {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.includes-game-active-quiz {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: $radius-xl;
+  color: var(--pref-text-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--ui-border);
+  overflow: hidden;
+  padding: 2rem;
+  display: none;
+}
+
+.includes-game-question-feedback {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--pref-accent-color);
+  text-align: center;
+}
+
+.includes-game-countdown {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pref-accent-color) 20%, transparent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--pref-text-color);
+}
+
+.includes-game-spaced-6 {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 2rem;
+}
+
+.includes-game-question-counter {
+  background: color-mix(in srgb, var(--pref-accent-color) 20%, transparent);
+  color: var(--pref-accent-color);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.includes-game-row-between-3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.includes-game-accent-text-3 {
+  font-size: 0.85rem;
+  color: var(--pref-accent-color);
+}
+
+.includes-game-spaced-7 {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.includes-game-live-leaderboard {
+  margin-top: 1rem;
+  display: none;
+}
+
+.includes-game-view-leaderboard-btn {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  border-radius: $radius-sm;
+  border: none;
+  transition: all 0.3s ease;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--pref-text-color);
+  width: 100%;
+  margin-top: 1rem;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.8);
+  }
+}
+
+.includes-game-start-quiz-btn {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  border-radius: $radius-sm;
+  border: none;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, var(--pref-accent-color) 0%, var(--pref-accent-color) 100%);
+  color: var(--pref-text-color);
+  width: 100%;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px color-mix(in srgb, var(--pref-accent-color) 30%, transparent);
+  }
+}
+
+.includes-game-player-name {
+  background-color: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: var(--pref-text-color);
+  padding: 0.75rem 1rem;
+  width: 100%;
+}
+
+.includes-game-row-surface {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: var(--pref-accent-color);
+  border: none;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.includes-game-row-outlined {
+  display: flex;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+}
+
+.includes-game-spaced-8 {
+  margin-bottom: 1.5rem;
+}
+
+.includes-game-quiz-login {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: $radius-xl;
+  color: var(--pref-text-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--ui-border);
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.includes-game-flashcard-progress {
+  height: 100%;
+  background: linear-gradient(135deg, var(--pref-accent-color) 0%, var(--pref-accent-color) 100%);
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+.includes-game-surface-2 {
+  width: 100%;
+  height: 8px;
+  background: color-mix(in srgb, var(--pref-text-color) 10%, transparent);
+  border-radius: $radius-xxs;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.includes-game-spaced-9 {
+  max-width: 800px;
+  margin: 2rem auto;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.game-gap {
+  margin-bottom: 3rem;
+}
+
+.quiz-rank {
+  background: color-mix(in srgb, var(--pref-accent-color) 20%, transparent);
+  color: var(--pref-accent-color);
+  font-weight: 600;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 1rem;
+}
+
+.includes-game-row-surface-2 {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: $radius-sm;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.includes-game-option-el {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: $radius-sm;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid var(--ui-border);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.includes-game-countdown-el {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pref-accent-color) 20%, transparent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--pref-text-color);
+}
+
+.includes-game-option-el-surface {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.includes-game-option-el-surface-2 {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.includes-game-countdown-el-text-surface {
+  background: color-mix(in srgb, var(--red) 20%, transparent);
+  color: var(--red);
+}
+
+.includes-game-countdown-el-text-surface-2 {
+  background: color-mix(in srgb, var(--orange) 20%, transparent);
+  color: var(--orange);
+}
+
+.includes-game-part {
+  pointer-events: none;
+}
+
+.includes-game-option {
+  background: color-mix(in srgb, var(--green) 20%, transparent);
+  border: 1px solid var(--green);
+}
+
+.includes-game-option-el-surface-3 {
+  background: color-mix(in srgb, var(--pref-accent-color) 20%, transparent);
+  border: 1px solid var(--pref-accent-color);
+}
+
+.includes-game-option-el-surface-4 {
+  background: color-mix(in srgb, var(--red) 20%, transparent);
+  border: 1px solid var(--red);
+}

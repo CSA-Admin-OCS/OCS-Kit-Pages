@@ -1,0 +1,110 @@
+// ===========================
+// Pausemenu Styles
+// ===========================
+
+// injected by PauseMenu.js
+.pause-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  z-index: 9998;
+}
+
+.pause-menu-overlay.visible {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pause-menu-container {
+  background: var(--panel);
+  border: 3px solid var(--ui-border);
+  border-radius: $radius-xl;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  z-index: 9999;
+}
+
+.pause-menu-header {
+  padding: 24px;
+  background: var(--panel);
+  border-bottom: 2px solid var(--ui-border);
+  text-align: center;
+  color: var(--pref-text-color);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.pause-menu-content {
+  padding: 24px;
+}
+
+.pause-menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  margin-bottom: 24px;
+}
+
+.pm-pause-menu-btn {
+  padding: 14px $spacing-lg;
+  background: var(--panel);
+  border: 2px solid var(--ui-border);
+  color: var(--pref-text-color);
+  border-radius: $radius-sm;
+  font-size: $text-lg;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.pm-pause-menu-btn:hover:not(:disabled) {
+  background: var(--pref-accent-color);
+  border-color: var(--pref-accent-color);
+  transform: translateY(-2px);
+}
+
+.pm-pause-menu-btn.primary {
+  background: var(--pref-accent-color);
+  border-color: var(--pref-accent-color);
+  color: var(--pref-text-color);
+}
+
+.pm-pause-menu-btn.primary:hover:not(:disabled) {
+  background: var(--pref-accent-color);
+}
+
+.pause-menu-status {
+  padding: $spacing-sm;
+  background: var(--panel);
+  border-radius: $radius-xs;
+  color: var(--pref-accent-color);
+  font-size: $text-md;
+  text-align: center;
+  margin-top: $spacing-sm;
+  min-height: 22px;
+}
+
+.pause-menu-leaderboard-section {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ui-border);
+}
+
+.pause-menu-leaderboard-section h3 {
+  color: var(--pref-accent-color);
+  font-size: $text-xl;
+  margin: 0 0 16px 0;
+}

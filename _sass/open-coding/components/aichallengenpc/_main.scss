@@ -1,0 +1,44 @@
+// ===========================
+// Aichallengenpc Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/essentials/AiChallengeNpc.js, kept here instead of in style attributes.
+
+.aichallengenpc-response-area {
+  overflow-y: auto;
+  white-space: normal;
+  flex-direction: column;
+  gap: $spacing-xxxs;
+  padding: $spacing-xxs;
+  position: relative;
+}
+
+.aichallengenpc-bubble {
+  padding: $spacing-xxxs $spacing-xxs;
+  border-radius: $radius-sm;
+  line-height: 1.35;
+}
+
+.aichallengenpc-jump-btn {
+  position: sticky;
+  align-self: center;
+  margin: 4px auto 0;
+  padding: 5px $spacing-xs;
+  border-radius: $radius-pill;
+  border: 1px solid var(--ui-border);
+  background: rgba(0, 0, 0, 0.88);
+  color: var(--pref-text-color);
+  font-size: $text-sm;
+  cursor: pointer;
+}
+
+.aichallengenpc-text-surface {
+  margin: 0 0 $spacing-xxxs 0;
+  padding: 4px $spacing-xxs;
+  border-radius: $radius-pill;
+  border: 1px solid var(--ui-border);
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--pref-text-color);
+  font-size: $text-sm;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}

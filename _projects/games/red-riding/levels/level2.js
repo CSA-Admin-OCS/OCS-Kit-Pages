@@ -218,7 +218,7 @@ class GameLevelRedRidingHood2 {
     this.wonGame = false;
 
     this.titleElement = document.createElement('div');
-    this.titleElement.classList.add('ocs-level2-6');
+    this.titleElement.classList.add('level2-title-element');
     this.titleElement.style.top = '60px';
     this.titleElement.style.width = '100%';
     this.titleElement.style.zIndex = '9999';
@@ -234,23 +234,23 @@ class GameLevelRedRidingHood2 {
 
     this.winPopup = document.createElement('div');
     this.winPopup.style.display = 'none';
-    this.winPopup.classList.add('ocs-level2-7');
+    this.winPopup.classList.add('level2-message');
     this.winPopup.style.top = '50%';
     this.winPopup.style.left = '50%';
     this.winPopup.style.transform = 'translate(-50%, -50%)';
     this.winPopup.style.zIndex = '99999';
     this.winPopup.style.maxWidth = '500px';
     this.winPopup.innerHTML = `
-      <div class="ocs-level2-5">🐺😶</div>
-      <div class="ocs-level2-4">
+      <div class="level2-text">🐺😶</div>
+      <div class="level2-red-text-3">
         CHAPTER CLOSED.
       </div>
-      <div class="ocs-level2-3">
+      <div class="level2-red-text-2">
         Red Riding Hood ran away.<br>
         The wolf tried.<br>
-        <span class="ocs-level2-2">Red knew the fairytale better.</span>
+        <span class="level2-red-text">Red knew the fairytale better.</span>
       </div>
-      <button id="winContinueBtn" class="ocs-level2-1">Close ✕</button>
+      <button id="winContinueBtn" class="level2-text-surface">Close ✕</button>
     `;
     document.body.appendChild(this.winPopup);
 

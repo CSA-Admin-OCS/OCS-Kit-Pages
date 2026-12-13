@@ -270,7 +270,7 @@ class Interceptor extends Character {
     createInterceptionEffect() {
         // Create a simple visual effect at the interception point
         const effect = document.createElement('div');
-        effect.classList.add('ocs-interceptor-1');
+        effect.classList.add('interceptor-effect');
 effect.style.setProperty('left', `${this.position.x + this.width / 2}px`);
 effect.style.setProperty('top', `${this.position.y + this.height / 2}px`);
 
@@ -290,7 +290,7 @@ effect.style.setProperty('top', `${this.position.y + this.height / 2}px`);
     createMissEffect() {
         // Create a miss effect (different color/animation from successful hit)
         const effect = document.createElement('div');
-        effect.classList.add('ocs-interceptor-2');
+        effect.classList.add('interceptor-effect-floating-surface');
 effect.style.setProperty('left', `${this.position.x + this.width / 2}px`);
 effect.style.setProperty('top', `${this.position.y + this.height / 2}px`);
 
@@ -313,7 +313,7 @@ effect.style.setProperty('top', `${this.position.y + this.height / 2}px`);
         const particleX = this.position.x + this.width / 2;
         const particleY = this.position.y + this.height / 2;
         
-        trail.classList.add('ocs-interceptor-3');
+        trail.classList.add('interceptor-trail');
 trail.style.setProperty('left', `${particleX}px`);
 trail.style.setProperty('top', `${particleY}px`);
         

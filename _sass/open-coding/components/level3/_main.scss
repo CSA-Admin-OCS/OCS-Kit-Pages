@@ -1,0 +1,35 @@
+// ===========================
+// Level3 Styles
+// ===========================
+// Styles for _projects/games/red-riding/levels/level3.js, kept here instead of in style attributes.
+
+.level3-text-surface {
+  padding: $spacing-sm 24px;
+  font-size: $text-xl;
+  cursor: pointer;
+  background: var(--red);
+  color: var(--pref-text-color);
+  border: none;
+  border-radius: $radius-sm;
+  font-weight: bold;
+}
+
+.level3-text {
+  color: var(--red) !important;
+}
+
+.level3-plain-text {
+  color: var(--pref-text-color);
+  margin-top: 0;
+}
+
+.level3-message {
+  position: absolute;
+  background: color-mix(in srgb, var(--orange) 95%, transparent);
+  border: 4px solid var(--red);
+  padding: 32px;
+  border-radius: $radius-xl;
+  font-size: 1.5em;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}

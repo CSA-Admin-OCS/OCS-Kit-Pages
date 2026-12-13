@@ -56,7 +56,7 @@ export default class WaypointArrow {
     let arrowImg = document.createElement('img');
     arrowImg.src = this.gamePath + "/images/gamify/redarrow2.png";
     arrowImg.id = 'waypointArrow';
-    arrowImg.classList.add('ocs-waypointarrow-2');
+    arrowImg.classList.add('waypointarrow-arrow-img');
     arrowImg.style.zIndex = 2000;
     arrowImg.style.width = '48px';
     arrowImg.style.height = '48px';
@@ -239,7 +239,7 @@ export default class WaypointArrow {
     
     for (let i = 0; i < particleCount; i++) {
       const particle = document.createElement('div');
-      particle.classList.add('ocs-waypointarrow-1');
+      particle.classList.add('waypointarrow-particle');
 particle.style.setProperty('left', `${centerX}px`);
 particle.style.setProperty('top', `${centerY}px`);
       

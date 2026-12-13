@@ -1,0 +1,72 @@
+// ===========================
+// Formpanel Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/essentials/FormPanel.js, kept here instead of in style attributes.
+
+.formpanel-row-end {
+  display: flex;
+  gap: $spacing-xs;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: $spacing-xxs;
+}
+
+.formpanel-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.formpanel-panel {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.formpanel-title {
+  font-size: $text-lg;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: $spacing-sm;
+  text-align: center;
+}
+
+.formpanel-description {
+  font-size: $text-sm;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+}
+
+.formpanel-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.formpanel-text {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.formpanel-text-2 {
+  font-size: $text-sm;
+}
+
+.formpanel-buttons {
+  display: flex;
+  gap: $spacing-xs;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: $spacing-xxs;
+}
+
+.formpanel-submit-btn {
+  border: none;
+  border-radius: $radius-xxs;
+  padding: $spacing-xs 14px;
+  font-weight: bold;
+  cursor: pointer;
+}

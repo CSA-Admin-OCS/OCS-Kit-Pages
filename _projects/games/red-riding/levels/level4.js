@@ -65,7 +65,7 @@ class GameLevelRedRidingHood4 {
 
         // Score display
         this.scoreDisplay = document.createElement('div');
-        this.scoreDisplay.classList.add('ocs-level4-5');
+        this.scoreDisplay.classList.add('level4-score-display');
         this.scoreDisplay.style.bottom = '20px';
         this.scoreDisplay.style.right = '20px';
         this.scoreDisplay.style.zIndex = '1000';
@@ -75,7 +75,7 @@ class GameLevelRedRidingHood4 {
         // Secret level banner
         this.secretBanner = document.createElement('div');
         this.secretBanner.id = 'secret-level-banner';
-        this.secretBanner.classList.add('ocs-level4-6');
+        this.secretBanner.classList.add('level4-secret-banner');
         this.secretBanner.style.top = '100px';
         this.secretBanner.style.left = '50%';
         this.secretBanner.style.transform = 'translateX(-50%)';
@@ -90,7 +90,7 @@ class GameLevelRedRidingHood4 {
 
         // Timer display
         this.timerDisplay = document.createElement('div');
-        this.timerDisplay.classList.add('ocs-level4-5');
+        this.timerDisplay.classList.add('level4-score-display');
         this.timerDisplay.style.bottom = '20px';
         this.timerDisplay.style.left = '20px';
         this.timerDisplay.style.zIndex = '1000';
@@ -223,7 +223,7 @@ class GameLevelRedRidingHood4 {
 // loves and kisses
     showFirstMessage() {
         const message = document.createElement('div');
-        message.classList.add('ocs-level2-7');
+        message.classList.add('level2-message');
         message.style.top = '50%';
         message.style.left = '50%';
         message.style.transform = 'translate(-50%, -50%)';
@@ -231,13 +231,13 @@ class GameLevelRedRidingHood4 {
         message.style.maxWidth = '600px';
         
         message.innerHTML = `
-            <div class="ocs-level4-4">
+            <div class="level4-red-text-4">
                 WOLF EXTERMINATION COMPLETE
             </div>
-            <div class="ocs-level4-3">
+            <div class="level4-red-text-3">
                 YOU ELIMINATED ${this.score} WOLVES! CONGRATULATIONS
             </div>
-            <button id="firstContinueBtn" class="ocs-level2-1">Continue →</button>
+            <button id="firstContinueBtn" class="level2-text-surface">Continue →</button>
         `;
         
         document.body.appendChild(message);
@@ -253,7 +253,7 @@ class GameLevelRedRidingHood4 {
 
     showSecondMessage() {
         const message = document.createElement('div');
-        message.classList.add('ocs-level2-7');
+        message.classList.add('level2-message');
         message.style.top = '50%';
         message.style.left = '50%';
         message.style.transform = 'translate(-50%, -50%)';
@@ -261,13 +261,13 @@ class GameLevelRedRidingHood4 {
         message.style.maxWidth = '700px';
         
         message.innerHTML = `
-            <div class="ocs-level4-2">
+            <div class="level4-red-text-2">
                 Now then,
             </div>
-            <div class="ocs-level4-1">
+            <div class="level4-red-text">
                 wow incredible, even after that first wolf encounter, you were still able to take down the rest of the raid! Now you'll really be able to enjoy those cookies!!! 
             </div>
-            <button id="secondContinueBtn" class="ocs-level2-1">End Game ✕</button>
+            <button id="secondContinueBtn" class="level2-text-surface">End Game ✕</button>
         `;
         
         document.body.appendChild(message);

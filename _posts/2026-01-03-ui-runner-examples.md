@@ -129,12 +129,12 @@ outputElement.innerHTML = '';
 const canvas = document.createElement('canvas');
 canvas.width = 400;
 canvas.height = 400;
-canvas.classList.add('ocs-2026-01-03-ui-runner-examples-1');
+canvas.classList.add('ui-runner-examples-outlined');
 outputElement.appendChild(canvas);
 
 // Add control hints
 const hint = document.createElement('div');
-hint.classList.add('ocs-2026-01-03-ui-runner-examples-2');
+hint.classList.add('ui-runner-examples-hint');
 hint.innerHTML = '🎮 <strong>Controls:</strong> Arrow Keys or WASD to move';
 outputElement.appendChild(hint);
 
@@ -203,16 +203,16 @@ outputElement.innerHTML = '';
 // Create a button
 const button = document.createElement('button');
 button.textContent = 'Click Me!';
-button.classList.add('ocs-2026-01-03-ui-runner-examples-3');
+button.classList.add('ui-runner-examples-text-surface');
 
 // Add click event
 let isBlue = true;
 button.addEventListener('click', () => {
     if (isBlue) {
-        button.classList.add('ocs-2026-01-03-ui-runner-examples-4');
+        button.classList.add('ui-runner-examples-surface');
         button.textContent = 'Red!';
     } else {
-        button.classList.add('ocs-2026-01-03-ui-runner-examples-5');
+        button.classList.add('ui-runner-examples-surface-2');
         button.textContent = 'Blue!';
     }
     isBlue = !isBlue;

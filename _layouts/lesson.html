@@ -4,8 +4,8 @@ layout: tailwindPost
 
 <link rel="stylesheet" href="{{ '/assets/css/layouts/lesson.css' | relative_url }}">
 
-<header class="ocs-lesson-3">
-  <h1 class="ocs-lesson-2">
+<header class="lesson-spaced">
+  <h1 class="lesson-plain-text">
     {{ page.title }}
   </h1>
 </header>
@@ -46,12 +46,12 @@ document.getElementById('hackResponse').addEventListener('input', function() {
     buttons.forEach(btn => {
       btn.addEventListener('mouseover', function() {
         this.style.transform = 'translateY(-2px)';
-        this.classList.add('ocs-lesson-4');
+        this.classList.add('lesson-part');
       });
       
       btn.addEventListener('mouseout', function() {
         this.style.transform = 'translateY(0)';
-        this.classList.add('ocs-lesson-5');
+        this.classList.add('lesson-part-2');
       });
       
       btn.addEventListener('mousedown', function() {
@@ -105,7 +105,7 @@ function selectFeedback(type) {
   formContainer.innerHTML = `
     <iframe
       src="${formUrl}"
-      class="ocs-lesson-1"
+      class="lesson-iframe"
       allowfullscreen
     ></iframe>
   `;
@@ -128,10 +128,10 @@ async function submitFeedback() {
 
   if (selectedFeedback === 'up') {
     statusText.textContent = 'Thank you for your positive feedback! 🎉';
-    statusDiv.classList.add('ocs-lesson-6');
+    statusDiv.classList.add('lesson-status-div');
   } else {
     statusText.textContent = 'Thank you for helping us improve! 🚀';
-    statusDiv.classList.add('ocs-lesson-7');
+    statusDiv.classList.add('lesson-status-div-surface');
   }
 
   statusDiv.style.display = 'block';
@@ -296,7 +296,7 @@ function selectFeedback(type) {
   formContainer.innerHTML = `
     <iframe
       src="${formUrl}"
-      class="ocs-lesson-1"
+      class="lesson-iframe"
       allowfullscreen
     ></iframe>
   `;

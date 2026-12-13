@@ -1,0 +1,22 @@
+// ===========================
+// CS Portfolio Lesson Styles
+// ===========================
+// Styles for _layouts/cs-portfolio-lesson.html, kept here instead of in style attributes.
+
+.cs-portfolio-lesson-complete-button {
+  position: fixed;
+  bottom: 80px;
+  right: 1rem;
+  padding: $spacing-xs 14px;
+  background: var(--pref-accent-color);
+  color: var(--pref-text-color);
+  border: none;
+  border-radius: $radius-sm;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  z-index: 60;
+}
+
+.cs-portfolio-lesson-sized {
+  width: 200px;
+}

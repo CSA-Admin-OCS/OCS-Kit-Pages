@@ -1,0 +1,27 @@
+// ===========================
+// Market Styles
+// ===========================
+// Styles for assets/js/GameEnginev1.1/Market.js, assets/js/GameEnginev1/Market.js, kept here instead of in style attributes.
+
+.market-status-element {
+  background-color: var(--red);
+}
+
+.market-status-element-surface {
+  background-color: var(--green);
+}
+
+.market-status {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: $spacing-xs 14px;
+  border-radius: $radius-sm;
+  background-color: var(--green);
+  color: var(--pref-text-color);
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  z-index: 1000;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+}

@@ -1,0 +1,51 @@
+// ===========================
+// Page State Styles
+// ===========================
+
+// Looks that scripts used to write as inline styles. Scripts add or remove these classes.
+
+// A modal is open: the page behind it does not scroll.
+&.ocs__modal-open {
+  overflow: hidden;
+}
+
+// The lesson player runs edge to edge; the top padding stays for the fixed Education bar.
+&.lesson-player-page {
+  margin: 0;
+  padding-right: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+}
+
+.microblog-url-input {
+  flex: 1;
+}
+
+.ocs__text-struck {
+  text-decoration: line-through;
+}
+
+.level-btn-ok {
+  background: var(--green);
+}
+
+.level-btn-warn {
+  background: var(--warn);
+}
+
+// The leaderboard sits inside a positioned game container, or floats over the page.
+.leaderboard-anchored {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: auto;
+  z-index: 30;
+}
+
+.leaderboard-floating {
+  position: fixed;
+  top: 80px;
+  left: 20px;
+  right: auto;
+  z-index: 1000;
+}

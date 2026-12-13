@@ -222,12 +222,12 @@ class UltraScythe extends Enemy {
         for (let i = 0; i < 6; i++) {
             setTimeout(() => {
                 const explosion = document.createElement('div');
-                explosion.classList.add('ocs-bossscythe-1');
+                explosion.classList.add('bossscythe-floating');
                 explosion.style.left = x + 'px';
                 explosion.style.top = y + 'px';
                 explosion.style.width = '50px';
                 explosion.style.height = '50px';
-                explosion.classList.add('ocs-ultrascythe-1');
+                explosion.classList.add('ultrascythe-explosion');
                 explosion.style.transform = 'translate(-50%, -50%)';
                 explosion.style.zIndex = '1000';
                 
@@ -257,12 +257,12 @@ class UltraScythe extends Enemy {
 
     createSmallExplosion(x, y) {
         const explosion = document.createElement('div');
-        explosion.classList.add('ocs-bossscythe-1');
+        explosion.classList.add('bossscythe-floating');
         explosion.style.left = x + 'px';
         explosion.style.top = y + 'px';
         explosion.style.width = '20px';
         explosion.style.height = '20px';
-        explosion.classList.add('ocs-ultrascythe-2');
+        explosion.classList.add('ultrascythe-explosion-surface');
         explosion.style.transform = 'translate(-50%, -50%)';
         explosion.style.zIndex = '1000';
         

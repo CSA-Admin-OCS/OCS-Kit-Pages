@@ -1,0 +1,38 @@
+// ===========================
+// Media Styles
+// ===========================
+// Styles for features/media-literacy/media.md, kept here instead of in style attributes.
+
+.media-submit {
+  margin-top: $spacing-lg;
+}
+
+.media-outlined {
+  width: 80px;
+  height: auto;
+  border: 1px solid var(--ui-border);
+  padding: 5px;
+}
+
+.media-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.media-bins {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: $spacing-lg;
+}
+
+.media-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+}
+
+.media-display-username {
+  font-size: $text-xl;
+  margin-top: $spacing-xs;
+}

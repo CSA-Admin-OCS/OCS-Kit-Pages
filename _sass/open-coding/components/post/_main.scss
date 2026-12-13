@@ -1,0 +1,10 @@
+// ===========================
+// Post Styles
+// ===========================
+// Styles for _layouts/post.html, kept here instead of in style attributes.
+
+.post-outlined {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ui-border);
+}

@@ -1,0 +1,27 @@
+// ===========================
+// Admin Foundation Styles
+// ===========================
+// Styles for _includes/admin_foundation.html, kept here instead of in style attributes.
+
+.admin-foundation-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.admin-foundation-surface {
+  color: var(--red);
+  text-align: center;
+  background: var(--panel);
+  padding: $spacing-xs;
+}
+
+.admin-foundation-red-text {
+  color: var(--red);
+  font-size: $text-lg;
+}
+
+.admin-foundation-red-text-2 {
+  color: var(--red);
+}

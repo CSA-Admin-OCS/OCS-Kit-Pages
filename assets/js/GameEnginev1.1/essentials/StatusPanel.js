@@ -46,18 +46,18 @@ class StatusPanel {
     panel.id = this.config.id;
     panel.className = this.config.className;
 
-    panel.classList.add('ocs-statuspanel-2');
+    panel.classList.add('statuspanel-panel');
     Object.assign(panel.style, { top: this.config.position?.top || '16px', left: this.config.position?.left || '16px', zIndex: this.config.zIndex, width: this.collapsed ? 'auto' : this.config.width, padding: this.collapsed ? '6px 10px' : this.config.padding, borderRadius: this.config.borderRadius, fontFamily: this.config.fontFamily, background: this.config.theme.background || 'var(--ocs-status-panel-background)', border: `1px solid ${this.config.theme.borderColor || 'var(--ocs-status-panel-border)'}`,
       color: this.config.theme.textColor || 'var(--ocs-status-panel-text)',
       boxShadow: this.config.theme.boxShadow || 'none', });
 
     const title = document.createElement('div');
-    title.classList.add('ocs-statuspanel-3');
+    title.classList.add('statuspanel-title');
     Object.assign(title.style, { color: this.config.theme.accentColor || 'var(--ocs-status-panel-accent)' });
     title.textContent = this.config.title;
     const toggleBtn = document.createElement('button');
     toggleBtn.textContent = '−';
-    toggleBtn.classList.add('ocs-statuspanel-4');
+    toggleBtn.classList.add('statuspanel-toggle-btn');
     Object.assign(toggleBtn.style, { color: this.config.theme.accentColor || 'var(--ocs-status-panel-accent)', fontFamily: this.config.fontFamily });
     toggleBtn.title = 'Minimize panel';
     toggleBtn.addEventListener('click', () => this.setCollapsed(!this.collapsed));
@@ -74,7 +74,7 @@ class StatusPanel {
     for (const field of this.config.fields) {
       if (field.type === 'section') {
         const section = document.createElement('div');
-        section.classList.add('ocs-formpanel-7');
+        section.classList.add('formpanel-text');
         Object.assign(section.style, { marginTop: field.marginTop || '8px', color: this.config.theme.accentColor || 'var(--ocs-status-panel-accent)' });
         section.textContent = field.title;
         body.appendChild(section);
@@ -91,7 +91,7 @@ class StatusPanel {
     // Render action buttons if provided
     if (this.config.actions && this.config.actions.length > 0) {
       const actionsContainer = document.createElement('div');
-      actionsContainer.classList.add('ocs-statuspanel-5');
+      actionsContainer.classList.add('statuspanel-actions-container');
       Object.assign(actionsContainer.style, { borderTop: `1px solid ${this.config.theme.borderColor || 'var(--ocs-status-panel-border)'}`,
         display: 'flex',
         flexDirection: 'column',
@@ -115,14 +115,14 @@ class StatusPanel {
           ? '#d32f2f'
           : (this.config.theme.borderColor || 'var(--ocs-status-panel-border)');
 
-        btn.classList.add('ocs-statuspanel-6');
+        btn.classList.add('statuspanel-text-outlined');
         Object.assign(btn.style, { fontFamily: this.config.fontFamily, background: bgColor, color: textColor, border: `1px solid ${borderColor}`,
           cursor: 'pointer',
           transition: 'all 0.2s ease', });
 
         btn.addEventListener('mouseenter', () => {
           if (action.danger) {
-            btn.classList.add('ocs-statuspanel-1');
+            btn.classList.add('statuspanel-surface');
           } else {
             btn.style.opacity = '0.8';
           }

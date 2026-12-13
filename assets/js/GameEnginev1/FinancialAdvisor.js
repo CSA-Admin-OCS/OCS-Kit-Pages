@@ -259,14 +259,14 @@ class FinancialAdvisor extends Npc {
     createBackgroundDim() {
         const dimDiv = document.createElement("div");
         dimDiv.id = "financial-dim";
-        dimDiv.classList.add('ocs-financialadvisor-38');
+        dimDiv.classList.add('financialadvisor-dim-div');
         
         dimDiv.addEventListener("click", () => this.closeAdvicePanel());
         
         document.body.appendChild(dimDiv);
         
         setTimeout(() => {
-            dimDiv.classList.add('ocs-financialadvisor-40');
+            dimDiv.classList.add('financialadvisor-dim-div-surface');
         }, 10);
     }
 
@@ -279,7 +279,7 @@ class FinancialAdvisor extends Npc {
             panel.classList.remove('financial-panel-enter');
             
             if (dim) {
-                dim.classList.add('ocs-financialadvisor-41');
+                dim.classList.add('financialadvisor-dim');
             }
             
             setTimeout(() => {
@@ -329,75 +329,75 @@ class FinancialAdvisor extends Npc {
         const panel = document.createElement("div");
         panel.id = "financial-advice-panel";
         panel.className = "financial-panel-enter";
-        panel.classList.add('ocs-financialadvisor-39');
+        panel.classList.add('financialadvisor-panel');
         
         panel.innerHTML = `
             
-            <div class="panel-header ocs-financialadvisor-37">
-                <h2 class="ocs-financialadvisor-36">
-                    <span class="ocs-financialadvisor-35">📊</span>
+            <div class="panel-header financialadvisor-panel-header">
+                <h2 class="financialadvisor-row-text-9">
+                    <span class="financialadvisor-row-text-8">📊</span>
                     Financial Intelligence Center
                 </h2>
                 
-                <button id="close-financial-panel" class="ocs-financialadvisor-34">X</button>
+                <button id="close-financial-panel" class="financialadvisor-close-financial-panel">X</button>
             </div>
             
-            <div class="panel-content ocs-financialadvisor-33">
-                <div class="panel-section financial-panel-heading ocs-financialadvisor-32">
-                    <div class="ocs-financialadvisor-31">
-                        <div class="ocs-financialadvisor-30">Breaking News</div>
+            <div class="panel-content financialadvisor-panel-content">
+                <div class="panel-section financial-panel-heading financialadvisor-panel-section-spaced">
+                    <div class="financialadvisor-row-2">
+                        <div class="financialadvisor-text-surface">Breaking News</div>
                         
-                        <div class="ocs-financialadvisor-29">
-                            <span class="ocs-financialadvisor-28">
-                                <i class="ocs-financialadvisor-27">📅</i>${randomNews.date}
+                        <div class="financialadvisor-muted-text-2">
+                            <span class="financialadvisor-spaced-4">
+                                <i class="financialadvisor-spaced-3">📅</i>${randomNews.date}
                             </span>
                         </div>
                     </div>
                 </div>
                 
-                <div class="panel-section financial-panel-content ocs-financialadvisor-19">
-                    <h3 class="news-headline ocs-financialadvisor-26">${randomNews.headline}</h3>
+                <div class="panel-section financial-panel-content financialadvisor-panel-section-surface">
+                    <h3 class="news-headline financialadvisor-news-headline">${randomNews.headline}</h3>
                     
-                    <p class="ocs-financialadvisor-25">${randomNews.details}</p>
+                    <p class="financialadvisor-plain-text-3">${randomNews.details}</p>
                     
-                    <div class="ocs-financialadvisor-24">
-                        <div class="ocs-financialadvisor-23">
-                            <span class="ocs-financialadvisor-22">
-                                <i class="ocs-financialadvisor-21">📰</i>
-                                Source: <strong class="ocs-financialadvisor-20">${randomNews.source}</strong>
+                    <div class="financialadvisor-row-text-7">
+                        <div class="financialadvisor-row">
+                            <span class="financialadvisor-row-surface">
+                                <i class="financialadvisor-spaced-2">📰</i>
+                                Source: <strong class="financialadvisor-spaced">${randomNews.source}</strong>
                             </span>
                         </div>
                     </div>
                 </div>
                 
-                <div class="panel-section market-data-section financial-panel-market ocs-financialadvisor-19">
-                    <div class="ocs-financialadvisor-18">
-                        <h3 class="ocs-financialadvisor-17">
-                            <span class="ocs-financialadvisor-4">📈</span>
+                <div class="panel-section market-data-section financial-panel-market financialadvisor-panel-section-surface">
+                    <div class="financialadvisor-row-between-2">
+                        <h3 class="financialadvisor-row-text-6">
+                            <span class="financialadvisor-row-text">📈</span>
                             Live Market Data
                         </h3>
                         
-                        <div class="ocs-financialadvisor-16">
-                            <span class="ocs-financialadvisor-15"></span>
+                        <div class="financialadvisor-row-text-5">
+                            <span class="financialadvisor-surface-3"></span>
                             Live Updates
                         </div>
                     </div>
                     
-                    <div class="ocs-financialadvisor-14">
-                        <div class="ocs-financialadvisor-13">
-                            <div class="ocs-financialadvisor-12">
-                                <span class="ocs-financialadvisor-11">${selectedStock.symbol}</span>
+                    <div class="financialadvisor-stack-surface">
+                        <div class="financialadvisor-row-between">
+                            <div class="financialadvisor-plain-text-2">
+                                <span class="financialadvisor-surface-2">${selectedStock.symbol}</span>
                                 <strong>${selectedStock.name}</strong>
                             </div>
                             
-                            <div class="ocs-financialadvisor-10">
-                                <span class="stock-price ocs-financialadvisor-9">${selectedStock.price}</span>
+                            <div class="financialadvisor-row-text-4">
+                                <span class="stock-price financialadvisor-stock-price">${selectedStock.price}</span>
                                 <span class="stock-change fa-stock-change ${selectedStock.isPositive ? 'stock-up' : 'stock-down'}">${selectedStock.change} (${selectedStock.changePercent})</span>
                             </div>
                         </div>
                         
-                        <div class="ocs-financialadvisor-8">
-                            <div class="fa-stock-fill ocs-pct-${Math.round(50 + Math.random() * 35)}"></div>
+                        <div class="financialadvisor-surface">
+                            <div class="fa-stock-fill ocs__pct-${Math.round(50 + Math.random() * 35)}"></div>
                             
                             <svg width="100%" height="30" viewBox="0 0 400 30" preserveAspectRatio="none">
                                 <path d="M0,15 ${this.generateRandomChartPath(400, 30, selectedStock.isPositive)}" 
@@ -407,27 +407,27 @@ class FinancialAdvisor extends Npc {
                             </svg>
                         </div>
                         
-                        <div class="ocs-financialadvisor-7">
+                        <div class="financialadvisor-row-text-3">
                             <span>Trading Volume: ${Math.floor(Math.random() * 10000) + 1000}K</span>
                             <span class="last-updated">Last updated: ${selectedStock.updated}</span>
                         </div>
                     </div>
                 </div>
                 
-                <div class="panel-section financial-panel-tip ocs-financialadvisor-6">
-                    <h3 class="ocs-financialadvisor-5">
-                        <span class="ocs-financialadvisor-4">💡</span>
+                <div class="panel-section financial-panel-tip financialadvisor-panel-section">
+                    <h3 class="financialadvisor-row-text-2">
+                        <span class="financialadvisor-row-text">💡</span>
                         Financial Insight
                     </h3>
                     
-                    <p class="ocs-financialadvisor-3">${randomTip}</p>
+                    <p class="financialadvisor-plain-text">${randomTip}</p>
                 </div>
                 
-                <div class="ocs-financialadvisor-2">
+                <div class="financialadvisor-muted-text">
                     Press ESC key or click outside to close
                 </div>
                 
-                <div id="api-debug" class="ocs-financialadvisor-1">
+                <div id="api-debug" class="financialadvisor-api-debug">
                     API Key: ${this.apiKey.substring(0, 2)}***${this.apiKey.substring(this.apiKey.length-2)}
                     <br>Using: ${this.financialNews.length === 0 ? 'Fallback Data' : 'Live Data'}
                 </div>
@@ -451,11 +451,11 @@ class FinancialAdvisor extends Npc {
         
         const closeButton = document.getElementById("close-financial-panel");
         closeButton.addEventListener('mouseover', () => {
-            closeButton.classList.add('ocs-financialadvisor-42');
+            closeButton.classList.add('financialadvisor-close-button');
             closeButton.style.transform = 'scale(1.1)';
         });
         closeButton.addEventListener('mouseout', () => {
-            closeButton.classList.add('ocs-financialadvisor-43');
+            closeButton.classList.add('financialadvisor-close-button-surface');
             closeButton.style.transform = 'scale(1)';
         });
     }

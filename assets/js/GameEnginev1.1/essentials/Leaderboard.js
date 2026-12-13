@@ -192,28 +192,28 @@ export default class Leaderboard {
         // Only anchor inside parent when parent is already positioned.
         // Never mutate parent positioning because it can shift the game canvas/layout.
         // Add the widget class for styling
-        container.className = 'leaderboard-widget ' + (canUseAbsoluteInParent ? 'ocs-leaderboard-anchored' : 'ocs-leaderboard-floating') + (this.initiallyHidden ? ' initially-hidden' : '');
+        container.className = 'leaderboard-widget ' + (canUseAbsoluteInParent ? 'leaderboard-anchored' : 'leaderboard-floating') + (this.initiallyHidden ? ' initially-hidden' : '');
 
         container.innerHTML = `
-            <div class="leaderboard-header ocs-leaderboard-9">
-                <div class="ocs-leaderboard-8">
-                    <div class="ocs-leaderboard-3">
-                        <button id="back-btn" class="back-btn ocs-feedback-foundation-1" aria-label="Go back" title="Go back">←</button>
-                        <span id="leaderboard-title" class="ocs-leaderboard-7">Leaderboard</span>
+            <div class="leaderboard-header leaderboard-header">
+                <div class="leaderboard-stack-2">
+                    <div class="leaderboard-row">
+                        <button id="back-btn" class="back-btn feedback-foundation-hidden" aria-label="Go back" title="Go back">←</button>
+                        <span id="leaderboard-title" class="leaderboard-title">Leaderboard</span>
                     </div>
-                    <div class="ocs-leaderboard-6">
-                        <span id="leaderboard-current-score" class="ocs-leaderboard-5">Score: 0</span>
-                        <span id="leaderboard-preview" class="ocs-leaderboard-4">
+                    <div class="leaderboard-stack">
+                        <span id="leaderboard-current-score" class="leaderboard-current-score">Score: 0</span>
+                        <span id="leaderboard-preview" class="leaderboard-preview">
                           <span id="leaderboard-coins-preview">Coins Collected: 0</span> | <span id="leaderboard-highscore-preview">High Score: 0</span>
                         </span>
                     </div>
                 </div>
-                <div class="ocs-leaderboard-3">
+                <div class="leaderboard-row">
                     <button id="leaderboard-save-score" class="save-score-btn" aria-label="Save score" title="Save score">💾</button>
                     <button id="toggle-leaderboard" class="toggle-btn" aria-label="Toggle leaderboard" title="Toggle leaderboard">+</button>
                 </div>
             </div>
-            <div class="leaderboard-content hidden ocs-leaderboard-2" id="leaderboard-content">
+            <div class="leaderboard-content hidden leaderboard-content" id="leaderboard-content">
                 <div id="leaderboard-list"></div>
             </div>
         `;
@@ -736,7 +736,7 @@ export default class Leaderboard {
         
         // Always show form to add more scores
         html += `
-            <div class="elementary-form ocs-leaderboard-1">
+            <div class="elementary-form leaderboard-elementary-form">
                 <div class="form-group">
                     <label for="player-name">Player Name</label>
                     <input type="text" id="player-name" placeholder="Enter name" />

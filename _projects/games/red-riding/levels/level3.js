@@ -248,16 +248,16 @@ class GameLevelRedRidingHood3 {
    showGrandmaVictory() {
         const message = document.createElement('div');
         message.id = 'victory-popup';
-        message.classList.add('ocs-level3-4');
+        message.classList.add('level3-message');
         message.style.top = '40%';
         message.style.left = '50%';
         message.style.transform = 'translate(-50%, -50%)';
         message.style.zIndex = 1000;
         
         message.innerHTML = `
-            <h2 class="ocs-level3-3">Victory!</h2>
-            <p class="ocs-level3-2">Good job my girl! These old wolfies have gone rampant this season. Now you said you have some cookies?<br><br></p>
-            <button onclick="location.reload()" class="ocs-level3-1">Play Again</button>
+            <h2 class="level3-plain-text">Victory!</h2>
+            <p class="level3-text">Good job my girl! These old wolfies have gone rampant this season. Now you said you have some cookies?<br><br></p>
+            <button onclick="location.reload()" class="level3-text-surface">Play Again</button>
         `;
         document.body.appendChild(message);
     }

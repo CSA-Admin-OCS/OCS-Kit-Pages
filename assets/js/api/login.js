@@ -20,10 +20,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         <div class="dropdown-content hidden">
                             ${
                                 data.roles && Array.isArray(data.roles) && data.roles.length > 0
-                                    ? `<div class="roles-list ocs-login-2">
+                                    ? `<div class="roles-list login-roles-list">
                                         Roles: ${data.roles.map(role => role.name).join(", ")}
                                        </div>
-                                       <hr class="ocs-login-1">`
+                                       <hr class="login-hr">`
                                     : ''
                             }
                             <a href="${baseurl}/profile">Profile</a>

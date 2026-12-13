@@ -739,7 +739,7 @@ class GameLevelFortress {
         // Create timer element
         this.timerElement = document.createElement('div');
         this.timerElement.id = 'game-timer';
-        this.timerElement.classList.add('ocs-gamelevelfortress-1');
+        this.timerElement.classList.add('gamelevelfortress-timer-element');
         this.timerElement.style.top = '20px';
         this.timerElement.style.left = '20px';
         this.timerElement.style.zIndex = '10000';

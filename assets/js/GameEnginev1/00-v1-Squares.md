@@ -5,7 +5,7 @@ permalink: /gamify/squares
 ---
 
 <div id="gameContainer">
-    <div id="promptDropDown" class="promptDropDown ocs-00-v1-1-parallax-1"></div>
+    <div id="promptDropDown" class="promptDropDown parallax-v1-1-prompt-drop-down"></div>
     <!-- GameEnv will create canvas dynamically -->
 </div>
 

@@ -131,12 +131,12 @@ class GameLevelRedRidingHood1 {
                 this.leaderboard.submitScore(name, parseFloat(timeTaken), "RedRidingHood")
                     .then(() => {
                         this.successElement.querySelector('#inputArea').style.display = 'none';
-                        finalBtn.disabled = false; finalBtn.style.background = "#28a745"; 
+                        finalBtn.disabled = false; finalBtn.classList.add('ocs-level-btn-ok'); 
                         finalBtn.innerHTML = "GO TO LEVEL 2 →";
                     })
                     .catch(() => {
                         this.successElement.querySelector('#inputArea').style.display = 'none';
-                        finalBtn.disabled = false; finalBtn.style.background = "#ffc107"; 
+                        finalBtn.disabled = false; finalBtn.classList.add('ocs-level-btn-warn'); 
                         finalBtn.innerHTML = "CONTINUE →";
                     });
             }

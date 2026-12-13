@@ -37,3 +37,17 @@ body .ocs-stockmoodmodal-5 {
   font-weight: 600;
   color: #333;
 }
+
+body .ocs-stockmoodmodal-6 {
+  position: fixed;
+  top: 80px;
+  left: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  font-family: Segoe UI, sans-serif;
+  z-index: 1000;
+  width: 260px;
+}

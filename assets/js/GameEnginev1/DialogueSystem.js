@@ -37,70 +37,27 @@ class DialogueSystem {
     this.dialogueBox.id = "custom-dialogue-box-" + this.id;
     
     // Set styles for the dialogue box
-    Object.assign(this.dialogueBox.style, {
-      position: "fixed",
-      bottom: "100px",
-      left: "50%",
-      transform: "translateX(-50%)",
-      padding: "20px",
-      maxWidth: "80%",
-      background: "rgba(0, 0, 0, 0.85)",
-      color: "#00FFFF",
-      fontFamily: "'Press Start 2P', cursive, monospace",
-      fontSize: "14px",
-      textAlign: "center",
-      border: "2px solid #4a86e8",
-      borderRadius: "12px",
-      zIndex: "9999",
-      boxShadow: "0 0 20px rgba(0, 255, 255, 0.7)",
-      display: "none"
-    });
+    this.dialogueBox.classList.add('ocs-dialoguesystem-20');
 
     // Create the avatar container for character portraits
     const avatarContainer = document.createElement("div");
     avatarContainer.id = "dialogue-avatar-" + this.id;
-    Object.assign(avatarContainer.style, {
-      width: "50px",
-      height: "50px",
-      marginRight: "15px",
-      backgroundSize: "contain",
-      backgroundRepeat: "no-repeat",
-      backgroundPosition: "center",
-      display: "none" // Hidden by default
-    });
+    avatarContainer.classList.add('ocs-dialoguesystem-10');
 
     // Create the header with character name
     const speakerName = document.createElement("div");
     speakerName.id = "dialogue-speaker-" + this.id;
-    Object.assign(speakerName.style, {
-      fontWeight: "bold",
-      color: "#4a86e8",
-      marginBottom: "10px",
-      fontSize: "16px"
-    });
+    speakerName.classList.add('ocs-dialoguesystem-11');
 
     // Create the text content area
     this.dialogueText = document.createElement("div");
     this.dialogueText.id = "dialogue-text-" + this.id;
-    Object.assign(this.dialogueText.style, {
-      marginBottom: "15px",
-      lineHeight: "1.5"
-    });
+    this.dialogueText.classList.add('ocs-dialoguesystem-12');
 
     // Create close button
     this.closeBtn = document.createElement("button");
     this.closeBtn.innerText = "Close";
-    Object.assign(this.closeBtn.style, {
-      marginTop: "15px",
-      padding: "10px 20px",
-      background: "#4a86e8",
-      color: "#fff",
-      border: "none",
-      borderRadius: "5px",
-      cursor: "pointer",
-      fontFamily: "'Press Start 2P', cursive, monospace",
-      fontSize: "12px"
-    });
+    this.closeBtn.classList.add('ocs-dialoguesystem-13');
     
     // Add click handler
     this.closeBtn.onclick = () => {

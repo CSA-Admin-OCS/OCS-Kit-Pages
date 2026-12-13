@@ -733,3 +733,20 @@ body .ocs-fintech-44 {
   border-color: #fff;
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
+
+body .ocs-fintech-45 {
+  position: fixed;
+  top: 80px;
+  align-items: flex-start;
+}
+body .ocs-fintech-46 {
+  position: absolute;
+  top: 10px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #fff;
+  text-shadow: 2px 2px #000;
+  transition: transform 0.2s, color 0.2s;
+}

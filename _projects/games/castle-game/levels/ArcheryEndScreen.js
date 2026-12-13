@@ -162,18 +162,8 @@ export default function showEndScreen(gameEnv) {
         const fadeInMs = 700;
         const fadeOutMs = 700;
 
-        Object.assign(fadeOverlay.style, {
-            position: 'fixed',
-            top: '0',
-            left: '0',
-            width: '100%',
-            height: '100%',
-            backgroundColor: '#000000',
-            opacity: '0',
-            zIndex: '10002',
-            pointerEvents: 'none',
-            transition: `opacity ${fadeInMs}ms ease-in-out`
-        });
+        fadeOverlay.classList.add('ocs-archeryendscreen-6');
+        Object.assign(fadeOverlay.style, { transition: `opacity ${fadeInMs}ms ease-in-out` });
 
         const gameContainer = gameEnv.canvasContainer || gameEnv.container || document.body;
 try { gameContainer.appendChild(fadeOverlay); } catch (err) { console.warn('Could not append fade overlay:', err); }

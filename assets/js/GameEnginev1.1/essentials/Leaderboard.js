@@ -191,22 +191,8 @@ export default class Leaderboard {
 
         // Only anchor inside parent when parent is already positioned.
         // Never mutate parent positioning because it can shift the game canvas/layout.
-        if (canUseAbsoluteInParent) {
-            container.style.position = 'absolute';
-            container.style.top = '12px';
-            container.style.left = '12px';
-            container.style.right = 'auto';
-            container.style.zIndex = '30';
-        } else {
-            container.style.position = 'fixed';
-            container.style.top = '80px';
-            container.style.left = '20px';
-            container.style.right = 'auto';
-            container.style.zIndex = '1000';
-        }
-        
         // Add the widget class for styling
-        container.className = 'leaderboard-widget' + (this.initiallyHidden ? ' initially-hidden' : '');
+        container.className = 'leaderboard-widget ' + (canUseAbsoluteInParent ? 'ocs-leaderboard-anchored' : 'ocs-leaderboard-floating') + (this.initiallyHidden ? ' initially-hidden' : '');
 
         container.innerHTML = `
             <div class="leaderboard-header ocs-leaderboard-9">

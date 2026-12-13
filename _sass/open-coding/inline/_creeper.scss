@@ -10,3 +10,20 @@ body .ocs-creeper-2 {
   pointer-events: none;
   box-shadow: 0 0 4px rgba(255, 0, 0, 0.6);
 }
+
+body .ocs-creeper-3 {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 0, 0, 0.9);
+  color: white;
+  padding: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 10px;
+  z-index: 10000;
+  font-family: Arial, sans-serif;
+  animation: fadeInExplosion 0.5s ease-in;
+}

@@ -143,14 +143,8 @@ class StatsManager {
     initStatsUI() {
         const statsWrapper = document.createElement('div');
         statsWrapper.id = 'stats-wrapper';
-        Object.assign(statsWrapper.style, {
-            position: 'fixed',
-            top: '80px',
-            right: '0',
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'flex-start',
-        });
+        statsWrapper.classList.add('ocs-fintech-45');
+        Object.assign(statsWrapper.style, { right: '0', zIndex: 9999, display: 'flex' });
 
         // Add pixel font if not present
         if (!document.getElementById('pixel-font-link')) {
@@ -202,19 +196,8 @@ class StatsManager {
         pinButton.id = 'stats-pin-btn';
         pinButton.innerHTML = '📌';
         pinButton.title = 'Pin/unpin';
-        Object.assign(pinButton.style, {
-            position: 'absolute',
-            top: '10px',
-            right: '10px',
-            background: 'none',
-            border: 'none',
-            fontSize: '22px',
-            cursor: 'pointer',
-            zIndex: '10002',
-            color: '#fff',
-            textShadow: '2px 2px #000',
-            transition: 'transform 0.2s, color 0.2s'
-        });
+        pinButton.classList.add('ocs-fintech-46');
+        Object.assign(pinButton.style, { right: '10px', zIndex: '10002' });
 
         pinButton.addEventListener('mouseenter', () => {
             pinButton.style.transform = 'scale(1.2)';

@@ -7,6 +7,8 @@ Rules (each hit prints file:line):
   external-css    a stylesheet linked or @imported from another host
   css-file        a hand-written .css file
   js-style        a script that writes inline style text (cssText, setAttribute('style'))
+  js-look         a script that gives an element a fixed look (el.style.color = '#fff'); make a class and classList.add it.
+                  Runtime state (display, position, size, opacity, transform, transition, animation, z-index) may still be set.
 Usage: ocs_sass_only.py [--summary] [--rule NAME]
 """
 import re, subprocess, sys, collections
@@ -22,6 +24,7 @@ rules = {
     'style-block': re.compile(r'<style[\s>]', re.I),
     'external-css': re.compile(r'''(<script[^>]+src=["'][^"']*(cdn\.tailwindcss\.com|@tailwindcss/browser|kit\.fontawesome\.com)|<link[^>]+rel=["']stylesheet["'][^>]*https?://|<link[^>]+https?://[^>]+rel=["']stylesheet["']|@import\s+url\(\s*["']?https?://|<link[^>]+fonts\.googleapis)''', re.I),
     'js-style': re.compile(r'''(\.style\.cssText|setAttribute\(\s*['"]style['"]|\.style\s*=\s*['"`]|createElement\(\s*['"]style['"]\s*\)|\.insertRule\()'''),
+    'js-look': re.compile(r'''\.style\.(?!(?:display|visibility|opacity|transform|transition|left|top|right|bottom|width|height|minWidth|minHeight|maxWidth|maxHeight|zIndex|filter|backgroundPosition|clip\w*|animation\w*|setProperty|removeProperty)\b)\w+\s*=\s*(?:'[^']+'|"[^"]+"|`[^`$]+`)\s*;?\s*(?://.*)?$'''),
 }
 only = sys.argv[sys.argv.index('--rule') + 1] if '--rule' in sys.argv else None
 hits = collections.defaultdict(list)

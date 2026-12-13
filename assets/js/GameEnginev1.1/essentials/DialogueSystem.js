@@ -142,20 +142,7 @@ createDialogueBox() {
   this.dialogueBox = document.createElement("div");
   this.dialogueBox.id = "custom-dialogue-box-" + this.safeId;
    // Set styles for the dialogue box
-  Object.assign(this.dialogueBox.style, {
-    position: "fixed",
-    bottom: "100px",
-    left: "50%",
-    transform: "translateX(-50%)",
-    padding: "20px",
-    maxWidth: "80%",
-    fontFamily: "'Press Start 2P', cursive, monospace",
-    fontSize: "14px",
-    textAlign: "center",
-    borderRadius: "12px",
-    zIndex: "9999",
-    display: "none"
-  });
+  this.dialogueBox.classList.add('ocs-dialoguesystem-14');
 
 
 
@@ -163,15 +150,7 @@ createDialogueBox() {
   // Create the avatar container for character portraits
   const avatarContainer = document.createElement("div");
   avatarContainer.id = "dialogue-avatar-" + this.safeId;
-  Object.assign(avatarContainer.style, {
-    width: "50px",
-    height: "50px",
-    marginRight: "15px",
-    backgroundSize: "contain",
-    backgroundRepeat: "no-repeat",
-    backgroundPosition: "center",
-    display: "none" // Hidden by default
-  });
+  avatarContainer.classList.add('ocs-dialoguesystem-10');
 
 
 
@@ -179,11 +158,7 @@ createDialogueBox() {
   // Create the header with character name
   const speakerName = document.createElement("div");
   speakerName.id = "dialogue-speaker-" + this.safeId;
-  Object.assign(speakerName.style, {
-    fontWeight: "bold",
-    marginBottom: "10px",
-    fontSize: "16px"
-  });
+  speakerName.classList.add('ocs-dialoguesystem-15');
 
 
 
@@ -191,11 +166,7 @@ createDialogueBox() {
   // Create the text content area
   this.dialogueText = document.createElement("div");
   this.dialogueText.id = "dialogue-text-" + this.safeId;
-  Object.assign(this.dialogueText.style, {
-    marginBottom: "15px",
-    lineHeight: "1.5",
-    minHeight: "40px"
-  });
+  this.dialogueText.classList.add('ocs-dialoguesystem-16');
 
 
 
@@ -204,16 +175,7 @@ createDialogueBox() {
   this.closeBtn = document.createElement("button");
   this.closeBtn.id = "dialogue-close-btn-" + this.safeId;
   this.closeBtn.innerText = "Close";
-  Object.assign(this.closeBtn.style, {
-    marginTop: "0",
-    padding: "10px 20px",
-    border: "none",
-    borderRadius: "5px",
-    cursor: "pointer",
-    fontFamily: "'Press Start 2P', cursive, monospace",
-    fontSize: "12px",
-    flexShrink: "0"
-  });
+  this.closeBtn.classList.add('ocs-dialoguesystem-17');
    // Add click handler
   this.closeBtn.onclick = () => {
     this.closeDialogue();
@@ -221,23 +183,10 @@ createDialogueBox() {
 
   this.controlsRow = document.createElement("div");
   this.controlsRow.id = "dialogue-controls-" + this.safeId;
-  Object.assign(this.controlsRow.style, {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    gap: "10px",
-    marginTop: "10px",
-    flexWrap: "wrap"
-  });
+  this.controlsRow.classList.add('ocs-dialoguesystem-18');
 
   this.actionButtonGroup = document.createElement("div");
-  Object.assign(this.actionButtonGroup.style, {
-    display: "flex",
-    justifyContent: "flex-end",
-    gap: "10px",
-    flexWrap: "wrap",
-    marginLeft: "auto"
-  });
+  this.actionButtonGroup.classList.add('ocs-dialoguesystem-19');
 
 
 

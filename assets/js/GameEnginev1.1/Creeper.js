@@ -193,22 +193,7 @@ class Creeper extends Enemy {
         const explosionMessage = document.createElement('div');
         explosionMessage.innerHTML = 'BOOM! You got too close to the Creeper and blew up!<br>Restarting...';
         explosionMessage.id = 'creeperExplosionMessage';
-        Object.assign(explosionMessage.style, {
-            position: 'fixed',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            backgroundColor: 'rgba(255, 0, 0, 0.9)',
-            color: 'white',
-            padding: '20px',
-            fontSize: '24px',
-            fontWeight: 'bold',
-            textAlign: 'center',
-            borderRadius: '10px',
-            zIndex: '10000',
-            fontFamily: 'Arial, sans-serif',
-            animation: 'fadeInExplosion 0.5s ease-in'
-        });
+        explosionMessage.classList.add('ocs-creeper-3');
         
         
         const existingMessage = document.getElementById('creeperExplosionMessage');

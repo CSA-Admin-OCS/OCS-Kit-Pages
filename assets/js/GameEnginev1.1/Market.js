@@ -16,20 +16,7 @@ class Market {
     createStatusElement() {
       const status = document.createElement('div');
       status.id = 'marketStatusIndicator';
-      Object.assign(status.style, {
-        position: 'fixed',
-        top: '20px',
-        right: '20px',
-        padding: '10px 14px',
-        borderRadius: '8px',
-        backgroundColor: '#4CAF50',
-        color: '#fff',
-        fontWeight: 'bold',
-        fontFamily: 'Arial, sans-serif',
-        zIndex: 1000,
-        boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
-        transition: 'background-color 0.3s ease',
-      });
+      status.classList.add('ocs-market-3');
       status.textContent = '📈 Market Stable';
       document.body.appendChild(status);
       return status;

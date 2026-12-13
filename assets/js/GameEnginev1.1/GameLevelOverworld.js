@@ -124,22 +124,7 @@ class GameLevelOverworld {
         const explosionMessage = document.createElement('div');
         explosionMessage.innerHTML = 'BOOM! Game Over!<br>Restarting...';
         explosionMessage.id = 'creeperExplosionMessage';
-        Object.assign(explosionMessage.style, {
-          position: 'fixed',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          backgroundColor: 'rgba(255, 0, 0, 0.9)',
-          color: 'white',
-          padding: '20px',
-          fontSize: '24px',
-          fontWeight: 'bold',
-          textAlign: 'center',
-          borderRadius: '10px',
-          zIndex: '10000',
-          fontFamily: 'Arial, sans-serif',
-          animation: 'gameleveloverworld-fadeInExplosion 0.5s ease-in'
-        });
+        explosionMessage.classList.add('ocs-gameleveloverworld-3');
         
         
         const existingMessage = document.getElementById('creeperExplosionMessage');
@@ -401,13 +386,7 @@ class GameLevelOverworld {
         this.canvas.id = 'platformerMiniCanvas';
         this.canvas.width = window.innerWidth;
         this.canvas.height = window.innerHeight;
-        Object.assign(this.canvas.style, {
-          position: 'fixed',
-          top: '0',
-          left: '0',
-          zIndex: '10000',
-          backgroundColor: 'rgba(135, 206, 235, 1)'
-        });
+        this.canvas.classList.add('ocs-gameleveloverworld-4');
         document.body.appendChild(this.canvas);
 
         this.ctx = this.canvas.getContext('2d');
@@ -454,21 +433,7 @@ class GameLevelOverworld {
       showDeathScreen() {
         const deathScreen = document.createElement('div');
         deathScreen.id = 'deathScreen';
-        Object.assign(deathScreen.style, {
-          position: 'fixed',
-          top: '0',
-          left: '0',
-          width: '100%',
-          height: '100%',
-          backgroundColor: 'rgba(0, 0, 0, 0.8)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: '10001',
-          color: 'white',
-          fontFamily: 'Arial, sans-serif'
-        });
+        deathScreen.classList.add('ocs-gameleveloverworld-5');
 
         // Add death message
         const message = document.createElement('h1');
@@ -479,15 +444,7 @@ class GameLevelOverworld {
         // Add button to close death screen and resume RPG
         const button = document.createElement('button');
         button.textContent = 'Return to RPG';
-        Object.assign(button.style, {
-          padding: '10px 20px',
-          fontSize: '16px',
-          cursor: 'pointer',
-          backgroundColor: '#ff0000',
-          color: 'white',
-          border: 'none',
-          borderRadius: '5px'
-        });
+        button.classList.add('ocs-gameleveloverworld-6');
         button.addEventListener('click', () => {
           document.body.removeChild(deathScreen);
           if (this.onExit) this.onExit(); // Fixed: Added missing opening parenthesis
@@ -500,21 +457,7 @@ class GameLevelOverworld {
       showDialogue(message, title, callback) {
         // Create dialogue overlay
         const dialogueOverlay = document.createElement('div');
-        Object.assign(dialogueOverlay.style, {
-          position: 'fixed',
-          top: '0',
-          left: '0',
-          width: '100%',
-          height: '100%',
-          backgroundColor: 'rgba(0, 0, 0, 0.8)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: '10001',
-          color: 'white',
-          fontFamily: 'Arial, sans-serif'
-        });
+        dialogueOverlay.classList.add('ocs-gameleveloverworld-5');
 
         // Add title
         const titleElement = document.createElement('h1');
@@ -531,15 +474,7 @@ class GameLevelOverworld {
         // Add button to execute callback
         const button = document.createElement('button');
         button.textContent = 'Continue.';
-        Object.assign(button.style, {
-          padding: '10px 20px',
-          fontSize: '16px',
-          cursor: 'pointer',
-          backgroundColor: '#ff0000',
-          color: 'white',
-          border: 'none',
-          borderRadius: '5px'
-        });
+        button.classList.add('ocs-gameleveloverworld-6');
         button.addEventListener('click', () => {
           document.body.removeChild(dialogueOverlay);
           if (callback) callback();

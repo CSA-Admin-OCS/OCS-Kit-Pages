@@ -1377,7 +1377,7 @@ function runFixed(choice, consoleId, cardId, badgeId, titleId) {
   }
   if (titleId) {
     const title = document.getElementById(titleId);
-    if (title) title.style.textDecoration = 'line-through';
+    if (title) title.classList.add('ocs-text-struck');
   }
 }
 

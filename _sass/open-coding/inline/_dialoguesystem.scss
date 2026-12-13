@@ -45,3 +45,119 @@ body .ocs-dialoguesystem-8 {
   border-radius: 5px;
   cursor: pointer;
 }
+
+body .ocs-dialoguesystem-9 {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 20px;
+  max-width: 80%;
+  background: rgba(0, 0, 0, 0.85);
+  color: #00FFFF;
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: 14px;
+  text-align: center;
+  border: 2px solid #4a86e8;
+  border-radius: 12px;
+  z-index: 9999;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+  display: none;
+}
+body .ocs-dialoguesystem-10 {
+  width: 50px;
+  height: 50px;
+  margin-right: 15px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: none;
+}
+body .ocs-dialoguesystem-11 {
+  font-weight: bold;
+  color: #4a86e8;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+body .ocs-dialoguesystem-12 {
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+body .ocs-dialoguesystem-13 {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #4a86e8;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: 12px;
+}
+body .ocs-dialoguesystem-14 {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 20px;
+  max-width: 80%;
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: 14px;
+  text-align: center;
+  border-radius: 12px;
+  z-index: 9999;
+  display: none;
+}
+body .ocs-dialoguesystem-15 {
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+body .ocs-dialoguesystem-16 {
+  margin-bottom: 15px;
+  line-height: 1.5;
+  min-height: 40px;
+}
+body .ocs-dialoguesystem-17 {
+  margin-top: 0;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+body .ocs-dialoguesystem-18 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+body .ocs-dialoguesystem-19 {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+body .ocs-dialoguesystem-20 {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 20px;
+  max-width: 80%;
+  background: rgba(0, 0, 0, 0.85);
+  color: #00FFFF;
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: 14px;
+  text-align: center;
+  border: 2px solid #4a86e8;
+  border-radius: 12px;
+  z-index: 9999;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+  display: none;
+}

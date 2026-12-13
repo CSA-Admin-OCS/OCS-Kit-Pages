@@ -138,72 +138,40 @@ class Picker {
       // Create overlay
       const overlay = document.createElement('div');
       overlay.id = `${this.config.id}-overlay`;
-      Object.assign(overlay.style, {
-        position: 'fixed',
-        top: '0',
-        left: '0',
-        width: '100vw',
-        height: '100vh',
-        background: this.config.theme.overlayBackground || 'rgba(0, 0, 0, 0.7)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        zIndex: String(this.config.zIndex),
-        backdropFilter: 'blur(3px)',
-      });
+      overlay.classList.add('ocs-picker-2');
+      Object.assign(overlay.style, { background: this.config.theme.overlayBackground || 'rgba(0, 0, 0, 0.7)', zIndex: String(this.config.zIndex) });
 
       // Create panel
       const panel = document.createElement('div');
       panel.id = `${this.config.id}-panel`;
-      Object.assign(panel.style, {
-        maxWidth: '600px',
-        minWidth: '320px',
-        maxHeight: '75vh',
-        overflowY: 'auto',
-        background: this.config.theme.background || 'var(--ocs-game-panel-bg, rgba(13,13,26,0.92))',
-        border: `2px solid ${this.config.theme.borderColor || 'var(--ocs-game-accent, #4ecca3)'}`,
+      panel.classList.add('ocs-picker-3');
+      Object.assign(panel.style, { background: this.config.theme.background || 'var(--ocs-game-panel-bg, rgba(13,13,26,0.92))', border: `2px solid ${this.config.theme.borderColor || 'var(--ocs-game-accent, #4ecca3)'}`,
         borderRadius: '12px',
         padding: '24px 28px',
         fontFamily: this.config.fontFamily,
         color: this.config.theme.textColor || 'var(--ocs-game-text, #e0e0e0)',
-        boxShadow: this.config.theme.boxShadow || '0 0 20px rgba(78,204,163,0.18)',
-      });
+        boxShadow: this.config.theme.boxShadow || '0 0 20px rgba(78,204,163,0.18)', });
 
       // Title
       const title = document.createElement('div');
-      Object.assign(title.style, {
-        color: this.config.theme.accentColor || 'var(--ocs-game-accent, #4ecca3)',
-        fontSize: '16px',
-        fontWeight: 'bold',
-        textTransform: 'uppercase',
-        marginBottom: '14px',
-        textAlign: 'center',
-      });
+      title.classList.add('ocs-picker-4');
+      Object.assign(title.style, { color: this.config.theme.accentColor || 'var(--ocs-game-accent, #4ecca3)' });
       title.textContent = this.config.title;
       panel.appendChild(title);
 
       // Description
       if (this.config.description) {
         const description = document.createElement('div');
-        Object.assign(description.style, {
-          color: this.config.theme.secondaryTextColor || 'var(--ocs-game-muted, #c7f2d4)',
-          fontSize: '13px',
-          marginBottom: '18px',
-          lineHeight: '1.6',
-          whiteSpace: 'pre-wrap',
-        });
+        description.classList.add('ocs-picker-5');
+        Object.assign(description.style, { color: this.config.theme.secondaryTextColor || 'var(--ocs-game-muted, #c7f2d4)' });
         description.textContent = this.config.description;
         panel.appendChild(description);
       }
 
       // Item grid
       const itemGrid = document.createElement('div');
-      Object.assign(itemGrid.style, {
-        display: 'grid',
-        gridTemplateColumns: this.config.gridStyle.columns,
-        gap: '12px',
-        marginBottom: '18px',
-      });
+      itemGrid.classList.add('ocs-picker-6');
+      Object.assign(itemGrid.style, { gridTemplateColumns: this.config.gridStyle.columns });
 
       const optionButtons = [];
 
@@ -285,20 +253,14 @@ class Picker {
         // Label
         const name = document.createElement('div');
         name.textContent = item.label;
-        Object.assign(name.style, {
-          fontSize: '11px',
-          color: this.config.theme.accentColor || 'var(--ocs-game-accent, #4ecca3)',
-          wordBreak: 'break-word',
-        });
+        name.classList.add('ocs-picker-7');
+        Object.assign(name.style, { color: this.config.theme.accentColor || 'var(--ocs-game-accent, #4ecca3)' });
 
         // Preview text
         const meta = document.createElement('div');
         meta.textContent = item.previewText;
-        Object.assign(meta.style, {
-          fontSize: '9px',
-          marginTop: '4px',
-          color: this.config.theme.secondaryTextColor || 'var(--ocs-game-muted, #c7f2d4)',
-        });
+        meta.classList.add('ocs-picker-8');
+        Object.assign(meta.style, { color: this.config.theme.secondaryTextColor || 'var(--ocs-game-muted, #c7f2d4)' });
 
         button.appendChild(imageElement);
         button.appendChild(name);
@@ -320,12 +282,7 @@ class Picker {
 
       // Button row
       const buttonRow = document.createElement('div');
-      Object.assign(buttonRow.style, {
-        display: 'flex',
-        gap: '10px',
-        justifyContent: 'flex-end',
-        flexWrap: 'wrap',
-      });
+      buttonRow.classList.add('ocs-picker-9');
 
       // Cancel button
       if (this.config.showCancel) {
@@ -349,16 +306,8 @@ class Picker {
       const doneBtn = document.createElement('button');
       doneBtn.type = 'button';
       doneBtn.textContent = this.config.confirmLabel;
-      Object.assign(doneBtn.style, {
-        background: this.config.theme.buttonBackground || 'var(--ocs-game-accent, #4ecca3)',
-        color: this.config.theme.buttonTextColor || 'var(--ocs-game-surface-contrast, #0d0d1a)',
-        border: 'none',
-        borderRadius: '4px',
-        padding: '12px 16px',
-        fontFamily: this.config.fontFamily,
-        fontWeight: 'bold',
-        cursor: 'pointer',
-      });
+      doneBtn.classList.add('ocs-picker-10');
+      Object.assign(doneBtn.style, { background: this.config.theme.buttonBackground || 'var(--ocs-game-accent, #4ecca3)', color: this.config.theme.buttonTextColor || 'var(--ocs-game-surface-contrast, #0d0d1a)', fontFamily: this.config.fontFamily });
       doneBtn.addEventListener('click', () => this.close(selectedItem));
       buttonRow.appendChild(doneBtn);
 

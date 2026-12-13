@@ -281,33 +281,15 @@ class GameLevelOutside {
                                 let starResizeHandler = null;
                                 // Reset the battle room fade flag
                                 window.__startFadeComplete = false;
-                                Object.assign(fadeOverlay.style, {
-                                    position: 'fixed',
-                                    top: '0',
-                                    left: '0',
-                                    width: '100%',
-                                    height: '100%',
-                                    backgroundColor: 'rgba(0, 0, 0, 0.35)',
-                                    opacity: '0',
-                                    transition: `opacity ${fadeInMs}ms ease-in-out`,
-                                    zIndex: '9999'
-                                });
+                                fadeOverlay.classList.add('ocs-gameleveloutside-2');
+                                Object.assign(fadeOverlay.style, { transition: `opacity ${fadeInMs}ms ease-in-out`,
+                                    zIndex: '9999' });
                                 document.body.appendChild(fadeOverlay);
 
                                 // Parallax starfield backdrop for the transition screen.
                                 const starCanvas = document.createElement('canvas');
                                 const starCtx = starCanvas.getContext('2d');
-                                Object.assign(starCanvas.style, {
-                                    position: 'fixed',
-                                    top: '0',
-                                    left: '0',
-                                    width: '100%',
-                                    height: '100%',
-                                    zIndex: '9998',
-                                    pointerEvents: 'none',
-                                    opacity: '0',
-                                    transition: 'opacity 600ms ease-in-out'
-                                });
+                                starCanvas.classList.add('ocs-gameleveloutside-3');
                                 document.body.appendChild(starCanvas);
 
                                 const starLayers = [
@@ -401,25 +383,12 @@ class GameLevelOutside {
                                     const erasingSpeed = 35;
                                     const letterFadeMs = 1000;
                                     const lineHoldMs = 1200;
-                                    Object.assign(transitionText.style, {
-                                        position: 'fixed',
-                                        top: '50%',
-                                        left: '50%',
-                                        transform: 'translate(-50%, -50%)',
-                                        color: '#f5e6c8',
-                                        fontSize: '6vw',
-                                        fontWeight: '800',
-                                        textAlign: 'center',
-                                        zIndex: '10000',
-                                        pointerEvents: 'none',
-                                        opacity: '0',
-                                        fontFamily: "'Cinzel Decorative', 'Uncial Antiqua', 'Old English Text MT', serif",
-                                        transition: `opacity ${Math.min(600, fadeOutMs)}ms ease-in-out`,
+                                    transitionText.classList.add('ocs-gameleveloutside-4');
+                                    Object.assign(transitionText.style, { transition: `opacity ${Math.min(600, fadeOutMs)}ms ease-in-out`,
                                         letterSpacing: '0.04em',
                                         textShadow: '0 0 12px rgba(0, 0, 0, 0.7), 0 0 24px rgba(166, 124, 82, 0.35)',
                                         maxWidth: '80vw',
-                                        lineHeight: '1.25'
-                                    });
+                                        lineHeight: '1.25' });
 
                                     document.body.appendChild(transitionText);
 

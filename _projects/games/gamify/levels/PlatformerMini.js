@@ -116,13 +116,7 @@ class PlatformerMini {
       this.canvas.id = 'platformerMiniCanvas';
       this.canvas.width = window.innerWidth;
       this.canvas.height = window.innerHeight;
-      Object.assign(this.canvas.style, {
-        position: 'fixed',
-        top: '0',
-        left: '0',
-        zIndex: '10000',
-        backgroundColor: 'rgba(135, 206, 235, 1)'
-      });
+      this.canvas.classList.add('ocs-gameleveloverworld-4');
       document.body.appendChild(this.canvas);
 
       this.ctx = this.canvas.getContext('2d');
@@ -175,21 +169,7 @@ class PlatformerMini {
     showDeathScreen() {
       const deathScreen = document.createElement('div');
       deathScreen.id = 'deathScreen';
-      Object.assign(deathScreen.style, {
-        position: 'fixed',
-        top: '0',
-        left: '0',
-        width: '100%',
-        height: '100%',
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        zIndex: '10001',
-        color: 'white',
-        fontFamily: 'Arial, sans-serif'
-      });
+      deathScreen.classList.add('ocs-gameleveloverworld-5');
 
       const message = document.createElement('h1');
       message.textContent = 'You have died!';
@@ -198,15 +178,7 @@ class PlatformerMini {
 
       const button = document.createElement('button');
       button.textContent = 'Return to RPG';
-      Object.assign(button.style, {
-        padding: '10px 20px',
-        fontSize: '16px',
-        cursor: 'pointer',
-        backgroundColor: '#ff0000',
-        color: 'white',
-        border: 'none',
-        borderRadius: '5px'
-      });
+      button.classList.add('ocs-gameleveloverworld-6');
       button.addEventListener('click', () => {
         document.body.removeChild(deathScreen);
         if (this.onExit) this.onExit();
@@ -218,21 +190,7 @@ class PlatformerMini {
 
     showDialogue(message, title, callback) {
       const dialogueOverlay = document.createElement('div');
-      Object.assign(dialogueOverlay.style, {
-        position: 'fixed',
-        top: '0',
-        left: '0',
-        width: '100%',
-        height: '100%',
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        zIndex: '10001',
-        color: 'white',
-        fontFamily: 'Arial, sans-serif'
-      });
+      dialogueOverlay.classList.add('ocs-gameleveloverworld-5');
 
       const titleElement = document.createElement('h1');
       titleElement.textContent = title;
@@ -246,15 +204,7 @@ class PlatformerMini {
 
       const button = document.createElement('button');
       button.textContent = 'Continue.';
-      Object.assign(button.style, {
-        padding: '10px 20px',
-        fontSize: '16px',
-        cursor: 'pointer',
-        backgroundColor: '#ff0000',
-        color: 'white',
-        border: 'none',
-        borderRadius: '5px'
-      });
+      button.classList.add('ocs-gameleveloverworld-6');
       button.addEventListener('click', () => {
         document.body.removeChild(dialogueOverlay);
         if (callback) callback();

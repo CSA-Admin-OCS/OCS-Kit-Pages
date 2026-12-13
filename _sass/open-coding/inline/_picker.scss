@@ -1,0 +1,64 @@
+
+body .ocs-picker-1 {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+body .ocs-picker-2 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(3px);
+}
+body .ocs-picker-3 {
+  max-width: 600px;
+  min-width: 320px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+body .ocs-picker-4 {
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  text-align: center;
+}
+body .ocs-picker-5 {
+  font-size: 13px;
+  margin-bottom: 18px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+body .ocs-picker-6 {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+body .ocs-picker-7 {
+  font-size: 11px;
+  word-break: break-word;
+}
+body .ocs-picker-8 {
+  font-size: 9px;
+  margin-top: 4px;
+}
+body .ocs-picker-9 {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+body .ocs-picker-10 {
+  border: none;
+  border-radius: 4px;
+  padding: 12px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}

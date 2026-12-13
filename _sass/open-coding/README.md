@@ -295,8 +295,10 @@ Where the styling goes instead:
 | The saved Preferences theme | `theme/_user-theme-overrides.scss`; script only sets `--pref-*` tokens |
 | Bootstrap, Tailwind, Font Awesome, CodeMirror, DataTables, fonts and the like | `_sass/vendor/` plus an entry in `assets/css/vendor/`, linked as `/assets/css/vendor/<name>.css`. Rebuild them with `scripts/build_vendor_sass.py` (its header lists the npm packages); Tailwind only contains classes found in the repo, so rerun it after you add new ones |
 
-Scripts may still set single runtime values such as an element's position, size, `display`, or animation state
-(`el.style.left = ...`). They must not carry a look; make a class for that and toggle it with `classList`.
+Scripts may still set runtime state such as an element's position, size, `display`, `opacity`, `transform`, `transition`,
+animation, z-index, or a value that comes from data or settings (`el.style.left = ...`, `Object.assign(el.style, { width: cfg.width })`).
+A fixed look (colour, font, border, padding, shadow) is a class that scripts toggle with `classList`; the lint's `js-look`
+rule flags `el.style.color = '#fff'`. When a script has to reset a state, reset the class, not an inline value.
 
 ## Theme file reference
 

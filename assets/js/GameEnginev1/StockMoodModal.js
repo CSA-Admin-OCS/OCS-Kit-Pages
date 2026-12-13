@@ -8,19 +8,7 @@ class StockMoodModal {
     createModal() {
       this.modal = document.createElement('div');
       this.modal.id = 'stockMoodModal';
-      Object.assign(this.modal.style, {
-        position: 'fixed',
-        top: '80px',
-        left: '20px',
-        backgroundColor: '#f9f9f9',
-        border: '1px solid #ccc',
-        padding: '20px',
-        borderRadius: '12px',
-        boxShadow: '0 8px 16px rgba(0,0,0,0.15)',
-        fontFamily: 'Segoe UI, sans-serif',
-        zIndex: '1000',
-        width: '260px'
-      });
+      this.modal.classList.add('ocs-stockmoodmodal-6');
   
       this.modal.innerHTML = `
         <div class="ocs-stockmoodmodal-5">

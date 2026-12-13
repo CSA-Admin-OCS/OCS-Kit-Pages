@@ -198,17 +198,7 @@ class GameLevelDesert {
                               
                               // Create fade overlay for transition
                               const fadeOverlay = document.createElement('div');
-                              Object.assign(fadeOverlay.style, {
-                                  position: 'fixed',
-                                  top: '0',
-                                  left: '0',
-                                  width: '100%',
-                                  height: '100%',
-                                  backgroundColor: '#000',
-                                  opacity: '0',
-                                  transition: 'opacity 1s ease-in-out',
-                                  zIndex: '9999'
-                              });
+                              fadeOverlay.classList.add('ocs-gameleveldesert-4');
                               document.body.appendChild(fadeOverlay);
                               
                               console.log("Starting End level transition...");
@@ -331,17 +321,7 @@ class GameLevelDesert {
                               
                               // Create fade overlay for transition
                               const fadeOverlay = document.createElement('div');
-                              Object.assign(fadeOverlay.style, {
-                                  position: 'fixed',
-                                  top: '0',
-                                  left: '0',
-                                  width: '100%',
-                                  height: '100%',
-                                  backgroundColor: '#000',
-                                  opacity: '0',
-                                  transition: 'opacity 1s ease-in-out',
-                                  zIndex: '9999'
-                              });
+                              fadeOverlay.classList.add('ocs-gameleveldesert-4');
                               document.body.appendChild(fadeOverlay);
                               
                               console.log("You walk after the Chicken Jockey...");
@@ -708,24 +688,8 @@ class GameLevelDesert {
           
               // Create and style the fade overlay
               const fadeOverlay = document.createElement('div');
-              Object.assign(fadeOverlay.style, {
-                  position: 'absolute',
-                  top: '0px',
-                  left: '0px',
-                  width: width + 'px',
-                  height: height + 'px',
-                  backgroundColor: '#0a0a1a',
-                  opacity: '0',
-                  transition: 'opacity 1s ease-in-out',
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  flexDirection: 'column',
-                  fontFamily: "'Orbitron', sans-serif",
-                  color: 'white',
-                  fontSize: '18px',
-                  zIndex: '9999'
-              });
+              fadeOverlay.classList.add('ocs-gameleveldesert-6');
+              Object.assign(fadeOverlay.style, { width: width + 'px', height: height + 'px' });
           
               const loadingText = document.createElement('div');
               loadingText.textContent = 'Loading...';

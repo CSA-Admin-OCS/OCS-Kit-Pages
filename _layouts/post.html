@@ -303,10 +303,7 @@ Check if this is a course lesson and determine which course context to use
     if (document.querySelector('.lesson-player')) {
       // Run the player edge to edge, but leave the top padding alone: the
       // Education bar is fixed and the stylesheet reserves its height there.
-      document.body.style.margin = '0';
-      document.body.style.paddingRight = '0';
-      document.body.style.paddingBottom = '0';
-      document.body.style.paddingLeft = '0';
+      document.body.classList.add('ocs-lesson-player-page');
     }
   }
 
@@ -448,13 +445,13 @@ Check if this is a course lesson and determine which course context to use
     const openModal = () => {
       timelineModal.classList.add('open');
       overlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      document.body.classList.add('ocs-modal-open');
     };
 
     const closeModal = () => {
       timelineModal.classList.remove('open');
       overlay.classList.remove('open');
-      document.body.style.overflow = '';
+      document.body.classList.remove('ocs-modal-open');
     };
 
     if (floatingBtn) floatingBtn.addEventListener('click', openModal);

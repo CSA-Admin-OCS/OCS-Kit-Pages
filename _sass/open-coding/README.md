@@ -140,8 +140,8 @@ helpers in [`look/_mixins.scss`](look/_mixins.scss), and the layer follows the p
   `var(--...)` values, where `rgba()` and `mix()` cannot.
 - The default values of the tokens for each kit (`look-education-dark`, `look-education-light`, `look-business`, `look-vanilla-*`)
   are the only literal colors, in [`look/_mixins.scss`](look/_mixins.scss). [`look/_palette.scss`](look/_palette.scss) puts them on
-  `<html data-look>`, the Business pages put them on `<html data-brand-home>`, and `assets/js/user-preferences.js` (its `LOOKS`
-  table) sets the same values at run time.
+  `<html data-look>` (the Business pages always wear `data-look="business"`, from `look: business` in their front matter), and
+  `assets/js/user-preferences.js` (its `LOOKS` table) sets the same values at run time.
 - Kit decoration that is not a preference (Business's holographic hues and pearls, Education's `--look-warn`) is a `--look-*` token
   set in the same mixins, never a literal in a component.
 - A custom property cannot be bound to itself (`--pref-text-color: var(--pref-text-color)` is invalid and drops the whole value).
@@ -265,7 +265,7 @@ tokens file and builds every component from those.
 | Kit | Partials | Entry file | Notes |
 | --- | --- | --- | --- |
 | Vanilla | `vanilla/` (`_tokens.scss` first) | `assets/css/vanilla.scss` | See [`assets/js/vanilla/README.md`](../../assets/js/vanilla/README.md). |
-| Business | `business-home.scss`, `business-inner.scss` | `assets/css/business-home.scss`, `business-inner.scss` | |
+| Business | `look/_business.scss` (the bar's strip only) | `assets/css/look-site.scss` | No page Sass: the pages are OCS grammar (`ocs__links`, `ocs__btn`, `ocs__card`, `ocs__field`, `ocs__table`) in the Business palette (`look-business`). |
 | Education | `education/` (`_tokens.scss` first) | `assets/css/education-home.scss` | See [`assets/js/education/README.md`](../../assets/js/education/README.md). |
 
 Vanilla follows the preference contract below in two ways. It points the `--pref-*` tokens at its own colours inside

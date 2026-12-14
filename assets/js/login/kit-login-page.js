@@ -208,6 +208,8 @@ function startTabs(root) {
         tabs.forEach((tab) => {
             const on = tab.dataset.loginShow === name;
             tab.setAttribute('aria-selected', String(on));
+            // data-login-on: classes the chosen tab wears (Business: "accent fill" on its ocs__btn pills)
+            (tab.dataset.loginOn || '').split(' ').filter(Boolean).forEach((name) => tab.classList.toggle(name, on));
             tab.tabIndex = on ? 0 : -1;
             if (on && focus) tab.focus();
         });

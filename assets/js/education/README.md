@@ -28,12 +28,13 @@ backends' `/api/kit`, an admin can change it with no rebuild), so the page corre
 - **Which pages.** `_includes/look/flags.html` decides for each page and sets `look_site`, `look_own` (the page opens with `education/page-head.html` or `education-home.html`,
   so it draws its own Education bar and footer and stays Education, dark) and `look_game`, plus `look_build`, the kit of the build. The layouts that draw the page chrome
   (`_includes/themes/minima/base.html`, `_layouts/aesthetihawk.html`, `404.html`) include it, and swap the OCS header and footer for `look/site-nav.html` and
-  `look/site-footer.html`. Business and Vanilla pages (`data-brand-home`, `data-vanilla-home`, the `#home-business` block) keep the look they bring.
+  `look/site-footer.html`. Vanilla pages (`data-vanilla-home`) keep the look they bring. A page with `look:` in its front matter (the Business pages: `look: business`) always
+  wears that look (`look_force`), and the front page wears the site's look on a Business build, where it shows the `#home-business` block.
 - **Which look.** `look/boot.html` runs before first paint and puts `data-look="education | business | vanilla"` and `data-look-mode="light | dark"` on `<html>`: the last answer
   the backends gave (cached in `localStorage` `ocs-kit-look|<baseurl>`), else the kit of the build. When `kit-features.js` fires `ocs:kit` it moves the page to the live kit and fires
   `ocs:look`. All three bars are in every page and `look/_palette.scss` shows the one that matches, so a kit change needs no reload.
 - **The bars.** Education: `education/chrome-nav.html` and `chrome-footer.html` (the home page's bar and footer; a page that sets `footer.previous` / `home` / `next` keeps those buttons
-  above the footer in every look). Business: `look/business-nav.html` (the pearl bar, the brand and the session from `business/app.js` `initChrome()`; no footer). Vanilla:
+  above the footer in every look). Business: `look/business-nav.html` (an `ocs__links` group of `ocs__btn` pills in a frosted strip, the brand and the session from `business/app.js` `initChrome()`; no footer). Vanilla:
   `vanilla/nav.html` and `vanilla/footer.html` inside a `.ocs__vanilla--chrome` carrier. `assets/js/look/site.js` starts them, measures the visible bar into `--site-header-h` (the lesson
   player, the leaderboard and the Aesthetihawk sidebar leave room for it), and marks dark surfaces on light pages (below).
 - **Light and dark.** Education has a sun/moon button in the bar and in the phone menu (`localStorage` `ocs-edu-mode`, dark by default); the bar and footer stay indigo and the page lightens.

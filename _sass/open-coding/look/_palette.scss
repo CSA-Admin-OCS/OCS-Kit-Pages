@@ -32,6 +32,7 @@ html[data-look="business"] {
   @include look-business;
   --look-wash: linear-gradient(160deg, var(--look-pearl-lavender), var(--look-pearl-ice) 45%, var(--look-pearl-silver));
   body { background: var(--look-wash) fixed, var(--pref-bg-color); }
+  [hidden] { display: none !important; }        // the Business pages hide OCS elements (ocs__btn, ocs__links) with hidden
 }
 
 // ---------------------------------------------------------------- Vanilla: paper or espresso

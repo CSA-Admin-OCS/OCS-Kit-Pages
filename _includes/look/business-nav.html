@@ -1,27 +1,24 @@
 {%- comment -%}
-  The Business navigation as the site's navigation when the active kit is Business: the pearl bar of the Business pages
-  (the same links), fixed at the top. The brand and who is signed in are filled in by assets/js/look/site.js.
-  Styles: _sass/open-coding/look/_business.scss.
+  The Business navigation, the site's bar whenever a page wears the Business look (the Business pages, and every shared page
+  when the active kit is Business). Written in the OCS button grammar, like sass-nav.html: one ocs__links group of ocs__btn
+  pills, the current page as accent fill. The brand (Admin > Branding) and who is signed in are filled in by
+  assets/js/business/app.js (initChrome, started by assets/js/look/site.js). The fixed strip: _sass/open-coding/look/_business.scss.
 {%- endcomment -%}
+{%- assign biz_here = page.url | default: "" -%}
 <header class="look-biz" data-look-biz>
-<div class="look-biz__bar">
-<a class="look-biz__brand" href="{{ site.baseurl }}/business/">
-<img class="look-biz__logo" data-brand="logo" alt="" hidden>
-<span data-brand-placeholder="logo" class="look-biz__mark" aria-hidden="true"></span>
-<span class="look-biz__name" data-brand="name">Your Organization</span>
+<nav class="ocs__links ocs__links--wide" aria-label="Business">
+<a class="ocs__btn ocs__btn--icon pill" href="{{ site.baseurl }}/business/">
+<span class="ocs__btn-icon" aria-hidden="true"><img data-brand="logo" alt="" hidden><img data-brand-placeholder="logo" src="{{ '/favicon.ico' | relative_url }}" alt=""></span>
+<span data-brand="name">Your Organization</span>
 </a>
-<nav class="look-biz__links" aria-label="Business">
-<a href="{{ site.baseurl }}/business/">Home</a>
-<a href="{{ site.baseurl }}/business/events/" data-feature="calendar">Events</a>
-<a href="{{ site.baseurl }}/business/analytics/" data-feature="analytics">Analytics</a>
-<a href="{{ site.baseurl }}/business/assistant/" data-feature="ai-chatbot">Assistant</a>
-<a href="{{ site.baseurl }}/business/posts/" data-feature="social">Posts</a>
-<a href="{{ site.baseurl }}/business/resume/" data-feature="resume">Resumes</a>
-<a href="{{ site.baseurl }}/business/profile/">Profile</a>
+<a href="{{ site.baseurl }}/business/" class="ocs__btn small pill{% if biz_here == '/business/' %} accent fill{% endif %}"{% if biz_here == '/business/' %} aria-current="page"{% endif %}>Home</a>
+<a href="{{ site.baseurl }}/business/events/" data-feature="calendar" class="ocs__btn small pill{% if biz_here == '/business/events/' %} accent fill{% endif %}"{% if biz_here == '/business/events/' %} aria-current="page"{% endif %}>Events</a>
+<a href="{{ site.baseurl }}/business/analytics/" data-feature="analytics" class="ocs__btn small pill{% if biz_here == '/business/analytics/' %} accent fill{% endif %}"{% if biz_here == '/business/analytics/' %} aria-current="page"{% endif %}>Analytics</a>
+<a href="{{ site.baseurl }}/business/assistant/" data-feature="ai-chatbot" class="ocs__btn small pill{% if biz_here == '/business/assistant/' %} accent fill{% endif %}"{% if biz_here == '/business/assistant/' %} aria-current="page"{% endif %}>Assistant</a>
+<a href="{{ site.baseurl }}/business/posts/" data-feature="social" class="ocs__btn small pill{% if biz_here == '/business/posts/' %} accent fill{% endif %}"{% if biz_here == '/business/posts/' %} aria-current="page"{% endif %}>Posts</a>
+<a href="{{ site.baseurl }}/business/resume/" data-feature="resume" class="ocs__btn small pill{% if biz_here == '/business/resume/' %} accent fill{% endif %}"{% if biz_here == '/business/resume/' %} aria-current="page"{% endif %}>Resumes</a>
+<a href="{{ site.baseurl }}/business/profile/" class="ocs__btn small pill{% if biz_here == '/business/profile/' %} accent fill{% endif %}"{% if biz_here == '/business/profile/' %} aria-current="page"{% endif %}>Profile</a>
+<a href="{{ site.baseurl }}/business/login/" class="ocs__btn small" data-biz-signin>Sign in</a>
+<a href="{{ site.baseurl }}/business/login/#signup" class="ocs__btn small alert-green fill" data-biz-action>Get started</a>
 </nav>
-<div class="look-biz__actions">
-<a class="look-biz__textlink" href="{{ site.baseurl }}/business/login/" data-biz-signin>Sign in</a>
-<a class="look-biz__pill" href="{{ site.baseurl }}/business/login/#signup" data-biz-action>Get started</a>
-</div>
-</div>
 </header>

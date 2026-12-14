@@ -7,13 +7,15 @@
                                                  (localStorage "ocs-vanilla-mode"); Business is always light
   The live kit is a backend setting, so when kit-features.js (assets/js/kit-features.js) hears from a backend it fires ocs:kit
   and this script moves the page to that kit's look and fires ocs:look. window.OCS_LOOK.setMode(mode) is the Education switch.
-  Pages that draw their own Education bar (look_own) stay Education, dark.
+  Pages that draw their own Education bar (look_own) stay Education, dark. A page with a look in its front matter
+  (look_force: the Business pages) always wears that look.
 {%- endcomment -%}
 <script>
 (function () {
   var root = document.documentElement;
   var KEY = 'ocs-kit-look|{{ site.baseurl }}';
   var own = {% if look_own %}true{% else %}false{% endif %};
+  var fixed = '{{ look_force }}';
   function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function valid(v) { return v === 'education' || v === 'business' || v === 'vanilla'; }
   function vanillaMode() {
@@ -41,6 +43,7 @@
   var look = own ? 'education' : '{{ look_build }}';
   var cached = read(KEY);
   if (!own && valid(cached)) look = cached;
+  if (valid(fixed)) look = fixed;
   apply(look);
   window.OCS_LOOK = {
     own: own,
@@ -57,6 +60,7 @@
     var state = window.OCS_KIT && window.OCS_KIT.state;
     if (!state || !state.known || !valid(state.kit)) return;
     try { localStorage.setItem(KEY, state.kit); } catch (e) { /* storage blocked */ }
+    if (valid(fixed)) return;
     if (apply(state.kit)) document.dispatchEvent(new CustomEvent('ocs:look'));
   }
   document.addEventListener('ocs:kit', follow);

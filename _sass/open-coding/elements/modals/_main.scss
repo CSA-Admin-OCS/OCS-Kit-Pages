@@ -36,6 +36,19 @@
 // SCSS import order (ocs__card is compiled in a separate, later-loading
 // stylesheet entry point, _sass/minima/custom-styles.scss, so a
 // same-specificity bare override here isn't reliable).
+// A native <dialog>: shown with showModal(), centered in the window over its backdrop (from upstream OCS).
+dialog.ocs__modal-card {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 2rem);
+  color: var(--pref-text-color);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
+
 .ocs__card.ocs__modal-card {
   margin-bottom: 0;
 }

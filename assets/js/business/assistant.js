@@ -12,11 +12,12 @@ const note = $('#biz-note');
 const history = [];
 const PROMPT = 'You are a calm, helpful assistant for a team. ' + CHAT_STYLE;
 
+// Each message is an ocs__callout headed by who said it.
 function bubble(who, text) {
-    const b = el('div', `ocs__biz-bubble is-${who}`);
-    b.append(el('p', null, text));
+    const b = el('div', 'ocs__callout');
+    b.append(el('strong', null, who === 'me' ? 'You' : 'Assistant'), el('p', null, text));
     log.append(b);
-    log.scrollTop = log.scrollHeight;
+    b.scrollIntoView({ block: 'nearest' });
     return b;
 }
 function say(message, withLogin) {
@@ -36,7 +37,6 @@ form.addEventListener('submit', async (event) => {
     input.value = '';
     bubble('me', text);
     const waiting = bubble('bot', 'Thinking…');
-    waiting.classList.add('is-waiting');
     const result = await askAI({ system: PROMPT, history: history.slice(-6).map(m => ({ role: m.who === 'me' ? 'user' : 'assistant', content: m.text })), question: text });
     waiting.remove();
     if (result.ok) {

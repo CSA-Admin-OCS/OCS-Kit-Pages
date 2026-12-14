@@ -1,17 +1,35 @@
 ---
 layout: post
 title: Resumes
+description: A tidy page for every member. Everyone signed in can read it.
 hide: true
 show_reading_time: false
 permalink: /business/resume/
 search_exclude: true
+look: business
 ---
-{% include business-page-head.html active="resume" eyebrow="Present" title="Resumes" lead="A tidy page for every member. Everyone signed in can read it." %}
-<p class="ocs__biz-note" id="biz-note" hidden></p>
+<!-- markdownlint-disable MD033 MD046 -->
+
+<div id="business-app" markdown="1">
+
+## Resume
+
+> Yours to write, or the one you picked from People.
+
+<p class="ocs__callout" id="biz-note" hidden></p>
+
 <div id="view"></div>
-<form class="ocs__biz-card ocs__biz-form" id="editor" hidden></form>
-<section class="ocs__biz-card" id="people-card" hidden>
-<h2 class="ocs__biz-h2">People</h2>
-<div class="ocs__biz-people" id="people"></div>
+
+<form class="ocs__card" id="editor" hidden></form>
+
+<section id="people-card" hidden>
+    <h2>People</h2>
+    <blockquote><p>Everyone with a resume. Pick a name to read it.</p></blockquote>
+    <div class="ocs__links" id="people"></div>
 </section>
-{% include business-page-foot.html script="resume" %}
+
+</div>
+
+<!-- markdownlint-enable MD033 MD046 -->
+
+{% include business-page-scripts.html script="resume" %}

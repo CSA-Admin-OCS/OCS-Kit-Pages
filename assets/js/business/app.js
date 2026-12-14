@@ -1,7 +1,7 @@
 ---
 ---
-// Shared by the inner pages of the Business site (profile, assistant, posts, ...).
-// Keeps the nav in step with the saved brand and with who is signed in, and gives the page scripts
+// Shared by the inner pages of the Business site (profile, assistant, posts, ...) and the Business bar (look/business-nav.html).
+// Keeps the bar in step with the saved brand and with who is signed in, and gives the page scripts
 // two small helpers: api() for the Flask backend and el() for building elements without innerHTML.
 import { pythonURI, javaURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
 import { createBackends } from '{{ site.baseurl }}/assets/js/login/backend.js';
@@ -14,7 +14,7 @@ const BASE = '{{ site.baseurl }}';
 export const $ = (selector, root = document) => root.querySelector(selector);
 export const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-/** Build an element: el('p', 'ocs__biz-muted', 'text'). Text is always set as text, never as HTML. */
+/** Build an element: el('p', 'ocs__text', 'text'). Text is always set as text, never as HTML. */
 export function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -55,10 +55,10 @@ async function loadBrand() {
         brand = res.ok ? await res.json() : null;
     } catch (_) { /* backend down: the placeholder name stays */ }
     if (!brand) return;
-    const name = $('[data-brand="name"]');
+    const name = $('[data-look-biz] [data-brand="name"]');
     if (name && brand.name) name.textContent = brand.name;
-    const logo = $('[data-brand="logo"]');
-    const mark = $('[data-brand-placeholder="logo"]');
+    const logo = $('[data-look-biz] [data-brand="logo"]');
+    const mark = $('[data-look-biz] [data-brand-placeholder="logo"]');
     const url = safeUrl(brand.logo_url || '');
     if (logo) { logo.hidden = !url; if (url) { logo.src = url; logo.alt = brand.name ? `${brand.name} logo` : ''; } }
     if (mark) mark.hidden = !!url;
@@ -69,7 +69,7 @@ async function showSession() {
     const signin = $('[data-biz-signin]');
     const action = $('[data-biz-action]');
     if (user) {
-        if (signin) signin.hidden = true;                    // the nav already has Profile
+        if (signin) signin.hidden = true;                    // the bar already has Profile
         if (action) { action.textContent = 'Sign out'; action.href = `${BASE}/logout?returnTo=${encodeURIComponent(`${BASE}/business/`)}`; }
     }
 }
@@ -88,10 +88,8 @@ export function initChrome() {
     showSession();
 }
 
-/** Called once by each inner page: the page chrome, the brand, who is signed in, and the usage ping. */
+/** Called once by each inner page (business-page-scripts.html): the usage ping. The brand and who is signed in are the bar's
+ *  (initChrome, started by assets/js/look/site.js, since the pages wear the Business look). */
 export function initShell() {
-    document.documentElement.setAttribute('data-brand-home', '');
-    loadBrand();
-    showSession();
     track();
 }

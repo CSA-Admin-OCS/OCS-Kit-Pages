@@ -10,18 +10,26 @@
                 bar and no footer
     look_build  the look the page is built with: the kit of the build (education | business | vanilla). The live kit is a
                 backend setting an admin can change, so the browser corrects this at run time (look/boot.html)
-  Pages that bring a look of their own keep it: Vanilla pages and Business pages mark themselves with data-vanilla-home
-  and data-brand-home (vanilla/boot.html, business-page-head.html), and the Business home is the #home-business block
-  (business-home.html; its script sets data-brand-home only once it runs). kit.chrome: ocs in _config.yml, or chrome: ocs
-  in a page's front matter, keeps the original OCS header and footer.
+    look_force  the look a page always wears, whatever kit the site runs: look: business in its front matter (the Business
+                pages, navigation/business/ and business.md), else empty
+  Vanilla pages bring a look of their own and keep it (data-vanilla-home, vanilla/boot.html). The front page holds both the
+  Vanilla home and the Business home (#home-business, business-home.html): it wears the site's look when the build is the
+  Business kit, and Vanilla's own otherwise. kit.chrome: ocs in _config.yml, or chrome: ocs in a page's front matter, keeps
+  the original OCS header and footer.
 {%- endcomment -%}
 {%- assign look_site = false -%}
 {%- assign look_own = false -%}
 {%- assign look_game = false -%}
 {%- assign look_build = site.data.kit.kit | default: site.kit.name | default: "education" -%}
 {%- unless look_build == "education" or look_build == "business" or look_build == "vanilla" -%}{%- assign look_build = "education" -%}{%- endunless -%}
+{%- assign look_force = "" -%}
+{%- if page.look == "education" or page.look == "business" or page.look == "vanilla" -%}{%- assign look_force = page.look -%}{%- endif -%}
+{%- assign look_mine = false -%}
+{%- if content contains "data-vanilla-home" -%}{%- assign look_mine = true -%}{%- endif -%}
+{%- if content contains 'id="home-business"' and look_build == "business" -%}{%- assign look_mine = false -%}{%- endif -%}
+{%- if look_force != "" -%}{%- assign look_mine = false -%}{%- endif -%}
 {%- if site.kit.chrome != "ocs" and page.chrome != "ocs" -%}
-{%- unless content contains "data-vanilla-home" or content contains "data-brand-home" or content contains 'id="home-business"' -%}
+{%- unless look_mine -%}
 {%- assign look_site = true -%}
 {%- if content contains "data-edu-home" -%}{%- assign look_own = true -%}{%- endif -%}
 {%- if content contains 'id="gameContainer"' or content contains "id='gameContainer'" -%}{%- assign look_game = true -%}{%- endif -%}

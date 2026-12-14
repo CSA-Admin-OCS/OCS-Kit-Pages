@@ -26,24 +26,27 @@ function say(message, withLogin) {
     note.replaceChildren(document.createTextNode(message || ''));
     if (message && withLogin) { note.append(' '); const a = el('a', null, 'Sign in'); a.href = loginUrl; note.append(a); }
 }
+// Each post is an ocs__card: who and when, the text, and Delete for the author and Admins.
 function card(post) {
-    const c = el('article', 'ocs__biz-post');
-    const top = el('div', 'ocs__biz-post-top');
-    top.append(el('strong', null, post.userName || post.userUid), el('span', 'ocs__biz-muted', when(post.timestamp)));
+    const c = el('article', 'ocs__card');
+    const top = el('p', 'ocs__text');
+    top.append(el('strong', null, post.userName || post.userUid), ` · ${when(post.timestamp)}`);
+    c.append(top, el('p', null, post.content));
     if (user && (post.userUid === user.uid || user.is_admin)) {
-        const del = el('button', 'ocs__biz-link', 'Delete');
+        const actions = el('div', 'ocs__links');
+        const del = el('button', 'ocs__btn small alert-red', 'Delete');
         del.type = 'button';
         del.addEventListener('click', async () => {
             const res = await api('/api/microblog', { method: 'DELETE', body: JSON.stringify({ id: post.id }) });
             if (res.ok) c.remove(); else say('That post could not be deleted.');
         });
-        top.append(del);
+        actions.append(del);
+        c.append(actions);
     }
-    c.append(top, el('p', 'ocs__biz-post-text', post.content));
     return c;
 }
 function empty() {
-    if (!feed.children.length) feed.append(el('p', 'ocs__biz-muted ocs__biz-empty', 'No posts yet. Be the first to share something.'));
+    if (!feed.children.length) feed.append(el('p', 'ocs__callout', 'No posts yet. Be the first to share something.'));
 }
 
 async function load() {
@@ -68,7 +71,7 @@ if (user) {
         if (res.ok && res.body) {
             input.value = '';
             count.textContent = '280';
-            feed.querySelector('.ocs__biz-empty')?.remove();
+            if (feed.firstElementChild && feed.firstElementChild.matches('p.ocs__callout')) feed.firstElementChild.remove();
             feed.prepend(card(res.body));
         } else {
             say('Your post could not be sent. Please try again.');

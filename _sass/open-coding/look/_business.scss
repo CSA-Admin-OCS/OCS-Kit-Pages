@@ -31,3 +31,142 @@
     flex: 0 0 auto;
   }
 }
+
+// ---------------------------------------------------------------- the Business theme of the page
+// The pages stay plain OCS grammar (## headings, > notes, ocs__btn, ocs__card, ocs__stats, ocs__table, ocs__badge); under the
+// Business look those elements wear the pearl: holographic headings and accents drawn from the look-business tokens. Nothing here
+// adds a class, so a page written in the grammar of index.md gets the same colour on any Business page.
+$lbz-holo: linear-gradient(100deg, var(--look-holo-blue), var(--look-holo-lilac) 45%, var(--look-holo-pink) 75%, var(--look-holo-gold));
+$lbz-ink: linear-gradient(100deg, #3347c4, #7a4fd6 50%, #c0407f);
+$lbz-hues: aqua, lilac, pink, gold, blue, cyan;
+
+html[data-look="business"] {
+  body {
+    background:
+      radial-gradient(60% 40% at 10% 0%, tint(var(--look-holo-lilac), 0.3), transparent 70%) fixed,
+      radial-gradient(45% 35% at 100% 15%, tint(var(--look-holo-cyan), 0.35), transparent 70%) fixed,
+      radial-gradient(50% 40% at 70% 100%, tint(var(--look-holo-pink), 0.22), transparent 70%) fixed,
+      var(--look-wash) fixed,
+      var(--pref-bg-color);
+  }
+
+  // the page title and its description
+  .post-header h3 {
+    width: fit-content;
+    font-size: 2rem;
+    background: $lbz-ink;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;   // the user theme forces the text colour, the fill paints over it
+  }
+
+  .post-content {
+    // ## headings: holographic ink and a pearl rule under them
+    h2 {
+      width: fit-content;
+      padding-bottom: 0.35rem;
+      border-bottom: 3px solid transparent;
+      border-image: $lbz-holo 1;
+      background: $lbz-ink;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    // > notes: a pane of glass with a holographic edge
+    blockquote {
+      margin: 0.5rem 0 1.25rem;
+      padding: 0.75rem 1.1rem;
+      border: 0;
+      border-left: 4px solid transparent;
+      border-image: linear-gradient(180deg, var(--look-holo-aqua), var(--look-holo-lilac), var(--look-holo-pink)) 1;
+      border-radius: 0 0.75rem 0.75rem 0;
+      background: glass(0.55);
+      color: var(--text-muted);
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .ocs__card {
+      border-color: tint(var(--look-holo-lilac), 0.6);
+      box-shadow: 0 18px 40px -28px tint(var(--look-shadow), 0.55), inset 0 3px 0 0 tint(var(--look-holo-aqua), 0.7);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 24px 48px -26px tint(var(--look-shadow), 0.6), inset 0 3px 0 0 tint(var(--look-holo-pink), 0.8);
+      }
+    }
+
+    .ocs__badge {
+      border-color: transparent;
+      background: $lbz-holo;
+      color: #1c1d22;
+    }
+
+    // the figures of a stats row each take a hue of the pearl
+    .ocs__stat {
+      border-color: transparent;
+      box-shadow: 0 14px 30px -24px tint(var(--look-shadow), 0.6);
+    }
+
+    @each $hue in $lbz-hues {
+      $i: index($lbz-hues, $hue);
+      .ocs__stat:nth-child(#{length($lbz-hues)}n + #{$i}) {
+        background: linear-gradient(160deg, tint(var(--look-holo-#{$hue}), 0.55), glass(0.7));
+      }
+    }
+
+    .ocs__stat-value {
+      background: $lbz-ink;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    // one holographic band across the header row
+    .ocs__table thead {
+      background: linear-gradient(100deg, tint(var(--look-holo-blue), 0.35), tint(var(--look-holo-lilac), 0.35), tint(var(--look-holo-pink), 0.3));
+    }
+
+    .ocs__table thead th {
+      background: transparent;
+    }
+
+    .ocs__callout {
+      border-color: tint(var(--look-holo-lilac), 0.5);
+      background: linear-gradient(120deg, tint(var(--look-holo-aqua), 0.14), glass(0.55) 40%, tint(var(--look-holo-pink), 0.12));
+    }
+
+    meter {
+      accent-color: var(--pref-accent-color);
+    }
+  }
+
+  // The alert tones are bright for a dark page; on the pearl their text is mixed with the ink so it stays readable.
+  .ocs__btn[class*="alert-"] {
+    &,
+    &:hover,
+    &:focus,
+    &:active {
+      color: color-mix(in srgb, var(--ocs-btn-tone) 45%, var(--pref-text-color));
+    }
+  }
+
+  // the chosen pill of the bar glows
+  .look-biz .ocs__btn.accent.fill {
+    box-shadow: 0 8px 20px -10px tint(var(--look-holo-blue), 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-look="business"] .post-content .ocs__card {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="83.5 36.5 400 322" width="400" height="322">
+  <defs>
+    <linearGradient id="robot-fill" gradientUnits="userSpaceOnUse" x1="139" y1="281" x2="416" y2="121">
+      <stop offset="0.025" stop-color="#d14886"/>
+      <stop offset="0.1375" stop-color="#b64ba1"/>
+      <stop offset="0.303" stop-color="#984ed1"/>
+      <stop offset="0.522" stop-color="#694aea"/>
+      <stop offset="0.744" stop-color="#3946f5"/>
+      <stop offset="0.806" stop-color="#3a53f0"/>
+      <stop offset="0.9" stop-color="#5ca6f8"/>
+      <stop offset="1" stop-color="#86edfc"/>
+    </linearGradient>
+    <radialGradient id="robot-glow">
+      <stop offset="0" stop-color="#d3feff"/>
+      <stop offset="0.078" stop-color="#bff9ff" stop-opacity=".95"/>
+      <stop offset="0.156" stop-color="#a6f5ff" stop-opacity=".75"/>
+      <stop offset="0.234" stop-color="#8ef3ff" stop-opacity=".52"/>
+      <stop offset="0.3125" stop-color="#8ef3ff" stop-opacity=".35"/>
+      <stop offset="0.39" stop-color="#8ef3ff" stop-opacity=".22"/>
+      <stop offset="0.47" stop-color="#8ef3ff" stop-opacity=".13"/>
+      <stop offset="0.547" stop-color="#8ef3ff" stop-opacity=".08"/>
+      <stop offset="0.625" stop-color="#8ef3ff" stop-opacity=".047"/>
+      <stop offset="0.78" stop-color="#8ef3ff" stop-opacity=".019"/>
+      <stop offset="1" stop-color="#8ef3ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="robot-streak">
+      <stop offset="0" stop-color="#9ff5ff" stop-opacity="0"/>
+      <stop offset="0.0556" stop-color="#9ff5ff" stop-opacity="0.05"/>
+      <stop offset="0.1111" stop-color="#9ff5ff" stop-opacity="0.079"/>
+      <stop offset="0.1667" stop-color="#9ff5ff" stop-opacity="0.118"/>
+      <stop offset="0.2222" stop-color="#9ff5ff" stop-opacity="0.186"/>
+      <stop offset="0.2778" stop-color="#9ff5ff" stop-opacity="0.27"/>
+      <stop offset="0.3333" stop-color="#9ff5ff" stop-opacity="0.39"/>
+      <stop offset="0.3889" stop-color="#9ff5ff" stop-opacity="0.46"/>
+      <stop offset="0.5" stop-color="#9ff5ff" stop-opacity="0.45"/>
+      <stop offset="0.6111" stop-color="#9ff5ff" stop-opacity="0.46"/>
+      <stop offset="0.6667" stop-color="#9ff5ff" stop-opacity="0.39"/>
+      <stop offset="0.7222" stop-color="#9ff5ff" stop-opacity="0.27"/>
+      <stop offset="0.7778" stop-color="#9ff5ff" stop-opacity="0.186"/>
+      <stop offset="0.8333" stop-color="#9ff5ff" stop-opacity="0.118"/>
+      <stop offset="0.8889" stop-color="#9ff5ff" stop-opacity="0.079"/>
+      <stop offset="0.9444" stop-color="#9ff5ff" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#9ff5ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="robot-soft" filterUnits="userSpaceOnUse" x="296.5" y="7.5" width="230" height="230">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+  <g fill="url(#robot-fill)">
+    <path d="M133.54 156.59A73.5 73.5 0 0 0 134.85 265.6Z"/>
+    <path d="M433.46 156.59A73.5 73.5 0 0 1 432.15 265.6Z"/>
+    <rect x="206" y="197.5" width="52" height="28" rx="14"/>
+    <rect x="309" y="197.5" width="52" height="28" rx="14"/>
+  </g>
+  <g fill="none" stroke="url(#robot-fill)" stroke-width="20.3">
+    <path d="M427.89 197.5C427.56 189.06 427.45 180.63 426.16 172.35C424.87 164.06 423.02 155.64 420.14 147.77C417.25 139.9 413.3 132.21 408.86 125.12C404.41 118.03 399.1 111.35 393.47 105.23C387.83 99.1 381.59 93.43 375.05 88.39C368.51 83.35 361.46 78.87 354.23 74.99C347 71.11 339.39 67.85 331.68 65.12C323.97 62.4 316.01 60.12 307.98 58.64C299.95 57.17 291.66 56.25 283.5 56.25C275.34 56.25 267.05 57.17 259.02 58.64C250.99 60.12 243.03 62.4 235.32 65.12C227.61 67.85 220 71.11 212.77 74.99C205.54 78.87 198.49 83.35 191.95 88.39C185.41 93.43 179.17 99.1 173.53 105.23C167.9 111.35 162.59 118.03 158.14 125.12C153.7 132.21 149.75 139.9 146.86 147.77C143.98 155.64 142.13 164.06 140.84 172.35C139.55 180.63 139.44 189.06 139.11 197.5C138.78 205.94 138.56 214.36 138.86 223C139.17 231.65 139.06 240.81 140.94 249.39C142.82 257.97 145.77 266.88 150.15 274.49C154.53 282.11 160.87 288.98 167.22 295.07C173.56 301.17 180.91 306.39 188.19 311.08C195.47 315.78 203.15 319.83 210.9 323.25C218.65 326.67 226.69 329.29 234.69 331.6C242.69 333.91 250.75 335.81 258.89 337.09C267.02 338.38 275.3 339.31 283.5 339.31C291.7 339.31 299.98 338.38 308.11 337.09C316.25 335.81 324.31 333.91 332.31 331.6C340.31 329.29 348.35 326.67 356.1 323.25C363.85 319.83 371.53 315.78 378.81 311.08C386.09 306.39 393.44 301.17 399.78 295.07C406.13 288.98 412.47 282.11 416.85 274.49C421.23 266.88 424.18 257.97 426.06 249.39C427.94 240.81 427.83 231.65 428.14 223C428.44 214.36 428.22 205.94 427.89 197.5Z"/>
+    <rect x="173" y="165.5" width="221" height="89" rx="44.5"/>
+  </g>
+  <circle cx="411.5" cy="122.5" r="64" fill="url(#robot-glow)"/>
+  <g fill="url(#robot-streak)" filter="url(#robot-soft)">
+    <ellipse cx="411.5" cy="122.5" rx="90" ry="3"/>
+    <ellipse cx="411.5" cy="122.5" rx="92" ry="2.6" transform="rotate(-45 411.5 122.5)" opacity=".86"/>
+    <ellipse cx="411.5" cy="122.5" rx="70" ry="2.4" transform="rotate(-90 411.5 122.5)" opacity=".5"/>
+  </g>
+</svg>

@@ -8,7 +8,8 @@
   The live kit is a backend setting, so when kit-features.js (assets/js/kit-features.js) hears from a backend it fires ocs:kit
   and this script moves the page to that kit's look and fires ocs:look. window.OCS_LOOK.setMode(mode) is the Education switch.
   Pages that draw their own Education bar (look_own) stay Education, dark. A page with a look in its front matter
-  (look_force: the Business pages) always wears that look.
+  (look_force: the Business pages) always wears that look. Under the Business look the tab icon is the Business icon
+  (assets/images/business/favicon.png); any other look keeps the site's favicon.
 {%- endcomment -%}
 <script>
 (function () {
@@ -32,12 +33,26 @@
     } catch (e) { /* unreadable theme: paper */ }
     return 'light';
   }
+  // The tab icon: the Business kit has its own; leaving it puts the site's icons back.
+  var BIZ_ICON = { icon: '{{ "/assets/images/business/favicon.png" | relative_url }}', touch: '{{ "/assets/images/business/apple-touch-icon.png" | relative_url }}' };
+  function tabIcon(look) {
+    var links = document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]');
+    for (var i = 0; i < links.length; i++) {
+      var l = links[i];
+      if (!l.hasAttribute('data-look-href')) { l.setAttribute('data-look-href', l.getAttribute('href') || ''); l.setAttribute('data-look-type', l.getAttribute('type') || ''); }
+      var biz = look === 'business';
+      l.setAttribute('href', biz ? (l.rel === 'apple-touch-icon' ? BIZ_ICON.touch : BIZ_ICON.icon) : l.getAttribute('data-look-href'));
+      var type = biz ? 'image/png' : l.getAttribute('data-look-type');
+      if (type) l.setAttribute('type', type); else l.removeAttribute('type');
+    }
+  }
   function apply(look) {
     var mode = look === 'education' ? (read('ocs-edu-mode') === 'light' && !own ? 'light' : 'dark') : (look === 'vanilla' ? vanillaMode() : 'dark');
     var changed = root.getAttribute('data-look') !== look || root.getAttribute('data-look-mode') !== mode;
     root.setAttribute('data-look', look);
     root.setAttribute('data-look-mode', mode);
     if (look === 'vanilla') root.setAttribute('data-vanilla-mode', mode); else root.removeAttribute('data-vanilla-mode');
+    tabIcon(look);
     return changed;
   }
   var look = own ? 'education' : '{{ look_build }}';
@@ -45,6 +60,8 @@
   if (!own && valid(cached)) look = cached;
   if (valid(fixed)) look = fixed;
   apply(look);
+  // the icon links can come after this script in <head>: set them again once they are all there
+  document.addEventListener('DOMContentLoaded', function () { tabIcon(root.getAttribute('data-look')); });
   window.OCS_LOOK = {
     own: own,
     get: function () { return root.getAttribute('data-look'); },

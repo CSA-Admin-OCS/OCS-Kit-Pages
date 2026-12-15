@@ -42,6 +42,15 @@ $lbz-ink: linear-gradient(100deg, var(--look-indigo-soft), var(--look-link) 40%,
     &::-webkit-scrollbar {
       display: none;
     }
+
+    // centred; auto margins (not justify-content) so a phone can still scroll back to the first button
+    > :first-child {
+      margin-left: auto;
+    }
+
+    > :last-child {
+      margin-right: auto;
+    }
   }
 
   .ocs__btn {

@@ -1,0 +1,55 @@
+{%- comment -%}
+  Home page of the Business kit, written in the OCS page grammar of index.md: ## headings with a > note under each, and
+  ocs__links groups of ocs__btn buttons (_sass/open-coding/elements/buttons/button-grammar.md), and the ocs__hub-grid of
+  ocs__nav-card links that Business index.md uses. The palette and the bar are the
+  Business look (_includes/look/). The tagline, welcome text and hero image are placeholders until an Admin fills them in
+  (Admin > Branding); assets/js/business-home.js swaps in the saved values. Included at /business/ (business.md) with
+  force=true, which shows it on any build; on the Business kit it is also the home page (index.md).
+{%- endcomment -%}
+<div id="home-business" markdown="1"{% if include.force %} data-forced{% endif %}{% unless build_kit == "business" or include.force %} hidden{% endunless %}>
+
+<!-- markdownlint-disable MD033 MD046 -->
+
+## <span data-brand="tagline">One calm place for everything you run.</span>
+
+> <span data-brand="hero_text">Events, chat, analytics and an AI assistant, ready the moment you sign in.</span>
+
+<img data-brand="hero_image" alt="" hidden>
+
+<div class="ocs__links">
+    <a class="ocs__btn large accent fill" href="{{ site.baseurl }}/business/login/#signup" data-home-signup>Get started</a>
+    <a class="ocs__btn large pill" href="{{ site.baseurl }}/business/login/" data-home-signin>Sign in</a>
+    <a class="ocs__btn large pill" href="{{ site.baseurl }}/admin/brand/" data-feature-admin hidden>Brand this site</a>
+</div>
+
+<div class="ocs__stats" data-home-glance aria-live="polite">
+    <div class="ocs__stat"><span class="ocs__stat-value">Sign up</span><span class="ocs__stat-label">Step 1 · one account for every tool</span></div>
+    <div class="ocs__stat"><span class="ocs__stat-value">Brand it</span><span class="ocs__stat-label">Step 2 · your name, logo and welcome</span></div>
+    <div class="ocs__stat"><span class="ocs__stat-value">Bring your team</span><span class="ocs__stat-label">Step 3 · events, posts and chat together</span></div>
+</div>
+
+## Features
+
+> Everything is already here. Pick a tool to open it.
+
+<div class="ocs__hub-grid">
+    <a class="ocs__nav-card" href="{{ site.baseurl }}/business/profile/">
+        <span class="ocs__nav-card-kicker" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6c0-2.76 2.24-4.5 5-4.5s5 1.74 5 4.5v1H3v-1z"/></svg></span>
+        <strong class="ocs__nav-card-title">Profile</strong>
+        <p class="ocs__text">Your account, your role, your details.</p>
+    </a>
+</div>
+
+## Make it yours
+
+> Sign in to set up your organization, then add your name, logo and welcome text whenever you are ready.
+
+<div class="ocs__links">
+    <a class="ocs__btn accent fill" href="{{ site.baseurl }}/business/login/#signup" data-home-signup>Create an account</a>
+    <a class="ocs__btn pill" href="{{ site.baseurl }}/business/login/" data-home-signin>Sign in</a>
+</div>
+
+<br>
+<!-- markdownlint-enable MD033 MD046 -->
+
+</div>

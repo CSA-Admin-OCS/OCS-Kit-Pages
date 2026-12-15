@@ -1,0 +1,21 @@
+{%- comment -%}
+  Starts a sign-in page with the OCS Login system (assets/js/login/README.md): builds the session from the site's
+  settings and hands it to kit-login-page.js, like the OCS website's /login starter does for login-page.js.
+  Parameter: flask_only (true on the Business kit, which runs on Flask alone). Include it once, after the page's markup.
+{%- endcomment -%}
+<script type="module">
+    import { baseurl, pythonURI, javaURI, fetchOptions, springEnabled } from '{{ site.baseurl }}/assets/js/api/config.js';
+    import { loginReturnPath } from '{{ site.baseurl }}/assets/js/api/login-return.js';
+    import { SPRING_PASSWORD_RULES, meetsSpringPasswordRules, attachPasswordChecklist } from '{{ site.baseurl }}/assets/js/api/passwordRules.js';
+    import { createBackends } from '{{ site.baseurl }}/assets/js/login/backend.js';
+    import { createSession } from '{{ site.baseurl }}/assets/js/login/session.js';
+    import { startKitLoginPage } from '{{ site.baseurl }}/assets/js/login/kit-login-page.js';
+
+    startKitLoginPage({
+        root: document.querySelector('[data-login-root]'),
+        session: createSession(createBackends({ pythonURI, javaURI, fetchOptions, springEnabled: {% if include.flask_only %}false{% else %}springEnabled{% endif %} })),
+        baseurl, loginReturnPath, pythonURI, javaURI,
+        attachPasswordChecklist, meetsSpringPasswordRules, SPRING_PASSWORD_RULES,
+    });
+</script>
+<script type="module" src="{{ site.baseurl }}/assets/js/api/passwordFields.js"></script>

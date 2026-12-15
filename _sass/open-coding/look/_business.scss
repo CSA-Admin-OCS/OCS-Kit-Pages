@@ -1,0 +1,439 @@
+// The Business look: a navy page with two colours on it, indigo (the accent) and teal (--look-teal). The pages are plain OCS grammar
+// (## headings, > notes, ocs__btn, ocs__card, ocs__nav-card, ocs__stats, ocs__table, ocs__badge); this file only colours those
+// elements, so any page written like index.md gets the same look. The bar (look/business-nav.html) is an ocs__links group of
+// ocs__btn pills in a frosted strip fixed to the top.
+@import "open-coding/look/mixins";
+
+$lbz-glow: linear-gradient(100deg, var(--pref-accent-color), var(--look-teal));
+$lbz-ink: linear-gradient(100deg, var(--look-indigo-soft), var(--look-link) 40%, var(--look-teal-soft));   // the two hues, lightened so text on navy stays readable
+
+.look-biz {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100000;
+  padding: 0.75rem clamp(1rem, 3vw, 2.4rem);
+  background: tint(var(--pref-bg-color), 0.78);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--ui-border);
+
+  // a thin line of the two hues under the bar
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--pref-accent-color) 30%, var(--look-teal) 70%, transparent);
+    opacity: 0.7;
+  }
+
+  .ocs__links {
+    max-width: 1480px;
+    margin: 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    // centred; auto margins (not justify-content) so a phone can still scroll back to the first button
+    > :first-child {
+      margin-left: auto;
+    }
+
+    > :last-child {
+      margin-right: auto;
+    }
+  }
+
+  .ocs__btn {
+    flex: 0 0 auto;
+  }
+
+  // the calendar button sits in the top left corner of the strip; the row of pills keeps clear of it on a narrow screen
+  > [data-biz-cal-open] {
+    position: absolute;
+    left: clamp(1rem, 3vw, 2.4rem);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+
+    .ocs__btn-icon svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      fill: var(--look-on-accent);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .ocs__links {
+      margin-left: 3.5rem;
+    }
+  }
+}
+
+@mixin lbz-gradient-text($ink: $lbz-ink) {
+  width: fit-content;
+  background: $ink;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;   // the user theme forces the text colour with !important; the fill paints over it
+}
+
+html[data-look="business"] {
+  // two soft lights on the navy: indigo from the top left, teal from the right
+  body {
+    background:
+      radial-gradient(55% 45% at 0% 0%, tint(var(--pref-accent-color), 0.22), transparent 70%) fixed,
+      radial-gradient(45% 40% at 100% 20%, tint(var(--look-teal), 0.13), transparent 70%) fixed,
+      radial-gradient(60% 50% at 60% 110%, tint(var(--pref-accent-color), 0.12), transparent 70%) fixed,
+      var(--pref-bg-color);
+  }
+
+  // the layout's wrappers paint the page colour again; under the Business look they let the lights through
+  .page-content,
+  .wrapper,
+  .opencs_root,
+  article.post {
+    background: transparent;
+  }
+
+  // The theme keeps posts in an 800px column. Business pages use the width of the bar instead, and line up with it.
+  .page-content > .wrapper {
+    max-width: 1480px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2.4rem);
+  }
+
+  // the post header's rule over an empty title area on the home page
+  body:has(#home-business:not([hidden])) .post-header {
+    border: 0;
+  }
+
+  ::selection {
+    background: tint(var(--pref-accent-color), 0.45);
+  }
+
+  .post-header h3 {
+    @include lbz-gradient-text;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    letter-spacing: -0.02em;
+  }
+
+  .post-header .page-description {
+    color: var(--text-muted);
+  }
+
+  // the home page's tagline is its title, so the layout's "Business" heading steps aside
+  body:has(#home-business:not([hidden])) .post-header h3 {
+    display: none;
+  }
+
+  .post-content {
+    h2 {
+      @include lbz-gradient-text;
+      padding-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--pref-accent-color), var(--look-teal), transparent) 1;
+    }
+
+    // > notes: quiet text with a two-colour edge
+    blockquote {
+      margin: 0.5rem 0 1.25rem;
+      padding: 0.2rem 0 0.2rem 1rem;
+      border: 0;
+      border-left: 3px solid transparent;
+      border-image: linear-gradient(180deg, var(--pref-accent-color), var(--look-teal)) 1;
+      background: none;
+      color: var(--text-muted);
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .ocs__card,
+    .ocs__nav-card,
+    .ocs__stat {
+      border: 1px solid var(--ui-border);
+      background: linear-gradient(180deg, tint(var(--pref-text-color), 0.045), tint(var(--pref-text-color), 0.015));
+      box-shadow: 0 20px 40px -30px var(--look-shadow);
+    }
+
+    .ocs__card,
+    .ocs__nav-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+        border-color: tint(var(--pref-accent-color), 0.7);
+        box-shadow: 0 24px 50px -28px tint(var(--pref-accent-color), 0.9);
+      }
+    }
+
+    // the feature cards: an icon chip in the two hues, the name in light ink
+    .ocs__nav-card {
+      gap: 0.6rem;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      text-decoration: none;
+
+      .ocs__nav-card-kicker {
+        display: grid;
+        flex: 0 0 auto;
+        place-items: center;
+        width: 2.6rem;
+        height: 2.6rem;
+        border-radius: 0.75rem;
+        background: $lbz-glow;
+        box-shadow: 0 10px 24px -10px tint(var(--pref-accent-color), 0.9);
+
+        svg {
+          width: 1.2rem;
+          height: 1.2rem;
+          fill: var(--look-on-accent);
+        }
+      }
+
+      .ocs__nav-card-title {
+        font-size: 1.05rem;
+        color: var(--pref-text-color) !important;
+      }
+
+      .ocs__text {
+        margin: 0;
+        color: var(--text-muted);
+      }
+
+      &:hover .ocs__nav-card-title {
+        color: var(--look-indigo-soft) !important;
+      }
+    }
+
+    .ocs__hub-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 2rem;
+    }
+
+    .ocs__badge {
+      border-color: tint(var(--pref-accent-color), 0.5);
+      background: tint(var(--pref-accent-color), 0.18);
+      color: var(--look-indigo-soft);
+    }
+
+    .ocs__stat {
+      position: relative;
+      text-align: left;
+      align-items: flex-start;
+      overflow: hidden;
+      border-radius: 1rem;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 3px;
+        background: $lbz-glow;
+      }
+    }
+
+    .ocs__stat-value {
+      @include lbz-gradient-text;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ocs__table thead th {
+      background: tint(var(--pref-accent-color), 0.16);
+    }
+
+    .ocs__callout {
+      border: 1px solid var(--ui-border);
+      border-left: 3px solid var(--pref-accent-color);
+      background: tint(var(--pref-text-color), 0.04);
+    }
+
+    .ocs__table td {
+      text-align: left;
+    }
+
+    meter {
+      height: 0.5rem;
+      border-radius: 1rem;
+      background: tint(var(--pref-text-color), 0.08);
+
+      &::-webkit-meter-bar {
+        border: 0;
+        border-radius: 1rem;
+        background: tint(var(--pref-text-color), 0.08);
+      }
+
+      &::-webkit-meter-optimum-value,
+      &::-webkit-meter-suboptimum-value,
+      &::-webkit-meter-even-less-good-value {
+        border-radius: 1rem;
+        background: $lbz-glow;
+      }
+
+      &::-moz-meter-bar {
+        border-radius: 1rem;
+        background: $lbz-glow;
+      }
+    }
+  }
+
+  // buttons: the filled ones are indigo with a glow; the outlined ones light up teal on hover
+  .ocs__btn.accent.fill {
+    background: linear-gradient(135deg, #{blend(var(--look-on-accent), var(--pref-accent-color), 0.15)}, var(--pref-accent-color) 55%, #{blend(var(--look-shadow), var(--pref-accent-color), 0.12)});
+    border-color: transparent;
+    box-shadow: 0 10px 26px -12px tint(var(--pref-accent-color), 0.95);
+  }
+
+  // the base button rule sets its text in the accent with !important; on navy, indigo text is too dim, so it is the light ink
+  .ocs__btn:not(.fill) {
+    border-color: tint(var(--pref-accent-color), 0.55);
+    color: var(--look-indigo-soft) !important;
+  }
+
+  .ocs__btn:not(.fill):hover {
+    border-color: var(--look-teal);
+    color: var(--look-teal-soft) !important;
+  }
+
+  // the home's hero: a big headline and a little more room
+  #home-business > h2:first-of-type {
+    font-size: clamp(2.2rem, 5.2vw, 3.6rem);
+    line-height: 1.1;
+    margin-top: clamp(1rem, 4vw, 3rem);
+    border: 0;
+  }
+
+  #home-business > blockquote:first-of-type {
+    font-size: 1.15rem;
+    max-width: 46rem;
+  }
+}
+
+@media (max-width: 900px) {
+  html[data-look="business"] .post-content .ocs__hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  html[data-look="business"] .post-content .ocs__hub-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-look="business"] .post-content :is(.ocs__card, .ocs__nav-card) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- the pop-up calendar (look/business-calendar.html)
+// A native <dialog> shown with showModal(), centred in the window over its backdrop.
+html[data-look="business"] dialog.ocs__modal-card {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  color: var(--pref-text-color);
+  width: min(60rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--ui-border);
+  border-radius: 1.25rem;
+  background: var(--panel);
+  box-shadow: 0 40px 90px -30px var(--look-shadow), 0 0 0 1px tint(var(--pref-accent-color), 0.25);
+
+  &::backdrop {
+    background: tint(var(--look-shadow), 0.65);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .ocs__modal-title {
+    @include lbz-gradient-text;
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  .ocs__modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .ocs__table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .ocs__table th {
+    background: tint(var(--pref-accent-color), 0.16);
+    text-align: center;
+  }
+
+  .ocs__table td {
+    height: 4.6rem;
+    padding: 0.3rem;
+    vertical-align: top;
+    text-align: center;
+  }
+
+  // the day's number, then its events as tiny pills that open the event in the form
+  .ocs__table td > .ocs__btn {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 0.2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ocs__table td > .ocs__btn.pill {
+    padding: 0.05rem 0.4rem;
+    font-size: 0.72rem;
+    background: tint(var(--look-teal), 0.16);
+    border-color: tint(var(--look-teal), 0.45);
+  }
+
+  .ocs__section-title {
+    margin: 1.25rem 0 0.5rem;
+  }
+
+  .ocs__facts {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .ocs__input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .ocs__modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+}

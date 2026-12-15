@@ -1,0 +1,20 @@
+{%- comment -%}
+  The Business navigation, the site's bar whenever a page wears the Business look (the Business pages, and every shared page
+  when the active kit is Business). Written in the OCS button grammar, like sass-nav.html: one ocs__links group of ocs__btn
+  pills, the current page as accent fill. The calendar button at the left of the strip opens the pop-up calendar
+  (look/business-calendar.html). The brand (Admin > Branding) and who is signed in are filled in by
+  assets/js/business/app.js (initChrome, started by assets/js/look/site.js). The fixed strip: _sass/open-coding/look/_business.scss.
+{%- endcomment -%}
+{%- assign biz_here = page.url | default: "" -%}
+<header class="look-biz" data-look-biz>
+<nav class="ocs__links ocs__links--wide" aria-label="Business">
+<a class="ocs__btn ocs__btn--icon pill" href="{{ site.baseurl }}/business/">
+<span class="ocs__btn-icon" aria-hidden="true"><img data-brand="logo" alt="" hidden><img data-brand-placeholder="logo" src="{{ '/favicon.ico' | relative_url }}" alt=""></span>
+<span data-brand="name">Your Organization</span>
+</a>
+<a href="{{ site.baseurl }}/business/" class="ocs__btn small pill{% if biz_here == '/business/' %} accent fill{% endif %}"{% if biz_here == '/business/' %} aria-current="page"{% endif %}>Home</a>
+<a href="{{ site.baseurl }}/business/profile/" class="ocs__btn small pill{% if biz_here == '/business/profile/' %} accent fill{% endif %}"{% if biz_here == '/business/profile/' %} aria-current="page"{% endif %}>Profile</a>
+<a href="{{ site.baseurl }}/business/login/" class="ocs__btn small" data-biz-signin>Sign in</a>
+<a href="{{ site.baseurl }}/business/login/#signup" class="ocs__btn small accent fill" data-biz-action>Get started</a>
+</nav>
+</header>

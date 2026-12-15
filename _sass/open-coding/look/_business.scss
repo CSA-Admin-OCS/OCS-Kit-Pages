@@ -56,6 +56,27 @@ $lbz-ink: linear-gradient(100deg, var(--look-indigo-soft), var(--look-link) 40%,
   .ocs__btn {
     flex: 0 0 auto;
   }
+
+  // the calendar button sits in the top left corner of the strip; the row of pills keeps clear of it on a narrow screen
+  > [data-biz-cal-open] {
+    position: absolute;
+    left: clamp(1rem, 3vw, 2.4rem);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+
+    .ocs__btn-icon svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      fill: var(--look-on-accent);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .ocs__links {
+      margin-left: 3.5rem;
+    }
+  }
 }
 
 @mixin lbz-gradient-text($ink: $lbz-ink) {
@@ -315,5 +336,95 @@ html[data-look="business"] {
     &:hover {
       transform: none;
     }
+  }
+}
+
+// ---------------------------------------------------------------- the pop-up calendar (look/business-calendar.html)
+[data-look-chrome="business"] dialog.ocs__modal-card {
+  width: min(60rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--ui-border);
+  border-radius: 1.25rem;
+  background: var(--panel);
+  box-shadow: 0 40px 90px -30px var(--look-shadow), 0 0 0 1px tint(var(--pref-accent-color), 0.25);
+
+  &::backdrop {
+    background: tint(var(--look-shadow), 0.65);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .ocs__modal-title {
+    @include lbz-gradient-text;
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  .ocs__modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .ocs__table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .ocs__table th {
+    background: tint(var(--pref-accent-color), 0.16);
+    text-align: center;
+  }
+
+  .ocs__table td {
+    height: 4.6rem;
+    padding: 0.3rem;
+    vertical-align: top;
+    text-align: center;
+  }
+
+  // the day's number, then its events as tiny pills that open the event in the form
+  .ocs__table td > .ocs__btn {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 0.2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ocs__table td > .ocs__btn.pill {
+    padding: 0.05rem 0.4rem;
+    font-size: 0.72rem;
+    background: tint(var(--look-teal), 0.16);
+    border-color: tint(var(--look-teal), 0.45);
+  }
+
+  .ocs__section-title {
+    margin: 1.25rem 0 0.5rem;
+  }
+
+  .ocs__facts {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .ocs__input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .ocs__modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
   }
 }

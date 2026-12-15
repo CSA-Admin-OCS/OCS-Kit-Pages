@@ -1,4 +1,4 @@
-// Events (assets/js/kit-events/events.js), shared by the Business (/business/events/) and Education (/education/events/) sites.
+// Events (assets/js/kit-events/events.js), shared by the Business pop-up calendar (look/business-calendar.html) and Education (/education/events/) sites.
 // Both read the Flask events API (GET/POST/PUT/DELETE /api/calendar/events, the "calendar" feature) and show the same
 // thing in their own look: a card for every upcoming event, and a dialog with every detail of the event you click.
 // Education passes a class prefix (edu-ev), and its own Sass styles those classes. Business passes prefix 'ocs': the cards and

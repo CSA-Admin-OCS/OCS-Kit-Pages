@@ -86,6 +86,27 @@ export async function track() {
 export function initChrome() {
     loadBrand();
     showSession();
+    wireCalendar();
+}
+
+// The pop-up calendar (look/business-calendar.html): the bar's calendar button, and any link to #calendar, open it. Its script
+// (business/calendar.js) loads on the first open.
+let calendar = null;
+function openCalendar() {
+    if (!calendar) calendar = import(`${BASE}/assets/js/business/calendar.js`);
+    calendar.then((m) => m.openCalendar()).catch(() => { calendar = null; });
+}
+function wireCalendar() {
+    const dialog = $('#biz-cal');
+    if (!dialog || dialog.dataset.wired) return;
+    dialog.dataset.wired = '1';
+    document.addEventListener('click', (e) => {
+        const opener = e.target.closest('[data-biz-cal-open], a[href$="#calendar"]');
+        if (opener) { e.preventDefault(); openCalendar(); return; }
+        if (e.target.closest('[data-biz-cal-close]')) dialog.close();
+    });
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });   // a click on the backdrop
+    if (location.hash === '#calendar') openCalendar();
 }
 
 /** Called once by each inner page (business-page-scripts.html): the usage ping. The brand and who is signed in are the bar's

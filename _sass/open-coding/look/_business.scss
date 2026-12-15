@@ -75,6 +75,18 @@ html[data-look="business"] {
     background: transparent;
   }
 
+  // The theme keeps posts in an 800px column. Business pages use the width of the bar instead, and line up with it.
+  .page-content > .wrapper {
+    max-width: 1480px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2.4rem);
+  }
+
+  // the post header's rule over an empty title area on the home page
+  body:has(#home-business:not([hidden])) .post-header {
+    border: 0;
+  }
+
   ::selection {
     background: tint(var(--pref-accent-color), 0.45);
   }

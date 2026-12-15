@@ -1,0 +1,68 @@
+# Builds the site on every branch push (no deploy), so each commit gets a pass/fail run in the Actions tab.
+# Deploys still come only from jekyll-gh-pages.yml (pushes to main, or a manual run).
+name: Check build
+
+on:
+  push:
+    branches-ignore: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+      - name: Install Python dependencies
+        run: |
+          python -m venv venv
+          source venv/bin/activate
+          pip install -r requirements.txt
+
+      - name: Check that styling comes only from OCS Sass
+        run: python3 scripts/tests/ocs_sass_only.py
+
+      - name: Check and apply kit features
+        run: |
+          source venv/bin/activate
+          python scripts/apply_kit.py --check
+          node scripts/test_kit_runtime.js
+          python scripts/apply_kit.py --no-mock-fixtures
+
+      - name: Build registered projects
+        run: |
+          make build-registered-projects
+          make build-registered-docs
+
+      - name: Convert notebooks and split courses
+        run: |
+          source venv/bin/activate
+          python scripts/convert_notebooks.py
+          python scripts/split_multi_course_files.py
+
+      - name: Generate dynamic SASS imports
+        run: |
+          source venv/bin/activate
+          python scripts/generate_sass_imports.py
+
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --config _config.yml,_config.kit.yml
+
+      - name: Check that no stylesheet came out empty
+        run: |
+          EMPTY=$(find _site -name '*.css' -empty)
+          if [ -n "$EMPTY" ]; then echo "Empty stylesheets:"; echo "$EMPTY"; exit 1; fi

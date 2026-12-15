@@ -1,0 +1,9 @@
+{%- comment -%}
+  Ends an inner page of the Business site (navigation/business/): the usage ping (assets/js/business/app.js) and, with
+  script=, the page's own script in assets/js/business/. The pages wear the Business look (look: business in their front
+  matter, _includes/look/), so the bar, the brand and who is signed in come from the site's chrome.
+{%- endcomment -%}
+<script type="module">import { initShell } from '{{ site.baseurl }}/assets/js/business/app.js'; initShell();</script>
+{%- if include.script %}
+<script type="module" src="{{ site.baseurl }}/assets/js/business/{{ include.script }}.js"></script>
+{%- endif %}

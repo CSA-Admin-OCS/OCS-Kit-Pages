@@ -1,0 +1,75 @@
+// The Business colour, in OCS terms. This partial prints no CSS: it holds what the Business stylesheets share.
+//
+// The OCS Sass guide (../README.md, "Color and preferences") asks for components that read the preference tokens (--pref-bg-color,
+// --pref-text-color, --pref-accent-color) and the surfaces derived from them (--panel, --ui-border, --text-muted) instead of a
+// fixed palette. The Business look follows that: a component names a layer ("the text colour at 14%", "a pane of glass at 55%")
+// with the helpers below, and the layer follows the tokens of the page. The only literal colours are the token values in
+// look-business at the end of this file; look/_palette.scss puts them on <html data-look="business">.
+
+// the same arithmetic as adjustColor() in assets/js/user-preferences.js, so CSS and script agree to the digit
+@function look-shift($color, $amount) {
+  @return adjust-color($color, $red: $amount, $green: $amount, $blue: $amount);
+}
+
+// $color at $alpha opacity (0 to 1), like rgba(), but for a colour that is a token: tint(var(--pref-accent-color), 0.3)
+@function tint($color, $alpha) {
+  @return unquote("color-mix(in srgb, #{$color} #{percentage($alpha)}, transparent)");
+}
+
+// $share (0 to 1) of $color mixed into $into: blend(var(--pref-accent-color), var(--panel), 0.12)
+@function blend($color, $into, $share) {
+  @return unquote("color-mix(in srgb, #{$color} #{percentage($share)}, #{$into})");
+}
+
+// A pane of glass at $alpha opacity, drawn from the panel tokens. A kit with glass names it in --panel (62%) and --panel-mid (80%),
+// so a pane up to 62% reads --panel and a denser one --panel-mid; on a page whose preferences derive opaque panels, the pane is
+// that panel colour at the same opacity, so the text on it stays readable.
+@function glass($alpha) {
+  @if $alpha <= 0.62 { @return tint(var(--panel), $alpha / 0.62); }
+  @return tint(var(--panel-mid), min($alpha / 0.8, 1));
+}
+
+$look-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+// The tokens of one palette. A light background darkens its surfaces, a dark one lightens them (as applyPreferences does).
+//   $surfaces  panel, panel-mid, ui-bg, ui-border, text-muted: a look with surfaces of its own names them
+//   $more      --look-<name> tokens the kit's components read: shadow, warn and a kit's decorative colours
+@mixin look-tokens($bg, $ink, $font, $accent, $on-accent, $good, $bad, $link, $surfaces: (), $more: ()) {
+  $light: lightness($bg) > 50%;
+  $dir: if($light, -1, 1);
+  --pref-bg-color: #{$bg};
+  --pref-text-color: #{$ink};
+  --pref-font-family: #{$font};
+  --pref-accent-color: #{$accent};
+  --pref-selection-color: #{$accent};
+  --background: #{$bg};
+  --bg-0: #{$bg};
+  --bg-1: #{look-shift($bg, 8 * $dir)};
+  --bg-2: #{look-shift($bg, 16 * $dir)};
+  --bg-3: #{look-shift($bg, 24 * $dir)};
+  --text: #{$ink};
+  --text-strong: #{look-shift($ink, if($light, -20, 20))};
+  --white1: #{$ink};
+  --theme: #{if($light, base, dark)};                  // Mermaid charts
+  // surfaces: a look with surfaces of its own (cards, fields) names them; the others derive them from the background
+  --panel: #{map-get($surfaces, panel) or look-shift($bg, 25 * $dir)};
+  --panel-mid: #{map-get($surfaces, panel-mid) or look-shift($bg, 35 * $dir)};
+  --ui-bg: #{map-get($surfaces, ui-bg) or look-shift($bg, 20 * $dir)};
+  --ui-border: #{map-get($surfaces, ui-border) or look-shift($bg, 45 * $dir)};
+  --text-muted: #{map-get($surfaces, text-muted) or if($light, #6b7280, look-shift($ink, -60))};
+  --look-on-accent: #{$on-accent};                     // text on a filled accent
+  --look-good: #{$good};
+  --look-bad: #{$bad};
+  --look-link: #{$link};                               // the accent as text on this background
+  @each $name, $value in $more { --look-#{$name}: #{$value}; }
+  color-scheme: #{if($light, light, dark)};
+}
+
+// ---------------------------------------------------------------- the palettes (the default values of the OCS tokens, per kit)
+// Business: navy. Three colours only: the navy page, indigo (the accent) and teal (--look-teal, the second hue of its gradients; --look-indigo-soft and --look-teal-soft are the two lightened for text
+// and glows). Everything else is the ink at some opacity.
+@mixin look-business {
+  @include look-tokens(#0b1120, #e6e9f2, $look-font, #6366f1, #fff, #2dd4bf, #f28b9b, #a5b4fc,
+    (panel: #121a2e, panel-mid: #18223a, ui-bg: #111a2d, ui-border: rgba(165, 180, 252, 0.16), text-muted: #94a3b8),
+    (warn: #a5b4fc, shadow: #000, teal: #2dd4bf, indigo-soft: #c7d2fe, teal-soft: #5eead4));
+}

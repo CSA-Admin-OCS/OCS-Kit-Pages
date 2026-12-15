@@ -1,0 +1,12 @@
+{%- comment -%}
+  Decides whether the page being rendered wears the Business look. Include it where a layout opens the <html> tag. Sets:
+    look_site   true: the page wears the Business look (the navy palette and the Business bar; _sass/open-coding/look/)
+    look_force  "business" on the Business pages (look: business in their front matter: business.md, navigation/business/)
+  Every other page keeps the OCS header and footer. chrome: ocs in a page's front matter keeps them on a Business page too.
+{%- endcomment -%}
+{%- assign look_site = false -%}
+{%- assign look_force = "" -%}
+{%- if page.look == "business" and page.chrome != "ocs" -%}
+{%- assign look_site = true -%}
+{%- assign look_force = "business" -%}
+{%- endif -%}

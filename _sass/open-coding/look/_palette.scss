@@ -1,0 +1,26 @@
+// The Business look on the Business pages: the navy palette, as the tokens the OCS components read (theme/user-preferences.scss).
+// _includes/look/flags.html decides which pages wear it, _includes/look/boot.html puts it on <html> before first paint:
+//
+//   html[data-look="business"]   the page wears the Business look
+//   body.look-with-bar           the page is laid out under the fixed Business bar
+//   --site-header-h              the room the bar takes; assets/js/look/site.js measures the real bar
+
+@import "open-coding/look/mixins";
+
+html[data-look="business"] {
+  --site-header-h: 64px;
+  scroll-padding-top: calc(var(--site-header-h) + 16px);  // an anchor lands below the bar, not under it
+  @include look-business;
+  background: var(--pref-bg-color);
+  body { margin: 0; background: var(--pref-bg-color); color: var(--pref-text-color); font-family: var(--pref-font-family); }
+  body.look-with-bar { padding-top: var(--site-header-h); }
+  [hidden] { display: none !important; }        // the Business pages hide OCS elements (ocs__btn, ocs__links) with hidden
+  .ocs__btn.accent.fill { color: var(--look-on-accent) !important; }
+}
+
+// documentation.scss leaks a green glow and green colour onto every h1 and h2 of the site. Under the look a heading is plain ink.
+// :where() leaves these rules at the rank of a bare element selector, so a component's own heading style still wins.
+:where(html[data-look="business"]) {
+  h1, h2 { color: var(--pref-text-color); }
+  h1 { text-shadow: none; }
+}

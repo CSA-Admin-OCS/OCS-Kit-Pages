@@ -1,3 +1,11 @@
+{%- comment -%}
+  Tab and home-screen icons. A Business page (look/flags.html) gets the Business icon in the HTML itself, since Safari ignores
+  an icon changed by script.
+{%- endcomment -%}
+{%- if look_site %}
+<link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/images/business/favicon.png' | relative_url }}?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/business/apple-touch-icon.png' | relative_url }}?v=2">
+{%- else %}
 <!-- Favicon for browser tabs and bookmarks -->
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
 
@@ -7,6 +15,7 @@
 <!-- Support for modern browsers and pinned tabs -->
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
+{%- endif %}
 
 <!-- Google Fonts - commonly used across the site -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,6 +64,11 @@
   imports _sass/open-coding/user-preferences.scss via open-coding/_main.scss.
 {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+{%- comment -%} The Business look (palette and bar), put on <html> before first paint by look/boot.html {%- endcomment -%}
+{%- if look_site %}
+{%- include look/boot.html %}
+<link rel="stylesheet" href="{{ '/assets/css/look-site.css' | relative_url }}">
+{%- endif %}
 <script src="{{ site.baseurl }}/assets/js/user-preferences.js"></script>
 <!-- Set up backend URIs globally (from _config.yml kit.backend) for non-module scripts -->
 <script>

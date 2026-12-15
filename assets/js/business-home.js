@@ -36,7 +36,7 @@ function wearBusinessLook() {
         document.head.appendChild(link);
     }
     root.setAttribute('data-look', KIT);
-    root.setAttribute('data-look-mode', 'light');
+    root.setAttribute('data-look-mode', 'dark');
 }
 
 /** Show the Business home for the Business kit, the standard home for any other. */
@@ -94,15 +94,15 @@ async function loadBrand() {
 function setupSession() {
     currentUser().then((user) => {
         const signin = $$('[data-home-signin]');
-        const signup = $('[data-home-signup]');
+        const signup = $$('[data-home-signup]');
         // Every account link stays inside the Business site: its own profile, sign-in page and sign-out.
         const base = '{{ site.baseurl }}';
         if (user) {
             signin.forEach(a => { a.textContent = a.classList.contains('large') ? 'Open your profile' : 'Profile'; a.href = `${base}/business/profile/`; });
-            if (signup) { signup.textContent = 'Sign out'; signup.href = `${base}/logout?returnTo=${encodeURIComponent(`${base}/business/`)}`; }
+            signup.forEach(a => { a.hidden = true; });       // signed in: no sign-up; sign out stays in the bar
         } else {
             signin.forEach(a => { a.textContent = 'Sign in'; a.href = `${base}/business/login/`; });
-            if (signup) { signup.textContent = 'Get started'; signup.href = `${base}/business/login/#signup`; }
+            signup.forEach(a => { a.hidden = false; });
         }
     });
 }

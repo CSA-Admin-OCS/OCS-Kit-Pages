@@ -4,7 +4,7 @@
     data-look="education | business | vanilla"   the kit (the last answer the backends gave, else the kit of the build)
     data-look-mode="light | dark"                Education: the switch in its bar (localStorage "ocs-edu-mode", dark by
                                                  default); Vanilla: paper or espresso, as on its own pages
-                                                 (localStorage "ocs-vanilla-mode"); Business is always light
+                                                 (localStorage "ocs-vanilla-mode"); Business is always dark (navy)
   The live kit is a backend setting, so when kit-features.js (assets/js/kit-features.js) hears from a backend it fires ocs:kit
   and this script moves the page to that kit's look and fires ocs:look. window.OCS_LOOK.setMode(mode) is the Education switch.
   Pages that draw their own Education bar (look_own) stay Education, dark. A page with a look in its front matter
@@ -33,7 +33,7 @@
     return 'light';
   }
   function apply(look) {
-    var mode = look === 'education' ? (read('ocs-edu-mode') === 'light' && !own ? 'light' : 'dark') : (look === 'vanilla' ? vanillaMode() : 'light');
+    var mode = look === 'education' ? (read('ocs-edu-mode') === 'light' && !own ? 'light' : 'dark') : (look === 'vanilla' ? vanillaMode() : 'dark');
     var changed = root.getAttribute('data-look') !== look || root.getAttribute('data-look-mode') !== mode;
     root.setAttribute('data-look', look);
     root.setAttribute('data-look-mode', mode);

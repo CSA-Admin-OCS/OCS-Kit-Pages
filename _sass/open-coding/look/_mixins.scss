@@ -78,18 +78,12 @@ $look-vanilla-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvet
     (panel: #fff, panel-mid: #eceefa, ui-bg: #f1f2fa, ui-border: rgba(27, 27, 43, 0.18)),
     (warn: #8a5a00, shadow: #1b1b2b));
 }
-// Business: pearl. The glass is in the panels; the holographic hues and the pearls (the page colour with a breath of a hue) are the
-// kit's decoration, named once here so that a page redraws them from whatever background it is given.
+// Business: navy. Three colours only: the navy page, indigo (the accent) and teal (--look-teal, the second hue of its gradients
+// and glows). Everything else is the ink at some opacity.
 @mixin look-business {
-  @include look-tokens(#eef0f7, #1c1d22, $look-vanilla-font, #3f55d6, #fff, #0a7a55, #b4233f, #3347c4,
-    (panel: rgba(255, 255, 255, 0.62), panel-mid: rgba(255, 255, 255, 0.8), ui-bg: rgba(255, 255, 255, 0.72),
-     ui-border: rgba(28, 29, 34, 0.16), text-muted: #565a67),
-    (warn: #8a5a00, shadow: #464f82,
-     holo-aqua: #7fe6ee, holo-cyan: #a8ecf5, holo-lilac: #bba7f6, holo-pink: #f7b3d4, holo-gold: #f6e4ae, holo-blue: #7ba4ff,
-     pearl-lavender: blend(var(--look-holo-lilac), var(--pref-bg-color), 0.08),
-     pearl-ice: blend(var(--look-holo-blue), var(--pref-bg-color), 0.1),
-     pearl-silver: blend(#fff, var(--pref-bg-color), 0.6),                 // opaque: a pearl is painted over the page canvas
-     pearl-cream: blend(var(--look-holo-gold), blend(var(--look-holo-pink), var(--pref-bg-color), 0.25), 0.35)));
+  @include look-tokens(#0b1120, #e6e9f2, $look-vanilla-font, #6366f1, #fff, #2dd4bf, #f28b9b, #a5b4fc,
+    (panel: #121a2e, panel-mid: #18223a, ui-bg: #111a2d, ui-border: rgba(165, 180, 252, 0.16), text-muted: #94a3b8),
+    (warn: #a5b4fc, shadow: #000, teal: #2dd4bf));
 }
 @mixin look-vanilla-light {
   @include look-tokens(#fbf5e9, #2a1d14, $look-vanilla-font, #c2410c, #fff, #066049, #9c1d3c, #b03a0a,

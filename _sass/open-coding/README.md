@@ -142,7 +142,7 @@ helpers in [`look/_mixins.scss`](look/_mixins.scss), and the layer follows the p
   are the only literal colors, in [`look/_mixins.scss`](look/_mixins.scss). [`look/_palette.scss`](look/_palette.scss) puts them on
   `<html data-look>` (the Business pages always wear `data-look="business"`, from `look: business` in their front matter), and
   `assets/js/user-preferences.js` (its `LOOKS` table) sets the same values at run time.
-- Kit decoration that is not a preference (Business's holographic hues and pearls, Education's `--look-warn`) is a `--look-*` token
+- Kit decoration that is not a preference (Business's second hue `--look-teal`, Education's `--look-warn`) is a `--look-*` token
   set in the same mixins, never a literal in a component.
 - A custom property cannot be bound to itself (`--pref-text-color: var(--pref-text-color)` is invalid and drops the whole value).
   A scope that only needs the page's value leaves the token alone.

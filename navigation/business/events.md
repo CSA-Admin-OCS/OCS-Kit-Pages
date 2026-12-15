@@ -55,7 +55,7 @@ look: business
         <div class="ocs__links">
             <button class="ocs__btn accent fill" type="submit" id="cal-save">Add event</button>
             <button class="ocs__btn" type="button" id="cal-cancel" hidden>Cancel</button>
-            <button class="ocs__btn alert-red" type="button" id="cal-delete" hidden>Delete</button>
+            <button class="ocs__btn" type="button" id="cal-delete" hidden>Delete</button>
         </div>
     </form>
 </section>

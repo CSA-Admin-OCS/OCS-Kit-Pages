@@ -34,7 +34,7 @@ function card(post) {
     c.append(top, el('p', null, post.content));
     if (user && (post.userUid === user.uid || user.is_admin)) {
         const actions = el('div', 'ocs__links');
-        const del = el('button', 'ocs__btn small alert-red', 'Delete');
+        const del = el('button', 'ocs__btn small', 'Delete');
         del.type = 'button';
         del.addEventListener('click', async () => {
             const res = await api('/api/microblog', { method: 'DELETE', body: JSON.stringify({ id: post.id }) });

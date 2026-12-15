@@ -3,7 +3,7 @@
 // the kit and the mode on <html> before first paint:
 //
 //   html[data-look="education | business | vanilla"]   the kit the site runs
-//   html[data-look-mode="light | dark"]                 Education: its switch; Vanilla: paper or espresso; Business: light
+//   html[data-look-mode="light | dark"]                 Education: its switch; Vanilla: paper or espresso; Business: dark
 //   body.look-with-bar                                  the page is laid out under the fixed bar (layouts that offset
 //                                                       themselves, such as the dashboards, do not set it)
 //   --site-header-h                                     the room that pages which sit under a header leave for it (the lesson
@@ -26,12 +26,10 @@ html[data-look] {
 html[data-look="education"][data-look-mode="dark"] { @include look-education-dark; }
 html[data-look="education"][data-look-mode="light"] { @include look-education-light; }
 
-// ---------------------------------------------------------------- Business: pearl
+// ---------------------------------------------------------------- Business: navy, indigo and teal
 html[data-look="business"] {
   --site-header-h: 64px;
   @include look-business;
-  --look-wash: linear-gradient(160deg, var(--look-pearl-lavender), var(--look-pearl-ice) 45%, var(--look-pearl-silver));
-  body { background: var(--look-wash) fixed, var(--pref-bg-color); }
   [hidden] { display: none !important; }        // the Business pages hide OCS elements (ocs__btn, ocs__links) with hidden
 }
 

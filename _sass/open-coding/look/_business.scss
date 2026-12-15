@@ -1,6 +1,11 @@
-// The Business bar (look/business-nav.html): an ocs__links group of ocs__btn pills, held in a frosted strip fixed to the top. Only
-// the strip is drawn here; the buttons are the standard OCS button grammar in the Business palette.
+// The Business look: a navy page with two colours on it, indigo (the accent) and teal (--look-teal). The pages are plain OCS grammar
+// (## headings, > notes, ocs__btn, ocs__card, ocs__nav-card, ocs__stats, ocs__table, ocs__badge); this file only colours those
+// elements, so any page written like index.md gets the same look. The bar (look/business-nav.html) is an ocs__links group of
+// ocs__btn pills in a frosted strip fixed to the top.
 @import "open-coding/look/mixins";
+
+$lbz-glow: linear-gradient(100deg, var(--pref-accent-color), var(--look-teal));
+$lbz-ink: linear-gradient(100deg, #c7d2fe, #a5b4fc 40%, #5eead4);   // the two hues, lightened so text on navy stays readable
 
 .look-biz {
   position: fixed;
@@ -9,10 +14,22 @@
   right: 0;
   z-index: 100000;
   padding: 0.75rem clamp(1rem, 3vw, 2.4rem);
-  background: linear-gradient(180deg, tint(var(--look-pearl-silver), 0.92), tint(var(--pref-bg-color), 0.84));
+  background: tint(var(--pref-bg-color), 0.78);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
-  border-bottom: 1px solid tint(var(--pref-text-color), 0.1);
+  border-bottom: 1px solid var(--ui-border);
+
+  // a thin line of the two hues under the bar
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--pref-accent-color) 30%, var(--look-teal) 70%, transparent);
+    opacity: 0.7;
+  }
 
   .ocs__links {
     max-width: 1480px;
@@ -32,56 +49,68 @@
   }
 }
 
-// ---------------------------------------------------------------- the Business theme of the page
-// The pages stay plain OCS grammar (## headings, > notes, ocs__btn, ocs__card, ocs__stats, ocs__table, ocs__badge); under the
-// Business look those elements wear the pearl: holographic headings and accents drawn from the look-business tokens. Nothing here
-// adds a class, so a page written in the grammar of index.md gets the same colour on any Business page.
-$lbz-holo: linear-gradient(100deg, var(--look-holo-blue), var(--look-holo-lilac) 45%, var(--look-holo-pink) 75%, var(--look-holo-gold));
-$lbz-ink: linear-gradient(100deg, #3347c4, #7a4fd6 50%, #c0407f);
-$lbz-hues: aqua, lilac, pink, gold, blue, cyan;
+@mixin lbz-gradient-text($ink: $lbz-ink) {
+  width: fit-content;
+  background: $ink;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;   // the user theme forces the text colour with !important; the fill paints over it
+}
 
 html[data-look="business"] {
+  // two soft lights on the navy: indigo from the top left, teal from the right
   body {
     background:
-      radial-gradient(60% 40% at 10% 0%, tint(var(--look-holo-lilac), 0.3), transparent 70%) fixed,
-      radial-gradient(45% 35% at 100% 15%, tint(var(--look-holo-cyan), 0.35), transparent 70%) fixed,
-      radial-gradient(50% 40% at 70% 100%, tint(var(--look-holo-pink), 0.22), transparent 70%) fixed,
-      var(--look-wash) fixed,
+      radial-gradient(55% 45% at 0% 0%, tint(var(--pref-accent-color), 0.22), transparent 70%) fixed,
+      radial-gradient(45% 40% at 100% 20%, tint(var(--look-teal), 0.13), transparent 70%) fixed,
+      radial-gradient(60% 50% at 60% 110%, tint(var(--pref-accent-color), 0.12), transparent 70%) fixed,
       var(--pref-bg-color);
   }
 
-  // the page title and its description
+  // the layout's wrappers paint the page colour again; under the Business look they let the lights through
+  .page-content,
+  .wrapper,
+  .opencs_root,
+  article.post {
+    background: transparent;
+  }
+
+  ::selection {
+    background: tint(var(--pref-accent-color), 0.45);
+  }
+
   .post-header h3 {
-    width: fit-content;
-    font-size: 2rem;
-    background: $lbz-ink;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;   // the user theme forces the text colour, the fill paints over it
+    @include lbz-gradient-text;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    letter-spacing: -0.02em;
+  }
+
+  .post-header .page-description {
+    color: var(--text-muted);
+  }
+
+  // the home page's tagline is its title, so the layout's "Business" heading steps aside
+  body:has(#home-business:not([hidden])) .post-header h3 {
+    display: none;
   }
 
   .post-content {
-    // ## headings: holographic ink and a pearl rule under them
     h2 {
-      width: fit-content;
-      padding-bottom: 0.35rem;
-      border-bottom: 3px solid transparent;
-      border-image: $lbz-holo 1;
-      background: $lbz-ink;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+      @include lbz-gradient-text;
+      padding-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--pref-accent-color), var(--look-teal), transparent) 1;
     }
 
-    // > notes: a pane of glass with a holographic edge
+    // > notes: quiet text with a two-colour edge
     blockquote {
       margin: 0.5rem 0 1.25rem;
-      padding: 0.75rem 1.1rem;
+      padding: 0.2rem 0 0.2rem 1rem;
       border: 0;
-      border-left: 4px solid transparent;
-      border-image: linear-gradient(180deg, var(--look-holo-aqua), var(--look-holo-lilac), var(--look-holo-pink)) 1;
-      border-radius: 0 0.75rem 0.75rem 0;
-      background: glass(0.55);
+      border-left: 3px solid transparent;
+      border-image: linear-gradient(180deg, var(--pref-accent-color), var(--look-teal)) 1;
+      background: none;
       color: var(--text-muted);
 
       p {
@@ -89,80 +118,177 @@ html[data-look="business"] {
       }
     }
 
-    .ocs__card {
-      border-color: tint(var(--look-holo-lilac), 0.6);
-      box-shadow: 0 18px 40px -28px tint(var(--look-shadow), 0.55), inset 0 3px 0 0 tint(var(--look-holo-aqua), 0.7);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    .ocs__card,
+    .ocs__nav-card,
+    .ocs__stat {
+      border: 1px solid var(--ui-border);
+      background: linear-gradient(180deg, tint(var(--pref-text-color), 0.045), tint(var(--pref-text-color), 0.015));
+      box-shadow: 0 20px 40px -30px #000;
+    }
+
+    .ocs__card,
+    .ocs__nav-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 
       &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 24px 48px -26px tint(var(--look-shadow), 0.6), inset 0 3px 0 0 tint(var(--look-holo-pink), 0.8);
+        transform: translateY(-3px);
+        border-color: tint(var(--pref-accent-color), 0.7);
+        box-shadow: 0 24px 50px -28px tint(var(--pref-accent-color), 0.9);
       }
     }
 
+    // the feature cards: an icon chip in the two hues, the name in light ink
+    .ocs__nav-card {
+      gap: 0.6rem;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      text-decoration: none;
+
+      .ocs__nav-card-kicker {
+        display: grid;
+        flex: 0 0 auto;
+        place-items: center;
+        width: 2.6rem;
+        height: 2.6rem;
+        border-radius: 0.75rem;
+        background: $lbz-glow;
+        box-shadow: 0 10px 24px -10px tint(var(--pref-accent-color), 0.9);
+
+        svg {
+          width: 1.2rem;
+          height: 1.2rem;
+          fill: #fff;
+        }
+      }
+
+      .ocs__nav-card-title {
+        font-size: 1.05rem;
+        color: var(--pref-text-color) !important;
+      }
+
+      .ocs__text {
+        margin: 0;
+        color: var(--text-muted);
+      }
+
+      &:hover .ocs__nav-card-title {
+        color: #c7d2fe !important;
+      }
+    }
+
+    .ocs__hub-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 2rem;
+    }
+
     .ocs__badge {
-      border-color: transparent;
-      background: $lbz-holo;
-      color: #1c1d22;
+      border-color: tint(var(--pref-accent-color), 0.5);
+      background: tint(var(--pref-accent-color), 0.18);
+      color: #c7d2fe;
     }
 
-    // the figures of a stats row each take a hue of the pearl
     .ocs__stat {
-      border-color: transparent;
-      box-shadow: 0 14px 30px -24px tint(var(--look-shadow), 0.6);
-    }
+      position: relative;
+      text-align: left;
+      align-items: flex-start;
+      overflow: hidden;
+      border-radius: 1rem;
 
-    @each $hue in $lbz-hues {
-      $i: index($lbz-hues, $hue);
-      .ocs__stat:nth-child(#{length($lbz-hues)}n + #{$i}) {
-        background: linear-gradient(160deg, tint(var(--look-holo-#{$hue}), 0.55), glass(0.7));
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 3px;
+        background: $lbz-glow;
       }
     }
 
     .ocs__stat-value {
-      background: $lbz-ink;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    // one holographic band across the header row
-    .ocs__table thead {
-      background: linear-gradient(100deg, tint(var(--look-holo-blue), 0.35), tint(var(--look-holo-lilac), 0.35), tint(var(--look-holo-pink), 0.3));
+      @include lbz-gradient-text;
     }
 
     .ocs__table thead th {
-      background: transparent;
+      background: tint(var(--pref-accent-color), 0.16);
     }
 
     .ocs__callout {
-      border-color: tint(var(--look-holo-lilac), 0.5);
-      background: linear-gradient(120deg, tint(var(--look-holo-aqua), 0.14), glass(0.55) 40%, tint(var(--look-holo-pink), 0.12));
+      border: 1px solid var(--ui-border);
+      border-left: 3px solid var(--pref-accent-color);
+      background: tint(var(--pref-text-color), 0.04);
+    }
+
+    .ocs__table td {
+      text-align: left;
     }
 
     meter {
-      accent-color: var(--pref-accent-color);
+      height: 0.5rem;
+      border-radius: 1rem;
+      background: tint(var(--pref-text-color), 0.08);
+
+      &::-webkit-meter-bar {
+        border: 0;
+        border-radius: 1rem;
+        background: tint(var(--pref-text-color), 0.08);
+      }
+
+      &::-webkit-meter-optimum-value,
+      &::-webkit-meter-suboptimum-value,
+      &::-webkit-meter-even-less-good-value {
+        border-radius: 1rem;
+        background: $lbz-glow;
+      }
+
+      &::-moz-meter-bar {
+        border-radius: 1rem;
+        background: $lbz-glow;
+      }
     }
   }
 
-  // The alert tones are bright for a dark page; on the pearl their text is mixed with the ink so it stays readable.
-  .ocs__btn[class*="alert-"] {
-    &,
-    &:hover,
-    &:focus,
-    &:active {
-      color: color-mix(in srgb, var(--ocs-btn-tone) 45%, var(--pref-text-color));
-    }
+  // buttons: the filled ones are indigo with a glow; the outlined ones light up teal on hover
+  .ocs__btn.accent.fill {
+    background: linear-gradient(135deg, #7c7ff5, var(--pref-accent-color) 55%, #4f46e5);
+    border-color: transparent;
+    box-shadow: 0 10px 26px -12px tint(var(--pref-accent-color), 0.95);
   }
 
-  // the chosen pill of the bar glows
-  .look-biz .ocs__btn.accent.fill {
-    box-shadow: 0 8px 20px -10px tint(var(--look-holo-blue), 0.9);
+  // the base button rule sets its text in the accent with !important; on navy, indigo text is too dim, so it is the light ink
+  .ocs__btn:not(.fill) {
+    border-color: tint(var(--pref-accent-color), 0.55);
+    color: #c7d2fe !important;
+  }
+
+  .ocs__btn:not(.fill):hover {
+    border-color: var(--look-teal);
+    color: #5eead4 !important;
+  }
+
+  // the home's hero: a big headline and a little more room
+  #home-business > h2:first-of-type {
+    font-size: clamp(2.2rem, 5.2vw, 3.6rem);
+    line-height: 1.1;
+    margin-top: clamp(1rem, 4vw, 3rem);
+    border: 0;
+  }
+
+  #home-business > blockquote:first-of-type {
+    font-size: 1.15rem;
+    max-width: 46rem;
   }
 }
 
+@media (max-width: 900px) {
+  html[data-look="business"] .post-content .ocs__hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  html[data-look="business"] .post-content .ocs__hub-grid { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html[data-look="business"] .post-content .ocs__card {
+  html[data-look="business"] .post-content :is(.ocs__card, .ocs__nav-card) {
     transition: none;
 
     &:hover {

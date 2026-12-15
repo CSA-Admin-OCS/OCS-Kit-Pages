@@ -92,7 +92,7 @@ function rowEditor(kind, values) {
         if (long) wide.push(f); else grid.append(f);
     });
     const actions = el('div', 'ocs__links');
-    const remove = el('button', 'ocs__btn small alert-red', 'Remove');
+    const remove = el('button', 'ocs__btn small', 'Remove');
     remove.type = 'button';
     remove.addEventListener('click', () => row.remove());
     actions.append(remove);
@@ -121,7 +121,7 @@ function buildEditor(resume) {
     const actions = el('div', 'ocs__links');
     const save = el('button', 'ocs__btn accent fill', 'Save resume');
     save.type = 'submit';
-    const del = el('button', 'ocs__btn alert-red', 'Delete my resume');
+    const del = el('button', 'ocs__btn', 'Delete my resume');
     del.type = 'button';
     del.addEventListener('click', async () => {
         if (!confirm('Delete your resume?')) return;

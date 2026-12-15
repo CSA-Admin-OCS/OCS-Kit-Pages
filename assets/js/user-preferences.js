@@ -432,8 +432,8 @@
         surfaces: { panel: '#ffffff', panelMid: '#eceefa', uiBg: '#f1f2fa', uiBorder: 'rgba(27, 27, 43, 0.18)' } },
     },
     business: {
-      light: { bg: '#eef0f7', text: '#1c1d22', font: SANS_FONT, accent: '#3f55d6',
-        surfaces: { panel: 'rgba(255, 255, 255, 0.62)', panelMid: 'rgba(255, 255, 255, 0.8)', uiBg: 'rgba(255, 255, 255, 0.72)', uiBorder: 'rgba(28, 29, 34, 0.16)', textMuted: '#565a67' } },
+      dark: { bg: '#0b1120', text: '#e6e9f2', font: SANS_FONT, accent: '#6366f1',
+        surfaces: { panel: '#121a2e', panelMid: '#18223a', uiBg: '#111a2d', uiBorder: 'rgba(165, 180, 252, 0.16)', textMuted: '#94a3b8' } },
     },
     vanilla: {
       light: { bg: '#fbf5e9', text: '#2a1d14', font: SANS_FONT, accent: '#c2410c',

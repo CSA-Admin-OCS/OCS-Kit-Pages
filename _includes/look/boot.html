@@ -1,0 +1,9 @@
+{%- comment -%}
+  Before first paint on a Business page (look/flags.html): puts the look on <html>, so the first paint already has the navy palette.
+    data-look="business"     the Business look (_sass/open-coding/look/_palette.scss, _business.scss)
+    data-look-mode="dark"    Business is always dark (navy)
+{%- endcomment -%}
+<script>
+document.documentElement.setAttribute('data-look', 'business');
+document.documentElement.setAttribute('data-look-mode', 'dark');
+</script>

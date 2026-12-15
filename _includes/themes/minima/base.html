@@ -1,11 +1,19 @@
 <!DOCTYPE html>
+{%- comment -%} Whether the page wears the Business look (look/flags.html): sets look_site, used below and in head-custom.html {%- endcomment -%}
+{%- include look/flags.html -%}
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 
 
     {%- include head.html -%}
 
-    <body>
-        {%- include themes/minima/header.html -%}
+    <body{% if look_site %} class="look-with-bar"{% endif %}>
+        {%- comment -%} The Business pages wear the Business bar instead of the OCS header {%- endcomment -%}
+        {%- if look_site -%}
+            {%- include look/business-nav.html -%}
+            <script type="module" src="{{ '/assets/js/look/site.js' | relative_url }}"></script>
+        {%- else -%}
+            {%- include themes/minima/header.html -%}
+        {%- endif -%}
 
         {%- comment -%} Social widgets stay inert in a <template> until kit-features.js confirms social is on {%- endcomment -%}
         {%- assign kit_social = true -%}
@@ -35,7 +43,7 @@
             </div>
         </main>
 
-        {%- include themes/minima/footer.html -%}
+        {%- unless look_site -%}{%- include themes/minima/footer.html -%}{%- endunless -%}
 
         {%- include mermaid.html -%}
     </body>

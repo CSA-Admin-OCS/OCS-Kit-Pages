@@ -2,8 +2,8 @@ import { pythonURI, fetchOptions } from '../js/api/config.js';
 
 /**
  * Ask the backend's AI proxy a question. Flask offers two providers behind the same sign-in: Gemini (POST /api/gemini)
- * and Groq (POST /api/groq/chat). Gemini is tried first; when the backend says it has no Gemini key the question goes
- * to Groq instead, and the page remembers which one works so later questions go straight there.
+ * and Groq (POST /api/groq/chat). Gemini is tried first; when Gemini fails for any reason but sign-in (no key, a refused
+ * key, busy) the question goes to Groq instead, and the page remembers which one works so later questions go straight there.
  *
  * askAI({ system, history, question }) -> { ok: true, text } or { ok: false, reason, status, detail }
  *   history: [{ role: 'user' | 'assistant', content }] (the last few turns), question: the new message
@@ -67,12 +67,17 @@ async function viaGroq(system, history, question) {
 }
 
 export async function askAI({ system, history = [], question }) {
+    let first = null;
     if (provider !== 'groq') {
-        const first = await viaGemini(system, history, question);
+        first = await viaGemini(system, history, question);
         if (first.ok) { provider = 'gemini'; return first; }
-        if (first.reason !== 'unconfigured') return first;
+        // Signed out or not allowed is the same answer from either provider. Anything else (no Gemini key, a Gemini key the
+        // service refuses, Gemini busy) is Gemini's own problem, so the question goes to Groq before giving up.
+        if (first.reason === 'signin' || first.reason === 'forbidden') return first;
     }
     const second = await viaGroq(system, history, question);
-    if (second.ok) provider = 'groq';
+    if (second.ok) { provider = 'groq'; return second; }
+    // Groq has no key at all: Gemini's failure is the one worth explaining
+    if (second.reason === 'unconfigured' && first && first.reason !== 'unconfigured') return first;
     return second;
 }

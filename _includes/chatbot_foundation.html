@@ -127,7 +127,7 @@
       save(); bubble('bot', result.text);
     } else {
       // When the backend failed in a way nobody planned for, show what it said (no keys, trimmed) so the cause is not a guess
-      const info = result.reason === 'failed' ? [result.status ? `Error ${result.status}` : '', result.detail].filter(Boolean).join(': ') : '';
+      const info = (result.reason === 'failed' || result.reason === 'badkey') ? [result.status ? `Error ${result.status}` : '', result.detail].filter(Boolean).join(': ') : '';
       say(messages[result.reason] || messages.failed, info);
     }
     busy = false; send.disabled = !me;

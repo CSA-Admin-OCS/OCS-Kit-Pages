@@ -5,7 +5,7 @@
 @import "open-coding/look/mixins";
 
 $lbz-glow: linear-gradient(100deg, var(--pref-accent-color), var(--look-teal));
-$lbz-ink: linear-gradient(100deg, #c7d2fe, #a5b4fc 40%, #5eead4);   // the two hues, lightened so text on navy stays readable
+$lbz-ink: linear-gradient(100deg, var(--look-indigo-soft), var(--look-link) 40%, var(--look-teal-soft));   // the two hues, lightened so text on navy stays readable
 
 .look-biz {
   position: fixed;
@@ -123,7 +123,7 @@ html[data-look="business"] {
     .ocs__stat {
       border: 1px solid var(--ui-border);
       background: linear-gradient(180deg, tint(var(--pref-text-color), 0.045), tint(var(--pref-text-color), 0.015));
-      box-shadow: 0 20px 40px -30px #000;
+      box-shadow: 0 20px 40px -30px var(--look-shadow);
     }
 
     .ocs__card,
@@ -157,7 +157,7 @@ html[data-look="business"] {
         svg {
           width: 1.2rem;
           height: 1.2rem;
-          fill: #fff;
+          fill: var(--look-on-accent);
         }
       }
 
@@ -172,7 +172,7 @@ html[data-look="business"] {
       }
 
       &:hover .ocs__nav-card-title {
-        color: #c7d2fe !important;
+        color: var(--look-indigo-soft) !important;
       }
     }
 
@@ -185,7 +185,7 @@ html[data-look="business"] {
     .ocs__badge {
       border-color: tint(var(--pref-accent-color), 0.5);
       background: tint(var(--pref-accent-color), 0.18);
-      color: #c7d2fe;
+      color: var(--look-indigo-soft);
     }
 
     .ocs__stat {
@@ -249,7 +249,7 @@ html[data-look="business"] {
 
   // buttons: the filled ones are indigo with a glow; the outlined ones light up teal on hover
   .ocs__btn.accent.fill {
-    background: linear-gradient(135deg, #7c7ff5, var(--pref-accent-color) 55%, #4f46e5);
+    background: linear-gradient(135deg, #{blend(var(--look-on-accent), var(--pref-accent-color), 0.15)}, var(--pref-accent-color) 55%, #{blend(var(--look-shadow), var(--pref-accent-color), 0.12)});
     border-color: transparent;
     box-shadow: 0 10px 26px -12px tint(var(--pref-accent-color), 0.95);
   }
@@ -257,12 +257,12 @@ html[data-look="business"] {
   // the base button rule sets its text in the accent with !important; on navy, indigo text is too dim, so it is the light ink
   .ocs__btn:not(.fill) {
     border-color: tint(var(--pref-accent-color), 0.55);
-    color: #c7d2fe !important;
+    color: var(--look-indigo-soft) !important;
   }
 
   .ocs__btn:not(.fill):hover {
     border-color: var(--look-teal);
-    color: #5eead4 !important;
+    color: var(--look-teal-soft) !important;
   }
 
   // the home's hero: a big headline and a little more room

@@ -7,7 +7,8 @@ import { pythonURI, fetchOptions } from '../js/api/config.js';
  *
  * askAI({ system, history, question }) -> { ok: true, text } or { ok: false, reason, status, detail }
  *   history: [{ role: 'user' | 'assistant', content }] (the last few turns), question: the new message
- *   reason: 'signin' (401 from Flask), 'badkey' (the AI service refused the backend's key), 'forbidden' (403), 'unconfigured' (no key for either provider), 'busy' (429/503), 'failed'
+ *   reason: 'signin' (401 from Flask), 'badkey' (the AI service refused the backend's key), 'network' (the AI service refused
+ *           the network the backend is on: a VPN, a filter or a region), 'forbidden' (403), 'unconfigured' (no key for either provider), 'busy' (429/503), 'failed'
  *   detail: a short, key-free copy of what the backend said, so a failure can be explained instead of guessed at
  */
 export const GROQ_MODEL = 'openai/gpt-oss-120b';
@@ -49,8 +50,14 @@ const detail = (status, data) => {
     if (typeof why === 'string' && why && !raw.includes(why)) raw = raw ? `${raw}: ${why}` : why;
     return raw.replace(/\s+/g, ' ').replace(/[A-Za-z0-9_-]{24,}/g, '...').trim().slice(0, 200);
 };
+// A 403 from the AI service can also be the service refusing the network (a VPN, a filter, a region): Groq answers
+// "Access denied. Please check your network settings." That is not a key problem, so it gets its own reason.
+const networkRefused = (text) => /network|access denied|region|country|location/i.test(text);
 const failure = (status, data) => {
-    if (badKey(data)) return { ok: false, reason: 'badkey', status, detail: detail(status, data) };
+    if (badKey(data)) {
+        const why = detail(status, data);
+        return { ok: false, reason: networkRefused(why) ? 'network' : 'badkey', status, detail: why };
+    }
     const reason = status === 401 ? 'signin' : status === 403 ? 'forbidden' : (status === 429 || status === 503) ? 'busy' : 'failed';
     return { ok: false, reason, status, detail: detail(status, data) };
 };

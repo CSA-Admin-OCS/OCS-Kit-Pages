@@ -1,0 +1,42 @@
+{%- comment -%}
+  The Business calendar: a pop-up month (dialog.ocs__modal-card) opened from the calendar button at the left of the bar
+  (look/business-nav.html), or by any link to #calendar, on every page that wears the Business look. Pick a day to see what
+  is planned; the form at the bottom adds an event to that day. Click an event (in the month or in the day's list) to edit
+  or delete it. assets/js/business/calendar.js, loaded on first open; OCS elements only.
+{%- endcomment -%}
+<dialog class="ocs__card ocs__modal-card" id="biz-cal" aria-labelledby="biz-cal-title">
+    <div class="ocs__modal-header">
+        <h2 class="ocs__modal-title" id="biz-cal-title">Calendar</h2>
+        <button type="button" class="ocs__btn small" data-biz-cal-close aria-label="Close the calendar">Close</button>
+    </div>
+    <div class="ocs__links">
+        <button type="button" class="ocs__btn small" data-cal-prev aria-label="Previous month">&#8249;</button>
+        <button type="button" class="ocs__btn small accent" data-cal-today>Today</button>
+        <button type="button" class="ocs__btn small" data-cal-next aria-label="Next month">&#8250;</button>
+    </div>
+    <div class="ocs__table-wrap">
+        <table class="ocs__table" id="cal-grid" aria-labelledby="biz-cal-title"></table>
+    </div>
+    <p class="ocs__callout" id="cal-note" hidden></p>
+    <section id="cal-panel" hidden>
+        <h3 class="ocs__section-title" id="cal-day"></h3>
+        <div class="ocs__links" id="cal-events"></div>
+        <form id="cal-form">
+            <h3 class="ocs__section-title" id="cal-form-title">Add an event</h3>
+            <div class="ocs__field"><label class="ocs__label" for="cal-title-in">Title</label><input class="ocs__input" type="text" id="cal-title-in" maxlength="120" required></div>
+            <div class="ocs__facts">
+                <div class="ocs__field"><label class="ocs__label" for="cal-date">Date</label><input class="ocs__input" type="date" id="cal-date" required></div>
+                <div class="ocs__field"><label class="ocs__label" for="cal-from">From</label><input class="ocs__input" type="time" id="cal-from"></div>
+                <div class="ocs__field"><label class="ocs__label" for="cal-to">To</label><input class="ocs__input" type="time" id="cal-to"></div>
+            </div>
+            <p><label><input type="checkbox" id="cal-allday"> All day</label></p>
+            <div class="ocs__field"><label class="ocs__label" for="cal-place">Where</label><input class="ocs__input" type="text" id="cal-place" maxlength="120"></div>
+            <div class="ocs__field"><label class="ocs__label" for="cal-notes">Notes</label><textarea class="ocs__input" id="cal-notes" rows="2" maxlength="2000"></textarea></div>
+            <div class="ocs__modal-actions">
+                <button class="ocs__btn" type="button" id="cal-delete" hidden>Delete</button>
+                <button class="ocs__btn" type="button" id="cal-cancel" hidden>Cancel</button>
+                <button class="ocs__btn accent fill" type="submit" id="cal-save">Add event</button>
+            </div>
+        </form>
+    </section>
+</dialog>

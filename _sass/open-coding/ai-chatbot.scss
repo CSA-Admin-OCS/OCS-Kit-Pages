@@ -67,7 +67,9 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   display: flex;
   flex-direction: column;
   width: min(380px, calc(100vw - 2rem));
-  height: min(560px, calc(100vh - 7rem));
+  // short windows: the panel ends below the site's fixed bar (--site-header-h, set by the look), never under it
+  height: min(560px, calc(100vh - 7rem - var(--site-header-h, 0px)));
+  height: min(560px, calc(100dvh - 7rem - var(--site-header-h, 0px)));
   border: 1px solid $ai-line;
   border-radius: 20px;
   background:

@@ -248,6 +248,10 @@ html[data-look="business"] {
 
     .ocs__stat-value {
       @include lbz-gradient-text;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .ocs__table thead th {

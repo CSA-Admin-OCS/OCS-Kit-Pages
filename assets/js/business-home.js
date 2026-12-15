@@ -6,6 +6,7 @@
 // placeholder. The page is plain OCS grammar in the Business look, so there is no stylesheet of its own.
 import { pythonURI } from '{{ site.baseurl }}/assets/js/api/config.js';
 import { track, currentUser } from '{{ site.baseurl }}/assets/js/business/app.js';
+import { key, parse, when, fetchEvents, upcoming } from '{{ site.baseurl }}/assets/js/kit-events/events.js';
 
 const KIT = 'business';
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -91,8 +92,41 @@ async function loadBrand() {
 // ---------------------------------------------------------------- one navigation: reflect who is signed in
 
 // Asks the OCS Login session itself (business/app.js), so the home's buttons match the bar's.
+// ---------------------------------------------------------------- at a glance: three steps, or the signed-in person's week
+
+function tile(value, label) {
+    const box = document.createElement('div');
+    box.className = 'ocs__stat';
+    const v = document.createElement('span'); v.className = 'ocs__stat-value'; v.textContent = value;
+    const l = document.createElement('span'); l.className = 'ocs__stat-label'; l.textContent = label;
+    box.append(v, l);
+    return box;
+}
+
+/** Signed in, the row under the hero shows the next event, how many events fall in the next 7 days, and who is signed in.
+ *  Signed out (or the backend is down) it keeps the three getting-started steps written in the page. */
+async function showGlance(user) {
+    const row = $('#home-business [data-home-glance]');
+    if (!row || !user) return;
+    const today = new Date();
+    const end = new Date(today); end.setDate(today.getDate() + 60);
+    const { status, events } = await fetchEvents(key(today), key(end));
+    if (status !== 'ok') return;
+    const soon = upcoming(events || []);
+    const weekEnd = key(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 6));
+    const thisWeek = soon.filter(ev => key(parse(ev.start)) <= weekEnd).length;
+    const next = soon[0];
+    const name = user.name || user.uid || 'you';
+    row.replaceChildren(
+        next ? tile(next.title, `Next event · ${when(next).short} · ${when(next).time}`) : tile('Nothing planned', 'Next event · open the calendar to add one'),
+        tile(`${thisWeek} event${thisWeek === 1 ? '' : 's'}`, 'In the next 7 days'),
+        tile(name, `Signed in${user.role ? ` · ${user.role}` : ''}`),
+    );
+}
+
 function setupSession() {
     currentUser().then((user) => {
+        showGlance(user).catch(() => { /* the steps stay */ });
         const signin = $$('[data-home-signin]');
         const signup = $$('[data-home-signup]');
         // Every account link stays inside the Business site: its own profile, sign-in page and sign-out.

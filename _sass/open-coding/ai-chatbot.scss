@@ -1,13 +1,15 @@
 // The floating AI helper (_includes/chatbot_foundation.html): a round button at the bottom left and a chat panel above it.
-// Look: a dusk mountain scene behind frosted-glass bubbles. The scene is assets/images/ai-helper/night-mountains.svg and the robot
-// on the button and in the panel header is assets/images/ai-helper/robot.svg (swap either file to change it). This partial is
+// Look: navy glass with two soft lights, indigo and teal, the colours of the Business look. The robot on the button and in the
+// panel header is assets/images/ai-helper/robot.svg (swap the file to change it). This partial is
 // compiled on its own by assets/css/ai-helper.scss, so the image paths below are relative to assets/css/ai-helper.css.
-$ai-ink: #f5f2ff;                       // main text
-$ai-soft: #cfc6f5;                      // lavender: links, hints, placeholder text
-$ai-line: rgba(196, 181, 253, 0.38);    // thin lavender outlines
-$ai-violet: #8b5cf6;
-$ai-violet-deep: #6d4ce6;
-$ai-glass: rgba(255, 255, 255, 0.14);   // assistant bubbles
+$ai-navy: #0b1120;                      // the panel
+$ai-ink: #e6e9f2;                       // main text
+$ai-soft: #a5b4fc;                      // light indigo: links, hints, placeholder text
+$ai-line: rgba(165, 180, 252, 0.22);    // thin indigo outlines
+$ai-violet: #6366f1;                    // indigo, the accent
+$ai-violet-deep: #4f46e5;
+$ai-teal: #2dd4bf;
+$ai-glass: rgba(255, 255, 255, 0.06);   // assistant bubbles
 $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
 // The helper floats over every page, and some pages bring their own stylesheet (centred text, content-box sizing, bare button and p rules),
@@ -29,11 +31,11 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 1.5px solid rgba(196, 181, 253, 0.8);
+  border: 1.5px solid rgba(165, 180, 252, 0.55);
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 24%, #4d3da6, #1b1450 72%);
+  background: radial-gradient(circle at 30% 24%, #1e2a4a, $ai-navy 72%);
   color: #fff;
-  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22), 0 6px 20px rgba(20, 12, 70, 0.55);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2), 0 6px 20px rgba(0, 0, 0, 0.55);
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 
@@ -41,10 +43,10 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
 
   &:hover {
     transform: translateY(-2px) scale(1.04);
-    box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.32), 0 8px 24px rgba(20, 12, 70, 0.65);
+    box-shadow: 0 0 0 5px rgba(45, 212, 191, 0.28), 0 8px 24px rgba(0, 0, 0, 0.65);
   }
-  &:focus-visible { outline: 3px solid #c4b5fd; outline-offset: 3px; }
-  &[aria-expanded="true"] { box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.38), 0 6px 20px rgba(20, 12, 70, 0.55); }
+  &:focus-visible { outline: 3px solid $ai-soft; outline-offset: 3px; }
+  &[aria-expanded="true"] { box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.4), 0 6px 20px rgba(0, 0, 0, 0.55); }
 }
 
 // The robot is a picture (assets/images/ai-helper/robot.svg) with its own pink-to-cyan colours, so it is a background, not a coloured shape.
@@ -68,13 +70,16 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   height: min(560px, calc(100vh - 7rem));
   border: 1px solid $ai-line;
   border-radius: 20px;
-  background: #1c1650 url("../images/ai-helper/night-mountains.svg") center bottom / cover no-repeat;
+  background:
+    radial-gradient(90% 55% at 0% 0%, rgba(99, 102, 241, 0.22), transparent 70%),
+    radial-gradient(80% 50% at 100% 100%, rgba(45, 212, 191, 0.14), transparent 70%),
+    $ai-navy;
   color: $ai-ink;
   font-family: $ai-font;
   font-size: 1rem;
   line-height: 1.4;
   text-align: left;
-  box-shadow: 0 0 0 1px rgba(15, 10, 50, 0.6), 0 18px 48px rgba(12, 8, 48, 0.6), 0 0 32px rgba(139, 92, 246, 0.28);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6), 0 0 32px rgba(99, 102, 241, 0.22);
   overflow: hidden;
   transform-origin: left bottom;
 
@@ -105,7 +110,8 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   align-items: center;
   justify-content: space-between;
   padding: 0.95rem 1.1rem 0.7rem;
-  background: linear-gradient(to bottom, rgba(10, 8, 40, 0.6), rgba(10, 8, 40, 0));
+  border-bottom: 1px solid $ai-line;
+  margin-bottom: 0.6rem;
 }
 
 .ai-chat-title {
@@ -134,7 +140,7 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   cursor: pointer;
 
   &:hover { color: #fff; }
-  &:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; border-radius: 4px; }
+  &:focus-visible { outline: 2px solid $ai-soft; outline-offset: 2px; border-radius: 4px; }
 }
 
 .ai-chat-log {
@@ -144,23 +150,23 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   padding: 0.35rem 1.1rem 0.8rem;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(196, 181, 253, 0.4) transparent;
+  scrollbar-color: rgba(165, 180, 252, 0.35) transparent;
 }
 
 .ai-chat-bubble {
   // The site's base rules paint p, pre and code from these variables (pre and code with !important), so re-point them here.
-  --panel: rgba(9, 6, 34, 0.82);
-  --pref-text-color: #e9e3ff;
+  --panel: rgba(5, 9, 20, 0.85);
+  --pref-text-color: #{$ai-ink};
   --text-muted: #{$ai-ink};
   max-width: 86%;
   margin: 0 0 0.65rem;
   padding: 0.6rem 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid $ai-line;
   border-radius: 16px 16px 16px 6px;
   background: $ai-glass;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  box-shadow: 0 2px 10px rgba(8, 5, 36, 0.25);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
   color: $ai-ink;
   font-size: 0.92rem;
   line-height: 1.45;
@@ -172,10 +178,10 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
     margin: 0;
     padding: 0.6rem 0.7rem;
     font-family: ui-monospace, "Menlo", "Consolas", "Roboto Mono", "Liberation Mono", "Courier New", monospace;
-    border: 1px solid rgba(196, 181, 253, 0.22);
+    border: 1px solid $ai-line;
     border-radius: 10px;
-    background: rgba(9, 6, 34, 0.82);
-    color: #e9e3ff;
+    background: rgba(5, 9, 20, 0.85);
+    color: $ai-ink;
     font-size: 0.8rem;
     line-height: 1.4;
     overflow-x: auto;
@@ -190,9 +196,10 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   }
   &.is-me {
     margin-left: auto;
-    border-color: rgba(255, 255, 255, 0.22);
+    border-color: transparent;
     border-radius: 16px 16px 6px 16px;
-    background: linear-gradient(135deg, $ai-violet, #c05cf0);
+    background: linear-gradient(135deg, #7c7ff5, $ai-violet-deep);
+    color: #fff;
   }
   &.is-waiting { opacity: 0.7; font-style: italic; }
 }
@@ -200,12 +207,11 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
 .ai-chat-note {
   margin: 0 1.1rem 0.6rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid rgba(251, 146, 160, 0.45);
+  border: 1px solid $ai-line;
+  border-left: 3px solid $ai-teal;
   border-radius: 12px;
-  background: rgba(190, 60, 100, 0.3);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  color: #ffe3ea;
+  background: rgba(255, 255, 255, 0.05);
+  color: $ai-ink;
   font-size: 0.85rem;
   line-height: 1.4;
 
@@ -232,20 +238,18 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
     margin: 0;
     resize: none;
     padding: 0.65rem 0.85rem;
-    border: 1px solid rgba(167, 139, 250, 0.6);
+    border: 1px solid rgba(165, 180, 252, 0.3);
     border-radius: 14px;
-    background: rgba(12, 9, 44, 0.62);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, 0.04);
     color: $ai-ink;
     font-size: 0.92rem;
     line-height: 1.35;
 
-    &::placeholder { color: rgba(207, 198, 245, 0.7); }
+    &::placeholder { color: rgba(165, 180, 252, 0.6); }
     &:focus {
       outline: none;
-      border-color: #c4b5fd;
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.35);
+      border-color: $ai-teal;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
     }
   }
 
@@ -255,7 +259,7 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
     border: none;
     border-radius: 14px;
     background: linear-gradient(135deg, $ai-violet, $ai-violet-deep);
-    box-shadow: 0 4px 14px rgba(109, 76, 230, 0.45);
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
     color: #fff;
     font-size: 0.92rem;
     font-weight: 600;
@@ -264,7 +268,7 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
 
     &:hover:not(:disabled) { filter: brightness(1.12); }
     &:active:not(:disabled) { transform: translateY(1px); }
-    &:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+    &:focus-visible { outline: 2px solid $ai-soft; outline-offset: 2px; }
     &:disabled { opacity: 0.5; box-shadow: none; cursor: default; }
   }
 }
@@ -272,7 +276,7 @@ $ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
 .ai-chat-foot {
   margin: 0;
   padding: 0.65rem 1.1rem 0.9rem;
-  color: rgba(207, 198, 245, 0.75);
+  color: #94a3b8;
   font-size: 0.72rem;
   line-height: 1.35;
   text-align: center;

@@ -41,8 +41,13 @@ const notConfigured = (data) => /not configured/i.test((data && (data.message ||
 const badKey = (data) => /(Groq|Gemini) API error: 40[13]/i.test((data && (data.error || data.message)) || '');
 const detail = (status, data) => {
     if (status === 0) return 'could not reach the backend';
-    const raw = data && (data.error || data.message);
-    return (typeof raw === 'string' ? raw : '').replace(/\s+/g, ' ').replace(/[A-Za-z0-9_-]{24,}/g, '...').trim().slice(0, 200);
+    let raw = data && (data.error || data.message);
+    raw = typeof raw === 'string' ? raw : '';
+    // Flask also passes the AI service's own answer ({ details: '{"error":{"message":"Invalid API Key"}}' }): its reason is added
+    let why = '';
+    try { const d = JSON.parse(data.details); why = (d && d.error && (d.error.message || d.error)) || ''; } catch (_) { /* not JSON */ }
+    if (typeof why === 'string' && why && !raw.includes(why)) raw = raw ? `${raw}: ${why}` : why;
+    return raw.replace(/\s+/g, ' ').replace(/[A-Za-z0-9_-]{24,}/g, '...').trim().slice(0, 200);
 };
 const failure = (status, data) => {
     if (badKey(data)) return { ok: false, reason: 'badkey', status, detail: detail(status, data) };

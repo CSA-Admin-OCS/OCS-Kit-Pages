@@ -36,9 +36,13 @@
   const send = document.getElementById('ai-chat-send');
   const pageTitle = {{ page.title | default: '' | jsonify }};
   // Change this to change how the helper behaves for everyone. How it talks (short, plain, human) is CHAT_STYLE in assets/api/ai.js.
-  const SYSTEM = 'You are a friendly tutor for students learning to program. ' + CHAT_STYLE +
-    ' Help the student think: give a hint before a full solution, unless they ask for the answer.' +
-    (pageTitle ? ` Background only, never mention it unless the question is about it: the student is on a page titled "${pageTitle.replace(/"/g, "'")}".` : '');
+  // On a page in the Business look (look/boot.html) the helper is a work assistant; everywhere else it is a tutor.
+  const isBusiness = () => document.documentElement.getAttribute('data-look') === 'business';
+  const onPage = pageTitle ? ` Background only, never mention it unless the question is about it: the person is on a page titled "${pageTitle.replace(/"/g, "'")}".` : '';
+  const system = () => isBusiness()
+    ? 'You are a helpful assistant for people at work: planning, writing, events and quick questions. ' + CHAT_STYLE + onPage
+    : 'You are a friendly tutor for students learning to program. ' + CHAT_STYLE +
+      ' Help the student think: give a hint before a full solution, unless they ask for the answer.' + onPage;
   const MAX_TURNS = 6;
   let history = [];   // [{ role, content }]
   let who = 'guest';  // whose conversation this is (kept in sessionStorage so it survives moving between pages)
@@ -77,7 +81,7 @@
   }
   function draw() {
     log.replaceChildren();
-    bubble('bot', 'Hi! Ask me anything about what you are learning.');
+    bubble('bot', isBusiness() ? 'Hi! Ask me anything about your work.' : 'Hi! Ask me anything about what you are learning.');
     history.forEach(m => bubble(m.role === 'user' ? 'me' : 'bot', m.content));
   }
   async function loadMe() {
@@ -120,7 +124,7 @@
     bubble('me', question);
     const waiting = bubble('bot', 'Thinking\u2026');
     waiting.classList.add('is-waiting');
-    const result = await askAI({ system: SYSTEM, history: history.slice(-MAX_TURNS * 2), question });
+    const result = await askAI({ system: system(), history: history.slice(-MAX_TURNS * 2), question });
     waiting.remove();
     if (result.ok) {
       history.push({ role: 'user', content: question }, { role: 'assistant', content: result.text });

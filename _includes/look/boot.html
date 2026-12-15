@@ -34,14 +34,16 @@
     return 'light';
   }
   // The tab icon: the Business kit has its own; leaving it puts the site's icons back.
-  var BIZ_ICON = { icon: '{{ "/assets/images/business/favicon.png" | relative_url }}', touch: '{{ "/assets/images/business/apple-touch-icon.png" | relative_url }}' };
+  var BIZ_ICON = { icon: '{{ "/assets/images/business/favicon.png" | relative_url }}?v=2', touch: '{{ "/assets/images/business/apple-touch-icon.png" | relative_url }}?v=2' };
   function tabIcon(look) {
     var links = document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]');
     for (var i = 0; i < links.length; i++) {
       var l = links[i];
       if (!l.hasAttribute('data-look-href')) { l.setAttribute('data-look-href', l.getAttribute('href') || ''); l.setAttribute('data-look-type', l.getAttribute('type') || ''); }
       var biz = look === 'business';
-      l.setAttribute('href', biz ? (l.rel === 'apple-touch-icon' ? BIZ_ICON.touch : BIZ_ICON.icon) : l.getAttribute('data-look-href'));
+      var site = l.getAttribute('data-look-href');
+      if (site.indexOf('/assets/images/business/') !== -1) site = l.rel === 'apple-touch-icon' ? '{{ "/apple-touch-icon.png" | relative_url }}' : '{{ "/favicon.ico" | relative_url }}';
+      l.setAttribute('href', biz ? (l.rel === 'apple-touch-icon' ? BIZ_ICON.touch : BIZ_ICON.icon) : site);
       var type = biz ? 'image/png' : l.getAttribute('data-look-type');
       if (type) l.setAttribute('type', type); else l.removeAttribute('type');
     }

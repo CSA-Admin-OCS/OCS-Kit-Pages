@@ -1,0 +1,9 @@
+{%- comment -%}
+  The page's navigation bar for the look it wears (look/flags.html). Behaviour: assets/js/look/site.js. Styles: _sass/open-coding/look/.
+{%- endcomment -%}
+{%- if look_force == "vanilla" -%}
+{%- include vanilla/nav.html -%}
+{%- else -%}
+{%- include look/business-nav.html -%}
+{%- endif -%}
+<script type="module" src="{{ '/assets/js/look/site.js' | relative_url }}"></script>

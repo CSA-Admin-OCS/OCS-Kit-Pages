@@ -1,8 +1,9 @@
-// The Business look on the Business pages: the navy palette, as the tokens the OCS components read (theme/user-preferences.scss).
+// The look of the Business and Vanilla pages: the palette, as the tokens the OCS components read (theme/user-preferences.scss).
 // _includes/look/flags.html decides which pages wear it, _includes/look/boot.html puts it on <html> before first paint:
 //
-//   html[data-look="business"]   the page wears the Business look
-//   body.look-with-bar           the page is laid out under the fixed Business bar
+//   html[data-look="business | vanilla"]   the page wears that look
+//   html[data-look-mode="light | dark"]      Vanilla: paper or espresso; Business: dark
+//   body.look-with-bar           the page is laid out under the fixed bar
 //   --site-header-h              the room the bar takes; assets/js/look/site.js measures the real bar
 
 @import "open-coding/look/mixins";
@@ -24,3 +25,20 @@ html[data-look="business"] {
   h1, h2 { color: var(--pref-text-color); }
   h1 { text-shadow: none; }
 }
+
+// ---------------------------------------------------------------- Vanilla: paper or espresso
+html[data-look="vanilla"] {
+  --site-header-h: 64px;
+  scroll-padding-top: calc(var(--site-header-h) + 16px);
+  background: var(--pref-bg-color);
+  body { margin: 0; background: var(--pref-bg-color); color: var(--pref-text-color); font-family: var(--pref-font-family); }
+  body.look-with-bar { padding-top: var(--site-header-h); }
+  .ocs__btn.accent.fill { color: var(--look-on-accent) !important; }
+}
+html[data-look="vanilla"][data-look-mode="light"] { @include look-vanilla-light; }
+html[data-look="vanilla"][data-look-mode="dark"] { @include look-vanilla-dark; }
+:where(html[data-look="vanilla"]) {
+  h1, h2 { color: var(--pref-text-color); }
+  h1 { text-shadow: none; }
+}
+

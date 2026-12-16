@@ -1,9 +1,39 @@
 {%- comment -%}
-  Before first paint on a Business page (look/flags.html): puts the look on <html>, so the first paint already has the navy palette.
-    data-look="business"     the Business look (_sass/open-coding/look/_palette.scss, _business.scss)
-    data-look-mode="dark"    Business is always dark (navy)
+  Before first paint on a page that wears a look (look/flags.html): puts the look and its mode on <html>, so the first paint
+  already has the right palette.
+    data-look="business | vanilla"   the look (_sass/open-coding/look/_palette.scss)
+    data-look-mode="light | dark"    Business is always dark (navy). Vanilla is paper (light) or espresso (dark): the choice
+                                     in localStorage "ocs-vanilla-mode" (light, dark or theme); "theme" follows the page
+                                     background of the visitor's own colours (sitePreferences), else paper
 {%- endcomment -%}
 <script>
-document.documentElement.setAttribute('data-look', 'business');
-document.documentElement.setAttribute('data-look-mode', 'dark');
+(function () {
+  var root = document.documentElement;
+  var look = '{{ look_force }}';
+  var mode = 'dark';
+  if (look === 'vanilla') {
+    function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    var pick = read('ocs-vanilla-mode') || 'theme';
+    mode = 'light';
+    if (pick === 'light' || pick === 'dark') mode = pick;
+    else {
+      try {
+        var prefs = JSON.parse(read('sitePreferences') || 'null');
+        var hex = prefs && typeof prefs.bg === 'string' ? prefs.bg.replace('#', '') : '';
+        if (hex.length === 3) hex = hex.replace(/(.)/g, '$1$1');
+        if (/^[0-9a-f]{6}$/i.test(hex)) {
+          var n = parseInt(hex, 16);
+          mode = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255 > 0.5 ? 'light' : 'dark';
+        }
+      } catch (e) { /* unreadable theme: paper */ }
+    }
+    root.setAttribute('data-vanilla-mode', mode);
+  }
+  root.setAttribute('data-look', look);
+  root.setAttribute('data-look-mode', mode);
+  document.addEventListener('vanilla:mode', function () {
+    var m = root.getAttribute('data-vanilla-mode') || 'light';
+    root.setAttribute('data-look-mode', m);
+  });
+})();
 </script>

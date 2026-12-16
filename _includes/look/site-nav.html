@@ -5,7 +5,5 @@
 {%- endcomment -%}
 <div data-look-chrome="education" data-look-nav>{%- include education/chrome-nav.html -%}</div>
 <div data-look-chrome="business" data-look-nav>{%- include look/business-nav.html -%}</div>
-<div data-look-chrome="vanilla" data-look-nav>
-<div class="ocs__vanilla ocs__vanilla--chrome" data-vanilla-root>{%- include vanilla/icons.html -%}{%- include vanilla/nav.html active="" -%}</div>
-</div>
+<div data-look-chrome="vanilla" data-look-nav>{%- include vanilla/nav.html -%}</div>
 <script type="module" src="{{ '/assets/js/look/site.js' | relative_url }}"></script>

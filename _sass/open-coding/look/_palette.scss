@@ -35,7 +35,7 @@ html[data-look="business"] {
 
 // ---------------------------------------------------------------- Vanilla: paper or espresso
 html[data-look="vanilla"] {
-  --site-header-h: 84px;
+  --site-header-h: 64px;
 }
 html[data-look="vanilla"][data-look-mode="light"] { @include look-vanilla-light; }
 html[data-look="vanilla"][data-look-mode="dark"] { @include look-vanilla-dark; }

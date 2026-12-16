@@ -1,6 +1,7 @@
 // The Vanilla blog (/vanilla/blog/): filter the post cards as you type, or by Notebooks or a category. Opening the
 // page with ?type=notebook starts on Notebooks. Cards the kit runtime has hidden (a feature that is off) never count.
-import { $, $$, calm } from './app.js';
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
 const list = $('[data-vanilla-blog-list]');
 const search = $('[data-vanilla-blog-search]');
@@ -22,17 +23,15 @@ function apply() {
     if (!list) return;
     const words = (search.value || '').toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
-    $$('.ocs__vanilla-postcard', list).forEach((card) => {
+    $$('li', list).forEach((card) => {
         const on = matches(card, words);
-        const was = !card.hidden;
         card.hidden = !on;
-        card.classList.toggle('is-shown', on && !was && !calm);   // cards coming back pop in
         if (on) shown += 1;
     });
     count.textContent = `${shown} ${shown === 1 ? 'post' : 'posts'}`;
     empty.hidden = shown > 0;
     if (!shown) {                                      // there are posts, just none that match
-        $('h2', empty).textContent = 'No posts match.';
+        $('strong', empty).textContent = 'No posts match.';
         $('p', empty).textContent = 'Try another word, or another filter.';
     }
 }

@@ -12,9 +12,8 @@
                 backend setting an admin can change, so the browser corrects this at run time (look/boot.html)
     look_force  the look a page always wears, whatever kit the site runs: look: business in its front matter (the Business
                 pages, navigation/business/ and business.md), else empty
-  Vanilla pages bring a look of their own and keep it (data-vanilla-home, vanilla/boot.html). The front page holds both the
-  Vanilla home and the Business home (#home-business, business-home.html): it wears the site's look when the build is the
-  Business kit, and Vanilla's own otherwise. kit.chrome: ocs in _config.yml, or chrome: ocs in a page's front matter, keeps
+  The front page holds both the Vanilla home (vanilla-home.html) and the Business home (#home-business, business-home.html):
+  it wears the look of the site's active kit, and the other home hides itself. kit.chrome: ocs in _config.yml, or chrome: ocs in a page's front matter, keeps
   the original OCS header and footer.
 {%- endcomment -%}
 {%- assign look_site = false -%}
@@ -25,9 +24,6 @@
 {%- assign look_force = "" -%}
 {%- if page.look == "education" or page.look == "business" or page.look == "vanilla" -%}{%- assign look_force = page.look -%}{%- endif -%}
 {%- assign look_mine = false -%}
-{%- if content contains "data-vanilla-home" -%}{%- assign look_mine = true -%}{%- endif -%}
-{%- if content contains 'id="home-business"' and look_build == "business" -%}{%- assign look_mine = false -%}{%- endif -%}
-{%- if look_force != "" -%}{%- assign look_mine = false -%}{%- endif -%}
 {%- if site.kit.chrome != "ocs" and page.chrome != "ocs" -%}
 {%- unless look_mine -%}
 {%- assign look_site = true -%}

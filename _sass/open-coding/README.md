@@ -264,7 +264,7 @@ tokens file and builds every component from those.
 
 | Kit | Partials | Entry file | Notes |
 | --- | --- | --- | --- |
-| Vanilla | `vanilla/` (`_tokens.scss` first) | `assets/css/vanilla.scss` | See [`assets/js/vanilla/README.md`](../../assets/js/vanilla/README.md). |
+| Vanilla | `look/_vanilla.scss` (the bar, the footer and the sticker theme) | `assets/css/look-site.scss` | No page Sass: the pages are OCS grammar (`ocs__links`, `ocs__btn`, `ocs__nav-card`, `ocs__table`, `ocs__badge`) in the Vanilla palette (`look-vanilla-light`, `look-vanilla-dark`). See [`assets/js/vanilla/README.md`](../../assets/js/vanilla/README.md). |
 | Business | `look/_business.scss` (the bar's strip only) | `assets/css/look-site.scss` | No page Sass: the pages are OCS grammar (`ocs__links`, `ocs__btn`, `ocs__card`, `ocs__field`, `ocs__table`) in the Business palette (`look-business`). |
 | Education | `education/` (`_tokens.scss` first) | `assets/css/education-home.scss` | See [`assets/js/education/README.md`](../../assets/js/education/README.md). |
 

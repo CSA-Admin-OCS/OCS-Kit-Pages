@@ -1,16 +1,339 @@
-// The Vanilla bar and footer as the site's bar and footer (look/site-nav.html, look/site-footer.html). Vanilla's own pages put
-// everything inside one full-window .ocs__vanilla root; here the root is only a carrier, so it draws no paper of its own: the
-// page's body is the paper, and the bar floats over it.
-.ocs__vanilla--chrome {
-  width: auto; min-height: 0; margin: 0; background: none;
-  &.ocs__vanilla--foot { position: relative; }
+// The Vanilla look: paper or espresso, a tangerine accent and a mint shadow. The pages are plain OCS grammar (## headings, > notes,
+// ocs__btn, ocs__card, ocs__nav-card, ocs__table, ocs__badge); this file only colours and shapes those elements, as stickers:
+// outlined, with a hard offset shadow that lifts on hover and presses in on click. So any page written like index.md gets the same
+// look. The bar (vanilla/nav.html) is an ocs__links group of ocs__btn pills in a strip fixed to the top, the footer
+// (vanilla/footer.html) the same. The palettes are the tokens in look/_mixins.scss (look-vanilla-light, look-vanilla-dark).
+@import "open-coding/look/mixins";
+
+$lvn-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+$lvn-edge: 2px;                       // every sticker outline
+$lvn-lift: 4px;                       // resting offset shadow
+$lvn-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+// A sticker: outline in the ink, a hard shadow in mint.
+@mixin lvn-sticker($lift: $lvn-lift) {
+  border: $lvn-edge solid var(--pref-text-color);
+  box-shadow: $lift $lift 0 var(--look-good);
+  transition: transform 0.25s $lvn-spring, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: ($lift + 2px) ($lift + 2px) 0 var(--look-good);
+  }
+
+  &:active {
+    transform: translate(#{$lift}, #{$lift});
+    box-shadow: 0 0 0 var(--look-good);
+  }
 }
-.ocs__vanilla--chrome:not(.ocs__vanilla--foot) {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100000;
-  pointer-events: none;                                    // only the pill takes the pointer; the page beside it stays usable
-  .ocs__vanilla-bar, .ocs__vanilla-sheet { pointer-events: auto; }
-  .ocs__vanilla-nav { position: relative; top: 0; }
+
+// ---------------------------------------------------------------- the bar and the footer
+.look-van {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100000;
+  padding: 0.7rem clamp(1rem, 3vw, 2.4rem);
+  background: tint(var(--pref-bg-color), 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: $lvn-edge solid var(--pref-text-color);
+
+  .ocs__links {
+    max-width: 1240px;
+    margin: 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    // centred; auto margins (not justify-content) so a phone can still scroll back to the first button
+    > :first-child {
+      margin-left: auto;
+    }
+
+    > :last-child {
+      margin-right: auto;
+    }
+  }
+
+  .ocs__btn {
+    flex: 0 0 auto;
+    box-shadow: none;
+  }
+
+  // the brand is a serif word with a small tag
+  .ocs__btn--icon:first-child {
+    align-items: center;
+    font-family: $lvn-display;
+    font-size: 1.1rem;
+    font-weight: 600;
+    gap: 0.5rem;
+
+    .ocs__badge {
+      margin: 0;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.65rem;
+      line-height: 1.3;
+    }
+  }
+
+  // the paper / espresso button shows the sun on espresso (switch to paper) and the moon on paper
+  [data-vanilla-mode-toggle] svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
 }
+
+html[data-vanilla-mode="dark"] .look-van .is-moon,
+html:not([data-vanilla-mode="dark"]) .look-van .is-sun {
+  display: none;
+}
+
+.look-van-foot {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  margin-top: 3rem;
+  padding: 2rem clamp(1rem, 3vw, 2.4rem) 2.5rem;
+  border-top: $lvn-edge solid var(--pref-text-color);
+  background: var(--panel);
+  text-align: center;
+
+  .ocs__text {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .ocs__links {
+    justify-content: center;
+  }
+}
+
+// ---------------------------------------------------------------- the pages
+html[data-look="vanilla"] {
+  // the alert buttons (ocs__btn.alert-*) read these; on paper they are the darker shades of the sprinkles, so labels stay readable
+  --green: #066049;
+  --warn: #744b00;
+  --red: #9c1d3c;
+
+  &[data-look-mode="dark"] {
+    --green: #17b393;
+    --warn: #ffc23d;
+    --red: #e8456b;
+  }
+
+  // the layout's wrappers paint the page colour again; under the Vanilla look the paper and its dots show through
+  .page-content,
+  .wrapper,
+  .opencs_root,
+  article.post {
+    background: transparent;
+  }
+
+  .page-content > .wrapper {
+    max-width: 1100px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2.4rem);
+  }
+
+  // the home page's greeting and the blog's heading are their titles, so the layout's heading steps aside
+  body:has(#home-default:not([hidden])) .post-header,
+  body:has([data-vanilla-blog-tools]) .post-header {
+    display: none;
+  }
+
+  ::selection {
+    background: #ffc23d;
+    color: #2a1d14;
+  }
+
+  .post-header h3 {
+    font-family: $lvn-display;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    letter-spacing: -0.02em;
+  }
+
+  .post-content {
+    h2 {
+      width: fit-content;
+      max-width: 100%;
+      margin-top: 2.5rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 4px solid var(--pref-accent-color);
+      font-family: $lvn-display;
+      font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin-top: 1.75rem;
+      font-family: $lvn-display;
+      font-size: 1.35rem;
+    }
+
+    // rows of buttons and badges get room between them
+    .ocs__links {
+      margin-bottom: 1rem;
+    }
+
+    // > notes: quiet text with an accent edge
+    blockquote {
+      margin: 0.5rem 0 1.25rem;
+      padding: 0.2rem 0 0.2rem 1rem;
+      border: 0;
+      border-left: 4px solid var(--pref-accent-color);
+      background: none;
+      color: var(--text-muted);
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .ocs__card,
+    .ocs__nav-card {
+      @include lvn-sticker(6px);
+      border-radius: 1.1rem;
+      background: var(--panel);
+    }
+
+    .ocs__nav-card {
+      gap: 0.5rem;
+      padding: 1.25rem;
+      text-decoration: none;
+
+      .ocs__nav-card-kicker {
+        display: grid;
+        flex: 0 0 auto;
+        place-items: center;
+        width: 2.6rem;
+        height: 2.6rem;
+        border: $lvn-edge solid var(--pref-text-color);
+        border-radius: 50%;
+        background: var(--pref-accent-color);
+
+        svg {
+          width: 1.2rem;
+          height: 1.2rem;
+          fill: var(--look-on-accent);
+        }
+      }
+
+      .ocs__nav-card-title {
+        font-family: $lvn-display;
+        font-size: 1.2rem;
+        color: var(--pref-text-color) !important;
+      }
+
+      .ocs__text {
+        margin: 0;
+        color: var(--text-muted);
+      }
+    }
+
+    // a list of cards (the blog): the <li> is the grid cell
+    ul.ocs__hub-grid {
+      padding: 0;
+      list-style: none;
+
+      > li {
+        margin: 0;
+        padding: 0;
+      }
+    }
+
+    .ocs__hub-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+      margin: 1rem 0 2rem;
+    }
+
+    .ocs__badge {
+      border: $lvn-edge solid var(--pref-text-color);
+      background: var(--panel);
+      color: var(--pref-text-color);
+    }
+
+    .ocs__table {
+      border: $lvn-edge solid var(--pref-text-color);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 6px 6px 0 var(--look-good);
+
+      thead th {
+        background: var(--pref-accent-color);
+        color: var(--look-on-accent);
+      }
+
+      td {
+        text-align: left;
+      }
+    }
+
+    .ocs__callout {
+      border: $lvn-edge solid var(--pref-text-color);
+      border-left: 6px solid var(--pref-accent-color);
+      background: var(--panel);
+    }
+  }
+
+  // buttons: stickers. The filled accent one is tangerine; the others are paper with an ink outline.
+  .ocs__btn {
+    @include lvn-sticker(3px);
+    font-weight: 700;
+  }
+
+  .ocs__btn.accent.fill {
+    border-color: var(--pref-text-color);
+    background: var(--pref-accent-color);
+  }
+
+  .ocs__btn:not(.fill):not(.alert-green):not(.alert-yellow):not(.alert-red) {
+    background: var(--panel);
+    color: var(--pref-text-color) !important;
+  }
+
+  // the selected filter on the blog
+  .ocs__btn[aria-pressed="true"] {
+    background: var(--pref-accent-color);
+    color: var(--look-on-accent) !important;
+  }
+
+  .ocs__input {
+    border: $lvn-edge solid var(--pref-text-color);
+    border-radius: 0.8rem;
+    background: var(--panel);
+    color: var(--pref-text-color);
+  }
+}
+
+@media (max-width: 900px) {
+  html[data-look="vanilla"] .post-content .ocs__hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  html[data-look="vanilla"] .post-content .ocs__hub-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-look="vanilla"] :is(.ocs__btn, .ocs__card, .ocs__nav-card) {
+    transition: none;
+
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+// the paper under every Vanilla page: dots in the ink at low opacity
 html[data-look="vanilla"] body {
   background-color: var(--pref-bg-color);
   background-image: radial-gradient(color-mix(in srgb, var(--pref-text-color) 12%, transparent) 1.2px, transparent 1.4px);

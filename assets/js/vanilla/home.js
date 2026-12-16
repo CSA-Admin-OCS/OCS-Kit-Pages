@@ -1,16 +1,9 @@
-// Entry point for the Vanilla Portfolio Home (/ on every kit but Business, and /vanilla/). Each component has its own
-// module; all of them start here. Styles: _sass/open-coding/vanilla/. Markup: _includes/vanilla-home.html.
-import { initShell } from './app.js';
-import { initNav } from './nav.js';
-import { initCanvas } from './canvas.js';
-import { initTilt } from './tilt.js';
-import { initPalette } from './palette.js';
+// The Vanilla Portfolio Home (/ on every kit but Business, and /vanilla/): the Paper / Espresso / My theme buttons in
+// "Your theme, your colours". Everything else on the page is plain OCS markup. Markup: _includes/vanilla-home.html.
+import { setMode, modePick } from './mode.js';
 
-const root = document.querySelector('[data-vanilla-root]');
-if (root) {
-    initShell(root);
-    initNav(root);
-    initCanvas(root);
-    initTilt(root);
-    initPalette(root);
-}
+const buttons = Array.from(document.querySelectorAll('[data-vanilla-modes] button[data-mode]'));
+const show = (pick) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === pick)));
+buttons.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+document.addEventListener('vanilla:mode', (event) => show(event.detail.pick));
+show(modePick());

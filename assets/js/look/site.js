@@ -3,11 +3,11 @@
 // in; look/boot.html moves the look when the kit answers (ocs:look).
 //   Education  the menus and drawer (education/nav.js), the signed-in view (role.js), the light/dark switch
 //   Business   the brand and who is signed in (business/app.js, loaded only when Business is the look)
-//   Vanilla    the blob, the sheet and the paper/espresso switch (vanilla/nav.js)
+//   Vanilla    the paper/espresso button and back to top (vanilla/mode.js)
 // It also tells the page how tall the visible bar is (--site-header-h), which the pages that sit under it read.
 import { initNav as initEduNav } from '../education/nav.js';
 import { initRole } from '../education/role.js';
-import { initNav as initVanillaNav } from '../vanilla/nav.js';
+import { setMode, currentMode } from '../vanilla/mode.js';
 
 const root = document.documentElement;
 const look = () => root.getAttribute('data-look') || 'education';
@@ -41,7 +41,15 @@ function startBusiness() {
 }
 
 // ---------------------------------------------------------------- Vanilla
-document.querySelectorAll('.ocs__vanilla--chrome[data-vanilla-root]').forEach((node) => initVanillaNav(node));
+document.querySelectorAll('[data-vanilla-mode-toggle]').forEach((button) => {
+    const label = () => button.setAttribute('aria-label', currentMode() === 'dark' ? 'Switch to paper' : 'Switch to espresso');
+    button.addEventListener('click', () => setMode(currentMode() === 'dark' ? 'light' : 'dark'));
+    document.addEventListener('vanilla:mode', label);
+    label();
+});
+document.querySelectorAll('[data-vanilla-top]').forEach((button) => {
+    button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+});
 
 // ---------------------------------------------------------------- dark surfaces on a light page
 // Some pages hold surfaces that are dark whatever the theme (a code panel, a dashboard card, a page built for a dark theme). The
@@ -79,7 +87,7 @@ window.addEventListener('load', () => { scheduleMark(); setTimeout(markDarkSurfa
 let watched = null;
 const observer = 'ResizeObserver' in window ? new ResizeObserver(() => measure()) : null;
 function activeBar() {
-    const selector = { education: '[data-edu-site-nav] .edu-nav', business: '[data-look-biz]', vanilla: '.ocs__vanilla--chrome .ocs__vanilla-bar' }[look()];
+    const selector = { education: '[data-edu-site-nav] .edu-nav', business: '[data-look-biz]', vanilla: '[data-look-van]' }[look()];
     return selector ? document.querySelector(selector) : null;
 }
 function measure() {
@@ -87,8 +95,7 @@ function measure() {
     if (!bar) return;
     const rect = bar.getBoundingClientRect();
     if (!rect.height) return;
-    const gap = look() === 'vanilla' ? 12 : 0;                // the Vanilla bar floats, with a margin above and below it
-    root.style.setProperty('--site-header-h', `${Math.ceil(rect.bottom + gap)}px`);
+    root.style.setProperty('--site-header-h', `${Math.ceil(rect.bottom)}px`);
 }
 function follow() {
     syncMode();

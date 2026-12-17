@@ -45,6 +45,22 @@ kit:
 
 AI chat features call the Flask backend's `/api/gemini` proxy. Set `GEMINI_API_KEY` on the backend; no keys belong in this repository (see `.env.example`).
 
+### Keys and secrets
+
+Where a value lives decides who can read it:
+
+| Where | Who can read it | What goes there |
+| --- | --- | --- |
+| Flask or Spring `.env` | Only the server | Every real secret: `SECRET_KEY`, `JWT_SECRET`, `GEMINI_API_KEY`, passwords, tokens |
+| Defaults in Spring's `application.properties` and Flask's `__init__.py` | Anyone with the code | Safe defaults only (ports, names, URLs), written as `${NAME:default}` in Spring and `os.environ.get('NAME') or default` in Flask |
+| This repository (`_config.yml`, `.env.example`) | **Everyone who opens the site** | Settings that are safe to publish. Never a secret. |
+
+- A real `.env` is never committed. `.gitignore` already excludes it; commit only `.env.example`.
+- A feature whose key is empty turns itself off. Nothing should crash because a key or service is missing.
+- **Development:** on each backend run `cp .env.example .env`. Flask makes a throwaway `SECRET_KEY` and warns; Spring needs `KIT_DEV_MODE=true` to do the same for `JWT_SECRET`.
+- **Deployment:** set `IS_PRODUCTION=true` on Flask, which then refuses to start without `SECRET_KEY`, `ADMIN_PASSWORD` and `DEFAULT_PASSWORD`. Give Spring a real `JWT_SECRET` (`openssl rand -base64 48`) and `RESET_TOKEN_SECRET` (`openssl rand -hex 32`, the same value as Flask). Keep the env files mode 600, and serve everything over HTTPS only.
+- **Two settings are written into public page source:** `kit.voicerss_api_key` and `kit.alphavantage_api_key` in `_config.yml`. Anyone can read them, and the browser sends them in a URL query string. Leave them empty (the feature switches off, or the game news falls back to a demo key), or use only a free key you are happy to publish. Real secrets go through the Flask proxy, as `/api/gemini` does.
+
 ## 3. Run locally
 
 Requirements: Ruby with Bundler, Python 3, `make`.

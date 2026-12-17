@@ -1,6 +1,6 @@
 # Education home page (`/education/`)
 
-A dark, scroll-driven landing page that adapts to who is signed in. Markup is in `_includes/education/` (one file per
+A theme-aware, scroll-driven landing page that adapts to who is signed in. Markup is in `_includes/education/` (one file per
 component), styles in `_sass/open-coding/education/` (one partial per component, compiled by
 `assets/css/education-home.scss`), behaviour here. `home.js` is the entry point and starts every module.
 
@@ -68,5 +68,5 @@ NODE_PATH=$PWD/node_modules ./node_modules/.bin/esbuild /path/to/assets/js/educa
 ## Notes
 
 - Copy is placeholder text: change it in `_includes/education/`. The wordmark is the site's `kit.school_name`.
-- Colours, radii and breakpoints are tokens in `_sass/open-coding/education/_tokens.scss`.
+- Shared OCS elements and `theme/user-preferences.scss` supply typography, controls and colors. The Education partials keep the sticky stages, demo geometry and motion breakpoints. The galaxy canvas draws its own pixels, composited over the theme background.
 - Jekyll 3.9 compiles SASS with libsass, so newer CSS functions with mixed units (`clamp`, `min`) are written inside `#{"..."}`.

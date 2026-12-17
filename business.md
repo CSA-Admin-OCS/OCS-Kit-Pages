@@ -9,3 +9,5 @@ permalink: /business/
 {% include business-home.html force=true %}
 
 <script type="module" src="{{ site.baseurl }}/assets/js/business-home.js"></script>
+
+[Business JumpStart]({{ '/business/jumpstart/' | relative_url }})

@@ -1,0 +1,193 @@
+@import "open-coding/mixins/variables";
+@import "open-coding/mixins/buttons";
+@import "open-coding/mixins/container";
+@import "open-coding/mixins/forms";
+
+// Course and MCQ styles adapted from OCS-Kit-Flask (MIT).
+@keyframes js-flip { from { transform: rotateY(80deg); } to { transform: rotateY(0); } }
+@keyframes js-pop { 50% { transform: scale(1.06); } }
+@keyframes js-pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--pref-accent-color) 25%, transparent); } }
+
+// Override Minima's reading-width wrapper only on JumpStart pages.
+.page-content > .wrapper:has(> .opencs_root > .js-wrap) {
+  box-sizing: border-box;
+  max-width: 74rem;
+  padding-inline: #{"clamp(.75rem, 3vw, 2rem)"};
+}
+
+.js-wrap {
+  font-family: var(--pref-font-family);
+  font-size: var(--pref-font-size);
+  background: var(--pref-bg-color);
+  color: var(--pref-text-color);
+  border: 1px solid var(--ui-border);
+  border-radius: 1rem;
+  padding: #{"clamp(.75rem, 3vw, 2rem)"};
+  overflow-wrap: anywhere;
+
+  [hidden] { display: none !important; }
+  :focus-visible, .js-mode button:focus-visible { outline: 2px solid var(--pref-accent-color); outline-offset: 3px; }
+  a { color: var(--pref-accent-color); }
+  button { font: inherit; cursor: pointer; }
+
+  .js-side { position: sticky; top: 1rem; align-self: flex-start; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: .93rem; }
+  @media (max-width: 991px) { .js-side { position: static; max-height: none; } }
+  .js-brand { display: block; font-weight: 700; font-size: 1.2rem; margin-bottom: .5rem; text-decoration: none; }
+  .js-group { margin: 1rem 0 .3rem; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+  .js-side ul { list-style: none; margin: 0; padding-left: 0; }
+  .js-side li a { display: block; padding: .22rem .5rem; border-radius: .3rem; text-decoration: none; color: var(--pref-text-color); }
+  .js-side li a:hover { background: var(--panel-mid); }
+  .js-side li a[aria-current="page"] { background: var(--panel-mid); font-weight: 600; box-shadow: inset 3px 0 0 var(--pref-accent-color); }
+  .js-crumbs { color: var(--text-muted); font-size: .85rem; margin-bottom: .2rem; }
+  .js-main { min-width: 0; }                       /* lets a wide table scroll inside its card instead of widening the page */
+  .js-body { overflow-x: auto; }
+  .js-body code { overflow-wrap: anywhere; }
+  .js-main h1, .js-brand, .js-topic { font-family: inherit; }
+  .js-main h1 { font-size: 1.9rem; font-weight: 600; border-bottom: 2px solid var(--pref-text-color); padding-bottom: .4rem; }
+  .js-lead { font-size: 1.05rem; color: var(--text-muted); font-style: italic; }
+  .js-short { border-left: 4px solid var(--pref-accent-color); background: var(--panel); border-radius: .15rem; padding: .8rem 1rem; margin: 1rem 0 1.5rem; border-top: 1px solid var(--ui-border); border-right: 1px solid var(--ui-border); border-bottom: 1px solid var(--ui-border); }
+  .js-topic { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 .6rem; padding-bottom: .3rem; border-bottom: 1px solid var(--ui-border); }
+  .js-section { margin-bottom: 1.6rem; }
+  .js-section h3 { font-family: inherit; font-size: 1.1rem; font-weight: 600; margin: 1.4rem 0 .5rem; }
+  .js-short strong:first-child { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; }
+  .js-body > :last-child { margin-bottom: .5rem; }
+  .js-body table, .js-main > table, .js-table { @include themed-table; font-size: .9rem; margin: .4rem 0 1rem; }
+  .js-body th, .js-body td, .js-main > table th, .js-main > table td { vertical-align: top; text-align: left; }
+  .js-body th, .js-main > table th { white-space: nowrap; }
+  pre.js-code { background: var(--panel-mid); color: var(--pref-text-color); border-radius: .4rem; padding: .8rem 1rem; overflow-x: auto; font-size: .85rem; margin: .6rem 0 1rem; }
+  pre.js-code code { color: inherit; }
+  .js-files { color: var(--text-muted); font-size: .88rem; margin-top: 1.8rem; }
+  .js-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--ui-border); flex-wrap: wrap; }
+  .js-badge-on { color: var(--pref-success-color); font-weight: 600; }
+  .js-badge-off { color: var(--text-muted); }
+
+  /* The plan: a card for each day, the current one outlined */
+  .js-day { background: var(--panel); border: 1px solid var(--ui-border); border-radius: .15rem; padding: 1rem 1.1rem; }
+  .js-day h3 { font-family: inherit; font-size: 1.1rem; font-weight: 600; margin-bottom: .6rem; }
+  .js-day ul { padding-left: 1.2rem; margin-bottom: .7rem; }
+  .js-day code { overflow-wrap: anywhere; }
+  .js-label { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .2rem; }
+  .js-check { display: block; font-weight: 600; cursor: pointer; }
+  .js-check[hidden] { display: none; }
+  .js-day-now { border-color: var(--pref-accent-color); box-shadow: inset 4px 0 0 var(--pref-accent-color); }
+  .js-day-done { background: var(--panel-mid); }
+  .js-day-end { margin-top: 1.8rem; border-left: 4px solid var(--pref-accent-color); }
+  .js-progress { height: .5rem; background: var(--panel-mid); }
+  .js-side-day { margin: .5rem 0 .1rem .5rem; font-size: .75rem; font-weight: 600; color: var(--text-muted); }
+
+  /* The sidebar's sprints are drop-downs: an arrow that turns, and the whole line is the button */
+  .js-sprint { border-bottom: 1px solid var(--ui-border); }
+  .js-sprint > summary { margin: 0; padding: .65rem .2rem; cursor: pointer; list-style: none; display: flex; gap: .5rem; align-items: baseline; }
+  .js-sprint > summary::-webkit-details-marker { display: none; }
+  .js-sprint > summary::before { content: "\25B8"; font-size: .8rem; transition: transform .15s; }
+  .js-sprint[open] > summary::before { transform: rotate(90deg); }
+  .js-sprint > summary:hover, .js-sprint[open] > summary { color: var(--pref-text-color); }
+  .js-sprint > ul:last-child { padding-bottom: .5rem; }
+
+  /* --- Docs or Interactive ------------------------------------------------------------------------------------------ */
+  .js-play { display: none; }
+  .js-mode { @include button-container(row, .5rem); justify-content: flex-end; margin-bottom: 1rem; }
+  .js-mode[hidden] { display: none; }
+  .js-mode button {
+    @include text-button;
+    height: auto;
+    border-radius: $radius-sm;
+    padding: .45rem .75rem;
+    background: transparent;
+    border-color: var(--pref-accent-color);
+    color: var(--pref-accent-color);
+  }
+  .js-mode button[aria-pressed="true"] { background: var(--pref-accent-color); color: var(--pref-bg-color); font-weight: 600; }
+
+  .js-hud { @include inline-container(flex, .4rem); flex-wrap: wrap; margin: .5rem 0 1rem; }
+  .js-stat { background: var(--panel); border: 1px solid var(--ui-border); border-radius: 2rem; padding: .2rem .8rem; font-size: .9rem; }
+  .js-xp { height: .8rem; border-radius: 1rem; background: var(--panel-mid); }
+  .js-play-title { font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 .7rem; }
+
+  .js-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 13rem)"}, 1fr)); gap: .8rem; }
+  .js-card-flip { display: grid; min-height: 8rem; padding: 1rem; background: var(--panel); color: var(--pref-text-color); border: 2px solid var(--ui-border); border-radius: $radius-xl; text-align: center; align-items: center; transition: transform .15s; }
+  .js-card-flip:hover { transform: translateY(-3px); border-color: var(--pref-accent-color); }
+  .js-face { grid-area: 1 / 1; }          /* both faces share the space, so the card does not jump when it flips */
+  .js-front { font-size: 1.2rem; font-weight: 700; }
+  .js-back { visibility: hidden; }
+  .js-card-flip[aria-pressed="true"] { border-color: var(--pref-accent-color); background: var(--panel-mid); animation: js-flip .3s; }
+  .js-card-flip[aria-pressed="true"] .js-front { visibility: hidden; }
+  .js-card-flip[aria-pressed="true"] .js-back { visibility: visible; }
+
+  .js-widget, .js-mission, .js-stop, .js-banner { background: var(--panel); border: 1px solid var(--ui-border); border-radius: $radius-xl; padding: 1rem 1.2rem; }
+  .js-choices { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .8rem; }
+  .js-chip { display: inline-block; background: var(--panel-mid); color: var(--pref-text-color); border: 1px solid var(--ui-border); border-radius: 2rem; padding: .3rem .9rem; text-decoration: none; font-size: .92rem; }
+  .js-chip[aria-pressed="true"] { border-color: var(--pref-accent-color); box-shadow: 0 0 0 2px var(--pref-accent-color) inset; font-weight: 600; }
+  .js-verdict { font-weight: 700; margin: 0; }
+  .js-good { color: var(--pref-success-color); }
+  .js-bad { color: var(--validation-error-color, var(--pref-accent-color)); }
+
+
+  .js-mission { margin-top: 1.2rem; }
+  .js-mission h3 { font-size: 1.1rem; font-weight: 700; }
+  .js-task { display: flex; gap: .6rem; align-items: flex-start; padding: .45rem .6rem; margin-bottom: .4rem; background: var(--panel-mid); border-radius: $radius-md; cursor: pointer; }
+  .js-task input { flex: none; }
+  .js-task input:checked + span { text-decoration: line-through; color: var(--text-muted); }
+  .js-won { font-weight: 800; margin-top: .5rem; }
+
+  .js-level { margin-bottom: 1.6rem; }
+  .js-level h2 { font-size: 1.15rem; font-weight: 700; }
+  .js-path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; margin-bottom: .6rem; }
+  .js-path::before { content: ""; position: absolute; left: 10%; right: 10%; top: 1.6rem; border-top: 4px dashed var(--ui-border); }
+  .js-node { position: relative; background: none; border: 0; color: var(--pref-text-color); padding: 0 .2rem; }
+  .js-dot { display: inline-flex; align-items: center; justify-content: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--panel); border: 3px solid var(--ui-border); font-weight: 800; transition: transform .15s; }
+  .js-node:hover .js-dot { transform: scale(1.1); border-color: var(--pref-accent-color); }
+  .js-node-name { display: block; font-size: .8rem; margin-top: .25rem; line-height: 1.2; }
+  .js-node-done .js-dot { background: var(--pref-success-color); border-color: var(--pref-success-color); color: var(--pref-bg-color); }
+  .js-node-now .js-dot { border-color: var(--pref-accent-color); animation: js-pulse 1.4s infinite; }
+  .js-node[aria-expanded="true"] .js-node-name { font-weight: 700; text-decoration: underline; }
+  .js-stop .js-mission { margin: 0; border: 0; padding: 0; background: none; }
+
+  @media (prefers-reduced-motion: reduce) { .js-play *, .js-play *::before { animation: none !important; transition: none !important; } }
+
+  /* stars belong to Interactive mode, "done" ticks to Docs mode */
+  .js-sprintbar .js-xp { margin-bottom: .35rem; }
+  .js-sprintbar { margin-bottom: .6rem; }
+  .js-passed { margin-top: .8rem; }
+
+  .js-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  .js-tab { background: var(--panel); color: var(--pref-text-color); border: 2px solid var(--ui-border); border-radius: 2rem; padding: .3rem .9rem; font-weight: 600; }
+  .js-tab[aria-pressed="true"] { border-color: var(--pref-accent-color); background: var(--pref-accent-color); color: var(--pref-bg-color); }
+
+  /* --- the MCQ runner (mcq-runner.js), in JumpStart's colours; the look of its Pages styles ------------------------ */
+  .mcq-runner-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 16px; padding: 0 0 12px; border-bottom: 1px solid var(--ui-border); list-style: none; }
+  .mcq-runner-tab { position: relative; width: 44px; height: 44px; padding: 0; border: 2px solid var(--ui-border); border-radius: 50%; background: transparent; color: var(--pref-text-color); font-weight: 600; }
+  .mcq-runner-tab:hover { border-color: var(--pref-accent-color); }
+  .mcq-runner-tab.is-active::after { content: ""; position: absolute; right: -2px; bottom: -16px; left: -2px; height: 3px; background: var(--pref-accent-color); }
+  .mcq-runner-tab.is-correct { border-color: var(--pref-success-color); background: var(--pref-success-color); color: var(--pref-bg-color); }
+  .mcq-runner-tab.is-wrong { border-color: var(--validation-error-color, var(--pref-accent-color)); background: var(--validation-error-color, var(--pref-accent-color)); color: var(--pref-bg-color); }
+  .ocs__dnd-progress { color: var(--text-muted); font-size: .9rem; margin-bottom: .5rem; }
+  .ocs__dnd-status { font-size: 1.2rem; font-weight: 600; }
+  .ocs__dnd-panel { display: grid; gap: .5rem; margin-bottom: .7rem; }
+  .ocs__drop-btn { text-align: left; padding: .65rem 1rem; background: var(--panel-mid); color: var(--pref-text-color); border: 2px solid var(--ui-border); border-radius: .7rem; }
+  .ocs__drop-btn:hover:not(:disabled) { border-color: var(--pref-accent-color); }
+  .ocs__drop-btn.is-over { border-color: var(--pref-accent-color); box-shadow: 0 0 0 2px var(--pref-accent-color) inset; }
+  .ocs__drop-btn.is-filled { border-color: var(--pref-success-color); background: var(--pref-success-color); color: var(--pref-bg-color); box-shadow: none; animation: js-pop .35s; }
+  .mcq-runner-why { display: block; margin-top: 8px; font-size: 14px; line-height: 1.5; }
+  .ocs__dnd-reset { background: var(--pref-accent-color); color: var(--pref-bg-color); border: 0; border-radius: $radius-sm; padding: .35rem 1rem; font-weight: 600; margin-top: .3rem; }
+
+  .js-intro { margin-bottom: 1.5rem; }
+  .js-layout { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); gap: 1.5rem; }
+  .js-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .progress { display: block; overflow: hidden; border-radius: 1rem; }
+  .progress-bar { height: 100%; background: var(--pref-accent-color); }
+  .js-snapshot, .js-source { color: var(--text-muted); font-size: .88rem; }
+  .js-source { margin-top: 2rem; }
+  &[data-jsmode="play"] .js-docs, &[data-jsmode="play"] [data-tick] { display: none; }
+  &[data-jsmode="play"] .js-play { display: block; }
+  &:not([data-jsmode="play"]) [data-star] { display: none; }
+
+  @media (max-width: 760px) {
+    .js-layout, .js-days { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 575px) {
+    .js-dot { width: 2rem; height: 2rem; }
+    .js-path::before { top: 1rem; }
+    .js-node-name { display: block; font-size: .65rem; }
+  }
+}

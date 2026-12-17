@@ -1,4 +1,17 @@
-@import "tokens";
+// Minima loads OCS elements, materials and preferences once in style.css.
+@import "open-coding/mixins/variables";
+@import "open-coding/mixins/container";
+@import "open-coding/mixins/grid";
+@import "open-coding/mixins/panel";
+@import "open-coding/mixins/buttons";
+
+// Keep the drawer and scene breakpoints aligned with nav.js and util.js.
+$edu-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+@mixin edu-mobile { @media (max-width: $breakpoint-mobile) { @content; } }
+@mixin edu-tablet-up { @media (min-width: $breakpoint-mobile + 1) { @content; } }
+@mixin edu-desktop { @media (min-width: 1100px) { @content; } }
+@mixin edu-phone { @media (max-width: 599px) { @content; } }
+
 @import "base";
 @import "nav";
 @import "hero";

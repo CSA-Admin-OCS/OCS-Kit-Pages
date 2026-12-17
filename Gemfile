@@ -62,3 +62,4 @@ gem "execjs", "~> 2.8"
 #      https://github.com/tzinfo/tzinfo/issues/145
 #
 require_relative "Gemfile_Patch"
+gem "erb", "~> 6.1"

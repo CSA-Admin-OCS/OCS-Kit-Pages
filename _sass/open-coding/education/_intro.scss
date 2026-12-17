@@ -2,9 +2,10 @@
 // wrapper around it is under two screens tall, and how far you have scrolled through the wrapper drives every particle (see
 // intro.js). Without WebGL, or with reduced motion, it is a static hero over a still frame.
 .edu {
-  .edu-intro { position: relative; background: $edu-bg; }
-  .edu-intro__stage { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(165deg, $edu-hero-a 0%, $edu-hero-b 100%); }
-  .edu-intro__gl { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .edu-intro { position: relative; background: var(--pref-bg-color); }
+  .edu-intro__stage { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(165deg, var(--pref-bg-color), color-mix(in srgb, var(--pref-accent-color) 12%, var(--pref-bg-color))); }
+  // Difference blends the canvas’s bright particles against both light and dark themes.
+  .edu-intro__gl { mix-blend-mode: difference; display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
   .edu-intro__hero {
     position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
     min-height: 100vh; min-height: 100svh; padding: 120px 24px 150px; text-align: center;

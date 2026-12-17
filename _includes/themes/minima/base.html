@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{%- comment -%} Whether the page wears the Business look (look/flags.html): sets look_site, used below and in head-custom.html {%- endcomment -%}
+{%- comment -%} Whether the page wears the Business or the Vanilla look (look/flags.html): sets look_site, used below and in head-custom.html {%- endcomment -%}
 {%- include look/flags.html -%}
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 
@@ -7,10 +7,9 @@
     {%- include head.html -%}
 
     <body{% if look_site %} class="look-with-bar"{% endif %}>
-        {%- comment -%} The Business pages wear the Business bar instead of the OCS header {%- endcomment -%}
+        {%- comment -%} A page that wears a look has the bar of that look instead of the OCS header {%- endcomment -%}
         {%- if look_site -%}
-            {%- include look/business-nav.html -%}
-            <script type="module" src="{{ '/assets/js/look/site.js' | relative_url }}"></script>
+            {%- include look/site-nav.html -%}
         {%- else -%}
             {%- include themes/minima/header.html -%}
         {%- endif -%}
@@ -43,7 +42,7 @@
             </div>
         </main>
 
-        {%- unless look_site -%}{%- include themes/minima/footer.html -%}{%- endunless -%}
+        {%- if look_site -%}{%- include look/site-footer.html -%}{%- else -%}{%- include themes/minima/footer.html -%}{%- endif -%}
 
         {%- include mermaid.html -%}
 

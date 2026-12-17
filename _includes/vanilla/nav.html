@@ -1,0 +1,24 @@
+{%- comment -%}
+  The Vanilla bar, the site's bar whenever a page wears the Vanilla look (look/site-nav.html). Written in the OCS button grammar,
+  like look/business-nav.html: one ocs__links group of ocs__btn pills, the current page as accent fill. Vanilla has no member
+  accounts (it is the starter, not a kit anyone is given), so there is no Sign in or Get started: the call to action sends people
+  to the kits they can actually use. The round button flips between paper and espresso (assets/js/look/site.js).
+  The fixed strip: _sass/open-coding/look/_vanilla.scss.
+{%- endcomment -%}
+{%- assign vn_home = "/" | prepend: site.baseurl -%}
+{%- assign vn_here = page.url | default: "" -%}
+<header class="look-van" data-look-van>
+<nav class="ocs__links ocs__links--wide" aria-label="Vanilla">
+<a class="ocs__btn ocs__btn--icon pill" href="{{ vn_home }}" aria-label="Portfolio Home"><span>Portfolio</span><span class="ocs__badge">Vanilla</span></a>
+<a href="{{ vn_home }}" class="ocs__btn small pill{% if vn_here == '/' or vn_here == '/vanilla/' %} accent fill{% endif %}"{% if vn_here == '/' or vn_here == '/vanilla/' %} aria-current="page"{% endif %}>Home</a>
+<a href="{{ vn_home }}#kits" class="ocs__btn small pill">Kits</a>
+<a href="{{ vn_home }}#portfolio" class="ocs__btn small pill">Portfolio</a>
+<a href="{{ vn_home }}#lessons" class="ocs__btn small pill">Lessons</a>
+<a href="{{ vn_home }}#next" class="ocs__btn small pill">What's next</a>
+<a href="{{ site.baseurl }}/vanilla/blog/" class="ocs__btn small pill{% if vn_here == '/vanilla/blog/' %} accent fill{% endif %}"{% if vn_here == '/vanilla/blog/' %} aria-current="page"{% endif %}>Blog</a>
+<button type="button" class="ocs__btn ocs__btn--icon pill" data-vanilla-mode-toggle aria-label="Switch between paper and espresso">
+<span class="ocs__btn-icon" aria-hidden="true"><svg class="is-sun" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-9.5L9 3H7l1-1.5zM8 14.5L7 13h2l-1 1.5zM1.5 8L3 7v2L1.5 8zM14.5 8L13 9V7l1.5 1zM3.05 3.05l1.7.4-1.3 1.3-.4-1.7zm9.9 9.9l-1.7-.4 1.3-1.3.4 1.7zM3.05 12.95l.4-1.7 1.3 1.3-1.7.4zm9.9-9.9l-.4 1.7-1.3-1.3 1.7-.4z"/></svg><svg class="is-moon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M6 .5A7.5 7.5 0 1 0 15.5 10 6 6 0 0 1 6 .5z"/></svg></span>
+</button>
+<a class="ocs__btn small accent fill" href="{{ vn_home }}#kits">Choose a kit</a>
+</nav>
+</header>

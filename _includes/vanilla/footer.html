@@ -1,0 +1,19 @@
+{%- comment -%} The Vanilla footer, in the OCS button grammar: the portfolio's sections, the kits, and back to top. Styles: _sass/open-coding/look/_vanilla.scss. {%- endcomment -%}
+{%- assign vn_home = "/" | prepend: site.baseurl -%}
+<footer class="look-van-foot">
+<p class="ocs__text">My portfolio, and the way into OCS in a Kit.</p>
+<nav class="ocs__links" aria-label="Portfolio">
+<a class="ocs__btn small pill" href="{{ vn_home }}#portfolio">Development environment</a>
+<a class="ocs__btn small pill" href="{{ vn_home }}#lessons">Lessons and projects</a>
+<a class="ocs__btn small pill" href="{{ site.baseurl }}/vanilla/blog/">Blog</a>
+<a class="ocs__btn small pill" href="{{ vn_home }}#next">What's next</a>
+</nav>
+<nav class="ocs__links" aria-label="OCS in a Kit">
+<a class="ocs__btn small pill" href="{{ vn_home }}#kits">Choose a kit</a>
+<a class="ocs__btn small pill" href="{{ site.baseurl }}/business/">Business</a>
+<a class="ocs__btn small pill" href="{{ site.baseurl }}/education/">Education</a>
+<a class="ocs__btn small pill" href="{{ site.baseurl }}/admin/" data-feature-admin>Admin dashboard</a>
+<button type="button" class="ocs__btn small accent fill" data-vanilla-top>Back to top</button>
+</nav>
+<p class="ocs__text">{{ site.kit.school_name | default: site.title }} &middot; Vanilla &middot; Portfolio Home</p>
+</footer>

@@ -31,6 +31,8 @@
 
 $look-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
+$look-vanilla-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
 // The tokens of one palette. A light background darkens its surfaces, a dark one lightens them (as applyPreferences does).
 //   $surfaces  panel, panel-mid, ui-bg, ui-border, text-muted: a look with surfaces of its own names them
 //   $more      --look-<name> tokens the kit's components read: shadow, warn and a kit's decorative colours
@@ -72,4 +74,12 @@ $look-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue
   @include look-tokens(#0b1120, #e6e9f2, $look-font, #6366f1, #fff, #2dd4bf, #f28b9b, #a5b4fc,
     (panel: #121a2e, panel-mid: #18223a, ui-bg: #111a2d, ui-border: rgba(165, 180, 252, 0.16), text-muted: #94a3b8),
     (warn: #a5b4fc, shadow: #000, teal: #2dd4bf, indigo-soft: #c7d2fe, teal-soft: #5eead4));
+}
+@mixin look-vanilla-light {
+  @include look-tokens(#fbf5e9, #2a1d14, $look-vanilla-font, #c2410c, #fff, #066049, #9c1d3c, #b03a0a,
+    (panel: #fffdf8, panel-mid: #f3e8d0, ui-bg: #f6edd9, ui-border: rgba(42, 29, 20, 0.22)));
+}
+@mixin look-vanilla-dark {
+  @include look-tokens(#1b1410, #f7ecdc, $look-vanilla-font, #ff6b3d, #1b1410, #17b393, #ff7a93, #ff8a63,
+    (panel: #261d17, panel-mid: #2f241d, ui-bg: #2b211a, ui-border: rgba(247, 236, 220, 0.22)));
 }

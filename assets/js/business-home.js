@@ -24,7 +24,7 @@ function visited() {
     track();
 }
 
-/** Wear the Business look. The front page of a build of another kit brings Vanilla's own look, so when an Admin switches
+/** Wear the Business look. The front page of a build of another kit brings Website's own look, so when an Admin switches
  *  the live kit to Business it loads the look's stylesheet and puts the Business palette on <html>. */
 function wearBusinessLook() {
     const root = document.documentElement;

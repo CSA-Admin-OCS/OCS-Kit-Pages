@@ -8,7 +8,7 @@
 //                                          setup (this backend's settings with configured: bool) and ready
 //   PUT    /api/kit/admin/features        {"features": {"<id>": true|false}} -> admin payload
 //   DELETE /api/kit/admin/features/<id>   clear the admin override (back to kit/.env default)
-//   PUT    /api/kit/admin/kit             {"kit": "vanilla|education|business"}: apply a preset and clear
+//   PUT    /api/kit/admin/kit             {"kit": "website|education|business"}: apply a preset and clear
 //                                          per-feature overrides -> admin payload
 //   DELETE /api/kit/admin/kit             back to the server's env configuration -> admin payload
 // GET /api/kit and /api/kit/admin also carry kit_source (admin | env | default) and customized (bool);
@@ -172,6 +172,9 @@ export async function resetFeature(id) {
     return Object.fromEntries(results.map(r => [r.backend, normalize(r)]));
 }
 
+/** The kit's id. The Website kit was called vanilla; a backend that is not updated yet still says so. */
+export const kitId = (k) => (k === 'vanilla' ? 'website' : k);
+
 /**
  * Apply a kit preset on the given backends (a retry passes only the ones that failed).
  * A 200 that does not report the requested kit counts as a failure: never claim what did not happen.
@@ -182,7 +185,7 @@ export async function applyKit(kit, backends = BACKEND_IDS) {
         : Object.fromEntries((await Promise.all(backends.map(b => call(b, 'PUT', '/api/kit/admin/kit', { kit })))).map(r => [r.backend, normalize(r)]));
     for (const b of backends) {
         const r = results[b];
-        if (r.ok && r.data.kit !== kit) {
+        if (r.ok && kitId(r.data.kit) !== kitId(kit)) {
             results[b] = { ...r, ok: false, data: { message: `it still reports the ${r.data.kit_name || r.data.kit} kit` } };
         }
     }

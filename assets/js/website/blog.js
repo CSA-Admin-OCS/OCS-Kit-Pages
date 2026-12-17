@@ -1,13 +1,13 @@
-// The Vanilla blog (/vanilla/blog/): filter the post cards as you type, or by Notebooks or a category. Opening the
+// The Website blog (/website/blog/): filter the post cards as you type, or by Notebooks or a category. Opening the
 // page with ?type=notebook starts on Notebooks. Cards the kit runtime has hidden (a feature that is off) never count.
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-const list = $('[data-vanilla-blog-list]');
-const search = $('[data-vanilla-blog-search]');
-const count = $('[data-vanilla-blog-count]');
-const empty = $('[data-vanilla-blog-empty]');
-const filters = $$('[data-vanilla-blog-filters] button');
+const list = $('[data-website-blog-list]');
+const search = $('[data-website-blog-search]');
+const count = $('[data-website-blog-count]');
+const empty = $('[data-website-blog-empty]');
+const filters = $$('[data-website-blog-filters] button');
 
 let filter = 'all';
 

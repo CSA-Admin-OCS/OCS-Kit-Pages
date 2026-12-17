@@ -9,7 +9,7 @@ under "kits". Everything not claimed by a feature is core and always built.
 _config.yml chooses the kit:
 
     kit:
-      name: education          # vanilla | education | business (the preset)
+      name: education          # website | education | business (the preset)
       features: []             # [] = use the preset as is
       # features: ["+finance-sim", "-hallpass"]   add/remove relative to the preset
       # features: ["lessons", "code-runner"]      explicit list (core is always on)
@@ -35,7 +35,7 @@ Usage (run from the repo root; `make` does this for you):
                                            the OCS-Kit canonical catalog, keep "pages"
 
 Options: --kit NAME and --features "a,b,-c" override _config.yml and, being a request for that
-exact site (test builds, `make KIT=vanilla`), imply --build kit unless --build all is given.
+exact site (test builds, `make KIT=website`), imply --build kit unless --build all is given.
 --build all|kit overrides kit.build; --root DIR runs against another checkout.
 --no-mock-fixtures leaves the admin pages' sample data out of the site (CI production builds).
 
@@ -120,6 +120,9 @@ class KitError(Exception):
     pass
 
 
+KIT_RENAMES = {"vanilla": "website"}
+
+
 def resolve(catalog, kit_name, overrides):
     """Return the ordered list of enabled feature ids.
 
@@ -191,6 +194,7 @@ def selection(args=None):
     catalog = load_catalog()
     kit_cfg = (load_config().get("kit") or {})
     kit_name = (getattr(args, "kit", None) or kit_cfg.get("name") or "business").strip()
+    kit_name = KIT_RENAMES.get(kit_name, kit_name)  # a config written before Vanilla became Website
     if getattr(args, "features", None) is not None:
         overrides = [x for x in args.features.split(",")]
     else:

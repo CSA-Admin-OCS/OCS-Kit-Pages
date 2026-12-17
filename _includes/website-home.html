@@ -1,11 +1,11 @@
 {%- comment -%}
-  OCS Vanilla: the Portfolio Home and the gateway to the other kits, written in the OCS page grammar of index.md: ## headings
+  OCS Website: the Portfolio Home and the gateway to the other kits, written in the OCS page grammar of index.md: ## headings
   with a > note under each, ocs__links groups of ocs__btn buttons (_sass/open-coding/elements/buttons/button-grammar.md), the
-  ocs__hub-grid of ocs__nav-card links, ocs__table and ocs__badge. The palette, the bar and the footer are the Vanilla look
-  (_includes/look/, _sass/open-coding/look/_vanilla.scss): paper or espresso, picked with the bar's mode button.
-  Vanilla is the starter that Business and Education are built from; it has no member accounts. Shown at / (index.md) and /vanilla/.
+  ocs__hub-grid of ocs__nav-card links, ocs__table and ocs__badge. The palette, the bar and the footer are the Website look
+  (_includes/look/, _sass/open-coding/look/_website.scss): paper or espresso, picked with the bar's mode button.
+  Website is the free static site, like a student portfolio; it has no member accounts. Shown at / (index.md) and /website/.
   The portfolio sections keep the original Portfolio Home's buttons and classes (OCS buttons, iridescent, alert colours,
-  sizes), which take Vanilla's palette through the --pref-* tokens.
+  sizes), which take Website's palette through the --pref-* tokens.
 {%- endcomment -%}
 {%- assign ocs_kit = site.data.ocs_kit -%}
 <div id="home-default" markdown="1">
@@ -14,7 +14,7 @@
 
 ## Hi! My name is [Your Full Name] {#top}
 
-> This is my portfolio: the Sass I've learned, the lessons I've worked through and the games I've built. It's also the front door to OCS in a Kit: Vanilla is the starter we build from, and Business and Education are the kits schools and organizations use.
+> This is my portfolio: the Sass I've learned, the lessons I've worked through and the games I've built. It's also the front door to OCS in a Kit: Website is a free static site like this one, and Business and Education are the kits schools and organizations use.
 
 <div class="ocs__links">
     <a class="ocs__btn large accent fill" href="#kits">Choose a kit</a>
@@ -48,7 +48,7 @@
         {%- if kit.offered %}
         <p class="ocs__text">Roles: {{ kit.roles | join: ", " }} &middot; {{ kit.backends | join: " + " }} &middot; {{ kit.cta }} &rarr;</p>
         {%- else %}
-        <p class="ocs__text">Not offered to schools or organizations, and not supported for them. {{ kit.cta }} &rarr;</p>
+        <p class="ocs__text">{{ kit.cta }} &rarr;</p>
         {%- endif %}
     </a>
 {%- endfor %}
@@ -157,7 +157,7 @@
 
 > This portfolio follows your site theme. Pick paper or espresso here, or save an accent colour and a background in Preferences and it picks them up.
 
-<div class="ocs__links" role="group" aria-label="Mode" data-vanilla-modes>
+<div class="ocs__links" role="group" aria-label="Mode" data-website-modes>
     <button type="button" class="ocs__btn pill" data-mode="light" aria-pressed="false">Paper</button>
     <button type="button" class="ocs__btn pill" data-mode="dark" aria-pressed="false">Espresso</button>
     <button type="button" class="ocs__btn pill" data-mode="theme" aria-pressed="true">My theme</button>
@@ -165,4 +165,4 @@
 </div>
 
 </div>
-<script type="module" src="{{ '/assets/js/vanilla/home.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/website/home.js' | relative_url }}"></script>

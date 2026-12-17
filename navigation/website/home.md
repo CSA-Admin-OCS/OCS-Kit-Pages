@@ -3,8 +3,8 @@ layout: post
 title: Portfolio Home
 hide: true
 show_reading_time: false
-permalink: /vanilla/
+permalink: /website/
 search_exclude: true
-look: vanilla
+look: website
 ---
-{% include vanilla-home.html %}
+{% include website-home.html %}

@@ -1,5 +1,5 @@
 // Admin Dashboard (/admin/): kit, roles + user counts, feature summary, admin links.
-import { BACKENDS, BACKEND_IDS, MOCK, loadCatalog, getIdentity, getKitPublic, getKitAdmin, getUserCounts, describeFailure } from './kit-api.js';
+import { BACKENDS, BACKEND_IDS, MOCK, kitId, loadCatalog, getIdentity, getKitPublic, getKitAdmin, getUserCounts, describeFailure } from './kit-api.js';
 import { SITE, esc, announce, mockBanner, showGate, buildFeatures, backendName, kitSourceText, kitStatus, renderMismatch, renderStaff } from './common.js';
 
 const base = SITE.baseurl || '';
@@ -10,7 +10,7 @@ function roleLabel(kit, role) {
 }
 
 function renderKit(kit, catalog, admin) {
-    const kitInfo = (catalog.kits || {})[kit.kit] || {};
+    const kitInfo = (catalog.kits || {})[kitId(kit.kit)] || {};
     document.getElementById('kit-name').textContent = kit.kit_name || kitInfo.name || kit.kit;
     document.getElementById('admin-kit-badge').textContent = kit.kit_name || kitInfo.name || 'Admin';
     document.getElementById('kit-desc').textContent = kitInfo.description || '';

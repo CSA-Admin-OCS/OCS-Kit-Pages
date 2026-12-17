@@ -1,5 +1,5 @@
 // Shared helpers for the admin dashboard pages (/admin/ and /admin/features/).
-import { BACKENDS, BACKEND_IDS, MOCK } from './kit-api.js';
+import { BACKENDS, BACKEND_IDS, MOCK, kitId } from './kit-api.js';
 
 /** Build-time facts about this website, written by the page (never secret values). */
 export const SITE = window.OCS_ADMIN_SITE || { build: 'kit', built: null, config_features: [], kit_configured: {}, baseurl: '' };
@@ -156,7 +156,7 @@ export function presetsOf(catalog, admin) {
 /** The kit state both backends agree on, or how they differ. */
 export function kitStatus(admin) {
     const live = BACKEND_IDS.filter(b => admin[b] && admin[b].ok);
-    const kits = new Set(live.map(b => admin[b].data.kit));
+    const kits = new Set(live.map(b => kitId(admin[b].data.kit)));
     return {
         live,
         agree: kits.size <= 1,
@@ -175,7 +175,7 @@ export function renderMismatch(admin, catalog) {
     const parts = [];
     if (live.length === 2) {
         const [a, b] = live.map(x => admin[x].data);
-        if (a.kit !== b.kit) parts.push(`Kit: ${backendName(live[0])} runs ${a.kit_name || a.kit}, ${backendName(live[1])} runs ${b.kit_name || b.kit}.`);
+        if (kitId(a.kit) !== kitId(b.kit)) parts.push(`Kit: ${backendName(live[0])} runs ${a.kit_name || a.kit}, ${backendName(live[1])} runs ${b.kit_name || b.kit}.`);
         const name = id => ((catalog.features || {})[id] || {}).name || id;
         const only = (x, y) => (x.features || []).filter(id => !(y.features || []).includes(id)).map(name);
         const aOnly = only(a, b), bOnly = only(b, a);

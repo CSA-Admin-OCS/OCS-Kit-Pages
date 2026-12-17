@@ -1,8 +1,8 @@
 {%- comment -%}
   The page's navigation bar for the look it wears (look/flags.html). Behaviour: assets/js/look/site.js. Styles: _sass/open-coding/look/.
 {%- endcomment -%}
-{%- if look_force == "vanilla" -%}
-{%- include vanilla/nav.html -%}
+{%- if look_force == "website" -%}
+{%- include website/nav.html -%}
 {%- else -%}
 {%- include look/business-nav.html -%}
 {%- endif -%}

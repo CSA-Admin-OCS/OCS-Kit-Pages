@@ -1,5 +1,5 @@
 // Feature Manager (/admin/features/): toggle features on both backends, setup guides.
-import { BACKENDS, BACKEND_IDS, MOCK, loadCatalog, getIdentity, getKitPublic, getKitAdmin, setFeature, resetFeature, applyKit, resetKit, describeFailure } from './kit-api.js';
+import { BACKENDS, BACKEND_IDS, MOCK, loadCatalog, getIdentity, getKitPublic, getKitAdmin, setFeature, resetFeature, applyKit, resetKit, describeFailure, kitId } from './kit-api.js';
 import { SITE, ALL_BUILT, WHERE, esc, md, announce, mockBanner, showGate, buildFeatures, sourceText, kitSourceText, presetsOf, kitStatus, renderMismatch, backendName, copyText, trapFocus, renderStaff, refreshKitRuntime } from './common.js';
 
 const state = { catalog: null, admin: null, kit: null, features: [], busy: new Set(), results: {}, guideId: null, kitOp: null };
@@ -140,8 +140,8 @@ const ROLE_ORDER = ['admin', 'staff', 'member'];
 const roleText = (roles, r) => (roles && roles[r] && (roles[r].label || roles[r])) || r;
 
 function kitCard(id, preset, status) {
-    const current = status.kit === id;
-    const onOne = !status.agree && status.live.filter(b => state.admin[b].data.kit === id);
+    const current = status.kit === kitId(id);
+    const onOne = !status.agree && status.live.filter(b => kitId(state.admin[b].data.kit) === kitId(id));
     const clean = current && !status.customized;
     const busy = state.kitOp && state.kitOp.busy;
     const can = status.live.length > 0 && !busy && !clean;

@@ -7,7 +7,7 @@ PYTHON := venv/bin/python3
 JEKYLL_CONFIG ?= _config.yml$(comma)_config.kit.yml$(if $(wildcard _config.local.yml),$(comma)_config.local.yml)
 
 # Kit selection: defaults to _config.yml kit.name/kit.features; override per run with
-#   make KIT=vanilla            make FEATURES=+finance-sim,-social   (both mean a trimmed build)
+#   make KIT=website            make FEATURES=+finance-sim,-social   (both mean a trimmed build)
 #   make KIT_BUILD=kit          overrides kit.build (all | kit)
 KIT ?=
 FEATURES ?=

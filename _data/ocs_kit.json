@@ -1,5 +1,5 @@
 {
-  "about": "OCS in a Kit project data. One file, read by the Portfolio Home (_includes/vanilla-home.html as site.data.ocs_kit) and used as the source for the project poster. Edit the facts here, not in the page. Priorities: high, medium, low. Dates are YYYY-MM-DD.",
+  "about": "OCS in a Kit project data. One file, read by the Portfolio Home (_includes/website-home.html as site.data.ocs_kit) and used as the source for the project poster. Edit the facts here, not in the page. Priorities: high, medium, low. Dates are YYYY-MM-DD.",
   "updated": "2026-12-01",
   "project": {
     "name": "OCS in a Kit",
@@ -70,12 +70,12 @@
       "cta": "Open Education"
     },
     {
-      "id": "vanilla",
-      "name": "Vanilla",
-      "tag": "The starter",
+      "id": "website",
+      "name": "Website",
+      "tag": "Free static site",
       "offered": false,
-      "audience": "The team and developers building on the kit. Not given to, or supported for, schools or organizations.",
-      "description": "The plain base that Business and Education are built from, and this site's front door. It holds the portfolio and shows what OCS in a Kit is. It has no member accounts, and nobody signs up for it.",
+      "audience": "Anyone who wants a free website of their own, such as a student portfolio.",
+      "description": "A free static website, like a student portfolio. It needs no backend and has no member accounts, and it is this site's front door: it holds the portfolio and shows what OCS in a Kit is.",
       "roles": [],
       "backends": [],
       "url": "/#portfolio",
@@ -86,7 +86,7 @@
     {
       "step": 1,
       "title": "Merge",
-      "detail": "Review and merge the team's branches (Business, Education, Vanilla, login, events, roles and permissions) into one kit.",
+      "detail": "Review and merge the team's branches (Business, Education, Website, login, events, roles and permissions) into one kit.",
       "due": "2026-12-04",
       "priority": "high"
     },

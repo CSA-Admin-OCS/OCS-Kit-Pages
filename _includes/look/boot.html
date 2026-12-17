@@ -1,9 +1,9 @@
 {%- comment -%}
   Before first paint on a page that wears a look (look/flags.html): puts the look and its mode on <html>, so the first paint
   already has the right palette.
-    data-look="business | vanilla"   the look (_sass/open-coding/look/_palette.scss)
-    data-look-mode="light | dark"    Business is always dark (navy). Vanilla is paper (light) or espresso (dark): the choice
-                                     in localStorage "ocs-vanilla-mode" (light, dark or theme); "theme" follows the page
+    data-look="business | website"   the look (_sass/open-coding/look/_palette.scss)
+    data-look-mode="light | dark"    Business is always dark (navy). Website is paper (light) or espresso (dark): the choice
+                                     in localStorage "ocs-website-mode" (light, dark or theme); "theme" follows the page
                                      background of the visitor's own colours (sitePreferences), else paper
 {%- endcomment -%}
 <script>
@@ -11,9 +11,9 @@
   var root = document.documentElement;
   var look = '{{ look_force }}';
   var mode = 'dark';
-  if (look === 'vanilla') {
+  if (look === 'website') {
     function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-    var pick = read('ocs-vanilla-mode') || 'theme';
+    var pick = read('ocs-website-mode') || 'theme';
     mode = 'light';
     if (pick === 'light' || pick === 'dark') mode = pick;
     else {
@@ -27,12 +27,12 @@
         }
       } catch (e) { /* unreadable theme: paper */ }
     }
-    root.setAttribute('data-vanilla-mode', mode);
+    root.setAttribute('data-website-mode', mode);
   }
   root.setAttribute('data-look', look);
   root.setAttribute('data-look-mode', mode);
-  document.addEventListener('vanilla:mode', function () {
-    var m = root.getAttribute('data-vanilla-mode') || 'light';
+  document.addEventListener('website:mode', function () {
+    var m = root.getAttribute('data-website-mode') || 'light';
     root.setAttribute('data-look-mode', m);
   });
 })();

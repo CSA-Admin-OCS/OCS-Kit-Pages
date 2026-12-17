@@ -52,8 +52,8 @@ export default {
     "demo": "Sample/teaching code, not needed in production."
   },
   "kits": {
-    "vanilla": {
-      "name": "OCS Vanilla",
+    "website": {
+      "name": "OCS Website",
       "description": "Baseline site that can be handed to students: accounts, profile, blog and notebooks. Admins can add features later.",
       "features": [
         "core"

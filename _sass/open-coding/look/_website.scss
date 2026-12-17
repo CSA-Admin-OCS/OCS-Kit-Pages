@@ -1,8 +1,8 @@
-// The Vanilla look: paper or espresso, a tangerine accent and a mint shadow. The pages are plain OCS grammar (## headings, > notes,
+// The Website look: paper or espresso, a tangerine accent and a mint shadow. The pages are plain OCS grammar (## headings, > notes,
 // ocs__btn, ocs__card, ocs__nav-card, ocs__table, ocs__badge); this file only colours and shapes those elements, as stickers:
 // outlined, with a hard offset shadow that lifts on hover and presses in on click. So any page written like index.md gets the same
-// look. The bar (vanilla/nav.html) is an ocs__links group of ocs__btn pills in a strip fixed to the top, the footer
-// (vanilla/footer.html) the same. The palettes are the tokens in look/_mixins.scss (look-vanilla-light, look-vanilla-dark).
+// look. The bar (website/nav.html) is an ocs__links group of ocs__btn pills in a strip fixed to the top, the footer
+// (website/footer.html) the same. The palettes are the tokens in look/_mixins.scss (look-website-light, look-website-dark).
 @import "open-coding/look/mixins";
 
 $lvn-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -84,15 +84,15 @@ $lvn-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   // the paper / espresso button shows the sun on espresso (switch to paper) and the moon on paper
-  [data-vanilla-mode-toggle] svg {
+  [data-website-mode-toggle] svg {
     width: 1rem;
     height: 1rem;
     fill: currentColor;
   }
 }
 
-html[data-vanilla-mode="dark"] .look-van .is-moon,
-html:not([data-vanilla-mode="dark"]) .look-van .is-sun {
+html[data-website-mode="dark"] .look-van .is-moon,
+html:not([data-website-mode="dark"]) .look-van .is-sun {
   display: none;
 }
 
@@ -117,7 +117,7 @@ html:not([data-vanilla-mode="dark"]) .look-van .is-sun {
 }
 
 // ---------------------------------------------------------------- the pages
-html[data-look="vanilla"] {
+html[data-look="website"] {
   // the alert buttons (ocs__btn.alert-*) read these; on paper they are the darker shades of the sprinkles, so labels stay readable
   --green: #066049;
   --warn: #744b00;
@@ -129,7 +129,7 @@ html[data-look="vanilla"] {
     --red: #e8456b;
   }
 
-  // the layout's wrappers paint the page colour again; under the Vanilla look the paper and its dots show through
+  // the layout's wrappers paint the page colour again; under the Website look the paper and its dots show through
   .page-content,
   .wrapper,
   .opencs_root,
@@ -145,7 +145,7 @@ html[data-look="vanilla"] {
 
   // the home page's greeting and the blog's heading are their titles, so the layout's heading steps aside
   body:has(#home-default:not([hidden])) .post-header,
-  body:has([data-vanilla-blog-tools]) .post-header {
+  body:has([data-website-blog-tools]) .post-header {
     display: none;
   }
 
@@ -315,15 +315,15 @@ html[data-look="vanilla"] {
 }
 
 @media (max-width: 900px) {
-  html[data-look="vanilla"] .post-content .ocs__hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-look="website"] .post-content .ocs__hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
-  html[data-look="vanilla"] .post-content .ocs__hub-grid { grid-template-columns: 1fr; }
+  html[data-look="website"] .post-content .ocs__hub-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-look="vanilla"] :is(.ocs__btn, .ocs__card, .ocs__nav-card) {
+  html[data-look="website"] :is(.ocs__btn, .ocs__card, .ocs__nav-card) {
     transition: none;
 
     &:hover,
@@ -333,8 +333,8 @@ html[data-look="vanilla"] {
   }
 }
 
-// the paper under every Vanilla page: dots in the ink at low opacity
-html[data-look="vanilla"] body {
+// the paper under every Website page: dots in the ink at low opacity
+html[data-look="website"] body {
   background-color: var(--pref-bg-color);
   background-image: radial-gradient(color-mix(in srgb, var(--pref-text-color) 12%, transparent) 1.2px, transparent 1.4px);
   background-size: 22px 22px;

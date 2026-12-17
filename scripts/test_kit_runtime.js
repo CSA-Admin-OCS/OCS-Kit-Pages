@@ -50,8 +50,8 @@ const tests = {
         assert(/_layouts\/finance/.test(config));
     },
     'an explicit --kit means a trimmed site unless --build all'() {
-        assert.strictEqual(site('all', '--kit', 'vanilla').data.build, 'kit');
-        assert.strictEqual(site('all', '--kit', 'vanilla', '--build', 'all').data.build, 'all');
+        assert.strictEqual(site('all', '--kit', 'website').data.build, 'kit');
+        assert.strictEqual(site('all', '--kit', 'website', '--build', 'all').data.build, 'all');
     },
     '--no-mock-fixtures leaves the sample data out'() {
         assert(!/admin\/mock/.test(site('all').config));
@@ -107,8 +107,8 @@ Object.assign(tests, {
         assert.deepStrictEqual(plain(e.mismatch), { kit: null, springOnly: ['a'], flaskOnly: ['c'] });
     },
     'kits that differ are a mismatch; agreement is not'() {
-        const e = kit.effective({ spring: answer(['core'], { kit: 'vanilla' }), flask: answer(['core']) });
-        assert.deepStrictEqual(plain(e.mismatch.kit), { spring: 'vanilla', flask: 'education' });
+        const e = kit.effective({ spring: answer(['core'], { kit: 'website' }), flask: answer(['core']) });
+        assert.deepStrictEqual(plain(e.mismatch.kit), { spring: 'website', flask: 'education' });
         assert.strictEqual(kit.effective({ spring: answer(['core']), flask: answer(['core']) }).mismatch, null);
     },
     'star means every feature'() {

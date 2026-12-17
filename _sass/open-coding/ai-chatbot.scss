@@ -1,0 +1,285 @@
+// The floating AI helper (_includes/chatbot_foundation.html): a round button at the bottom left and a chat panel above it.
+// Look: navy glass with two soft lights, indigo and teal, the colours of the Business look. The robot on the button and in the
+// panel header is assets/images/ai-helper/robot.svg (swap the file to change it). This partial is
+// compiled on its own by assets/css/ai-helper.scss, so the image paths below are relative to assets/css/ai-helper.css.
+$ai-navy: #0b1120;                      // the panel
+$ai-ink: #e6e9f2;                       // main text
+$ai-soft: #a5b4fc;                      // light indigo: links, hints, placeholder text
+$ai-line: rgba(165, 180, 252, 0.22);    // thin indigo outlines
+$ai-violet: #6366f1;                    // indigo, the accent
+$ai-violet-deep: #4f46e5;
+$ai-teal: #2dd4bf;
+$ai-glass: rgba(255, 255, 255, 0.06);   // assistant bubbles
+$ai-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+// The helper floats over every page, and some pages bring their own stylesheet (centred text, content-box sizing, bare button and p rules),
+// so both roots start from the browser defaults (all: initial) and the parts inside set their own box model and text.
+.ai-chat-fab,
+.ai-chat-panel,
+.ai-chat-panel * { box-sizing: border-box; }
+
+.ai-chat-fab {
+  all: initial;
+  box-sizing: border-box;
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid rgba(165, 180, 252, 0.55);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 24%, #1e2a4a, $ai-navy 72%);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2), 0 6px 20px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+  .ai-chat-icon { width: 32px; height: 32px; }
+
+  &:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 0 0 5px rgba(45, 212, 191, 0.28), 0 8px 24px rgba(0, 0, 0, 0.65);
+  }
+  &:focus-visible { outline: 3px solid $ai-soft; outline-offset: 3px; }
+  &[aria-expanded="true"] { box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.4), 0 6px 20px rgba(0, 0, 0, 0.55); }
+}
+
+// The robot is a picture (assets/images/ai-helper/robot.svg) with its own pink-to-cyan colours, so it is a background, not a coloured shape.
+// The path is relative to the compiled /assets/css/ai-helper.css.
+.ai-chat-icon {
+  flex: none;
+  display: block;
+  background: url("../images/ai-helper/robot.svg") center / contain no-repeat;
+}
+
+.ai-chat-panel {
+  all: initial;
+  box-sizing: border-box;
+  position: fixed;
+  left: 1rem;
+  bottom: 4.75rem;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 2rem));
+  // short windows: the panel ends below the site's fixed bar (--site-header-h, set by the look), never under it
+  height: min(560px, calc(100vh - 7rem - var(--site-header-h, 0px)));
+  height: min(560px, calc(100dvh - 7rem - var(--site-header-h, 0px)));
+  border: 1px solid $ai-line;
+  border-radius: 20px;
+  background:
+    radial-gradient(90% 55% at 0% 0%, rgba(99, 102, 241, 0.22), transparent 70%),
+    radial-gradient(80% 50% at 100% 100%, rgba(45, 212, 191, 0.14), transparent 70%),
+    $ai-navy;
+  color: $ai-ink;
+  font-family: $ai-font;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6), 0 0 32px rgba(99, 102, 241, 0.22);
+  overflow: hidden;
+  transform-origin: left bottom;
+
+  &[hidden] { display: none; }
+
+  button, textarea {
+    margin: 0;
+    min-width: 0;
+    font-family: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+    text-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ai-chat-panel:not([hidden]) { animation: ai-chat-rise 0.2s ease-out; }
+}
+
+@keyframes ai-chat-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.ai-chat-head {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.1rem 0.7rem;
+  border-bottom: 1px solid $ai-line;
+  margin-bottom: 0.6rem;
+}
+
+.ai-chat-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+
+  strong { font-weight: 700; }
+  .ai-chat-icon { width: 1.6rem; height: 1.6rem; }
+}
+
+.ai-chat-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ai-chat-link {
+  padding: 0.15rem 0.1rem;
+  border: none;
+  background: none;
+  color: $ai-soft;
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  &:hover { color: #fff; }
+  &:focus-visible { outline: 2px solid $ai-soft; outline-offset: 2px; border-radius: 4px; }
+}
+
+.ai-chat-log {
+  margin: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.35rem 1.1rem 0.8rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(165, 180, 252, 0.35) transparent;
+}
+
+.ai-chat-bubble {
+  // The site's base rules paint p, pre and code from these variables (pre and code with !important), so re-point them here.
+  --panel: rgba(5, 9, 20, 0.85);
+  --pref-text-color: #{$ai-ink};
+  --text-muted: #{$ai-ink};
+  max-width: 86%;
+  margin: 0 0 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid $ai-line;
+  border-radius: 16px 16px 16px 6px;
+  background: $ai-glass;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  color: $ai-ink;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+
+  p { margin: 0; padding: 0; color: inherit; font-size: inherit; line-height: inherit; text-align: inherit; white-space: pre-wrap; }
+  p + p, p + pre, pre + p { margin-top: 0.45rem; }
+  pre {
+    margin: 0;
+    padding: 0.6rem 0.7rem;
+    font-family: ui-monospace, "Menlo", "Consolas", "Roboto Mono", "Liberation Mono", "Courier New", monospace;
+    border: 1px solid $ai-line;
+    border-radius: 10px;
+    background: rgba(5, 9, 20, 0.85);
+    color: $ai-ink;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    overflow-x: auto;
+  }
+  pre code {
+    font-family: inherit;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+  &.is-me {
+    margin-left: auto;
+    border-color: transparent;
+    border-radius: 16px 16px 6px 16px;
+    background: linear-gradient(135deg, #7c7ff5, $ai-violet-deep);
+    color: #fff;
+  }
+  &.is-waiting { opacity: 0.7; font-style: italic; }
+}
+
+.ai-chat-note {
+  margin: 0 1.1rem 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid $ai-line;
+  border-left: 3px solid $ai-teal;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: $ai-ink;
+  font-size: 0.85rem;
+  line-height: 1.4;
+
+  &[hidden] { display: none; }
+}
+
+.ai-chat-detail {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.ai-chat-form {
+  margin: 0;
+  display: flex;
+  gap: 0.55rem;
+  padding: 0 1.1rem;
+
+  textarea {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    resize: none;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid rgba(165, 180, 252, 0.3);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    color: $ai-ink;
+    font-size: 0.92rem;
+    line-height: 1.35;
+
+    &::placeholder { color: rgba(165, 180, 252, 0.6); }
+    &:focus {
+      outline: none;
+      border-color: $ai-teal;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+    }
+  }
+
+  button {
+    flex: none;
+    padding: 0 1.1rem;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, $ai-violet, $ai-violet-deep);
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.15s ease;
+
+    &:hover:not(:disabled) { filter: brightness(1.12); }
+    &:active:not(:disabled) { transform: translateY(1px); }
+    &:focus-visible { outline: 2px solid $ai-soft; outline-offset: 2px; }
+    &:disabled { opacity: 0.5; box-shadow: none; cursor: default; }
+  }
+}
+
+.ai-chat-foot {
+  margin: 0;
+  padding: 0.65rem 1.1rem 0.9rem;
+  color: #94a3b8;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-align: center;
+}

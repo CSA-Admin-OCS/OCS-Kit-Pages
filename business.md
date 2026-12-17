@@ -1,9 +1,10 @@
 ---
 layout: post
-title: OCS Business
+title: Business
 hide: true
 show_reading_time: false
 permalink: /business/
+look: business
 ---
 {% assign build_kit = site.data.kit.kit | default: site.kit.name %}
 {% include business-home.html force=true %}

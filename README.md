@@ -2,7 +2,7 @@
 
 A Jekyll site for a school computer science program: lessons, notebooks, games, a student/teacher toolkit and login/profile pages that talk to the OCS-in-a-Kit Flask and Spring backends. Use it as a GitHub template, set a few values and deploy to GitHub Pages.
 
-Based on the Open Coding Society pages project (see `LICENSE`).
+Based on the Open Coding Society pages project. MIT licensed (see `LICENSE`).
 
 ## 1. Create your site
 
@@ -155,3 +155,11 @@ Tests: `make kit-test` (no dependencies) and `scripts/tests/kit_browser.js` (pla
 - `scripts/apply_kit.py` - applies the kit (generates `_config.kit.yml`, `_data/kit*.json`)
 - `navigation/` - top-level pages (login, profile, toolkit, search)
 - `_data/kit_school.yml` - school options for the profile page
+
+## License
+
+MIT, see [LICENSE](LICENSE). Based on the Open Coding Society pages project.
+
+Third-party code included in this repository, also under the MIT license:
+
+- [Lunr](https://lunrjs.com) 2.3.9 (`assets/js/vendor/lunr.min.js`), Copyright (C) 2020 Oliver Nightingale

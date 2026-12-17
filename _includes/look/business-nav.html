@@ -1,0 +1,28 @@
+{%- comment -%}
+  The Business navigation, the site's bar whenever a page wears the Business look (the Business pages, and every shared page
+  when the active kit is Business). Written in the OCS button grammar, like sass-nav.html: one ocs__links group of ocs__btn
+  pills, the current page as accent fill. The calendar button at the left of the strip opens the pop-up calendar
+  (look/business-calendar.html). The brand (Admin > Branding) and who is signed in are filled in by
+  assets/js/business/app.js (initChrome, started by assets/js/look/site.js). The fixed strip: _sass/open-coding/look/_business.scss.
+{%- endcomment -%}
+{%- assign biz_here = page.url | default: "" -%}
+<header class="look-biz" data-look-biz>
+<button type="button" class="ocs__btn ocs__btn--icon pill accent fill" data-biz-cal-open data-feature="calendar" aria-label="Open the calendar" aria-haspopup="dialog">
+<span class="ocs__btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 0h1.5v2h5V0H12v2h2.5A1.5 1.5 0 0 1 16 3.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-11A1.5 1.5 0 0 1 1.5 2H4V0zM1.5 6v8.5h13V6h-13z"/></svg></span>
+</button>
+<nav class="ocs__links ocs__links--wide" aria-label="Business">
+<a class="ocs__btn ocs__btn--icon pill" href="{{ site.baseurl }}/business/">
+<span class="ocs__btn-icon" aria-hidden="true"><img data-brand="logo" alt="" hidden><img data-brand-placeholder="logo" src="{{ '/favicon.ico' | relative_url }}" alt=""></span>
+<span data-brand="name">Your Organization</span>
+</a>
+<a href="{{ site.baseurl }}/business/" class="ocs__btn small pill{% if biz_here == '/business/' %} accent fill{% endif %}"{% if biz_here == '/business/' %} aria-current="page"{% endif %}>Home</a>
+<a href="{{ site.baseurl }}/business/analytics/" data-feature="analytics" class="ocs__btn small pill{% if biz_here == '/business/analytics/' %} accent fill{% endif %}"{% if biz_here == '/business/analytics/' %} aria-current="page"{% endif %}>Analytics</a>
+<a href="{{ site.baseurl }}/business/assistant/" data-feature="ai-chatbot" class="ocs__btn small pill{% if biz_here == '/business/assistant/' %} accent fill{% endif %}"{% if biz_here == '/business/assistant/' %} aria-current="page"{% endif %}>Assistant</a>
+<a href="{{ site.baseurl }}/business/posts/" data-feature="social" class="ocs__btn small pill{% if biz_here == '/business/posts/' %} accent fill{% endif %}"{% if biz_here == '/business/posts/' %} aria-current="page"{% endif %}>Posts</a>
+<a href="{{ site.baseurl }}/business/resume/" data-feature="resume" class="ocs__btn small pill{% if biz_here == '/business/resume/' %} accent fill{% endif %}"{% if biz_here == '/business/resume/' %} aria-current="page"{% endif %}>Resumes</a>
+<a href="{{ site.baseurl }}/business/profile/" class="ocs__btn small pill{% if biz_here == '/business/profile/' %} accent fill{% endif %}"{% if biz_here == '/business/profile/' %} aria-current="page"{% endif %}>Profile</a>
+<a href="{{ site.baseurl }}/business/login/" class="ocs__btn small" data-biz-signin>Sign in</a>
+<a href="{{ site.baseurl }}/business/login/#signup" class="ocs__btn small accent fill" data-biz-action>Get started</a>
+</nav>
+</header>
+{%- include look/business-calendar.html -%}

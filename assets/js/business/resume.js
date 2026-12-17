@@ -1,7 +1,8 @@
 ---
 ---
 // Resume page: write your own resume, read anyone's, and see who has one (GET/PUT/DELETE /api/resume, GET /api/resume/<uid>,
-// GET /api/resume/people). Everything is built as text, never as HTML, because resumes are written by other people.
+// GET /api/resume/people). Everything is built as text, never as HTML, because resumes are written by other people. The page is
+// OCS elements only: the resume is an ocs__card (skills as ocs__badge), the editor is ocs__field rows, people are ocs__btn links.
 import { $, el, api, currentUser, loginUrl } from '{{ site.baseurl }}/assets/js/business/app.js';
 
 const note = $('#biz-note');
@@ -22,96 +23,105 @@ const safeHref = (url) => (/^https?:\/\//i.test(url) ? url : null);
 
 // ---------------------------------------------------------------- reading
 function render(resume, own) {
-    const card = el('article', 'ocs__biz-card ocs__biz-resume');
-    const head = el('header');
-    head.append(el('h2', 'ocs__biz-name', resume.name || resume.uid));
-    if (resume.headline) head.append(el('p', 'ocs__biz-lead', resume.headline));
-    if (resume.location) head.append(el('p', 'ocs__biz-muted', resume.location));
-    card.append(head);
-    if (resume.summary) card.append(el('p', 'ocs__biz-summary', resume.summary));
+    const card = el('article', 'ocs__card');
+    card.append(el('h3', null, resume.name || resume.uid));
+    if (resume.headline) card.append(el('p', 'ocs__lead', resume.headline));
+    if (resume.location) card.append(el('p', 'ocs__text', resume.location));
+    if (resume.summary) card.append(el('p', null, resume.summary));
     if (resume.skills.length) {
-        const chips = el('div', 'ocs__biz-chips');
-        resume.skills.forEach(s => chips.append(el('span', 'ocs__biz-chip is-static', s)));
-        card.append(el('h3', 'ocs__biz-h3', 'Skills'), chips);
+        const chips = el('div', 'ocs__links');
+        resume.skills.forEach(s => chips.append(el('span', 'ocs__badge', s)));
+        card.append(el('h4', 'ocs__section-title', 'Skills'), chips);
     }
     const entries = (list, line, sub) => {
         list.forEach(item => {
-            const row = el('div', 'ocs__biz-entry');
+            const row = el('div', 'ocs__callout');
             row.append(el('strong', null, line(item)));
             const when = [item.start, item.end].filter(Boolean).join(' – ');
             const meta = [sub(item), when].filter(Boolean).join(' · ');
-            if (meta) row.append(el('span', 'ocs__biz-muted', meta));
-            if (item.details) row.append(el('p', 'ocs__biz-event-note', item.details));
+            if (meta) row.append(el('p', 'ocs__text', meta));
+            if (item.details) row.append(el('p', null, item.details));
             card.append(row);
         });
     };
-    if (resume.experience.length) { card.append(el('h3', 'ocs__biz-h3', 'Experience')); entries(resume.experience, i => i.role, i => i.company); }
-    if (resume.education.length) { card.append(el('h3', 'ocs__biz-h3', 'Education')); entries(resume.education, i => i.school, i => i.degree); }
+    if (resume.experience.length) { card.append(el('h4', 'ocs__section-title', 'Experience')); entries(resume.experience, i => i.role, i => i.company); }
+    if (resume.education.length) { card.append(el('h4', 'ocs__section-title', 'Education')); entries(resume.education, i => i.school, i => i.degree); }
     if (resume.links.length) {
-        card.append(el('h3', 'ocs__biz-h3', 'Links'));
-        const list = el('p', 'ocs__biz-links');
+        card.append(el('h4', 'ocs__section-title', 'Links'));
+        const list = el('div', 'ocs__links');
         resume.links.forEach(l => {
             const href = safeHref(l.url);
             if (!href) return;
-            const a = el('a', null, l.label);
+            const a = el('a', 'ocs__btn small', l.label);
             a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
             list.append(a);
         });
         card.append(list);
     }
     if (!resume.headline && !resume.summary && !resume.skills.length && !resume.experience.length && !resume.education.length) {
-        card.append(el('p', 'ocs__biz-muted', own ? 'Your resume is empty. Fill in the form below to start.' : 'This resume is empty.'));
+        card.append(el('p', 'ocs__callout', own ? 'Your resume is empty. Fill in the form below to start.' : 'This resume is empty.'));
     }
     return card;
 }
 
 // ---------------------------------------------------------------- writing
+let fieldCount = 0;
+/** An ocs__field: an ocs__label and its ocs__input. */
 function field(label, name, value, long, max) {
-    const wrap = el('label', 'ocs__biz-field', label);
-    const input = el(long ? 'textarea' : 'input');
+    const wrap = el('div', 'ocs__field');
+    const id = `resume-field-${++fieldCount}`;
+    const tag = el('label', 'ocs__label', label);
+    tag.htmlFor = id;
+    const input = el(long ? 'textarea' : 'input', 'ocs__input');
     if (long) input.rows = 3; else input.type = 'text';
     if (max) input.maxLength = max;
+    input.id = id;
     input.name = name;
     input.value = value || '';
-    wrap.append(input);
+    wrap.append(tag, input);
     return wrap;
 }
+/** One job, school or link: an ocs__callout of fields, two to a row (ocs__split), and a Remove button. */
 function rowEditor(kind, values) {
-    const row = el('div', 'ocs__biz-subform');
+    const row = el('div', 'ocs__callout');
     row.dataset.kind = kind;
-    const grid = el('div', 'ocs__biz-row');
+    const grid = el('div', 'ocs__split');
+    const wide = [];
     SECTIONS[kind].fields.forEach(([name, label, long]) => {
         const f = field(label, name, values && values[name], long, long ? 600 : (name === 'url' ? 300 : 100));
-        if (long) f.classList.add('is-wide');
-        grid.append(f);
+        if (long) wide.push(f); else grid.append(f);
     });
-    const remove = el('button', 'ocs__biz-link', 'Remove');
+    const actions = el('div', 'ocs__links');
+    const remove = el('button', 'ocs__btn small', 'Remove');
     remove.type = 'button';
     remove.addEventListener('click', () => row.remove());
-    row.append(grid, remove);
+    actions.append(remove);
+    row.append(grid, ...wide, actions);
     return row;
 }
 function buildEditor(resume) {
-    editor.replaceChildren(el('h2', 'ocs__biz-h2', 'Edit your resume'));
+    editor.replaceChildren(el('h3', null, 'Edit your resume'));
     editor.append(field('Headline', 'headline', resume.headline, false, 120));
     editor.append(field('Location', 'location', resume.location, false, 80));
     editor.append(field('Summary', 'summary', resume.summary, true, 1500));
     editor.append(field('Skills (separate with commas)', 'skills', resume.skills.join(', '), false));
     Object.entries(SECTIONS).forEach(([kind, section]) => {
-        const box = el('div', 'ocs__biz-section');
+        const box = el('div');
         box.dataset.section = kind;
-        box.append(el('h3', 'ocs__biz-h3', section.label));
+        box.append(el('h4', 'ocs__section-title', section.label));
         (resume[kind] || []).forEach(item => box.append(rowEditor(kind, item)));
-        const add = el('button', 'ocs__pearl-outline', section.add);
+        const adds = el('div', 'ocs__links');
+        const add = el('button', 'ocs__btn small', section.add);
         add.type = 'button';
-        add.addEventListener('click', () => box.insertBefore(rowEditor(kind), add));
-        box.append(add);
+        add.addEventListener('click', () => box.insertBefore(rowEditor(kind), adds));
+        adds.append(add);
+        box.append(adds);
         editor.append(box);
     });
-    const actions = el('div', 'ocs__biz-actions');
-    const save = el('button', 'ocs__pearl-cta', 'Save resume');
+    const actions = el('div', 'ocs__links');
+    const save = el('button', 'ocs__btn accent fill', 'Save resume');
     save.type = 'submit';
-    const del = el('button', 'ocs__biz-link', 'Delete my resume');
+    const del = el('button', 'ocs__btn', 'Delete my resume');
     del.type = 'button';
     del.addEventListener('click', async () => {
         if (!confirm('Delete your resume?')) return;
@@ -158,9 +168,10 @@ async function showPeople() {
     const people = res.ok && res.body ? res.body.people : [];
     $('#people-card').hidden = !people.length;
     people.forEach(p => {
-        const a = el('a', 'ocs__biz-person-link');
+        const a = el('a', 'ocs__btn pill', p.name || p.uid);
         a.href = `?u=${encodeURIComponent(p.uid)}`;
-        a.append(el('strong', null, p.name || p.uid), el('span', 'ocs__biz-muted', [p.headline, p.location].filter(Boolean).join(' · ')));
+        const about = [p.headline, p.location].filter(Boolean).join(' · ');
+        if (about) a.title = about;
         box.append(a);
     });
 }
@@ -169,9 +180,11 @@ async function showOther(uid) {
     if (res.status === 404) { say('That person has not written a resume yet.'); }
     else if (!res.ok) { say('That resume could not be loaded.'); }
     else view.replaceChildren(render(res.body, false));
-    const back = el('a', 'ocs__pearl-outline', 'Back to my resume');
+    const links = el('div', 'ocs__links');
+    const back = el('a', 'ocs__btn', 'Back to my resume');
     back.href = location.pathname;
-    view.append(back);
+    links.append(back);
+    view.append(links);
     await showPeople();
 }
 

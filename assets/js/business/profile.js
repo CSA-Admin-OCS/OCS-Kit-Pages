@@ -8,30 +8,39 @@ const user = await currentUser();
 box.replaceChildren();
 
 if (!user) {
-    box.append(el('p', 'ocs__biz-lead', 'Sign in to see your profile.'));
-    const link = el('a', 'ocs__pearl-cta', 'Sign in');
+    box.append(el('p', 'ocs__lead', 'Sign in to see your profile.'));
+    const links = el('div', 'ocs__links');
+    const link = el('a', 'ocs__btn accent fill', 'Sign in');
     link.href = loginUrl;
-    box.append(link);
+    links.append(link);
+    box.append(links);
 } else {
-    const head = el('div', 'ocs__biz-person');
-    head.append(el('span', 'ocs__biz-avatar', (user.name || user.uid || '?').trim().charAt(0).toUpperCase()));
-    const who = el('div');
-    who.append(el('h2', 'ocs__biz-name', user.name || user.uid));
-    who.append(el('p', 'ocs__biz-muted', `@${user.uid} · ${user.role_label || user.role || 'Member'}`));
-    head.append(who);
-    box.append(head);
+    // Who you are as an ocs__card: your name, a badge with your role, your details as an ocs__table, and Sign out.
+    box.append(el('span', 'ocs__badge', user.role_label || user.role || 'Member'));
+    box.append(el('h3', null, user.name || user.uid));
+    box.append(el('p', 'ocs__text', `@${user.uid}`));
 
-    const rows = el('dl', 'ocs__biz-facts');
+    const body = el('tbody');
     const add = (label, value) => {
         if (!value || value === '?' || value === 'Unknown') return;
-        rows.append(el('dt', null, label), el('dd', null, value));
+        const tr = el('tr');
+        tr.append(el('th', null, label), el('td', null, value));
+        body.append(tr);
     };
     add('Email', user.email);
     add('Organization', user.organization);
     if (Array.isArray(user.sections) && user.sections.length) add('Groups', user.sections.map(s => s.name).join(', '));
-    if (rows.children.length) box.append(rows);
+    if (body.children.length) {
+        const wrap = el('div', 'ocs__table-wrap');
+        const table = el('table', 'ocs__table');
+        table.append(body);
+        wrap.append(table);
+        box.append(wrap);
+    }
 
-    const out = el('a', 'ocs__pearl-outline', 'Sign out');
-    out.href = '{{ site.baseurl }}/logout';
-    box.append(out);
+    const links = el('div', 'ocs__links');
+    const out = el('a', 'ocs__btn', 'Sign out');
+    out.href = '{{ site.baseurl }}/logout?returnTo={{ site.baseurl }}/business/';
+    links.append(out);
+    box.append(links);
 }

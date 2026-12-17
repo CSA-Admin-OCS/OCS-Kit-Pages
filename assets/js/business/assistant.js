@@ -1,22 +1,23 @@
 ---
 ---
-// AI assistant page: a plain chat with the backend's AI proxy (POST /api/gemini). The conversation lives
+// AI assistant page: a plain chat with the backend's AI proxy (Gemini, or Groq when Gemini has no key; see assets/api/ai.js). The conversation lives
 // only on this page; the last few turns are sent with each question so follow-ups make sense.
-import { $, el, api, currentUser, loginUrl } from '{{ site.baseurl }}/assets/js/business/app.js';
+import { $, el, currentUser, loginUrl } from '{{ site.baseurl }}/assets/js/business/app.js';
+import { askAI, CHAT_STYLE } from '{{ site.baseurl }}/assets/api/ai.js';
 
 const log = $('#biz-log');
 const form = $('#biz-form');
 const input = $('#biz-input');
 const note = $('#biz-note');
 const history = [];
-const PROMPT = 'You are a calm, concise assistant for a team. Answer clearly in a few short paragraphs at most. ' +
-    'Use the conversation so far for context, and reply only with your answer to the last message.';
+const PROMPT = 'You are a calm, helpful assistant for a team. ' + CHAT_STYLE;
 
+// Each message is an ocs__callout headed by who said it.
 function bubble(who, text) {
-    const b = el('div', `ocs__biz-bubble is-${who}`);
-    b.append(el('p', null, text));
+    const b = el('div', 'ocs__callout');
+    b.append(el('strong', null, who === 'me' ? 'You' : 'Assistant'), el('p', null, text));
     log.append(b);
-    log.scrollTop = log.scrollHeight;
+    b.scrollIntoView({ block: 'nearest' });
     return b;
 }
 function say(message, withLogin) {
@@ -36,19 +37,24 @@ form.addEventListener('submit', async (event) => {
     input.value = '';
     bubble('me', text);
     const waiting = bubble('bot', 'Thinking…');
-    waiting.classList.add('is-waiting');
-    const transcript = history.slice(-6).map(m => `${m.who === 'me' ? 'User' : 'Assistant'}: ${m.text}`).join('\n');
-    const res = await api('/api/gemini', { method: 'POST', body: JSON.stringify({ prompt: PROMPT, text: transcript ? `${transcript}\nUser: ${text}` : text }) });
+    const result = await askAI({ system: PROMPT, history: history.slice(-6).map(m => ({ role: m.who === 'me' ? 'user' : 'assistant', content: m.text })), question: text });
     waiting.remove();
-    if (res.ok && res.body && res.body.success && res.body.text) {
-        history.push({ who: 'me', text }, { who: 'bot', text: res.body.text });
-        bubble('bot', res.body.text);
-    } else if (res.status === 401) {
+    if (result.ok) {
+        history.push({ who: 'me', text }, { who: 'bot', text: result.text });
+        bubble('bot', result.text);
+    } else if (result.reason === 'signin') {
         say('Sign in to use the assistant.', true);
-    } else if (res.body && /not configured/i.test(res.body.message || '')) {
+    } else if (result.reason === 'unconfigured') {
         say('The assistant is not set up yet. An Admin needs to add an AI key to the backend.');
+    } else if (result.reason === 'badkey') {
+        say('The AI service refused the backend\'s key. An Admin needs to check the AI key.' + (result.detail ? ` (${result.detail})` : ''));
+    } else if (result.reason === 'network') {
+        say('The AI service is blocking the network the backend is on. Turn off any VPN or switch networks (a phone hotspot works), then try again.' + (result.detail ? ` (${result.detail})` : ''));
+    } else if (result.reason === 'forbidden') {
+        say('Your account cannot use the assistant.');
     } else {
-        say('The assistant could not answer just now. Please try again in a moment.');
+        const info = [result.status ? `Error ${result.status}` : '', result.detail].filter(Boolean).join(': ');
+        say('The assistant could not answer just now. Please try again in a moment.' + (info ? ` (${info})` : ''));
     }
 });
 input.addEventListener('keydown', (event) => {

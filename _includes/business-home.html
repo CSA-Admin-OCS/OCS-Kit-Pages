@@ -1,115 +1,80 @@
 {%- comment -%}
-  Home page of the Business kit: an unbranded pearlescent landing page. The name, tagline, welcome
-  text, logo and hero image are placeholders until an Admin fills them in (Admin > Branding);
-  assets/js/business-home.js swaps in the saved values. Included at /business/ (business.md) with force=true, which shows it on any build; on the Business kit it is also the home page. Styles: _sass/open-coding/business-home.scss.
-  The hero art is a real-time WebGL scene (pearl water that ripples under the cursor, filling the whole page behind the content) started by assets/js/business-home.js
-  from assets/js/vendor/pearl-hero.js; its source is in assets/js/business-hero/.
+  Home page of the Business kit, written in the OCS page grammar of index.md: ## headings with a > note under each, and
+  ocs__links groups of ocs__btn buttons (_sass/open-coding/elements/buttons/button-grammar.md), and the ocs__hub-grid of
+  ocs__nav-card links that Business index.md uses. The palette and the bar are the
+  Business look (_includes/look/). The tagline, welcome text and hero image are placeholders until an Admin fills them in
+  (Admin > Branding); assets/js/business-home.js swaps in the saved values. Included at /business/ (business.md) with
+  force=true, which shows it on any build; on the Business kit it is also the home page (index.md).
 {%- endcomment -%}
-<link rel="stylesheet" href="{{ '/assets/css/business-home.css' | relative_url }}">
-<div class="ocs__pearl" id="home-business"{% if include.force %} data-forced{% endif %}{% unless build_kit == "business" or include.force %} hidden{% endunless %}>
+<div id="home-business" markdown="1"{% if include.force %} data-forced{% endif %}{% unless build_kit == "business" or include.force %} hidden{% endunless %}>
 
-  {%- comment -%} The water: a layer as tall as the whole page, holding one window-sized stage that stays put while you scroll. {%- endcomment %}
-  <div class="ocs__pearl-water" aria-hidden="true"><div class="ocs__pearl-art" data-pearl-art></div></div>
+<!-- markdownlint-disable MD033 MD046 -->
 
-  <nav class="ocs__pearl-dots" aria-label="Page sections">
-    <a href="#top" data-pearl-dot aria-label="Overview" aria-current="true"></a>
-    <a href="#features" data-pearl-dot aria-label="Features"></a>
-    <a href="#start" data-pearl-dot aria-label="Get started"></a>
-  </nav>
-  <div class="ocs__pearl-ticks" data-pearl-ticks aria-hidden="true"></div>
+## <span data-brand="tagline">One calm place for everything you run.</span>
 
-  <section class="ocs__pearl-hero" id="top" data-pearl-section>
-    <header class="ocs__pearl-nav">
-      <a class="ocs__pearl-brand" href="#top">
-        <img class="ocs__pearl-logo" data-brand="logo" alt="" hidden>
-        <span data-brand-placeholder="logo" class="ocs__pearl-mark" aria-hidden="true"></span>
-        <span data-brand="name">Your Organization</span>
-      </a>
-      <div class="ocs__pearl-links">
-        {%- if include.force %}<a href="{{ site.baseurl }}/">All kits</a>{% endif %}
-        <a href="#top">Overview</a>
-        <a href="#features">Features</a>
-        <a href="{{ site.baseurl }}/business/calendar/" data-feature="calendar">Schedule</a>
-        <a href="{{ site.baseurl }}/business/analytics/" data-feature="analytics">Insights</a>
-      </div>
-      <div class="ocs__pearl-actions">
-        <a class="ocs__pearl-textlink" href="{{ site.baseurl }}/login" data-pearl-signin>Sign in</a>
-        <a class="ocs__pearl-outline" href="{{ site.baseurl }}/signup" data-pearl-signup>Get started</a>
-      </div>
-    </header>
+> <span data-brand="hero_text">Events, chat, analytics and an AI assistant, ready the moment you sign in.</span>
 
-    <div class="ocs__pearl-copy">
-      <p class="ocs__pearl-eyebrow">Welcome</p>
-      <h1 class="ocs__pearl-title" data-brand="tagline">One calm place<br>for everything you run.</h1>
-      <p class="ocs__pearl-body" data-brand="hero_text">Chat, calendar, analytics and an AI assistant, ready the moment you sign in.</p>
-      <div class="ocs__pearl-cta-row">
-        <a class="ocs__pearl-cta" href="{{ site.baseurl }}/login" data-pearl-signin>Sign in</a>
-        <a class="ocs__pearl-textlink" href="{{ site.baseurl }}/admin/brand/" data-feature-admin hidden>Brand this site</a>
-      </div>
-    </div>
+<img data-brand="hero_image" alt="" hidden>
 
-    <img class="ocs__pearl-photo" data-brand="hero_image" alt="" hidden>
+<div class="ocs__links">
+    <a class="ocs__btn large accent fill" href="{{ site.baseurl }}/business/login/#signup" data-home-signup>Get started</a>
+    <a class="ocs__btn large pill" href="{{ site.baseurl }}/business/login/" data-home-signin>Sign in</a>
+    <a class="ocs__btn large pill" href="{{ site.baseurl }}/admin/brand/" data-feature-admin hidden>Brand this site</a>
+</div>
 
-    <span class="ocs__pearl-number" aria-hidden="true" data-pearl-number>01</span>
-    <div class="ocs__pearl-arrows">
-      <button type="button" data-pearl-prev aria-label="Previous section">&#8593;</button>
-      <span aria-hidden="true"></span>
-      <button type="button" data-pearl-next aria-label="Next section">&#8595;</button>
-    </div>
-  </section>
+<div class="ocs__stats" data-home-glance aria-live="polite">
+    <div class="ocs__stat"><span class="ocs__stat-value">Sign up</span><span class="ocs__stat-label">Step 1 · one account for every tool</span></div>
+    <div class="ocs__stat"><span class="ocs__stat-value">Brand it</span><span class="ocs__stat-label">Step 2 · your name, logo and welcome</span></div>
+    <div class="ocs__stat"><span class="ocs__stat-value">Bring your team</span><span class="ocs__stat-label">Step 3 · events, posts and chat together</span></div>
+</div>
 
-  <section class="ocs__pearl-section" id="features" data-pearl-section>
-    <p class="ocs__pearl-eyebrow">Features</p>
-    <h2 class="ocs__pearl-heading">Everything is already here.</h2>
-    <div class="ocs__pearl-grid">
-      <article class="ocs__pearl-card">
-        <p class="ocs__pearl-label">Account</p>
-        <h3>Profile</h3>
-        <p>Your details and sign-in, in one place.</p>
-        <a href="{{ site.baseurl }}/business/profile/">Open</a>
-      </article>
-      <article class="ocs__pearl-card" data-feature="calendar">
-        <p class="ocs__pearl-label">Plan</p>
-        <h3>Calendar</h3>
-        <p>Dates and schedules for everyone you work with.</p>
-        <a href="{{ site.baseurl }}/business/calendar/" data-feature="calendar">Open</a>
-      </article>
-      <article class="ocs__pearl-card" data-feature="analytics">
-        <p class="ocs__pearl-label">Measure</p>
-        <h3>Analytics</h3>
-        <p>See how the site is used, at a glance.</p>
-        <a href="{{ site.baseurl }}/business/analytics/" data-feature="analytics">Open</a>
-      </article>
-      <article class="ocs__pearl-card" data-feature="ai-chatbot">
-        <p class="ocs__pearl-label">Assist</p>
-        <h3>AI assistant</h3>
-        <p>Quiet help whenever someone needs an answer.</p>
-        <a href="{{ site.baseurl }}/business/assistant/" data-feature="ai-chatbot">Open</a>
-      </article>
-      <article class="ocs__pearl-card" data-feature="social">
-        <p class="ocs__pearl-label">Connect</p>
-        <h3>Chat and posts</h3>
-        <p>Share updates and talk with your team.</p>
-        <a href="{{ site.baseurl }}/business/posts/" data-feature="social">Open</a>
-      </article>
-      <article class="ocs__pearl-card" data-feature="resume">
-        <p class="ocs__pearl-label">Present</p>
-        <h3>Resumes and profiles</h3>
-        <p>A tidy page for every member.</p>
-        <a href="{{ site.baseurl }}/business/resume/" data-feature="resume">Open</a>
-      </article>
-    </div>
-  </section>
+## Features
 
-  <section class="ocs__pearl-section ocs__pearl-section--end" id="start" data-pearl-section>
-    <div class="ocs__pearl-panel">
-      <p class="ocs__pearl-eyebrow">Get started</p>
-      <h2 class="ocs__pearl-heading">Make it yours.</h2>
-      <p class="ocs__pearl-body">Sign in to set up your organization. Add your name, logo and welcome text whenever you are ready.</p>
-      <div class="ocs__pearl-cta-row">
-        <a class="ocs__pearl-cta" href="{{ site.baseurl }}/signup">Create an account</a>
-        <a class="ocs__pearl-textlink" href="{{ site.baseurl }}/login">Sign in</a>
-      </div>
-    </div>
-  </section>
+> Everything is already here. Pick a tool to open it.
+
+<div class="ocs__hub-grid">
+    <a class="ocs__nav-card" href="#calendar" data-biz-cal-open data-feature="calendar">
+        <span class="ocs__nav-card-kicker" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 0h1.5v2h5V0H12v2h2.5A1.5 1.5 0 0 1 16 3.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-11A1.5 1.5 0 0 1 1.5 2H4V0zM1.5 6v8.5h13V6h-13z"/></svg></span>
+        <strong class="ocs__nav-card-title">Calendar</strong>
+        <p class="ocs__text">Pops up from the top left on every page.</p>
+    </a>
+    <a class="ocs__nav-card" href="{{ site.baseurl }}/business/analytics/" data-feature="analytics">
+        <span class="ocs__nav-card-kicker" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M1 15h14v1H0V0h1v15zm2-2V8h2.5v5H3zm4 0V4h2.5v9H7zm4 0V6h2.5v7H11z"/></svg></span>
+        <strong class="ocs__nav-card-title">Analytics</strong>
+        <p class="ocs__text">Visits, pages and people over any range.</p>
+    </a>
+    <a class="ocs__nav-card" href="{{ site.baseurl }}/business/assistant/" data-feature="ai-chatbot">
+        <span class="ocs__nav-card-kicker" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M7 0l1.6 4.4L13 6l-4.4 1.6L7 12 5.4 7.6 1 6l4.4-1.6L7 0zm6 10l.7 1.8 1.8.7-1.8.7L13 15l-.7-1.8-1.8-.7 1.8-.7L13 10z"/></svg></span>
+        <strong class="ocs__nav-card-title">AI assistant</strong>
+        <p class="ocs__text">Ask a question, draft a post, plan a week.</p>
+    </a>
+    <a class="ocs__nav-card" href="{{ site.baseurl }}/business/posts/" data-feature="social">
+        <span class="ocs__nav-card-kicker" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M2 1h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6l-4 3.5V12a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/></svg></span>
+        <strong class="ocs__nav-card-title">Chat and posts</strong>
+        <p class="ocs__text">Share updates with your whole team.</p>
+    </a>
+    <a class="ocs__nav-card" href="{{ site.baseurl }}/business/resume/" data-feature="resume">
+        <span class="ocs__nav-card-kicker" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M3.5 0H10l4 4v10.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-13A1.5 1.5 0 0 1 3.5 0zm1 7v1.5h7V7h-7zm0 3v1.5h7V10h-7zm0 3v1.5H9V13H4.5z"/></svg></span>
+        <strong class="ocs__nav-card-title">Resumes</strong>
+        <p class="ocs__text">A tidy resume page for every member.</p>
+    </a>
+    <a class="ocs__nav-card" href="{{ site.baseurl }}/business/profile/">
+        <span class="ocs__nav-card-kicker" aria-hidden="true"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6c0-2.76 2.24-4.5 5-4.5s5 1.74 5 4.5v1H3v-1z"/></svg></span>
+        <strong class="ocs__nav-card-title">Profile</strong>
+        <p class="ocs__text">Your account, your role, your details.</p>
+    </a>
+</div>
+
+## Make it yours
+
+> Sign in to set up your organization, then add your name, logo and welcome text whenever you are ready.
+
+<div class="ocs__links">
+    <a class="ocs__btn accent fill" href="{{ site.baseurl }}/business/login/#signup" data-home-signup>Create an account</a>
+    <a class="ocs__btn pill" href="{{ site.baseurl }}/business/login/" data-home-signin>Sign in</a>
+</div>
+
+<br>
+<!-- markdownlint-enable MD033 MD046 -->
+
 </div>
